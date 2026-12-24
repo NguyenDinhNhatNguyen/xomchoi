@@ -1,0 +1,133 @@
+# Luật bài lá
+
+Bộ 52 lá. Chỉ dùng điểm ảo: mỗi người bắt đầu 1000 điểm, giữ qua các ván trong phòng, về sảnh rồi bắt đầu lại thì phát lại. Hết điểm thì chỉ xem. Không nạp, không rút, không quy đổi.
+
+## Phần chung
+- **D1:** Chủ phòng chọn trò và luật ở sảnh. Người hết điểm không được xếp vào ván.
+- **D2:** Mỗi lượt có đồng hồ, chủ phòng chọn 15-60 giây. Hết giờ thì máy làm thay theo luật từng trò.
+- **D3 (mình tự quyết):** Ai phải trả nhiều hơn số điểm đang có thì chỉ trả hết số đang có.
+
+## Tiến lên
+- **TL1:** 2-4 người, mỗi người 13 lá. Lá từ nhỏ tới lớn: 3, 4, ..., K, A, 2 (heo). Cùng số thì so chất: bích ♠, chuồn ♣, rô ♦, cơ ♥.
+- **TL2:** Ván đầu, ai có 3 bích đi trước và phải đánh lá 3 bích trong nước đầu. Không ai có 3 bích thì người có lá nhỏ nhất đi trước, phải đánh lá đó. Các ván sau người thắng ván trước đi trước, đánh gì cũng được.
+- **TL3:** Bộ được đánh: lẻ, đôi, ba, tứ quý, sảnh (từ 3 lá liền số, không có heo), đôi thông (từ 3 đôi liền số, không có heo).
+- **TL4:** Đè bộ cùng loại, cùng số lá và lá lớn nhất cao hơn. Tứ quý so theo số.
+- **TL5 (miền Nam, chặt):**
+  - 3 đôi thông chặt được 1 heo hoặc 3 đôi thông nhỏ hơn.
+  - Tứ quý chặt được 1 heo, đôi heo, 3 đôi thông.
+  - 4 đôi thông chặt được 1 heo, đôi heo, 3 đôi thông, tứ quý.
+- **TL6 (miền Bắc, mình chọn bản phổ biến):**
+  - Đôi phải cùng màu (hai lá đen hoặc hai lá đỏ). Sảnh phải cùng chất. Không có đôi thông.
+  - Đè lẻ phải cùng chất, đè đôi phải cùng màu, đè sảnh phải cùng chất.
+  - Tứ quý chặt được 1 heo hoặc đôi heo.
+- **TL7:** Bỏ lượt thì không được đánh lại cho tới khi vòng mới bắt đầu. Khi mọi người khác đều bỏ lượt, người đánh sau cùng mở vòng mới, đánh gì cũng được.
+- **TL8:** Tới trắng ngay khi chia bài: sảnh rồng (đủ 12 số từ 3 tới A), tứ quý heo, 6 đôi, 5 đôi thông. Người tới trắng thắng ngay, mỗi người khác trả 130 điểm. Nhiều người cùng tới trắng thì người ngồi trước thắng.
+- **TL9:** Ai hết bài trước thì thắng ván.
+- **TL10 (mình tự quyết, tính điểm):**
+  - Mỗi người còn lại trả người thắng 10 điểm cho mỗi lá còn trên tay.
+  - Cóng (chưa đánh được lá nào) thì trả gấp đôi.
+  - Bị chặt heo thì người có heo trả người chặt 50 điểm cho mỗi lá heo bị chặt.
+- **TL11:** Hết giờ: đang mở vòng thì máy đánh lá nhỏ nhất (lá bắt buộc nếu có). Đang đè thì bỏ lượt.
+- **TL12 (luật thêm, tick để bật):** Đánh tới khi xếp hạng. Người hết bài được xếp thứ 1, 2, 3. Những người còn lại đánh tiếp tới khi chỉ còn một người, người đó về bét. Khi người vừa hết bài đang giữ vòng và mọi người bỏ lượt, người ngồi kế sau người đó mở vòng mới. Tính điểm (mình tự quyết): bét trả nhất 20, ba trả nhì 10 (4 người). 3 người thì bét trả nhất 20. Ai chưa đánh lá nào thì trả gấp đôi. Chặt heo vẫn tính như TL10.
+- **TL13 (luật thêm Thối heo):** Hết ván, người thua còn giữ heo trên tay thì trả thêm cho người nhất: mỗi heo đen (♠, ♣) 20 điểm, mỗi heo đỏ (♦, ♥) 40 điểm. Khi bật xếp hạng thì chỉ người về bét bị thối, trả cho người nhất (số điểm mình tự quyết).
+- **TL14 (luật thêm Chặt chồng):** Trong một vòng, ai chặt lại người vừa chặt thì người bị chặt sau cùng chịu hết tiền của các lần chặt trước trong vòng đó, cộng tiền bộ chặt của mình. Tiền mỗi bộ (mình tự quyết): heo 50 mỗi lá, 3 đôi thông 60, tứ quý 80, 4 đôi thông trở lên 100. Người có heo lúc đầu không phải trả nữa.
+
+## Xì dách
+- **XD1:** 2-8 người. Nhà cái xoay vòng theo thứ tự ngồi, mỗi ván một người.
+- **XD2:** Trước khi chia, mỗi tay con chọn cược 10, 50 hoặc 100. Hết giờ thì cược 10.
+- **XD3:** Mỗi người 2 lá. Điểm là tổng các lá: J, Q, K tính 10. A tính 11 hoặc 1, máy chọn cách có lợi nhất không quá 21 (mình chọn cách tính phổ biến quốc tế, chờ bạn xem lại).
+- **XD4:** Bài đặc biệt, từ lớn tới nhỏ:
+  - Xì bàn: 2 lá A.
+  - Xì dách: 1 lá A và 1 lá 10, J, Q hoặc K.
+  - Ngũ linh: 5 lá, tổng không quá 21.
+- **XD5:** Nhà cái có xì bàn hoặc xì dách ngay khi chia thì lật luôn, ván dừng và so với 2 lá của từng người. Tay con có xì bàn hoặc xì dách thì đứng luôn, chờ so.
+- **XD6:** Lần lượt từng tay con rồi tới nhà cái: rút thêm hoặc dằn. Dưới 16 điểm thì phải rút. Tối đa 5 lá. Nhà cái dằn là lật bài so với mọi người.
+- **XD7:** So từng tay con với nhà cái:
+  - Cả hai quá 21 (quắc) thì hòa. Riêng nhà cái quá 28 thì nhà cái thua cả người quắc (mình tự quyết).
+  - Một bên quắc thì bên kia thắng.
+  - Không ai quắc: bài đặc biệt lớn hơn thắng, cùng loại thì so điểm, bằng điểm thì hòa.
+- **XD8 (mình tự quyết):** Thắng bằng xì bàn được gấp 3 tiền cược, xì dách và ngũ linh gấp 2, còn lại gấp 1.
+- **XD9:** Hết giờ: dưới 16 thì máy rút, từ 16 trở lên thì máy dằn.
+- **XD10 (kiểu chơi Non 15):** Chủ phòng chọn mức non 15 hoặc 16 (mặc định 16). Dưới mức đó thì phải rút, không được dằn. Hết giờ thì máy rút khi dưới mức đó.
+- **XD11 (luật thêm Nhà cái xét bài):** Tới lượt nhà cái, khi đã đủ điểm dằn, nhà cái được chọn xét từng tay con: lật bài so ngay với bài nhà cái lúc đó và trả tiền xong cho người đó. Sau đó nhà cái vẫn được rút thêm rồi xét hoặc dằn với những người còn lại.
+
+## Poker Texas Hold'em
+- **PK1:** 2-8 người. Mỗi người mang toàn bộ điểm đang có vào bàn. Mỗi ván là một lượt chia bài.
+- **PK2:** Nút chia bài xoay vòng mỗi ván. Người sau nút đặt mù nhỏ 5, người kế đặt mù lớn 10. Chơi 2 người thì người giữ nút đặt mù nhỏ. Không đủ điểm thì đặt hết số đang có.
+- **PK3:** Mỗi người 2 lá úp. Bốn vòng cược: trước khi lật, sau khi lật 3 lá chung, lá thứ tư, lá thứ năm. Vòng đầu, người sau mù lớn nói trước. Các vòng sau, người còn bài đầu tiên sau nút nói trước.
+- **PK4:** Mỗi lượt được: bỏ bài, xem (khi không phải theo), theo, tố, tất tay. Tố ít nhất bằng lần tố trước trong vòng đó, tối thiểu 10. Tất tay ít hơn mức tố tối thiểu thì không mở lại quyền tố cho người đã nói (mình chọn cách đơn giản: mọi lần tố đều cho người khác nói lại).
+- **PK5:** Vòng cược xong khi mọi người còn bài đã theo đủ hoặc tất tay, và ai cũng đã nói ít nhất một lần.
+- **PK6:** Chỉ còn một người không bỏ bài thì người đó ăn hết. Không còn ai cược được nữa thì lật hết lá chung rồi so.
+- **PK7:** So 5 lá tốt nhất trong 7 lá. Thứ tự từ lớn tới nhỏ: thùng phá sảnh, tứ quý, cù lũ, thùng, sảnh, ba, hai đôi, đôi, mậu thầu. A đứng đầu hoặc cuối sảnh (A-2-3-4-5 là sảnh nhỏ nhất).
+- **PK8:** Có người tất tay thì chia nhiều phần: mỗi người chỉ ăn được phần mà mình đã góp tới mức đó. Hòa thì chia đều, lẻ điểm thì người ngồi gần sau nút nhất được phần lẻ.
+- **PK9:** Hết giờ: xem nếu được, không thì bỏ bài.
+- **PK10 (kiểu chơi Giới hạn bằng nồi):** Tố tối đa bằng số điểm đang có trong nồi cộng phần phải theo. Nghĩa là mức tố lên cao nhất là mức cược hiện tại cộng tổng nồi sau khi mình theo. Tất tay chỉ được khi số điểm còn lại không vượt mức đó.
+
+## Bài cào
+- **BC1:** 2-10 người, mỗi người 3 lá, chia xong là lật luôn.
+- **BC2:** Điểm là tổng 3 lá, chỉ lấy hàng đơn vị. A tính 1, J, Q, K tính 10.
+- **BC3:** Ba tây (đủ 3 lá J, Q, K bất kỳ) lớn nhất. Sau đó điểm cao hơn thắng.
+- **BC4 (mình tự quyết):** Mỗi người góp 20 điểm. Người lớn nhất ăn hết. Nhiều người bằng nhau thì chia đều phần góp của những người thua, phần lẻ cho người ngồi trước.
+
+## Bầu cua tôm cá (2-10 người)
+- **BT1:** Sáu linh vật: Bầu, Cua, Tôm, Cá, Gà, Hươu. Máy lắc 3 xúc xắc, mỗi xúc xắc ra một linh vật.
+- **BT2:** Mọi người đặt cùng lúc, được đặt nhiều linh vật. Tổng tiền đặt không quá số điểm đang có. Bấm "Đặt xong" là chốt.
+- **BT3:** Hết giờ thì ai chưa đặt sẽ ngồi ngoài ván đó, máy vẫn lắc.
+- **BT4:** Linh vật ra k lần thì ăn k lần tiền đặt. Linh vật không ra thì mất tiền đặt.
+- **BT5:** Nhà cái là quỹ chung của bàn (mình tự quyết): tiền thua dồn vào quỹ rồi chia cho người thắng theo phần thắng. Quỹ không đủ thì người thắng nhận ít hơn. Quỹ dư thì người thua chỉ mất đúng phần được chia. Tổng điểm cả phòng không đổi.
+
+## Ăn gian nói dối (3-8 người)
+- **AG1:** Chia hết 52 lá cho mọi người.
+- **AG2:** Lần lượt úp 1 đến 4 lá và khai là lá đang tới lượt. Thứ tự khai: A, 2, 3 ... K rồi quay lại A. Được khai dối.
+- **AG3:** Người kế tiếp được bắt nói dối thay vì úp bài. Chỉ người kế tiếp được bắt (mình tự quyết).
+- **AG4:** Lật các lá vừa úp. Khai thật thì người bắt ôm cả chồng. Khai dối thì người khai ôm. Sau đó người bắt đi tiếp.
+- **AG5:** Úp lá cuối cùng chưa thắng ngay. Người kế tiếp úp tiếp, hoặc bắt mà người kia khai thật, thì người đó thắng.
+- **AG6:** Người thắng ăn 20 điểm của mỗi người thua (mình tự quyết). Hết giờ thì máy úp 1 lá, ưu tiên lá thật.
+
+## Tránh cơ (4 người)
+- **TC1:** Chia mỗi người 13 lá. Không đổi bài đầu ván (mình tự quyết). Chơi một ván 13 nước.
+- **TC2:** Người có 2♣ mở nước đầu bằng lá đó. Nước đầu không được đánh lá cơ hay Q♠ nếu còn lá khác.
+- **TC3:** Phải theo chất được mở nếu có. Chưa ai đánh cơ thì không được mở bằng cơ, trừ khi trên tay chỉ còn cơ.
+- **TC4:** Lá lớn nhất cùng chất được mở ăn nước đó và mở nước sau. A lớn nhất, 2 nhỏ nhất.
+- **TC5:** Mỗi lá cơ 1 điểm phạt, Q♠ 13 điểm phạt. Ai ăn trọn cả 26 điểm phạt thì được 0, ba người kia mỗi người 26.
+- **TC6:** Ít điểm phạt nhất thì thắng, ăn 20 điểm của mỗi người thua. Bằng nhau thì chia đều. Hết giờ thì máy đánh lá hợp lệ đầu tiên.
+
+## Triều đình (2-6 người, bộ vai của riêng mình)
+- **TD1:** Bộ 15 lá gồm 5 vai, mỗi vai 3 lá: Quan thuế, Thích khách, Tướng quân, Sứ thần, Thái y. Mỗi người 2 vai úp và 2 lượng. Chỉ mình thấy vai của mình.
+- **TD2:** Tới lượt thì làm một việc. Không cần vai: Làm ruộng (+1 lượng), Dâng sớ (trả 6 lượng, chọn một người mất một vai, không ai chặn hay bắt được).
+- **TD3:** Có từ 9 lượng trở lên thì bắt buộc dâng sớ.
+- **TD4:** Khai vai để làm (được khai gian):
+  - Quan thuế, Thu thuế: mỗi người khác nộp cho bạn 1 lượng (ai hết lượng thì thôi).
+  - Thích khách, Ám sát: trả 3 lượng, một người mất một vai. Người bị nhắm được khai Thái y để chặn.
+  - Tướng quân, Ra trận: bạn được 2 lượng, một người bạn chọn mất 1 lượng.
+  - Sứ thần, Đi sứ: xem lá trên cùng chồng vai, rồi trả lại một lá (lá vừa xem hoặc một vai của mình).
+  - Thái y, Bắt mạch: xem bí mật một vai của một người.
+- **TD5:** Tiền của việc nào thì trả ngay khi ra lệnh, bị chặn hay bị bắt cũng không lấy lại (mình tự quyết).
+- **TD6:** Khi có người khai vai (để làm hoặc để chặn), những người khác được bắt hoặc bỏ qua. Người đầu tiên bắt sẽ lật bài: khai gian thì người khai mất một vai và lệnh bị hủy. Khai thật thì người bắt mất một vai, lá vừa lộ được xáo lại vào chồng và người khai rút lá mới.
+- **TD7:** Mất vai thì tự chọn vai nào lật ngửa. Đi sứ trả lá xuống dưới chồng.
+- **TD8:** Hết giờ: tới lượt thì làm ruộng (hoặc dâng sớ khi bắt buộc), đang hỏi thì bỏ qua, bị ám sát thì chịu, phải mất vai thì mất vai đầu tiên.
+- **TD9:** Mất cả hai vai thì bị loại. Người cuối cùng còn vai thắng, ăn 20 điểm của mỗi người thua.
+
+## Thư tay (2-5 người, bộ lá của riêng mình)
+- **TT1:** 16 lá, số càng lớn càng mạnh: 1 Mõ làng (5 lá), 2 Bà mối (2), 3 Thầy đồ (2), 4 Võ sĩ (2), 5 Lính canh (2), 6 Quan án (1), 7 Hoàng tử (1), 8 Mật thư (1). Xáo, úp riêng 1 lá không ai xem, mỗi người cầm 1 lá.
+- **TT2:** Tới lượt thì rút 1 lá, đánh 1 trong 2 lá đang cầm và làm theo lá đó.
+- **TT3:** Mõ làng: đoán lá của một người (2 đến 8), đúng thì người đó bị loại. Bà mối: hai người khác đổi lá cho nhau. Thầy đồ: xem lá một người, rồi được đổi lá mình với lá trên cùng chồng (lá cũ xuống dưới chồng).
+- **TT4:** Võ sĩ: so lá với một người, lá nhỏ hơn bị loại, bằng nhau thì không sao. Quan án: những người khác chuyền lá đang cầm sang người kế tiếp.
+- **TT5:** Lính canh: tới lượt sau của bạn, không ai chọn được bạn. Không còn ai để chọn thì lá được đánh mà không có tác dụng.
+- **TT6:** Hoàng tử: đang cầm mà bị Mõ làng đoán trúng thì không bị loại, chỉ bỏ lá này và rút lá mới. Mật thư: đánh ra thì bị loại.
+- **TT7:** Ván hết khi còn một người, hoặc hết chồng bài. Hết chồng thì ai cầm lá lớn nhất thắng. Bằng nhau thì ai đã đánh tổng số lớn hơn thắng. Vẫn bằng thì cùng thắng. Chơi một ván, người thắng ăn 20 điểm của mỗi người thua (mình tự quyết).
+- **TT8:** Hết giờ thì máy đánh lá nhỏ hơn (không bao giờ đánh Mật thư nếu còn lá khác), chọn người đầu tiên chọn được, đoán số 2.
+
+## Mâm cỗ Tết (2-6 người, món và cách tính điểm của riêng mình)
+- **MC1:** 110 lá món ăn. Mỗi vòng chia mỗi người: 2 người 10 lá, 3 người 9, 4 người 8, 5 người 7, 6 người 6. Chơi 3 vòng.
+- **MC2:** Mọi người cùng chọn giữ 1 lá rồi cùng lật. Phần bài còn lại chuyền sang người kế tiếp (vòng 2 chuyền ngược lại). Hết bài thì tính điểm vòng.
+- **MC3:** Hết giờ thì máy giữ lá đầu tiên trên tay.
+- **MC4:** Điểm mỗi vòng:
+  - Bánh chưng: mỗi bộ 3 cái 10 điểm, lẻ không tính.
+  - Giò lụa: 1 cái 2 điểm, 2 cái 4, 3 cái 7, từ 4 cái trở lên chỉ còn 3 (ăn nhiều thì ngán).
+  - Nem rán: cái đầu 1 điểm, mỗi cái sau 3 điểm.
+  - Thịt kho: mỗi cái 2 điểm. Dưa hành: mỗi cái ghép được với một Thịt kho thì thêm 3 điểm.
+  - Xôi gấc: chỉ mình bạn có xôi trong vòng thì mỗi đĩa 3 điểm, không thì mỗi đĩa 1 điểm.
+  - Lì xì: được đúng số ghi trên bao (1, 2 hoặc 3).
+- **MC5:** Mứt Tết giữ qua các vòng, tính cuối ván: 1 cái 1 điểm, 2 cái 3, 3 cái 6, 4 cái 10, từ 5 cái 15.
+- **MC6:** Nhiều điểm nhất thì thắng, bằng nhau thì ai nhiều mứt hơn thắng, vẫn bằng thì cùng thắng. Người thắng ăn 20 điểm của mỗi người thua.

@@ -1,0 +1,245 @@
+// Lobby: create or join a room, list players, mount the chosen game.
+import * as net from './net.js';
+import { h, show, toast, tiles, icon, confirmBox, helpBox } from './ui.js';
+import { guide, familyOf } from './help.js';
+import { supportUrl } from './config.js';
+import * as liar from './games/liar/ui.js';
+import * as wolf from './games/wolf/ui.js';
+import * as card from './games/card/ui.js';
+import * as egg from './games/egg/ui.js';
+import * as board from './games/board/ui.js';
+import * as deck from './games/deck/ui.js';
+import { isMuted, setMuted, sound } from './fx.js';
+import { isBot, removeBot } from './bots.js';
+import * as clock from './clock.js';
+
+import * as fun from './games/fun/ui.js';
+import * as words from './games/words/ui.js';
+import * as bar from './games/bar/ui.js';
+import { mountChat, accessMap } from './chat.js';
+import { openAccess } from './chatrules.js';
+const GAMES = { wolf, liar, card, egg, board, deck, fun, words, bar };
+const COMING = [];
+const app = document.getElementById('app');
+const LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ'; // no I or O: easy to read aloud
+const store = {
+  get name() { return localStorage.getItem('choichung-name') || ''; },
+  set name(v) { localStorage.setItem('choichung-name', v); },
+  get room() { return localStorage.getItem('choichung-room'); },
+  set room(v) { v ? localStorage.setItem('choichung-room', v) : localStorage.removeItem('choichung-room'); },
+};
+
+const cleanName = (s) => s.trim().replace(/\s+/g, ' ').slice(0, 16);
+const cleanCode = (s) => s.trim().toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
+const joinUrl = (code) => `${location.origin}${location.pathname}?r=${code}${net.isLocal ? '&local' : ''}`;
+
+async function newCode() {
+  for (let i = 0; i < 20; i++) {
+    const c = Array.from({ length: 4 }, () => LETTERS[Math.floor(Math.random() * LETTERS.length)]).join('');
+    if (!(await net.get(`rooms/${c}/host`))) return c;
+  }
+  throw new Error('Không tạo được mã phòng, thử lại nhé');
+}
+
+function home(prefill = '') {
+  const nameIn = h('input', { maxlength: 16, placeholder: 'Biệt danh, đừng dùng tên thật', value: store.name, autocomplete: 'off' });
+  const codeIn = h('input', { maxlength: 4, placeholder: 'ABCD', value: prefill, autocomplete: 'off', class: 'code-in' });
+  const gameTiles = tiles([
+    ...Object.values(GAMES).map((g) => ({ id: g.info.id, name: g.info.name, note: `${g.info.min}-${g.info.max} người`, color: g.info.color })),
+    ...COMING.map((n) => ({ id: n, name: n, note: 'Sắp có', disabled: true })),
+  ], (id) => create(id));
+  const needName = () => {
+    const n = cleanName(nameIn.value);
+    if (!n) toast('Nhập biệt danh trước nhé');
+    else store.name = n;
+    return n;
+  };
+  async function create(game) {
+    if (!needName()) return;
+    try {
+      const code = await newCode();
+      await net.set(`rooms/${code}/host`, net.uid());
+      await net.set(`rooms/${code}/meta`, { game, createdAt: Date.now() });
+      enter(code);
+    } catch (e) { toast(e.message); }
+  }
+  async function join() {
+    const code = cleanCode(codeIn.value);
+    if (!needName()) return;
+    if (code.length !== 4) return toast('Mã phòng có 4 chữ cái');
+    if (!(await net.get(`rooms/${code}/host`))) return toast('Không thấy phòng ' + code);
+    enter(code);
+  }
+  const last = store.room;
+  app.className = 'home';
+  // One centred column: title, one "join" strip, then the game grid. Same order on phone and desktop.
+  show(app,
+    h('header', { class: 'hero' },
+      h('h1', {}, 'Chơi chung'),
+      h('p', {}, 'Game cho cả nhà và bạn bè. Mỗi người một điện thoại, không cần tài khoản.')),
+    h('form', { class: 'join-bar', onsubmit: (e) => { e.preventDefault(); join(); } },
+      h('label', {}, 'Biệt danh', nameIn),
+      h('label', {}, 'Mã phòng', codeIn),
+      h('button', { class: 'primary' }, 'Vào phòng'),
+      last && h('button', { type: 'button', class: 'link', onclick: () => { codeIn.value = last; join(); } }, `Vào lại phòng ${last}`)),
+    h('section', { class: 'games' }, h('h2', {}, 'Hoặc tạo phòng mới: chạm vào một game'), gameTiles),
+    h('footer', { class: 'site' },
+      h('span', {}, 'Làm cho gia đình và bạn bè chơi vui. Điểm trong game là điểm ảo.'),
+      supportUrl && h('a', { href: supportUrl, target: '_blank', rel: 'noopener' }, 'Mời mình ly cà phê'),
+      net.isLocal && h('span', {}, 'Chế độ thử: mở nhiều tab để giả làm nhiều người.')));
+}
+
+async function enter(code) {
+  const base = `rooms/${code}`;
+  const uid = net.uid();
+  const host = await net.get(`${base}/host`);
+  const meta = await net.get(`${base}/meta`);
+  const Game = GAMES[meta?.game];
+  if (!Game) return toast('Phòng này dùng game chưa hỗ trợ');
+  if (await net.get(`${base}/kicked/${uid}`)) return toast('Chủ phòng đã mời bạn ra khỏi phòng này');
+  const me = await net.get(`${base}/players/${uid}`);
+  await net.set(`${base}/players/${uid}`, { name: store.name, joinedAt: me?.joinedAt ?? Date.now(), online: true });
+  const stopPresence = net.presence(`${base}/players/${uid}/online`);
+  store.room = code;
+  history.replaceState(null, '', joinUrl(code));
+
+  let players = {}, people = {}, bots = {};
+  const list = h('ul', { class: 'players' });
+  const gameRoot = h('div', { class: 'game' });
+  // Invite panel: the link, a copy or share button, and the QR code in one place.
+  const qrBox = h('div', { class: 'qr box', hidden: true });
+  const copyLink = async () => {
+    const url = joinUrl(code);
+    if (navigator.share) return navigator.share({ title: 'Vào phòng ' + code, url }).catch(() => {});
+    await navigator.clipboard.writeText(url);
+    toast('Đã chép link');
+  };
+  const inviteBtn = h('button', { class: 'icon-btn', 'aria-expanded': 'false', onclick: () => {
+    qrBox.hidden = !qrBox.hidden;
+    inviteBtn.setAttribute('aria-expanded', String(!qrBox.hidden));
+    if (qrBox.hidden) return;
+    let img = null;
+    if (window.qrcode) { const qr = window.qrcode(0, 'M'); qr.addData(joinUrl(code)); qr.make(); img = h('img', { src: qr.createDataURL(6, 2), alt: 'Mã QR để vào phòng ' + code }); }
+    qrBox.replaceChildren(h('p', {}, `Mã phòng ${code}. Quét mã hoặc gửi link cho bạn bè.`), img,
+      h('div', { class: 'row' }, h('button', { class: 'primary', onclick: copyLink }, icon('link'), navigator.share ? 'Chia sẻ link' : 'Chép link')));
+  } }, icon('link'), 'Mời');
+  const muteBtn = h('button', { class: 'icon-btn icon-only', onclick: () => { setMuted(!isMuted()); paintMute(); } });
+  const paintMute = () => {
+    const label = isMuted() ? 'Đang tắt tiếng, bấm để bật' : 'Đang có tiếng, bấm để tắt';
+    muteBtn.replaceChildren(icon(isMuted() ? 'mute' : 'sound'));
+    muteBtn.setAttribute('aria-label', label);
+    muteBtn.title = label;
+    muteBtn.setAttribute('aria-pressed', String(!isMuted()));
+  };
+  paintMute();
+  // Pause: anyone asks, the host pauses once more than half of the people ask, only the host resumes.
+  let pause = {};
+  const pauseBtn = h('button', { class: 'icon-btn', hidden: true, onclick: () => net.set(`${base}/pause/asks/${uid}`, pause.asks?.[uid] ? null : true) });
+  const pauseBox = h('div', { class: 'pause-box', hidden: true, role: 'status' });
+  // one write, so nobody sees "not paused" while the old asks are still there and pauses again
+  const resume = () => net.set(`${base}/pause`, { total: (Number(pause.total) || 0) + (Date.now() - pause.at) });
+  const paintPause = () => {
+    clock.setPause(pause);
+    const asks = Object.keys(pause.asks || {}).filter((u) => pause.asks[u]);
+    const humans = Object.keys(people).filter((u) => people[u].online !== false);
+    if (host === uid && !pause.at && clock.decide(pause.asks, humans)) net.update(`${base}/pause`, { at: Date.now() });
+    const mine = !!pause.asks?.[uid];
+    pauseBtn.replaceChildren(icon('pause'), pause.at ? 'Đang dừng' : mine ? `Đã xin (${asks.length}/${humans.length})` : asks.length ? `Tạm dừng (${asks.length}/${humans.length})` : 'Tạm dừng');
+    pauseBtn.setAttribute('aria-pressed', String(mine));
+    pauseBtn.disabled = !!pause.at;
+    gameRoot.inert = !!pause.at;
+    gameRoot.classList.toggle('paused', !!pause.at);
+    pauseBox.hidden = !pause.at;
+    if (pause.at) pauseBox.replaceChildren(h('strong', {}, 'Đang tạm dừng'), h('span', { class: 'muted' }, `Người xin: ${asks.map((u) => players[u]?.name || '?').join(', ') || 'chủ phòng'}`),
+      host === uid ? h('button', { class: 'primary', onclick: resume }, icon('play'), 'Chơi tiếp') : h('span', { class: 'muted' }, 'Chờ chủ phòng bấm Chơi tiếp.'));
+  };
+  // Leaving in layers: mid-game "Rời" asks first; the host can stop the game and go back to the room lobby.
+  let playing = false, wasPlaying = null;
+  // Open in the lobby, folded once a game starts so the game sits at the top. The player may still open it.
+  const playersBox = h('details', { class: 'box', open: true }, h('summary', {}, 'Người chơi'), list);
+  const parsePub = (v) => { try { return typeof v === 'string' ? JSON.parse(v) : v; } catch { return null; } };
+  const lobbyBtn = h('button', { class: 'icon-btn', hidden: true, onclick: async () => {
+    if (!(await confirmBox('Dừng ván này và về sảnh của phòng? Mọi người sẽ về chỗ chọn game.', 'Về sảnh'))) return;
+    game.unmount();
+    await Promise.all(['hostState', 'inbox', 'private', 'public'].map((k) => net.remove(`${base}/${k}`)));
+    gameRoot.replaceChildren();
+    game = Game.mount(gameRoot, ctx);
+  } }, icon('exit'), 'Về sảnh');
+  const exit = () => { chat.stop(); store.room = null; clock.setPause(null); game.unmount(); unsub(); stopPresence?.(); history.replaceState(null, '', location.pathname + (net.isLocal ? '?local' : '')); home(); };
+  const leave = async () => {
+    if (playing && !(await confirmBox(host === uid ? 'Bạn là chủ phòng. Rời giữa ván thì ván dừng cho tới khi bạn vào lại. Vẫn rời?' : 'Rời phòng giữa ván?', 'Rời phòng'))) return;
+    await net.set(`${base}/players/${uid}/online`, false).catch(() => {}); // so the others see "đã rời phòng"
+    exit();
+  };
+  const kick = async (u) => {
+    if (!(await confirmBox(`Mời ${players[u]?.name || 'người này'} ra khỏi phòng? Người đó sẽ không vào lại được phòng này.`, 'Mời ra'))) return;
+    await net.set(`${base}/kicked/${u}`, true);
+    await net.remove(`${base}/players/${u}`);
+  };
+  // Room notices: who came, left, came back, was sent out, which bot was added or removed. Not on the first load.
+  let seenPeople = null, seenBots = null;
+  const notice = (msg) => { toast(msg); sound('join'); };
+  const diff = (old, now, added, gone, kind) => {
+    if (old) for (const [u, p] of Object.entries(now)) {
+      if (u === uid || !p.name) continue;
+      const was = old[u];
+      if (!was?.name) notice(added(p.name));
+      else if (kind && was.online !== false && p.online === false) notice(`${p.name} đã rời phòng`);
+      else if (kind && was.online === false && p.online !== false) notice(`${p.name} đã quay lại`);
+    }
+    if (old) for (const [u, p] of Object.entries(old)) if (u !== uid && p.name && !now[u]?.name) notice(gone(p.name));
+  };
+
+  // Room chat (CH1-CH8): Ma sói writes its own access while a game runs; otherwise everyone in the room shares one channel.
+  const voiceBtn = h('a', { class: 'icon-btn', target: '_blank', rel: 'noopener noreferrer', hidden: true }, 'Vào kênh thoại');
+  const chat = mountChat({ base, uid, isHost: host === uid, names: () => players, onVoice: (url) => { voiceBtn.hidden = !url; if (url) voiceBtn.href = url; } });
+  let lastAccess = '', pubKnown = false; // pubKnown: never overwrite a running game's access before we have read its state
+  const syncAccess = () => {
+    if (host !== uid || !pubKnown || (Game.info.id === 'wolf' && playing)) return;
+    const a = JSON.stringify(accessMap(openAccess(Object.keys(people).filter((u) => people[u]?.name), true)));
+    if (a !== lastAccess) { lastAccess = a; net.set(`${base}/chatAccess`, JSON.parse(a)); }
+  };
+
+  app.className = 'room';
+  show(app,
+    h('header', { class: 'room-head' },
+      h('div', {}, h('small', {}, Game.info.name), h('div', { class: 'code' }, code)),
+      h('div', { class: 'row' },
+        muteBtn,
+        pauseBtn,
+        h('button', { class: 'icon-btn', onclick: () => { const k = game.kind?.() ?? Game.info.id; helpBox(guide, familyOf(Game.info.id), k); } }, icon('help'), 'Cách chơi'),
+        inviteBtn,
+        voiceBtn,
+        host === uid && lobbyBtn,
+        h('button', { class: 'icon-btn quiet', onclick: leave }, icon('exit'), 'Rời'))),
+    qrBox,
+    playersBox,
+    pauseBox,
+    gameRoot,
+    chat.el);
+
+  const ctx = { code, uid, isHost: host === uid, players: () => players };
+  let game = Game.mount(gameRoot, ctx);
+  const redraw = () => {
+    players = { ...people, ...bots };
+    list.replaceChildren(...Object.entries(players)
+      .filter(([, p]) => p.name)
+      .sort((a, b) => a[1].joinedAt - b[1].joinedAt)
+      .map(([u, p]) => h('li', { class: p.online ? 'on' : 'off' }, p.name, u === host ? ' (chủ phòng)' : '', u === uid ? ' (bạn)' : '',
+        isBot(u) && host === uid && h('button', { class: 'link', onclick: () => removeBot(code, u) }, 'Bỏ'),
+        !isBot(u) && u !== uid && host === uid && h('button', { class: 'link', onclick: () => kick(u) }, 'Mời ra'))));
+    paintPause();
+    game.rerender();
+    syncAccess();
+  };
+  const offs = [
+    net.watch(`${base}/players`, (v) => { people = v || {}; diff(seenPeople, people, (n) => `${n} vào phòng`, (n) => `${n} đã bị mời ra khỏi phòng`, true); seenPeople = people; redraw(); }),
+    net.watch(`${base}/bots`, (v) => { bots = v || {}; diff(seenBots, bots, (n) => `Đã thêm ${n}`, (n) => `Đã bỏ ${n}`, false); seenBots = bots; redraw(); }),
+    net.watch(`${base}/kicked/${uid}`, (v) => { if (v) { toast('Chủ phòng đã mời bạn ra khỏi phòng'); exit(); } }),
+    net.watch(`${base}/pause`, (v) => { pause = v || {}; paintPause(); game.rerender(); }),
+    net.watch(`${base}/public`, (v) => { const p = parsePub(v); playing = !!p && !['lobby', 'over', 'result'].includes(p.phase); lobbyBtn.hidden = pauseBtn.hidden = !playing; pubKnown = true; if (!playing) lastAccess = ''; syncAccess(); if (playing !== wasPlaying) playersBox.open = !playing; if (host === uid && wasPlaying === false && playing) net.remove(`${base}/chat`); wasPlaying = playing; })]; // liar ends on 'result'
+  const unsub = () => offs.forEach((f) => f());
+}
+
+await net.init().catch((e) => show(app, h('p', {}, 'Không kết nối được: ' + e.message)));
+home(cleanCode(new URLSearchParams(location.search).get('r') || ''));

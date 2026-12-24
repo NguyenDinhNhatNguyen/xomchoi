@@ -1,0 +1,325 @@
+# Luật nhóm Góc Tiệc
+
+Các chỗ ghi "(mình tự quyết)" là luật mình chọn khi luật dân gian có nhiều cách, chờ bạn xem lại.
+
+## Chung
+- **F1:** Chủ phòng chọn trò ở sảnh. Người vào phòng sau khi ván bắt đầu thì xem.
+- **F2:** Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay theo luật từng trò. Riêng Chuyền bom dùng đồng hồ bom ẩn.
+- **F3:** Không có điểm ảo. Kết quả chỉ báo ai thắng, ai thua hoặc tổng kết.
+
+## Đoán số (2-16 người)
+- **DS1:** Máy giữ một số bí mật từ 1 tới số lớn nhất chủ phòng chọn (mặc định 100).
+- **DS2:** Lần lượt mỗi người đoán một số trong khoảng còn lại. Máy báo số bí mật lớn hơn hay nhỏ hơn và thu hẹp khoảng.
+- **DS3:** Chế độ "Trúng là thắng": ai đoán trúng thì thắng. Chế độ "Bom số": ai đoán trúng thì thua.
+- **DS4:** Hết giờ thì máy đoán ngẫu nhiên trong khoảng thay cho người đó.
+
+## Lật hình (1-6 người)
+- **LH1:** Bàn 4x4, 4x5 hoặc 6x6 ô úp, mỗi hình có đúng 2 ô.
+- **LH2:** Tới lượt thì lật 2 ô. Trùng thì được 1 điểm và đi tiếp. Không trùng thì cả bàn được xem 2 ô đó cho tới lần lật kế tiếp, rồi qua lượt.
+- **LH3:** Hết ô thì người nhiều điểm nhất thắng, bằng điểm thì cùng thắng.
+- **LH4:** Hết giờ thì máy lật ngẫu nhiên một ô còn úp.
+
+## Rút Joker, trước đây là Rút con ma (2-8 người)
+- **RM1:** Bộ 52 lá bỏ lá Q♣, nên còn một lá Q lẻ không bao giờ có đôi. Đó là lá con ma. Chia hết bài.
+- **RM2:** Hai lá cùng số là một đôi, tự bỏ ra ngay.
+- **RM3:** Tới lượt thì rút một lá úp của người kế tiếp còn bài. Bài người bị rút được xáo trước mỗi lần rút.
+- **RM4:** Hết bài thì thoát. Người cuối cùng còn bài (giữ lá Q lẻ) thì thua.
+- **RM5:** Hết giờ thì máy rút một lá ngẫu nhiên.
+- **RM6:** Kiểu mặc định ở sảnh: dùng đủ 52 lá và thêm một lá Joker. Joker không bao giờ có đôi, người cuối cùng giữ Joker thì thua. Kiểu bỏ một lá Q (RM1) vẫn chọn được.
+
+## Câu cá (2-6 người)
+- **CC1:** 2-3 người mỗi người 7 lá, 4-6 người mỗi người 5 lá. Phần còn lại là ao.
+- **CC2:** Tới lượt thì hỏi một người khác về một số mình đang cầm. Người đó có thì phải đưa hết lá số đó, và mình hỏi tiếp.
+- **CC3:** Người đó không có thì mình "đi câu": rút 1 lá trong ao. Câu đúng số vừa hỏi thì được hỏi tiếp, không thì qua lượt.
+- **CC4:** Đủ 4 lá cùng số là một bộ, hạ xuống ngay.
+- **CC5:** Hết bài trên tay thì rút 1 lá trong ao. Ao cạn thì bỏ qua lượt người đó.
+- **CC6:** Đủ 13 bộ thì hết ván, người nhiều bộ nhất thắng, bằng nhau thì cùng thắng.
+- **CC7:** Hết giờ thì máy hỏi thay một số ngẫu nhiên.
+
+## Chuyền bom (3-16 người)
+- **CB1 (mình tự quyết):** Bom nổ sau 20 tới 60 giây kể từ đầu ván, không ai biết trước.
+- **CB2:** Người cầm bom gõ một từ rồi chuyền cho người kế. Không được lặp lại từ đã nói trong ván.
+- **CB3:** Chế độ chủ đề: máy ra một chủ đề, từ nào cũng nhận.
+- **CB4:** Chế độ nối từ: tiếng đầu của từ mới phải trùng tiếng cuối của từ trước. Từ phải có ít nhất 2 tiếng.
+- **CB5:** Ai thấy từ vừa nói không hợp lệ thì bấm "Không hợp lệ". Quá nửa số người còn lại bấm thì từ đó bị gạch, bom quay về người vừa nói.
+- **CB6:** Bom nổ trong tay ai thì người đó thua.
+
+## Ai dễ... nhất (3-16 người)
+- **AD1:** Mỗi vòng máy ra một câu hỏi. Mọi người bầu bí mật một người, được bầu cho chính mình.
+- **AD2:** Ai cũng bầu xong thì công bố số phiếu và sang câu kế. Chủ phòng chọn số câu (mặc định 8).
+- **AD3:** Hết giờ thì máy bầu ngẫu nhiên cho người chưa bầu. Không có thắng thua.
+
+## Hai thật một giả (3-12 người)
+- **HT1:** Mỗi người viết 3 câu về mình và chọn câu nào là giả.
+- **HT2:** Lần lượt từng người đưa 3 câu ra, những người khác đoán câu giả.
+- **HT3 (mình tự quyết):** Đoán đúng được 1 điểm. Mỗi người đoán sai thì người viết được 1 điểm. Hết lượt mọi người thì ai nhiều điểm nhất thắng.
+- **HT4:** Hết giờ lúc viết thì người đó bị bỏ qua. Hết giờ lúc đoán thì máy đoán ngẫu nhiên.
+
+## Thật hay thách (2-16 người)
+- **TT1:** Người quay chọn ngẫu nhiên một người khác. Người đó chọn Thật hoặc Thách, máy bốc một câu.
+- **TT2:** Làm xong thì người đó quay tiếp. Không bốc lại câu cũ cho tới khi hết kho.
+- **TT3:** Chủ phòng thêm được câu riêng ở sảnh. Chủ phòng chọn số lượt (mặc định 10).
+- **TT4:** Hết giờ: chưa quay thì máy quay, chưa chọn thì chọn Thật, đang làm thì coi như xong.
+
+## Bắn tàu (2 người)
+- **BT1:** Mỗi bên có bàn 10x10 với 5 tàu dài 5, 4, 3, 3, 2 ô, nằm ngang hoặc dọc, không chồng nhau.
+- **BT2:** Máy xếp tàu ngẫu nhiên. Người chơi bấm "Xếp lại" để đổi, xong thì bấm "Sẵn sàng".
+- **BT3:** Hai bên lần lượt bắn một ô của đối thủ. Trúng thì được bắn tiếp (mình tự quyết).
+- **BT4:** Tàu bị trúng hết ô thì chìm và hiện ra cho cả hai bên. Chìm hết tàu thì thua.
+- **BT5:** Hết giờ thì máy bắn ngẫu nhiên một ô chưa bắn.
+- **BT6 (kiểu chơi Bắn loạt):** Mỗi lượt bắn số phát bằng số tàu mình còn nổi. Trúng không được bắn thêm, bắn đủ số phát thì đổi lượt.
+
+## Xúc xắc nói dối (2-6 người)
+- **XN1:** Mỗi người 5 xúc xắc, lắc và giấu. Chỉ mình thấy xúc xắc của mình.
+- **XN2:** Lần lượt hô cược "có ít nhất N con mặt M" trên cả bàn. Cược sau phải nhiều con hơn, hoặc cùng số con nhưng mặt lớn hơn. Mặt 1 không tính là mặt nào khác (mình tự quyết).
+- **XN3:** Thay vì cược, người tới lượt được bắt nói dối. Cả bàn lật xúc xắc ra đếm.
+- **XN4:** Đủ số con thì người bắt sai, mất 1 xúc xắc. Không đủ thì người cược mất 1 xúc xắc. Người thua mở vòng mới, mọi người lắc lại.
+- **XN6:** Kiểu có súng (chọn ở sảnh, kiểu mất xúc xắc vẫn là mặc định): người thua lần bắt không mất xúc xắc mà bóp cò một lần (BC1-BC3). Trúng đạn thì bị loại. Người thua mở vòng mới nếu còn trong ván, không thì người kế tiếp mở.
+- **XN5:** Hết xúc xắc thì bị loại. Người cuối cùng còn xúc xắc thắng. Hết giờ thì máy cược tăng 1 con, hoặc bắt khi không thể cược cao hơn.
+
+## Nối ô vuông (2-4 người)
+- **NO1:** Bàn 3x3, 4x4 hoặc 5x5 ô (chủ phòng chọn). Mỗi lượt nối một đường giữa hai chấm kề nhau.
+- **NO2:** Nối đường thứ tư của một ô thì được ô đó và đi tiếp.
+- **NO3:** Hết đường thì người nhiều ô nhất thắng, bằng nhau thì cùng thắng.
+- **NO4:** Hết giờ thì máy nối ngẫu nhiên một đường.
+
+## Ô ăn quan (2 người)
+- **OQ1:** Bàn 10 ô dân, mỗi bên 5 ô, mỗi ô 5 sỏi. Hai đầu là 2 ô quan, mỗi ô có 1 quan tính bằng 10 sỏi (mình tự quyết).
+- **OQ2:** Tới lượt thì bốc hết sỏi một ô dân của mình còn sỏi, chọn hướng, rải mỗi ô một viên (kể cả ô quan).
+- **OQ3:** Rải xong, ô kế tiếp có sỏi thì bốc ô đó rải tiếp. Ô kế tiếp là ô quan còn sỏi hoặc còn quan thì dừng.
+- **OQ4:** Ô kế tiếp trống mà ô sau nó có sỏi thì ăn hết ô đó (kể cả quan). Sau đó lại một ô trống rồi một ô có sỏi thì ăn tiếp. Hai ô trống liền thì dừng.
+- **OQ5:** Tới lượt mà 5 ô dân của mình trống hết thì lấy 5 sỏi từ phần đã ăn, rải vào mỗi ô một viên. Không đủ 5 thì ván kết thúc ngay (mình tự quyết).
+- **OQ6:** Hai ô quan đều hết (không còn quan, không còn sỏi) thì kết thúc. Sỏi còn ở ô dân bên nào thuộc về bên đó. Ai nhiều điểm hơn thắng.
+- **OQ7 (luật thêm Quan non):** Ô quan còn quan mà có ít hơn 5 sỏi thì gọi là quan non, chưa được ăn. Nước rải tới lượt ăn ô quan non thì dừng, không ăn gì (số 5 mình tự quyết theo cách chơi phổ biến).
+
+## Cờ cá ngựa (2-4 người)
+- **CN1:** Bàn chữ thập 15x15 như bàn cá ngựa thật. Đường đua là vòng 52 ô. Mỗi người 4 ngựa trong chuồng ở một góc. Ô xuất phát là ô sát mép bàn, ngay sau đầu cột về đích của màu mình (mình tự quyết). Ô xuất phát của người sau cách người trước 13 ô. 2 người thì ngồi hai góc đối diện.
+- **CN2:** Đổ 1 xúc xắc. Chủ phòng chọn kiểu xuất quân ở sảnh: ra 1 hoặc 6 (mặc định), hoặc chỉ ra 6. Ra số xuất quân thì được đưa một ngựa ra ô xuất phát, hoặc đi ngựa khác.
+- **CN3:** Ngựa dừng đúng ô có ngựa đối thủ thì đá ngựa đó về chuồng. Xuất quân ra ô đang có ngựa đối thủ cũng đá. Được đi qua ngựa khác (mình tự quyết). Hai ngựa của mình không đứng chung ô.
+- **CN4:** Đi đủ vòng 52 ô, tới đầu cột về đích ngay trước ô xuất phát của mình, thì rẽ vào cột về đích 5 ô màu mình đánh số 1-5, rồi tới đích ở giữa bàn. Phải đổ đúng số, quá thì không đi được.
+- **CN5:** Ra 6 thì đổ tiếp, tối đa 3 lần liền. Không đi được con nào thì qua lượt.
+- **CN6:** Đưa đủ 4 ngựa về đích trước thì thắng.
+- **CN7:** Hết giờ: chưa đổ thì máy đổ, đã đổ thì máy đi con ngựa xa nhất.
+- **CN8:** Trên màn hình: chạm xúc xắc để đổ, chạm con ngựa đang sáng để đi. Ngựa đi từng ô một.
+- **CN9 (luật thêm, tick để bật):** Không được đi vượt qua ngựa khác trên vòng đua, của mình hay của người khác.
+- **CN10 (luật thêm, tick để bật):** Lên chuồng kiểu Việt Nam. Ngựa phải dừng đúng ở đầu cột về đích. Muốn lên ô số n phải đổ ra đúng n, lên từng ô một. Đang ở ô 5 thì đổ 6 để về đích.
+- **CN11:** Kiểu 2 xúc xắc: đi theo tổng hai con. Ra cặp 1-6 hoặc cặp trùng thì được xuất ngựa và được đổ tiếp, tối đa 3 lần liền. Chủ phòng chọn 1 hay 2 xúc xắc ở ô Kiểu chơi.
+
+# Đoán chữ (ô riêng trên trang chủ, dùng chung bộ máy Góc Tiệc)
+
+## Đố vui
+- **DV1:** 1-16 người. Chủ phòng chọn 5, 10, 15 hoặc 20 câu. Mỗi câu có 4 đáp án, thứ tự xáo ngẫu nhiên.
+- **DV2:** Mọi người trả lời cùng lúc, mỗi người chốt một lần. Đủ người hoặc hết giờ thì sang câu kế.
+- **DV3:** Đúng được 10 điểm. Người đúng đầu tiên được thêm 5 điểm (mình tự quyết).
+- **DV4:** Chủ phòng thêm được câu hỏi riêng, mỗi dòng "câu hỏi | đúng | sai | sai | sai" (ít nhất 1 đáp án sai). Câu riêng được hỏi trước câu có sẵn. Dòng sai mẫu thì bỏ qua.
+- **DV5:** Bot trả lời đúng theo xác suất: dễ 45%, vừa 65%, khó 85% (mình tự quyết).
+
+## Sóng não
+- **SN1:** 3-12 người, không có bot. Mỗi người làm người gợi ý một lượt.
+- **SN2:** Mỗi lượt có một thang giữa hai đầu (ví dụ Cổ xưa - Hiện đại) và một vị trí bí mật từ 0 đến 100. Chỉ người gợi ý thấy vị trí.
+- **SN3:** Người gợi ý gõ một từ hoặc câu ngắn. Những người khác kéo thanh để đoán rồi chốt.
+- **SN4:** Lệch không quá 5 được 4 điểm, không quá 12 được 3, không quá 20 được 2, còn lại 0 (mình tự quyết). Người gợi ý được điểm trung bình của nhóm, làm tròn.
+- **SN5:** Hết giờ mà chưa gợi ý thì bỏ lượt đó. Hết giờ lúc đoán thì ai chưa chốt được 0 điểm.
+
+## Mật lệnh
+- **ML1:** 4-12 người, không có bot. Người ngồi xen kẽ chia hai đội Đỏ và Xanh. Người đầu tiên của mỗi đội là đội trưởng.
+- **ML2:** Bàn 25 chữ: 9 của Đỏ, 8 của Xanh, 7 dân thường, 1 bom. Đỏ đi trước.
+- **ML3:** Đội trưởng gửi một từ gợi ý và một số từ 1 đến 9. Gợi ý không được trùng chữ còn úp trên bàn (so cả khi bỏ dấu).
+- **ML4:** Đồng đội chọn chữ, được chọn nhiều nhất số đã gợi ý cộng 1. Chọn đúng màu đội mình thì chọn tiếp. Đã chọn đúng ít nhất một chữ thì được bấm "Dừng đoán".
+- **ML5:** Chọn chữ dân thường hoặc chữ đội bạn thì hết lượt.
+- **ML6:** Đội lật hết chữ của mình trước thì thắng. Chọn trúng bom thì đội đó thua ngay.
+- **ML7:** Sau 30 lượt mà chưa xong thì đội còn ít chữ hơn thắng, bằng nhau thì hòa (mình tự quyết, để ván không kéo dài mãi).
+- **ML8:** Chỉ đội trưởng thấy màu của mọi chữ.
+
+- **ML9:** Chủ phòng bật "Bộ từ người lớn" thì 25 chữ được chọn trong bộ người lớn. Mặc định tắt.
+## Vẽ đoán
+- **VD1:** 3-12 người, không có bot. Mỗi người vẽ một lượt. Chủ phòng chọn 60, 90 hoặc 120 giây mỗi lượt.
+- **VD2:** Chỉ người vẽ thấy từ. Người khác thấy số chữ cái của từng tiếng. Người vẽ được đổi từ một lần, trước khi vẽ nét đầu tiên.
+- **VD3:** Nét vẽ gửi đi khi nhấc tay, mỗi nét tối đa 200 điểm, mỗi lượt tối đa 150 nét. Có xóa nét cuối và xóa hết.
+- **VD4:** Đoán được so bỏ dấu, bỏ hoa thường và khoảng trắng thừa. Đoán sai thì cả phòng thấy.
+- **VD5:** Người đoán đúng thứ nhất được 10 điểm, mỗi người sau ít hơn 2, thấp nhất 4. Người vẽ được 3 điểm cho mỗi người đoán đúng. Ai đoán đúng rồi thì thấy từ và không đoán nữa.
+- **VD6:** Mọi người đoán đúng, hết giờ, hoặc người vẽ bỏ lượt thì sang lượt kế.
+
+# Tỷ phú đất Việt (ô Cờ, 2-6 người, tiền ảo)
+Chỉ lấy kiểu chơi chung của game mua bán đất. Tên, bàn, giá, lá bài là của riêng mình.
+
+- **TP1 Bàn 40 ô (mình tự quyết):** 4 góc là Xuất phát (ô 0), Kẹt xe (ô 10), Ghé chợ quê (ô 20), Sân bay nội địa (ô 30). 24 ô đất chia 8 nhóm theo vùng, mỗi nhóm 3 ô. Có 4 bến bãi, 2 công ty (Điện, Nước), 2 ô thuế, 4 ô rút lá (2 Vận may, 2 Tin làng).
+- **TP2 Tiền:** Mỗi người bắt đầu với 1500. Đi qua hoặc dừng ở Xuất phát được 200. Ngân hàng không bao giờ hết tiền.
+- **TP3 Lượt:** Đổ 2 xúc xắc rồi đi. Đổ đôi được đổ tiếp. Đôi 3 lần liền thì vào Kẹt xe ngay, không đi.
+- **TP4 Kẹt xe:** Dừng đúng ô Kẹt xe, đổ đôi 3 lần liền, hoặc rút lá vào Kẹt xe thì bị giữ ở Kẹt xe, hết lượt. Đang kẹt thì đầu lượt được trả 50, hoặc dùng vé ra khỏi Kẹt xe, để ra rồi đổ như thường. Hoặc đổ thử: ra đôi thì đi theo số đó, không đổ thêm trừ khi bật luật TP22. Trượt lần thứ 3 thì bắt buộc trả 50 rồi đi theo số vừa đổ.
+- **TP5 Mua và đấu giá:** Dừng ở đất, bến hoặc công ty chưa có chủ thì được mua theo giá. Không mua (hoặc không đủ tiền) thì cả bàn đấu giá, bắt đầu từ người kế tiếp: mỗi người lần lượt trả cao hơn giá đang có (ít nhất 10) hoặc bỏ. Bỏ rồi thì không vào lại. Còn một người đang giữ giá cao nhất thì người đó mua. Không ai trả thì đất vẫn chưa có chủ.
+- **TP6 Tiền thuê đất:** Giá thuê gốc bằng một phần mười giá đất. Có đủ nhóm mà chưa có nhà thì gấp đôi. Có nhà: 1 nhà gấp 4, 2 nhà gấp 12, 3 nhà gấp 30, 4 nhà gấp 45, khách sạn gấp 60 giá thuê gốc (mình tự quyết). Đất đang cầm cố thì không thu.
+- **TP7 Bến bãi:** Giá 200. Thuê 25, 50, 100, 200 khi chủ có 1, 2, 3, 4 bến.
+- **TP8 Công ty:** Giá 150. Thuê bằng tổng xúc xắc nhân 4, hoặc nhân 10 nếu chủ có cả hai.
+- **TP9 Thuế:** Ô 5 trả 150, ô 36 trả 100 cho ngân hàng.
+- **TP10 Xây nhà:** Có đủ nhóm, không ô nào trong nhóm đang cầm cố thì được xây. Giá một nhà bằng nửa giá đất (làm tròn tới 10). Xây đều: ô định xây không được nhiều nhà hơn ô ít nhà nhất trong nhóm. 4 nhà rồi thì lên khách sạn. Bán nhà được nửa giá xây, cũng phải bán đều. Kho nhà không giới hạn (mình tự quyết).
+- **TP11 Cầm cố:** Nhận nửa giá đất. Cả nhóm phải không còn nhà. Chuộc lại trả nửa giá cộng 10%, làm tròn lên.
+- **TP12 Quản lý đất:** Xây, bán nhà, cầm cố, chuộc chỉ làm được trong lượt của mình (trước khi đổ hoặc sau khi đi xong), hoặc lúc đang nợ.
+- **TP13 Đổi đất:** Trong lượt của mình, mỗi lượt được gửi một lời đề nghị cho một người: đưa đất và tiền của mình, đổi lấy đất và tiền của họ. Người kia đồng ý hoặc từ chối. Không đổi đất thuộc nhóm đang có nhà. Đất cầm cố được đổi, vẫn ở trạng thái cầm cố.
+- **TP14 Nợ:** Phải trả mà không đủ tiền thì vào trạng thái nợ: bán nhà, cầm cố cho đủ rồi bấm Trả. Không đủ thì tuyên bố phá sản.
+- **TP15 Phá sản:** Nợ người chơi: nhà bán lại cho ngân hàng, toàn bộ tiền và đất chuyển cho chủ nợ. Nợ ngân hàng: nhà bị bỏ, đất trở lại chưa có chủ, không đấu giá lại (mình tự quyết, cho đơn giản). Người phá sản ra khỏi ván.
+- **TP16 Kết thúc:** Còn một người thì người đó thắng. Quá 300 vòng thì người có tổng tài sản (tiền, giá đất chưa cầm cố, nửa giá đất cầm cố, giá nhà) lớn nhất thắng (mình tự quyết, để ván không kéo dài mãi).
+- **TP17 Hết giờ:** Lúc đổ thì máy đổ giúp. Lúc mua thì không mua. Lúc đấu giá thì bỏ. Lúc được đề nghị đổi thì từ chối. Lúc nợ thì máy bán nhà rẻ nhất rồi cầm cố đất rẻ nhất tới khi đủ, không đủ thì phá sản. Lúc xong lượt thì kết thúc lượt. Lúc mở hội chợ thì máy chọn đất đang có tiền thuê cao nhất. Lúc ở sân bay thì ở lại.
+- **TP18 Lá bài:** Mỗi loại 13 lá, trong đó có 1 vé ra khỏi Kẹt xe được giữ lại tới khi dùng, xáo một lần đầu ván rồi rút vòng tròn. Lá chỉ cộng trừ tiền với ngân hàng, đi tới một ô, hoặc vào Kẹt xe.
+- **TP19 Đất giá cao (mình tự quyết hệ số):** Đầu ván máy chọn ngẫu nhiên 3 mảnh đất. Giá mua của chúng nhân 1,5 (làm tròn tới 10). Tiền thuê và tiền cầm cố tính theo giá mới. Giá nhà giữ như cũ.
+- **TP20 Hội chợ (mình tự quyết hệ số):** Dừng ở Ghé chợ quê mà có đất chưa cầm cố thì chọn một mảnh đất của mình mở hội chợ. Hội chợ chuyển về mảnh đó và tiền thuê ở đó được nhân hệ số. Lần mở đầu tiên trong ván hệ số là 2. Mỗi lần mở sau, của bất kỳ ai, hệ số tăng thêm 0,5, tối đa 4. Hội chợ gắn với mảnh đất, đổi chủ thì vẫn còn. Không có đất thì không có gì xảy ra.
+- **TP21 Sân bay nội địa:** Dừng ở ô 30 thì được chọn một ô bất kỳ và đi tiếp theo chiều bàn tới ô đó, không mất tiền. Đi qua Xuất phát vẫn được 200. Tới nơi thì xử lý ô đó như dừng bình thường. Có thể chọn ở lại.
+- **TP22 (luật thêm, tick sẵn):** Ra khỏi Kẹt xe nhờ đổ đôi thì đi theo số đó và được đổ tiếp như đổ đôi thường.
+- **TP23 (luật thêm Quỹ chợ quê):** Tiền thuế ở ô thuế, tiền phạt và phí ở lá Vận may hoặc Tin làng, và tiền nộp để ra khỏi Kẹt xe không vào ngân hàng mà dồn vào quỹ giữa bàn. Ai dừng ở Ghé chợ quê thì nhận hết quỹ, sau đó vẫn chọn hội chợ như TP20.
+- **TP24 (luật thêm Xuất phát gấp đôi):** Dừng đúng ô Xuất phát sau khi đổ xúc xắc thì nhận 400 thay vì 200. Đi ngang qua vẫn nhận 200.
+- **TP25 (kiểu chơi Ván ngắn):** Chủ phòng chọn giới hạn 30, 50 hoặc 100 vòng. Hết vòng mà chưa ai thắng thì người giàu nhất (tiền cộng giá trị đất và nhà) thắng. Mặc định vẫn chơi tới khi còn một người, giới hạn 300 vòng như cũ.
+
+# Cờ nhảy (ô Cờ, 2, 3, 4 hoặc 6 người)
+- **NH1:** Bàn sao 6 cánh, 121 lỗ. Mỗi người có 10 quân ở một cánh, đích là cánh đối diện. 2 người ngồi đối diện nhau. 3 người ngồi cách một cánh. 4 người dùng 2 cặp cánh đối diện. 6 người dùng cả 6 cánh.
+- **NH2:** Mỗi lượt đi một quân. Có hai cách: bước sang lỗ trống kề bên, hoặc nhảy qua một quân bất kỳ kề bên sang lỗ trống ngay sau nó. Được nhảy liên tiếp nhiều lần trong một lượt. Không ăn quân.
+- **NH3 Thắng (mình tự quyết, để không ai chặn được đích):** Mọi lỗ trong cánh đích đều có quân, và có ít nhất một quân của mình trong đó. Người về đích đầu tiên thắng và ván kết thúc.
+- **NH4 Chống ngồi lì (mình tự quyết):** Sau 30 lượt của mình mà vẫn còn quân trong cánh nhà thì bị loại, quân bị nhấc khỏi bàn. Còn một người thì người đó thắng.
+- **NH5:** Quá 200 vòng thì người có tổng khoảng cách tới đích nhỏ nhất thắng (mình tự quyết).
+- **NH6 Hết giờ:** Máy đi giúp nước tiến gần đích nhất.
+- **NH7 (kiểu chơi Bàn nhỏ):** Mỗi người 6 quân, đứng ở 6 lỗ gần mũi trại nhất (3 hàng đầu của trại). Đích là 6 lỗ gần mũi của trại đối diện. Lấp đầy 6 lỗ đó và có ít nhất một quân của mình thì về đích. Các luật khác như NH2-NH6.
+
+# Domino (ô Cờ, 2-4 người)
+- **DM1:** Bộ đôi 6 có 28 quân, từ 0-0 tới 6-6. 2 người thì mỗi người 7 quân, 3-4 người thì mỗi người 5 quân. Còn lại úp làm kho bốc.
+- **DM2:** Ván đầu, người có đôi lớn nhất đi trước và phải đánh quân đó. Không ai có đôi thì người có quân nhiều chấm nhất đi trước. Các ván sau, người thắng ván trước đi trước và đánh quân nào cũng được.
+- **DM3:** Mỗi lượt nối một quân vào một trong hai đầu dãy, đầu chạm nhau phải cùng số chấm. Không nối được thì bốc từng quân trong kho cho tới khi nối được. Kho hết thì bỏ lượt.
+- **DM4:** Hết quân trên tay thì thắng ván và được cộng tổng chấm trên tay những người khác. Nếu tắc (không ai đi được, kho đã hết) thì người ít chấm nhất thắng ván theo cách tính như trên. Nhiều người cùng ít nhất thì ván đó không ai được điểm.
+- **DM5 (mình tự quyết):** Ai đạt 100 điểm trước thì thắng.
+- **DM6 Hết giờ:** Máy nối giúp quân đầu tiên nối được, không có thì bốc, kho hết thì bỏ lượt.
+- **DM7 (kiểu chơi Chặn):** Không có kho bốc. Quân thừa sau khi chia để riêng, không ai được dùng. Không nối được thì bỏ lượt.
+- **DM8 (kiểu chơi Tính điểm 5):** Đánh xong một quân, cộng số chấm ở hai đầu dãy. Quân đôi nằm ở đầu dãy tính cả hai nửa. Quân đầu tiên tính tổng hai nửa. Tổng chia hết cho 5 thì người vừa đánh được ngay số điểm đó. Hết ván vẫn cộng điểm thắng ván như DM5.
+
+# Mạt chược (ô Cờ, 4 ghế, thiếu người thì thêm bot, điểm ảo)
+- **MC1 Bộ quân:** 3 hoa sắc Vạn, Đồng, Sách, mỗi hoa sắc số 1-9. 4 gió Đông, Nam, Tây, Bắc. 3 rồng Trung, Phát, Bạch. Mỗi quân có 4 lá, tổng 136 quân. Kiểu Quảng Đông thêm 4 Hoa và 4 Mùa, tổng 144 quân.
+- **MC2 Kiểu chơi:** Chủ phòng chọn kiểu Đơn giản hoặc Quảng Đông đầy đủ, chơi 1 vòng gió (4 ván) hoặc 4 vòng gió (16 ván).
+- **MC3 Chia bài:** Nhà cái 14 quân, người khác 13 quân. Kiểu Quảng Đông: Hoa và Mùa không giữ trên tay, được đặt ra ngoài và bốc bù.
+- **MC4 Lượt:** Bốc một quân rồi đánh một quân. Có đủ 4 quân giống nhau thì được kháng ẩn. Có bộ phỗng rồi bốc được quân thứ tư thì được kháng thêm. Kháng xong thì bốc bù một quân.
+- **MC5 Ăn quân đánh ra:** Ai cũng được Ù, Phỗng (có 2 quân giống), Kháng (có 3 quân giống). Chỉ người ngồi kế tiếp được Ăn để tạo dây 3 số liên tiếp cùng hoa sắc. Thứ tự ưu tiên: Ù, rồi Phỗng hoặc Kháng, rồi Ăn. Nhiều người cùng Ù thì người gần nhất theo chiều chơi được (mình tự quyết). Mọi người có ít thời gian để chọn, hết giờ thì coi như bỏ qua. Ăn hoặc Phỗng xong thì đánh một quân, không bốc.
+- **MC6 Ù:** Đủ 4 bộ (dây hoặc bộ ba, kháng tính là bộ ba) và 1 đôi. Kiểu Quảng Đông còn có Bảy đôi, và Mười ba lá lẻ (1 và 9 của mỗi hoa sắc, 4 gió, 3 rồng, thêm một quân trong số đó làm đôi).
+- **MC7 Điểm kiểu Đơn giản:** Ù được 1 điểm, cộng thêm: tự bốc 1, không ăn không phỗng của ai 1, mỗi bộ ba rồng 1, bộ ba gió vòng 1, bộ ba gió ghế 1, toàn bộ ba 3, hỗn một màu (một hoa sắc kèm chữ) 3, thanh một màu 6, toàn chữ 8, ù quân bốc bù 1, ù quân cuối cùng 1.
+- **MC8 Phan kiểu Quảng Đông (phải có ít nhất 3 phan mới được ù, tối đa 13, mình tự quyết bảng gọn):** tự bốc 1, không ăn không phỗng 1, mỗi bộ ba rồng 1, bộ ba gió vòng 1, bộ ba gió ghế 1, không có Hoa Mùa 1, mỗi Hoa hoặc Mùa đúng số ghế 1, toàn dây 1, toàn bộ ba 3, hỗn một màu 3, Bảy đôi 4, tam nguyên nhỏ 5, thanh một màu 7, tam nguyên lớn 8, toàn chữ 10, Mười ba lá lẻ 13, ù quân bốc bù 1, ù quân cuối cùng 1.
+- **MC9 Trả điểm:** Ù quân người khác đánh thì người đánh trả gấp 3 số điểm. Tự bốc thì mỗi người còn lại trả bằng số điểm. Hết quân mà chưa ai ù thì ván hòa, không ai trả.
+- **MC10:** Sau mỗi ván, nhà cái chuyển sang người kế tiếp. Gió vòng đổi sau mỗi 4 ván. Hết các ván thì người nhiều điểm nhất thắng.
+- **MC11 Hết giờ:** Đang chờ ăn quân thì coi như bỏ qua. Tới lượt đánh thì máy đánh quân vừa bốc.
+
+# Lô tô (Góc Tiệc, 1-16 người)
+- **LT1:** Số từ 1 tới 90. Mỗi tờ dò có 9 hàng, 9 cột. Cột 1 là số 1-9, cột 2 là 10-19, và cứ thế, cột 9 là 80-90. Mỗi hàng có 5 số.
+- **LT2:** Chủ phòng chọn mỗi người 1 hay 2 tờ, và kiểu Tự dò hay Máy tự đánh dấu.
+- **LT3:** Máy xướng số ngẫu nhiên không lặp, mỗi 3, 5 hoặc 8 giây (chủ phòng chọn). Máy đọc to số nếu trình duyệt có giọng đọc tiếng Việt.
+- **LT4 Tự dò:** Người chơi chạm để đánh dấu số đã xướng. Có một hàng đủ 5 số đã xướng và đã đánh dấu thì bấm "Kinh". Máy kiểm tra. Kinh đúng thì thắng. Kinh sai thì không được bấm Kinh cho tới lượt xướng sau (mình tự quyết).
+- **LT5 Máy tự đánh dấu:** Máy tự tô số đã xướng và tự báo kinh khi có hàng đủ.
+- **LT6:** Nhiều người kinh đúng trong cùng một lượt xướng thì cùng thắng.
+
+# Đập nhanh (Góc Tiệc, 2-8 người, luật tự đặt)
+- **DN1 Bộ lá:** 12 hình trái cây, mỗi hình 4 lá, thêm 6 lá "Đập!" 👋, tổng 54 lá. Xáo rồi chia đều, úp thành chồng của mỗi người. Lá dư bỏ ra.
+- **DN2 Lật:** Cứ mỗi 2, 3 hoặc 4 giây (chủ phòng chọn), máy lật lá trên cùng của người kế tiếp còn lá, đặt lên chồng giữa.
+- **DN3 Đập đúng:** Lá vừa lật là "Đập!", hoặc giống lá ngay dưới nó. Người đập đúng đầu tiên lấy cả chồng giữa, cho xuống dưới chồng của mình.
+- **DN4 Đập sai hoặc chậm:** Đập khi không có gì để đập thì mất 2 lá trên cùng, cho vào dưới chồng giữa. Đập trễ (lá đã bị người khác lấy) thì không sao.
+- **DN5:** Hết lá vẫn được đập để lấy lại bài.
+- **DN6 Kết thúc (mình tự quyết):** Một người giữ hết bài, hoặc sau 120 lần lật. Người nhiều lá nhất thắng.
+- **DN7 (kiểu chơi Tổng 10):** Bộ bài gồm các số 1 tới 9 (mỗi số 5 lá) và 6 lá Đập!. Ngoài các lúc đập như cũ, hai lá liền nhau cộng lại bằng 10 cũng được đập.
+
+# Tìm hình chung (Góc Tiệc, 2-8 người)
+- **TH1 Bộ lá:** 57 lá, mỗi lá 8 hình. Hai lá bất kỳ có đúng một hình chung. Bộ lá dựng theo mặt phẳng xạ ảnh bậc 7. Hình dùng emoji.
+- **TH2:** Mỗi người bắt đầu với một lá ngửa của mình. Một lá ngửa ở giữa.
+- **TH3:** Ai chạm đúng hình chung giữa lá của mình và lá giữa trước thì lấy lá giữa đặt lên lá mình. Lá đó thành lá mới của người đó. Máy lật lá giữa mới.
+- **TH4 Chạm sai (mình tự quyết):** Bị khóa tới khi có lá giữa mới.
+- **TH5 Hết giờ:** Không ai tìm ra thì lá giữa bị bỏ, máy lật lá mới.
+- **TH6:** Hết lá thì người lấy được nhiều lá nhất thắng.
+- **TH7 (kiểu chơi Ngược):** Chia hết bộ lá thành chồng cho mỗi người, chừa 1 lá giữa. Ai thấy hình chung giữa lá trên cùng chồng mình và lá giữa thì chạm, lá của mình thành lá giữa mới. Ai hết chồng trước thì thắng. Chạm sai bị khóa tới khi lá giữa đổi. Hết giờ mà không ai tìm ra thì mở khóa cho mọi người.
+
+# Đào vàng (Góc Tiệc, 3-10 người, luật tự đặt, có phe ẩn)
+- **DV1 Phe:** Mỗi người nhận một phe bí mật. Số kẻ phá ngầm: 3-4 người là 1, 5-6 người là 2, 7-9 người là 3, 10 người là 4. Còn lại là thợ đào. Chỉ mình biết phe mình.
+- **DV2 Bàn:** Lưới 9 cột, 5 hàng. Cửa hầm ở giữa cột đầu. Ba ô đích úp ở cột cuối, hàng 1, 3, 5. Chỉ một ô có vàng.
+- **DV3 Bộ lá (mình tự quyết):** 40 lá đường hầm (thẳng, cong, chữ T, ngã tư, và lá cụt có cửa mà không thông nhau), 6 lá Gãy cuốc, 6 lá Sửa cuốc, 4 lá Đèn soi, 3 lá Sập hầm. Mỗi người cầm 6 lá (3-5 người), 5 lá (6-7 người), 4 lá (8-10 người).
+- **DV4 Lượt:** Đánh một lá hoặc bỏ một lá, rồi bốc một lá nếu còn.
+- **DV5 Đặt đường hầm:** Phải cạnh một lá đã có. Mọi cạnh chạm nhau phải khớp: cửa với cửa, tường với tường. Phải nối thông được về cửa hầm. Được xoay lá ngược lại. Đang bị gãy cuốc thì không được đặt.
+- **DV6 Lá hành động:** Gãy cuốc đặt trước mặt một người chưa gãy. Sửa cuốc gỡ cuốc gãy của một người (kể cả mình). Đèn soi xem bí mật một ô đích. Sập hầm bỏ một lá đường hầm trên bàn (không phải cửa hầm hay ô đích).
+- **DV7 Tới đích:** Đường thông từ cửa hầm chạm ô đích thì lật ô đó. Có vàng thì thợ đào thắng vòng. Là đá thì ô đó thành lá thông bốn phía, chơi tiếp.
+- **DV8:** Hết bài trên tay mọi người mà chưa tới vàng thì kẻ phá ngầm thắng vòng.
+- **DV9 Điểm (mình tự quyết):** Thợ đào thắng thì mỗi thợ đào được 2 điểm. Kẻ phá ngầm thắng thì mỗi kẻ được 3 điểm. Chơi 3 vòng, chia phe lại mỗi vòng. Nhiều điểm nhất thắng.
+- **DV10 Hết giờ:** Máy bỏ giúp lá đầu tiên trên tay.
+
+# Ô Quán Nói Dối
+
+- **VD7:** Chủ phòng bật "Bộ từ người lớn" thì từ được chọn trong bộ người lớn (không có nội dung khiêu dâm hay từ xúc phạm). Mặc định tắt.
+## Súng quay (dùng chung cho các trò trong ô)
+- **BC1:** Mỗi người có một khẩu súng quay 6 ổ, đúng 1 ổ có đạn. Chỉ máy chủ phòng biết đạn ở ổ nào. Trước đây là hộp bẫy chuột, đổi theo ý người dùng ngày 2026-12-24.
+- **BC2:** Thua một lần bắt bài thì bóp cò một lần. Ổ đã bắn thì không quay lại, nên lần thứ k trúng đạn với xác suất 1/(7-k). Bóp tới lần thứ 6 thì chắc chắn trúng.
+- **BC3:** Trúng đạn thì bị loại khỏi ván. Người cuối cùng còn lại thắng. Mọi người đều thấy ai bóp cò, còn bao nhiêu ổ và có trúng hay không.
+
+## Bài nói dối (2-4 người)
+- **BN1:** Bộ 20 lá: 6 K, 6 Q, 6 A và 2 Joker. Mỗi vòng chia 5 lá cho mỗi người còn trong ván. Máy chọn ngẫu nhiên một lá bàn: K, Q hoặc A.
+- **BN2:** Tới lượt thì úp 1-3 lá ra giữa, coi như nói đó đều là lá bàn. Người đầu vòng chưa được bắt.
+- **BN3:** Người kế tiếp được bấm "Bắt!" thay cho đánh. Lật các lá vừa úp: có lá nào không phải lá bàn và không phải Joker thì người úp nói dối và phải bóp cò. Không có thì người bắt bóp cò.
+- **BN4:** Sau mỗi lần bắt thì chia lại bài và chọn lá bàn mới. Người vừa bóp cò đi trước nếu còn trong ván, nếu bị loại thì người kế tiếp đi trước.
+- **BN5:** Người hết bài thì đứng ngoài tới hết vòng. Đánh xong mà không còn ai khác có bài thì người kế tiếp bắt buộc phải bắt (mình tự quyết).
+- **BN6:** Trúng đạn thì bị loại (BC3). Người cuối cùng còn lại thắng. Hết giờ thì máy bắt nếu bắt buộc, không thì úp 1 lá đầu tay.
+
+## Poker nói dối (2-6 người)
+- **PN1:** Bộ 52 lá. Mỗi vòng chia 5 lá úp cho mỗi người còn trong ván. Chỉ mình thấy bài của mình.
+- **PN2:** Lần lượt hô một tay poker mà người đó cho là có trong bài của cả bàn gộp lại: mậu thầu (có lá X), đôi X, hai đôi X và Y (X lớn hơn Y), ba X, sảnh tới X (A đứng đầu hoặc đứng cuối như A-2-3-4-5), thùng có lá cao X (5 lá cùng chất, lá cao nhất là X), cù lũ ba X đôi Y, tứ quý X, thùng phá sảnh tới X.
+- **PN3:** Tay sau phải cao hơn tay trước: xếp theo loại tay như trên, cùng loại thì so X, rồi so Y. Người đầu vòng chưa được bắt.
+- **PN4:** Thay vì hô, người tới lượt được bắt. Cả bàn lật bài và gộp lại. Có đủ lá để làm tay vừa hô thì người bắt bóp cò, không đủ thì người hô bóp cò (BC1-BC3).
+- **PN5:** Sau mỗi lần bắt thì chia lại bài. Người vừa bóp cò đi trước nếu còn trong ván, không thì người kế tiếp đi trước.
+- **PN6:** Người cuối cùng còn lại thắng. Hết giờ thì máy bắt nếu đã có người hô, không thì máy hô mậu thầu bằng lá cao nhất trên tay (mình tự quyết).
+
+## Bài vai ẩn (2-6 người, tên vai mình tự đặt)
+- **VA1:** Bộ 15 lá gồm 5 vai, mỗi vai 3 lá: Trưởng làng, Kẻ trộm, Thương nhân, Phù thủy, Thầy thuốc. Mỗi người 2 lá úp và 2 xu. Lá còn lại úp thành chồng giữa bàn.
+- **VA2:** Tới lượt thì làm một việc:
+  - Lấy 1 xu. Không ai bắt hay chặn được.
+  - Xin trợ cấp 2 xu. Ai nói mình là Trưởng làng cũng chặn được.
+  - Thu thuế 3 xu, nói mình là Trưởng làng.
+  - Trộm tối đa 2 xu của một người, nói mình là Kẻ trộm. Người bị trộm chặn được bằng cách nói mình là Kẻ trộm hoặc Thương nhân (vai Lính gác trong kế hoạch được gộp vào Kẻ trộm để giữ đúng 5 vai).
+  - Đổi bài, nói mình là Thương nhân: rút 2 lá từ chồng giữa, giữ lại số lá bằng số lá úp mình đang có, trả phần còn lại.
+  - Yểm bùa, nói mình là Phù thủy: trả 3 xu, một người phải úp mất 1 lá. Người đó chặn được bằng cách nói mình là Thầy thuốc.
+  - Trục xuất: trả 7 xu, một người phải mất 1 lá. Không ai chặn hay bắt được. Có từ 10 xu thì bắt buộc trục xuất.
+- **VA3:** Khi có người nói mình là một vai (để làm việc hoặc để chặn), người khác được bắt.
+  - Người bị bắt có lá vai đó (chưa lộ) thì người bắt mất 1 lá. Người bị bắt trả lá đó vào chồng giữa, xáo lại và rút lá mới.
+  - Không có thì người bị bắt mất 1 lá. Việc hoặc lần chặn đó bị hủy, Phù thủy được trả lại 3 xu.
+  - Bắt hụt việc của người tới lượt thì việc đó làm luôn, không ai chặn nữa (mình tự quyết).
+- **VA4:** Mất 1 lá là lật ngửa lá đó, ai cũng thấy. Còn 2 lá thì tự chọn lá mất. Mất cả 2 lá thì bị loại. Người cuối cùng còn lá úp thắng.
+- **VA5:** Kiểu có súng (chọn ở sảnh, kiểu mất lá là mặc định): ai thua một lần bắt thì bóp cò một lần thay cho mất lá. Trúng đạn thì lật hết lá và bị loại. Yểm bùa và trục xuất vẫn làm mất lá như thường.
+- **VA6:** Hết giờ: người tới lượt lấy 1 xu, hoặc trục xuất người kế tiếp nếu có từ 10 xu. Ai đang được hỏi bắt hay chặn thì coi như bỏ qua. Ai đang chọn lá mất thì mất lá đầu. Ai đang đổi bài thì giữ các lá đầu.
+
+## Poker đạn (2-6 người, thay cho Poker nói dối đã ẩn)
+- **PD1:** Mỗi vòng chia 5 lá úp cho mỗi người còn trong ván. Ai cũng đặt sẵn 1 viên đạn, nên mức đạn của bàn bắt đầu là 1.
+- **PD2:** Vòng cược 1: lần lượt từ người mở vòng, mỗi người chọn theo (giữ mức đạn hiện tại), tố (nâng mức đạn lên, tối đa 6) hoặc bỏ bài. Vòng cược xong khi mọi người còn theo đều đã nói sau lần tố cuối.
+- **PD3:** Đổi bài: lần lượt mỗi người còn theo bỏ 0-5 lá và rút lại đủ số lá đó.
+- **PD4:** Vòng cược 2 giống vòng 1, mức đạn giữ từ vòng 1.
+- **PD5:** Ngửa bài, xếp hạng tay như poker thường (mậu thầu tới thùng phá sảnh). Người có tay cao nhất an toàn, bằng nhau thì cùng an toàn. Mỗi người còn theo khác bóp cò đúng bằng mức đạn, trúng đạn thì dừng. Người bỏ bài bóp cò 1 lần ngay khi bỏ. Chỉ còn 1 người theo thì người đó thắng vòng, không phải ngửa bài.
+- **PD6:** Trúng đạn thì bị loại (BC3). Vòng sau do người kế tiếp người mở vòng trước mở. Người cuối cùng còn lại thắng. Hết giờ thì máy theo khi đang cược, không đổi lá khi đang đổi bài.
+
+## Tham thì thâm (3-8 người)
+- **TT1:** Bộ bài: lá số 0 có 1 lá, lá số n (1-12) có n lá. Thêm lá cộng điểm +2, +4, +6, +8, +10 mỗi loại 1 lá, 1 lá Nhân đôi, 3 lá Ngồi im, 3 lá Bốc thêm 3, 3 lá Bùa hộ mệnh (mình tự đặt số lượng).
+- **TT2:** Đầu vòng mỗi người được chia 1 lá. Rồi lần lượt mỗi người còn chơi chọn rút thêm 1 lá hoặc dừng. Dừng thì giữ điểm vòng này và ngồi chờ hết vòng.
+- **TT3:** Rút trúng số mình đã có thì nổ, mất hết điểm vòng này. Có Bùa hộ mệnh thì bỏ lá trùng và lá bùa, chơi tiếp. Mỗi người giữ tối đa 1 bùa, bùa thứ hai đưa cho người khác chưa có bùa, không ai nhận thì bỏ.
+- **TT4:** Lá hành động rút trong lượt thường thì người rút chọn một người còn chơi (kể cả mình): Ngồi im bắt người đó dừng ngay, Bốc thêm 3 bắt người đó rút liền 3 lá. Lá hành động lúc chia đầu vòng hoặc trong lúc đang bốc thêm thì áp dụng cho chính người rút (mình tự quyết).
+- **TT5:** Có đủ 7 số khác nhau thì được thưởng 15 điểm và vòng kết thúc ngay cho mọi người. Vòng cũng kết thúc khi không còn ai đang chơi.
+- **TT6:** Điểm vòng = tổng các số, nhân đôi nếu có lá Nhân đôi, rồi cộng các lá cộng điểm, cộng 15 nếu đủ 7 số. Nổ thì 0 điểm.
+- **TT7:** Hết một vòng mà có người đạt 200 điểm thì người nhiều điểm nhất thắng, bằng nhau thì cùng thắng. Hết giờ thì máy dừng giúp, khi phải chọn người thì máy chọn chính mình. Hết bài rút thì xáo lại lá đã bỏ.
+
+## Phá băng (2-8 người, mình tự đặt luật theo kiểu chơi phổ biến)
+- **PB1:** Mặt băng 7x7 ô nằm trong khung. Chim cánh cụt đứng ở ô giữa. Không được gõ ô giữa.
+- **PB2:** Tới lượt thì gõ vỡ 1 ô băng còn nguyên.
+- **PB3:** Sau mỗi lần gõ, ô nào không còn nối được ra khung qua các ô còn nguyên (đi ngang hoặc dọc) thì rơi. Ô không nằm sát khung mà chỉ còn 1 ô bên cạnh giữ thì cũng rơi. Lặp lại tới khi không còn ô nào rơi thêm.
+- **PB4:** Ô giữa rơi thì chim cánh cụt rơi theo. Người vừa gõ thua, hết ván.
+- **PB5:** Hết giờ thì máy gõ giúp một ô ngẫu nhiên.
+
+## Rút gỗ tháp (2-8 người)
+- **RG1:** Tháp 18 tầng, mỗi tầng 3 thanh, tầng trên xếp vuông góc tầng dưới.
+- **RG2:** Tới lượt thì rút 1 thanh ở bất kỳ tầng nào, trừ tầng trên cùng và tầng ngay dưới nếu tầng trên cùng chưa đủ 3 thanh. Thanh rút ra được đặt lên tầng trên cùng, đủ 3 thanh thì mở tầng mới.
+- **RG3:** Không được rút làm một tầng trống hẳn. Tầng chỉ còn 1 thanh ở mép là tầng yếu.
+- **RG4 (mình tự quyết số):** Mỗi lần rút, tháp đổ với xác suất 2% + 6% mỗi tầng yếu sau khi rút + 30% nếu lần rút này tạo ra tầng yếu + 0,3% mỗi tầng. Tối đa 95%.
+- **RG5:** Tháp đổ ở lượt ai thì người đó thua, hết ván. Hết giờ thì máy rút giúp thanh ít rủi ro nhất.
+
+## Cá sấu răng (2-10 người)
+- **CS1:** Cá sấu có 13 cái răng, 1 răng đau do máy chọn ngẫu nhiên và giấu.
+- **CS2:** Tới lượt thì ấn 1 răng chưa ấn. Ấn trúng răng đau thì hàm sập, người đó thua.
+- **CS3:** Kiểu "Một người thua" (mặc định): hàm sập là hết ván. Kiểu "Loại dần": người thua bị loại, cá sấu mở miệng với răng đau mới, chơi tới khi còn 1 người thắng.
+- **CS4:** Hết giờ thì máy ấn giúp một răng ngẫu nhiên.
+
+## Hải tặc đâm thùng (2-8 người)
+- **HT1:** Thùng có 24 lỗ, 1 lỗ làm hải tặc bật ra do máy chọn ngẫu nhiên và giấu.
+- **HT2:** Tới lượt thì cắm 1 thanh kiếm vào một lỗ còn trống.
+- **HT3:** Kiểu "Bật trúng là thua" (mặc định): người làm hải tặc bật ra thua, hết ván. Kiểu "Bật trúng là thắng": người đó thắng, hết ván.
+- **HT4:** Hết giờ thì máy cắm giúp một lỗ ngẫu nhiên.

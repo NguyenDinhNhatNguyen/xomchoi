@@ -1,0 +1,93 @@
+/* Quán Nói Dối: mousetrap boxes and the bluff table. Square corners, no glow, wood and felt colours. */
+.trapbox { display: inline-block; width: 34px; height: 34px; }
+.trapbox svg { width: 100%; height: 100%; }
+.trapbox .tb-wood { fill: #7d838c; stroke: #2e3238; stroke-width: 1.5; }
+.trapbox .tb-shut { fill: #c8a24a; stroke: #2e3238; stroke-width: 1; }
+.trapbox .tb-open { fill: #15171a; stroke: #2e3238; stroke-width: 1; }
+.trapbox .tb-snap { stroke: #c0182b; stroke-width: 3; stroke-linecap: round; }
+.trapbox.out { opacity: .75; }
+.bar-seats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 10px 0; }
+.bar-seat { display: grid; gap: 4px; padding: 8px; border: 1px solid var(--line); border-radius: 3px; }
+.bar-seat.turn { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.bar-seat.gone { opacity: .55; }
+.bar-table { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; background: #1f4d36; border: 3px solid #6b4423; border-radius: 3px; color: #f4efe2; }
+.bar-table .muted, .bar-table small { color: #d6e5da; }
+.bar-claim { display: grid; justify-items: center; gap: 4px; }
+.bar-pile { flex: 1; min-width: 180px; }
+@media (prefers-reduced-motion: no-preference) {
+  .trapbox .tb-open { animation: tb-open .5s ease-out; }
+  @keyframes tb-open { from { fill: #c8a24a; } to { fill: #15171a; } }
+}
+/* Bài vai ẩn role cards: cream paper, one accent colour per role */
+.rolecards { display: flex; flex-wrap: wrap; gap: 8px; }
+.rolecard { display: grid; justify-items: center; align-content: start; gap: 2px; width: 104px; min-height: 132px; padding: 8px 6px; background: #fbf8f1; color: #1b1b1f; border: 1px solid #cfc8b8; border-radius: 3px; text-align: center; font: inherit; }
+.rolecard small { font-size: .72rem; color: #4a4a52; line-height: 1.25; }
+.rolecard .ra-art { width: 52px; height: 52px; }
+.rolecard .ra-art svg { width: 100%; height: 100%; fill: none; stroke: #1b1b1f; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.rolecard .ra { fill: var(--rc); fill-opacity: .35; stroke: var(--rc); }
+.rolecard.r-chief { --rc: #b7791f; } .rolecard.r-thief { --rc: #4a5568; } .rolecard.r-merchant { --rc: #2f855a; } .rolecard.r-witch { --rc: #6b46c1; } .rolecard.r-healer { --rc: #2b8a99; }
+.rolecard.up { opacity: .55; text-decoration: line-through; }
+.rolecard.sel { outline: 3px solid var(--accent); outline-offset: 1px; }
+button.rolecard { cursor: pointer; }
+.rolecard.back { background: repeating-linear-gradient(45deg, #6b4423 0 6px, #5a381c 6px 12px); border-color: #3d2512; }
+.rolecards.small .rolecard { width: 44px; min-height: 58px; padding: 3px; }
+.rolecards.small .rolecard .ra-art { width: 26px; height: 26px; }
+.rolecards.small .rolecard strong { font-size: .55rem; line-height: 1.1; }
+.row.wrap { flex-wrap: wrap; }
+.bullets { display: inline-block; height: 30px; }
+.bullets svg { height: 100%; width: auto; }
+.bullets .bl-tip { fill: #b87333; stroke: #5a3412; stroke-width: 1; }
+.bullets .bl-case { fill: #d9a400; stroke: #6b5000; stroke-width: 1; }
+/* Tham thì thâm */
+.greed-row { display: grid; grid-template-columns: minmax(120px, 30%) 1fr; gap: 8px; padding: 6px 0; border-top: 1px solid var(--line); }
+.greed-row.turn { box-shadow: inset 3px 0 0 var(--accent); padding-left: 8px; }
+.greed-row.s-bust .greed-cards { opacity: .45; }
+.greed-who { display: grid; gap: 2px; }
+.greed-charm { color: #d06aa0; }
+.greed-cards { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.gcard { width: 44px; height: 62px; border: 2px solid #2b2b2b; background: #fbf8f1; color: #1d1d1d; display: inline-grid; place-items: center; text-align: center; }
+.gcard.small { width: 32px; height: 44px; }
+.gcard b { font-size: 1.5rem; }
+.gcard.small b { font-size: 1.05rem; }
+.gcard.g-mod { background: #fff1c9; }
+.gcard.g-act { background: #e3ecff; }
+.gcard small { font-size: .55rem; line-height: 1; }
+.gcard.small small { display: none; }
+.g-art svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+/* Phá băng */
+.ice-frame { background: #6b4a2b; padding: 10px; border: 2px solid #3b2614; max-width: 420px; margin: 8px auto; }
+.ice-grid { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 3px; background: #1d4f7a; padding: 3px; }
+.ice-cell { aspect-ratio: 1; background: linear-gradient(135deg, #e9f6ff, #aed8f5); border: 1px solid #7fb6dd; padding: 0; min-height: 0; border-radius: 0; }
+.ice-cell:not(:disabled):hover { background: #ffffff; }
+.ice-cell.gone { background: #1d4f7a; border-color: transparent; }
+.ice-cell.just { background: #2f6d9e; }
+.ice-cell.center { display: grid; place-items: center; }
+.ice-peng svg { width: 100%; height: 100%; }
+.ice-cell.center.gone .ice-peng { opacity: .35; transform: translateY(30%); }
+/* Rút gỗ tháp */
+.tower { display: grid; gap: 2px; max-width: 260px; margin: 8px auto; }
+.tower.fallen { transform: rotate(-8deg); opacity: .6; transition: transform .5s; }
+.t-level { display: grid; grid-template-columns: 20px repeat(3, 1fr); gap: 2px; align-items: center; }
+.t-level small { color: var(--muted); font-size: .7rem; text-align: right; }
+.t-block { height: 16px; min-height: 0; padding: 0; border-radius: 0; background: #d7a868; border: 1px solid #8a5a2b; }
+.t-level.odd .t-block { background: #c99555; }
+.t-block:disabled { opacity: 1; cursor: default; }
+.t-block:not(:disabled):hover { background: #f0c487; }
+.t-block.empty { background: transparent; border-color: transparent; }
+.tower-warn { color: #e0a040; }
+/* Cá sấu răng, Hải tặc đâm thùng */
+.pick-stage { max-width: 460px; margin: 8px auto; text-align: center; }
+.pick-art svg { width: 100%; max-height: 120px; }
+.croc .pick-spots { display: flex; justify-content: center; gap: 4px; background: #c2414b; padding: 8px; border: 2px solid #1f4d26; }
+.croc .pick-spot { width: 26px; height: 32px; min-height: 0; padding: 0; background: #fbf8f1; border: 1px solid #999; border-radius: 0; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.croc .pick-spot.used { background: #cfc6b4; }
+.croc .pick-spot.bad { background: #c0182b; }
+.croc.sprung .pick-spots { transform: scaleY(.4); transition: transform .2s; }
+.pirate .pick-spots { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; background: repeating-linear-gradient(90deg, #8a5a2b 0 22px, #7a4e24 22px 24px); padding: 12px; border: 3px solid #4a2e14; }
+.pirate .pick-spot { aspect-ratio: 1; min-height: 0; padding: 0; border-radius: 50%; background: #2a1a0c; border: 2px solid #c8a24a; }
+.pirate .pick-spot.used { background: #2a1a0c; }
+.pirate .pick-spot.bad { border-color: #c0182b; }
+.pick-sword svg { width: 100%; height: 100%; }
+.pirate.sprung .pick-art { animation: pop .4s ease-out; }
+@keyframes pop { from { transform: translateY(40px); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .tower.fallen, .croc.sprung .pick-spots, .pirate.sprung .pick-art { transition: none; animation: none; } }

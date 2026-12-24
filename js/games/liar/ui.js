@@ -1,0 +1,212 @@
+// Ai là gián điệp screens (was Kẻ nói dối). The host device also runs the rules (liar.js) and is
+// the only one that knows every word.
+import * as net from '../../net.js';
+import { h, show, toast, coach } from '../../ui.js';
+import { play } from '../../fx.js';
+import { liarCues } from '../../cues.js';
+import { createGame, castVote, allVoted, tally, privateFor, guessWord, parsePairs, eliminate, MODES, MIN_PLAYERS, MAX_PLAYERS } from './liar.js';
+import { PAIRS } from './words.js';
+import { ADULT_PAIRS } from '../adultwords.js';
+import { isBot, botControls, botRunner } from '../../bots.js';
+
+export const info = { id: 'liar', name: 'Ai là gián điệp', min: MIN_PLAYERS, max: MAX_PLAYERS, color: '#ff5d8f' };
+// A folded note with a question mark: the word card's back, drawn instead of an emoji.
+const NOTE = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 6h18l6 6v22H8z" fill="#fbf8f1" stroke="currentColor" stroke-width="2"/><path d="M26 6v6h6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 17q0-4 4-4t4 4q0 3-4 4v3M20 28v1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+const noteArt = () => { const s = h('span', { class: 'word-art' }); s.innerHTML = NOTE; return s; }; // fixed markup
+
+export function mount(root, ctx) {
+  const base = `rooms/${ctx.code}`;
+  // JSON text everywhere: Firebase drops empty lists, refuses undefined, and the rules take only text in inbox.
+  const parse = (v) => { try { return typeof v === 'string' ? JSON.parse(v) : v; } catch { return null; } };
+  let pub = null, mine = null, revealed = false, game = null, guessText = '';
+  const setup = { mode: 'odd', words: '', adult: false, white: false }; // GD1-GD4, GD10; white = the Mũ trắng checkbox (engine mode 'white')
+  const name = (u) => ctx.players()[u]?.name ?? '???';
+  const unsubs = [
+    net.watch(`${base}/public`, (raw) => { const v = parse(raw); play(liarCues(pub, v, ctx.uid)); pub = v; if (v?.phase !== 'describe') revealed = false; render(); }),
+    net.watch(`${base}/private/${ctx.uid}`, (v) => { mine = parse(v); render(); }),
+  ];
+
+  if (ctx.isHost) {
+    net.get(`${base}/hostState`).then((s) => { game = parse(s); });
+    unsubs.push(net.watch(`${base}/inbox`, onInbox));
+  }
+
+  async function start() {
+    const players = Object.entries(ctx.players())
+      .filter(([, p]) => p.online)
+      .sort((a, b) => a[1].joinedAt - b[1].joinedAt)
+      .map(([u]) => u);
+    try {
+      const own = parsePairs(setup.words);
+      game = { ...createGame({ players, mode: setup.white && setup.mode === 'odd' ? 'white' : setup.mode, pairs: own.length ? own : setup.adult ? ADULT_PAIRS : PAIRS }), round: (pub?.round || 0) + 1 };
+    } catch (e) {
+      return toast(e.message);
+    }
+    await net.remove(`${base}/inbox`);
+    await net.set(`${base}/private`, Object.fromEntries(players.map((u) => [u, JSON.stringify(privateFor(game, u))])));
+    await net.set(`${base}/hostState`, JSON.stringify(game));
+    await net.set(`${base}/public`, JSON.stringify({ phase: 'describe', round: game.round, players: game.players, order: game.order, alive: game.alive ?? null, white: !!game.white, lastOut: null }));
+  }
+  function guesser() { return game?.pendingGuess ?? game?.liar; } // hoisted: the inbox watch can fire during mount
+
+  async function openVote() {
+    await net.set(`${base}/public`, JSON.stringify({ ...pub, phase: 'vote', voted: [] }));
+    bots.poke();
+  }
+
+  // Bots cannot describe a word, so they only fill seats and vote, one vote per poke.
+  // shortcut: bots vote at random among the others; a smarter bot would need clue text for every word.
+  const bots = botRunner(async () => {
+    if (!ctx.isHost || !game || pub?.phase !== 'vote') return;
+    const who = game.alive ?? game.players;
+    const u = who.find((x) => isBot(x) && !(x in game.votes));
+    if (!u) return;
+    const others = who.filter((x) => x !== u);
+    game = castVote(game, u, others[Math.floor(Math.random() * others.length)]);
+    await net.set(`${base}/hostState`, JSON.stringify(game));
+    if (allVoted(game)) return finish();
+    await net.set(`${base}/public`, JSON.stringify({ ...pub, voted: Object.keys(game.votes) }));
+    bots.poke();
+  });
+
+  // GD6-GD9: the Mũ trắng mode eliminates one player per round until someone wins.
+  async function nextRound(r) {
+    if (!r) { // a vote just closed
+      r = tally(game);
+      game = eliminate(game);
+    }
+    if (game.pendingGuess) {
+      await net.set(`${base}/hostState`, JSON.stringify(game));
+      await net.set(`${base}/public`, JSON.stringify({ ...pub, phase: 'guess', alive: game.alive, lastOut: game.lastOut, pending: { ...r, accused: game.pendingGuess, winner: null } }));
+      if (isBot(game.pendingGuess)) { game = guessWord(game, PAIRS[Math.floor(Math.random() * PAIRS.length)][0]); return nextRound(r); } // shortcut: a bot guesses blindly
+      return;
+    }
+    if (game.winner) return finish(r);
+    game = { ...game, round: game.round + 1 };
+    await net.set(`${base}/hostState`, JSON.stringify(game));
+    await net.set(`${base}/public`, JSON.stringify({ ...pub, phase: 'describe', round: game.round, order: game.order, alive: game.alive, lastOut: game.lastOut, voted: [], pending: null }));
+  }
+
+  async function finish(r = tally(game)) {
+    if (game.white && !game.winner) return nextRound();
+    const result = { count: r.count, accused: r.accused, winner: game.winner ?? r.winner, liar: game.liar, white: game.white ?? null, common: game.common, odd: game.odd, blank: game.blank, guess: game.spyGuess ?? null };
+    if (result.winner === 'guess') { // GD3: the blank spy was caught and gets one guess
+      await net.set(`${base}/public`, JSON.stringify({ ...pub, phase: 'guess', voted: Object.keys(game.votes), pending: { ...r, winner: null } }));
+      if (isBot(game.liar)) { game = guessWord(game, PAIRS[Math.floor(Math.random() * PAIRS.length)][0]); return finish(r); } // shortcut: a bot spy guesses blindly
+      return;
+    }
+    await net.set(`${base}/public`, JSON.stringify({ ...pub, phase: 'result', voted: Object.keys(game.votes), result }));
+  }
+
+  async function onInbox(raw) {
+    const inbox = raw && Object.fromEntries(Object.entries(raw).map(([u, m]) => [u, parse(m)]));
+    const gu = guesser();
+    if (game && pub?.phase === 'guess' && inbox?.[gu]?.guess != null && inbox[gu].round === game.round) {
+      game = guessWord(game, inbox[gu].guess);
+      return game.white ? nextRound(pub.pending) : finish(pub.pending);
+    }
+    if (!game || pub?.phase !== 'vote' || !inbox) return;
+    let g = game;
+    for (const [u, msg] of Object.entries(inbox)) {
+      if (msg?.round !== g.round || g.votes[u] === msg.target) continue;
+      try { g = castVote(g, u, msg.target); } catch { /* ignore votes from spectators or bad targets */ }
+    }
+    if (g === game) return;
+    game = g;
+    await net.set(`${base}/hostState`, JSON.stringify(game));
+    if (allVoted(game)) return finish();
+    await net.set(`${base}/public`, JSON.stringify({ ...pub, voted: Object.keys(game.votes) }));
+  }
+
+  let myVote = null;
+  const vote = (target) => {
+    myVote = { round: pub.round, target };
+    render();
+    return net.set(`${base}/inbox/${ctx.uid}`, JSON.stringify(myVote));
+  };
+
+  function render() {
+    const inGame = pub?.players?.includes(ctx.uid);
+    const hostBtn = (label, fn) => ctx.isHost && h('button', { class: 'primary', onclick: fn }, label);
+    if (!pub || pub.phase === 'lobby') {
+      const online = Object.values(ctx.players()).filter((p) => p.online).length;
+      return show(root,
+        h('ul', { class: 'muted intro' }, h('li', {}, 'Mọi người nhận cùng một từ, riêng gián điệp nhận từ khác hoặc không có từ.'), h('li', {}, 'Lần lượt tả từ của mình bằng một câu, rồi bầu ra gián điệp.'), h('li', {}, 'Kiểu từ hơi khác: chính gián điệp cũng không biết mình là gián điệp.')),
+        ctx.isHost && h('div', { class: 'box' },
+          h('label', {}, 'Kiểu chơi', h('select', { onchange: (e) => { setup.mode = e.target.value; render(); } }, MODES.filter(([k]) => k !== 'white').map(([k, l]) => h('option', { value: k, selected: k === setup.mode }, l)))),
+          h('label', { class: 'row' }, h('input', { type: 'checkbox', checked: setup.white && setup.mode === 'odd', disabled: setup.mode !== 'odd', onchange: (e) => { setup.white = e.target.checked; } }), 'Thêm Mũ trắng (từ 5 người, loại dần nhiều vòng)'),
+          h('label', { class: 'row' }, h('input', { type: 'checkbox', checked: setup.adult, onchange: (e) => { setup.adult = e.target.checked; } }), 'Bộ từ người lớn (nhậu, hẹn hò, đi làm, tiền nong)'),
+          h('label', {}, 'Bộ từ riêng (để trống thì dùng bộ có sẵn). Mỗi dòng một cặp: từ chung / từ của gián điệp',
+            h('textarea', { rows: 4, placeholder: 'Ví dụ: tên bài hát A / tên bài hát B', oninput: (e) => { setup.words = e.target.value; } }, setup.words))),
+        ctx.isHost && botControls(ctx),
+        ctx.isHost && h('p', { class: 'muted' }, 'Bot chỉ ngồi đủ chỗ và bỏ phiếu, không tả từ được.'),
+        h('p', {}, `Cần ${MIN_PLAYERS}-${MAX_PLAYERS} người. Đang có ${online}.`),
+        ctx.isHost ? h('button', { class: 'primary', onclick: start, disabled: online < MIN_PLAYERS }, 'Bắt đầu') : h('p', { class: 'muted' }, 'Chờ chủ phòng bắt đầu...'));
+    }
+    const order = h('ol', { class: 'speak-order' }, pub.order.map((u, i) => h('li', { class: u === ctx.uid ? 'me' : '' },
+      h('b', {}, String(i + 1)), h('span', {}, name(u) + (u === ctx.uid ? ' (bạn)' : '')), i === 0 && h('small', {}, 'nói trước'), isBot(u) && h('small', {}, 'bot, bỏ qua lượt tả'))));
+    if (!inGame && pub.phase !== 'result') {
+      return show(root, h('p', {}, 'Bạn vào giữa ván, chờ ván sau nhé.'), h('h3', {}, 'Thứ tự nói'), order);
+    }
+    const ROLE = { liar: 'gián điệp', white: 'Mũ trắng', villager: 'dân' };
+    const lastOut = pub.lastOut && h('div', { class: 'card' }, h('p', {}, `Vòng trước: ${name(pub.lastOut.uid)} bị loại, là ${ROLE[pub.lastOut.role]}.`));
+    const tie = pub.white && pub.round > 1 && pub.phase === 'describe' && !pub.lastOut && h('div', { class: 'card' }, h('p', {}, 'Vòng trước hòa phiếu, không ai bị loại.'));
+    const alive = pub.alive ?? pub.players;
+    if (pub.white && !alive.includes(ctx.uid) && pub.phase !== 'result' && pub.phase !== 'guess') {
+      return show(root, lastOut, h('p', {}, 'Bạn đã bị loại. Ngồi xem mọi người chơi tiếp nhé, đừng gợi ý.'), h('h3', {}, 'Thứ tự nói'), order,
+        pub.phase === 'describe' ? hostBtn('Mở bỏ phiếu', openVote) : [h('p', { class: 'muted' }, `Đã bầu ${(pub.voted || []).length}/${alive.length}.`), hostBtn('Chốt phiếu ngay', finish)]); // the host keeps running the game after being voted out
+    }
+    if (pub.phase === 'describe') {
+      return show(root,
+        lastOut, tie,
+        coach(revealed ? 'Nhớ từ rồi úp lại. Tới lượt thì tả từ bằng một câu, đừng nói thẳng từ.' : 'Che màn hình rồi chạm vào thẻ để xem từ của bạn.', true),
+        h('button', { class: 'word-card ' + (revealed ? 'up' : 'down'), 'aria-pressed': String(revealed), onclick: () => { revealed = !revealed; render(); } },
+          revealed ? (mine?.white ? [h('small', {}, 'Bạn là'), h('strong', {}, 'Mũ trắng'), h('small', {}, 'Bạn không có từ. Nghe mọi người tả để đoán từ chung. Chạm để úp lại')]
+            : mine?.spy ? [h('small', {}, 'Bạn là'), h('strong', {}, 'Gián điệp'), h('small', {}, 'Nghe mọi người tả để đoán từ chung. Chạm để úp lại')]
+            : [h('small', {}, 'Từ của bạn'), h('strong', {}, mine?.word ?? '...'), h('small', {}, 'Chạm để úp lại')])
+            : [noteArt(), h('strong', {}, 'Chạm để xem từ'), h('small', {}, 'Đừng để ai nhìn màn hình')]),
+        h('h3', {}, 'Thứ tự nói'), order,
+        ctx.isHost && h('p', { class: 'muted' }, 'Mọi người tả xong một vòng thì bấm Mở bỏ phiếu.'), hostBtn('Mở bỏ phiếu', openVote));
+    }
+    if (pub.phase === 'vote') {
+      const voted = pub.voted || [];
+      return show(root,
+        coach(voted.includes(ctx.uid) ? 'Bạn đã bầu. Chạm người khác nếu muốn đổi phiếu.' : 'Chạm vào người bạn nghi là gián điệp.', !voted.includes(ctx.uid)),
+        h('h3', {}, pub.white ? 'Bầu loại ai?' : 'Ai là gián điệp?'),
+        h('div', { class: 'suspects' }, alive.filter((u) => u !== ctx.uid).map((u) =>
+          h('button', { class: 'suspect', 'aria-pressed': String(myVote?.round === pub.round && myVote.target === u), onclick: () => vote(u) },
+            name(u)))),
+        h('p', { class: 'muted' }, `Đã bầu ${voted.length}/${alive.length}. Bấm người khác để đổi phiếu.`),
+        voted.includes(ctx.uid) && h('p', {}, 'Bạn đã bầu.'),
+        hostBtn('Chốt phiếu ngay', finish));
+    }
+    if (pub.phase === 'guess') {
+      const spy = pub.pending.accused === ctx.uid;
+      const who = pub.white ? 'Mũ trắng' : 'gián điệp';
+      return show(root,
+        h('div', { class: 'card' }, h('h2', {}, `${name(pub.pending.accused)} là ${who}!`), h('p', {}, pub.white ? 'Mũ trắng được đoán từ chung một lần. Đoán đúng thì thắng một mình.' : 'Gián điệp được đoán từ chung một lần. Đoán đúng thì vẫn thắng.')),
+        spy ? h('div', { class: 'box' }, h('label', {}, 'Từ chung là gì?', h('input', { maxlength: 40, value: guessText, oninput: (e) => { guessText = e.target.value; },
+          onkeydown: (e) => { if (e.key === 'Enter' && guessText.trim()) net.set(`${base}/inbox/${ctx.uid}`, JSON.stringify({ round: pub.round, guess: guessText.trim() })); } })),
+          h('button', { class: 'primary', onclick: () => guessText.trim() && net.set(`${base}/inbox/${ctx.uid}`, JSON.stringify({ round: pub.round, guess: guessText.trim() })) }, 'Đoán'))
+          : h('p', { class: 'muted' }, `Chờ ${name(pub.pending.accused)} đoán từ...`));
+    }
+    const r = pub.result;
+    const winnersOf = (x) => ({ liar: [x.liar], white: [x.white], both: [x.liar, x.white], villagers: pub.players.filter((u) => u !== x.liar && u !== x.white) }[x.winner] ?? []);
+    return show(root,
+      h('div', { class: 'card ' + (winnersOf(r).includes(ctx.uid) ? 'win' : 'lose') }, // coloured for the viewer
+        h('h2', {}, { liar: 'Gián điệp thắng!', white: 'Mũ trắng thắng!', both: 'Gián điệp và Mũ trắng cùng thắng!', villagers: 'Dân làng thắng!' }[r.winner]),
+        !r.white && h('p', {}, r.accused ? `Bị bầu nhiều nhất: ${name(r.accused)}` : 'Hòa phiếu, không ai bị bắt.'),
+        h('p', {}, `Gián điệp là ${name(r.liar)}`), r.white && h('p', {}, `Mũ trắng là ${name(r.white)}`), r.guess && h('p', {}, `Đoán từ: ${r.guess}`)),
+      h('div', { class: 'word-pair' },
+        h('div', { class: 'word-card up' }, h('small', {}, 'Từ của mọi người'), h('strong', {}, r.common)),
+        h('div', { class: 'word-card up odd' }, h('small', {}, `Từ của ${name(r.liar)}`), h('strong', {}, r.blank ? '(không có từ)' : r.odd))),
+      h('h3', {}, 'Số phiếu'),
+      h('div', { class: 'vote-bars' }, Object.entries(r.count || {}).sort((a, b) => b[1] - a[1]).map(([u, n]) =>
+        h('div', { class: 'vote-bar' + (u === r.liar ? ' liar' : '') }, h('span', {}, name(u) + (u === r.liar ? ' (gián điệp)' : '')),
+          h('i', { style: `--w:${Math.round((100 * n) / Math.max(1, pub.players.length - 1))}%` }), h('b', {}, String(n))))),
+      hostBtn('Ván mới', start));
+  }
+
+  render();
+  return { rerender: render, unmount: () => { bots.stop(); unsubs.forEach((f) => f()); } };
+}

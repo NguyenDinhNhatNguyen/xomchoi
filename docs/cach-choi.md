@@ -1,0 +1,1434 @@
+# Cách chơi các trò
+
+Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
+
+# Ô Ma sói
+
+## Ma sói
+
+**Mục tiêu**
+- Phe Dân tìm và treo cổ hết Ma Sói.
+- Phe Sói cắn tới khi số Sói bằng hoặc hơn số người còn lại.
+- Một số vai có phe riêng và cách thắng riêng.
+
+**Một lượt**
+- Đêm: các vai có năng lực lần lượt thức dậy làm việc trên điện thoại của mình. Bầy Sói chọn một người để cắn.
+- Sáng: máy báo ai chết. Cả làng thảo luận rồi bỏ phiếu treo cổ một người. Được bầu chính mình.
+- Người chết không được nói, chỉ xem tiếp.
+
+**Thắng thua**
+- Hết Sói thì phe Dân thắng.
+- Số Sói bằng hoặc hơn số người còn lại thì phe Sói thắng.
+- Cặp đôi của Cupid gồm một Sói và một Dân thành phe thứ ba, thắng khi chỉ còn hai người họ.
+
+**Các kiểu chơi**
+- Cổ điển: chủ phòng chọn bộ vai.
+- Hỗn loạn: máy chia vai ngẫu nhiên, không ai biết ván có vai nào.
+- Chớp nhoáng: ván nhanh cho 5-8 người.
+- Mafia: bộ vai riêng cho 6-15 người, người chết được lật vai.
+- Một đêm: chỉ một đêm và một lần bỏ phiếu, có 3 lá úp giữa bàn.
+
+**Cần biết**
+- Khi chết không lật vai. Cả làng chỉ biết ai chết.
+- Thị trưởng được bầu sáng ngày đầu, phiếu tính gấp đôi.
+- Bật lá sự kiện thì đầu mỗi ngày có thể bốc một sự kiện đổi luật.
+
+**Vai phe Dân**
+- Dân thường: Không có năng lực. Suy luận và bỏ phiếu để tìm Sói.
+- Tiên Tri: Mỗi đêm soi một người, biết người đó có phải Sói không.
+- Phù Thủy: Có một bình cứu và một bình độc cho cả ván. Biết ai vừa bị cắn hoặc bị hạ độc.
+- Bảo Vệ: Mỗi đêm che một người, kể cả mình. Không che một người hai đêm liền.
+- Thợ Săn: Khi chết được bắn chết một người.
+- Cupid: Đêm đầu ghép đôi hai người. Một người chết thì người kia chết theo.
+- Già Làng: Chịu được lần Sói cắn đầu tiên. Bị làng treo cổ thì các vai Dân mất năng lực.
+- Thằng Ngốc: Lần đầu bị treo thì lộ vai và sống, nhưng mất quyền bỏ phiếu.
+- Cai ngục: Lúc thảo luận chọn người để giam đêm đó. Người bị giam không bị giết và không dùng năng lực. Một lần trong ván được xử tử người đang giam.
+- Kẻ báo thù: Đêm đầu chọn một người. Kẻ báo thù chết thì người đó chết theo.
+- Kẻ trừ tà: Một lần trong ván chọn một người. Người đó thuộc phe riêng thì chết.
+- Cựu binh: Ba đêm trong ván được thức canh. Ai ghé nhà đêm đó đều chết, trừ Bảo Vệ.
+- Thợ rèn: Hai lần trong ván tặng người khác áo giáp. Áo giáp chặn một lần bị giết ban đêm.
+- Tiên Tri tập sự: Thành Tiên Tri khi Tiên Tri chết.
+- Thầy bói hào quang: Mỗi đêm soi một người, biết người đó có vai đặc biệt hay không.
+- Thám tử: Mỗi đêm chọn hai người, biết họ có cùng phe không.
+- Người quan sát: Đêm đầu biết ai là Tiên Tri.
+- Lính canh: Mỗi đêm canh một người, sáng ra biết những ai đã ghé nhà người đó.
+- Kẻ theo dõi: Mỗi đêm bám một người, sáng ra biết người đó đã ghé nhà ai.
+- Con cáo: Mỗi đêm chọn một người, biết trong người đó và hai người sống ngồi cạnh có Sói không. Không có Sói thì mất năng lực.
+- Người mất ngủ: Sáng ra biết đêm qua có ai ghé nhà mình không.
+- Ti Hí: Lúc bầy Sói chọn người, giữ nút để nhìn trộm. Giữ càng lâu càng thấy rõ tên Sói nhưng càng dễ bị bắt.
+- Con Ma: Chết ngay đầu đêm đầu tiên. Mỗi đêm thấy ai ghé nhà ai và trả lời câu hỏi của Thầy đồng.
+- Thầy đồng: Cả ván hỏi Con Ma tối đa 3 câu có hoặc không, mỗi đêm một câu.
+- Người lai: Phe Dân, nhưng Tiên Tri soi thấy là Sói.
+- Người bị nguyền: Phe Dân. Bị Sói cắn thì hóa Sói thay vì chết.
+- Chó Sói: Đêm đầu tự chọn theo phe Dân hay phe Sói.
+- Đứa Trẻ Hoang Dã: Đêm đầu chọn một thần tượng. Thần tượng chết thì bạn hóa Sói.
+- Kẻ trộm: Đêm đầu xem hai lá dư và được đổi vai mình lấy một lá.
+- Người hầu trung thành: Khi có người bị treo cổ, được nhận bí mật vai của người đó.
+- Diễn Viên: Có 3 vai dự phòng. Mỗi đêm dùng một vai, mỗi vai một lần.
+- Kẻ trộm xác: Một lần trong ván nhận vai và phe của một người đã chết.
+- Kẻ song trùng: Đêm đầu chọn một người, sao chép vai và phe của người đó.
+- Vật Tế Thần: Hòa phiếu thì bạn chết thay, rồi chọn những ai được bỏ phiếu ngày hôm sau.
+- Thẩm phán: Một lần trong ván, bí mật yêu cầu bỏ phiếu thêm một lần trong ngày.
+- Hoàng tử: Lần đầu bị treo thì lộ vai và không chết, vẫn được bỏ phiếu.
+- Người hòa bình: Phiếu của bạn luôn là phiếu tha.
+- Người gác cổng: Mỗi đêm đuổi một người: ngày hôm sau người đó không được nói và không được bỏ phiếu.
+- Con quạ: Mỗi đêm chọn một người bị cộng thêm 2 phiếu ngày hôm sau.
+- Kẻ gây rối: Một lần trong ván, lúc thảo luận bấm để hôm đó làng treo hai người.
+- Xạ thủ: Có 2 viên đạn. Lúc thảo luận bắn công khai một người, người đó chết ngay.
+- Người tử đạo: Một lần trong ván, chết thay cho người sắp bị treo.
+- Kẻ ôm bom: Khi bạn chết, hai người sống ngồi gần nhất hai bên chết theo.
+- Pháp sư câm: Mỗi đêm chọn một người không được nói ngày hôm sau. Người đó vẫn bỏ phiếu.
+- Thợ pháo: Ban đêm ném bom vào nhà một người. Bom được truyền công khai và nổ sau số lượt chỉ bạn biết.
+- Mục sư: Một lần trong ván ban phước cho một người, chặn một lần chết ban đêm, kể cả lửa.
+- Người cứng cỏi: Bị tấn công ban đêm thì sống thêm một ngày, chết sau phần bỏ phiếu hôm sau.
+- Người bệnh: Bị Sói cắn chết thì bầy Sói mất lượt cắn đêm sau.
+- Kẻ ngủ nhờ: Mỗi đêm ngủ nhờ nhà một người. Bị tấn công ở nhà mình thì thoát. Chủ nhà chết hoặc là Sói thì bạn chết.
+- Người hồi sinh: Một lần trong ván hồi sinh một người đã chết.
+- Kỵ sĩ kiếm rỉ: Bị Sói cắn chết thì con Sói gần nhất bên trái chết vào đêm sau.
+- Thần Gấu: Mỗi sáng, nếu một trong hai người sống ngồi cạnh thuộc phe Sói thì gấu gầm.
+- Thợ săn nữ: Một lần trong ván giết một người vào ban đêm.
+- Người say: Có một vai Dân bí mật. Đến đêm thứ ba mới biết và dùng được.
+- Anh em kết nghĩa: Biết mặt các anh em kết nghĩa khác từ đầu ván.
+- Bác sĩ: Mỗi đêm cứu một người, được cứu một người nhiều đêm liền. Tự cứu mình được một lần.
+- Thám tử: Mỗi đêm soi một người, biết người đó có phải Mafia không.
+- Thị dân: Không có năng lực. Suy luận và bỏ phiếu để tìm Mafia.
+
+**Vai phe Sói**
+- Ma Sói: Mỗi đêm cùng bầy chọn một người để cắn. Thắng khi số Sói bằng hoặc hơn số người còn lại.
+- Thích khách: Thức cùng bầy nhưng không cắn. Mỗi đêm đoán vai của một người, đoán trúng thì người đó chết.
+- Kẻ hạ độc: Thức cùng bầy nhưng không cắn. Mỗi đêm hạ độc một người, người đó chết sau phần bỏ phiếu ngày hôm sau.
+- Sói con: Cắn cùng bầy. Sói con chết thì đêm sau bầy cắn hai người.
+- Sói Cha Nguyền: Cắn cùng bầy. Một lần trong ván, biến người bị cắn thành Sói thay vì giết.
+- Sói Trùm: Cắn cùng bầy, và mỗi đêm tự cắn thêm một người cho đến khi có một con Sói chết.
+- Sói đầu đàn: Cắn cùng bầy. Bầy chọn hòa thì Sói đầu đàn quyết.
+- Sói gây mê: Cắn cùng bầy, và mỗi đêm khóa năng lực của một người.
+- Tay sai: Biết bầy Sói, bầy không biết bạn. Không cắn. Thắng cùng Sói.
+- Phù thủy Sói: Không thức cùng bầy. Mỗi đêm soi xem một người có phải Tiên Tri không. Thắng cùng Sói.
+- Sói cô độc: Cắn cùng bầy. Chỉ thắng khi phe Sói thắng và bạn là Sói duy nhất còn sống.
+- Sói mơ: Ngủ đêm đầu, không biết bầy. Từ đêm thứ hai thức và cắn cùng bầy.
+- Sói thần bí: Mỗi đêm được soi đúng tên vai của một người. Đêm nào soi thì không bầu chọn người cắn.
+- Sói khôn: Cắn cùng bầy. Tiên Tri soi thấy bạn không phải Sói.
+- Sói câm: Cắn cùng bầy, và mỗi đêm chọn một người phải im lặng suốt ngày hôm sau.
+- Sói thiên thạch: Cắn cùng bầy. Một lần trong ván cắn thêm một người, nhưng sáng ra bị lộ mặt.
+- Sói sương mù: Cắn cùng bầy. Một lần trong ván phủ sương: ngày hôm sau bị bỏ qua.
+- Mafia: Mỗi đêm cùng nhóm Mafia chọn một người để giết.
+- Trùm Mafia: Giết cùng nhóm Mafia. Thám tử soi thấy bạn là dân.
+
+**Vai phe riêng**
+- Kẻ đốt người: Mỗi đêm tẩm xăng một người hoặc châm lửa đốt hết người đã tẩm. Thắng khi chỉ còn mình.
+- Sói Trắng: Cắn cùng bầy. Từ đêm thứ hai, cứ hai đêm một lần được giết thêm một con Sói. Thắng khi chỉ còn mình.
+- Người Thổi Sáo: Mỗi đêm mê hoặc hai người. Thắng khi mọi người còn sống đều bị mê.
+- Sát nhân: Mỗi đêm giết một người. Chịu được lần Sói cắn đầu tiên. Thắng khi chỉ còn mình.
+- Ma cà rồng: Mỗi đêm cùng các Ma cà rồng cắn một người để biến thành Ma cà rồng. Cắn trúng Sói thì Sói chết. Cần từ 12 người.
+- Chupacabra: Mỗi đêm ăn một người, nhưng chỉ giết được Sói. Hết Sói thì giết được bất kỳ ai. Thắng khi chỉ còn mình.
+- Chán đời: Thắng khi bị làng treo cổ. Ván vẫn tiếp tục.
+- Côn đồ: Đêm đầu chọn hai người. Thắng nếu cả hai chết trước khi ván kết thúc.
+- Yêu tinh: Còn sống khi ván kết thúc thì cướp chiến thắng. Cần từ 8 người.
+- Thiên thần: Thắng nếu chết trong đêm đầu hoặc ngày đầu. Ván vẫn tiếp tục.
+- Kẻ nhận hợp đồng: Nhận một mục tiêu bí mật. Mục tiêu bị treo cổ thì bạn thắng. Mục tiêu chết kiểu khác thì bạn thành Chán đời.
+
+**Vai chế độ Một đêm**
+- Kẻ song trùng: Xem bài một người, trở thành vai đó và làm luôn hành động của vai đó.
+- Ma Sói: Thức dậy nhìn mặt bầy. Chỉ có một Sói thì được xem một lá giữa bàn.
+- Tay sai: Biết ai là Sói, Sói không biết bạn. Thắng cùng Sói.
+- Anh em kết nghĩa: Thức dậy nhìn mặt các anh em.
+- Tiên Tri: Xem bài một người, hoặc hai lá giữa bàn.
+- Kẻ cướp: Đổi bài với một người rồi xem lá mới của mình.
+- Kẻ phá rối: Đổi bài của hai người khác, không xem.
+- Kẻ say: Đổi bài của mình với một lá giữa bàn, không xem.
+- Người mất ngủ: Cuối đêm xem lại bài của mình.
+- Kẻ tiết lộ: Lật bài một người. Là Sói hoặc Chán đời thì úp lại.
+- Thợ Săn: Bạn chết thì người bạn bầu cũng chết.
+- Chán đời: Bạn thắng nếu bạn chết.
+- Dân thường: Không có năng lực.
+
+**Lá sự kiện**
+- Trăng tròn: Đêm nay bầy Sói cắn thêm một người.
+- Nhật thực: Đêm nay không ai dùng được năng lực, kể cả Sói.
+- Mưa lớn: Hôm nay không bỏ phiếu treo cổ.
+- Hội làng: Hôm nay mỗi người có 2 phiếu.
+- Bầu lại: Hôm nay làng bầu lại Thị trưởng.
+- Cúm mùa: Hai người ngẫu nhiên bị câm hôm nay.
+- Thư nặc danh: Máy nêu tên 3 người, trong đó có ít nhất một Sói.
+- Đổi chỗ: Xáo lại vòng ngồi.
+- Xử nhanh: Hôm nay chỉ có 1 phút thảo luận.
+- Đêm trắng: Đêm nay Tiên Tri soi được hai người.
+- Lời trăng trối: Người chết đêm nay được để lại một câu cho cả làng.
+- Phiếu kín: Hôm nay không ai thấy ai bầu ai, chỉ thấy kết quả.
+- Sương dày: Người chết đêm nay chỉ được công bố vào sáng ngày kia.
+- Chợ phiên: Một người ngẫu nhiên nhận áo giáp.
+- Kiểm kê: Máy công bố số Sói còn sống.
+- Tráo vai: Hai người ngẫu nhiên đổi vai cho nhau, chỉ hai người đó biết.
+- Ma trơi: Đêm nay mỗi Sói tự chọn, không thấy đồng đội chọn ai. Máy bốc một mục tiêu.
+- Gà gáy sớm: Đêm nay chỉ có 10 giây.
+- Giếng ước: Người bị treo hôm nay được đoán vai của một người. Trúng thì người đó chết theo.
+- Tin đồn: Một người ngẫu nhiên nhận một tin đồn, có thể sai, về người khác.
+- Lễ cầu an: Đêm nay ai bị tấn công lần đầu cũng sống.
+- Trộm đêm: Một người ngẫu nhiên mất một lượt năng lực.
+- Đuốc sáng: Máy báo đêm qua có bao nhiêu lượt ghé nhà.
+- Kẻ lạ mặt: Thêm một phiếu vào người đang được nhiều phiếu nhất.
+
+**Kiểu chơi thêm**
+- Ô tick Chủ phòng chỉ làm quản trò: chủ phòng không nhận vai, chỉ bấm sang bước và xem diễn biến. Vai mọi người bị che, bấm Xem vai mọi người mới hiện. Hợp khi để một máy giữa bàn hoặc có một người không chơi.
+- Ô tick Ai cũng có chức năng: nút Gợi ý bộ vai không đưa Dân thường vào, máy tự cân bằng điểm.
+- Chat có kênh riêng: Bầy Sói và Ma cà rồng ban đêm, Tình nhân và Anh em kết nghĩa cả ngày lẫn đêm, Gọi hồn ban đêm (Con Ma chỉ trả lời Có hoặc Không), Người đã chết lúc nào cũng mở.
+- Chat bị xóa sạch mỗi lần đổi từ đêm sang ngày và từ ngày sang đêm. Không ai đọc được kênh mình không ở trong, kể cả chủ phòng.
+- Thiếu người thì chủ phòng thêm bot. Bot tự làm việc ban đêm và tự bầu ban ngày, không nói chuyện.
+
+# Ô Kẻ nói dối
+
+## Ai là gián điệp
+
+**Mục tiêu**
+- Cả nhóm tìm ra gián điệp. Gián điệp thì cố không bị lộ.
+
+**Một lượt**
+- Mọi người nhận cùng một từ, riêng gián điệp nhận từ hơi khác hoặc không có từ.
+- Lần lượt theo thứ tự trên màn hình, mỗi người tả từ của mình bằng một câu.
+- Tả xong thì mọi người bỏ phiếu chọn gián điệp.
+
+**Thắng thua**
+- Người bị bầu nhiều nhất là gián điệp thì cả nhóm thắng.
+- Bầu nhầm, hoặc hòa phiếu, thì gián điệp thắng.
+- Kiểu không có từ: gián điệp bị bắt được đoán từ chung một lần, đoán đúng thì vẫn thắng.
+
+**Cần biết**
+- Kiểu từ hơi khác: chính gián điệp cũng không biết mình là gián điệp.
+- Chủ phòng tự gõ được bộ từ riêng, ví dụ tên bài hát.
+- Không được tự bầu mình.
+- Đừng để ai nhìn màn hình của bạn.
+- Tả bằng một câu, đừng nói thẳng từ.
+
+**Kiểu chơi thêm**
+- Thiếu người thì chủ phòng thêm bot. Bot không tả từ được, chỉ ngồi đủ chỗ và bỏ phiếu.
+- Kiểu Gián điệp không có từ: gián điệp biết mình là gián điệp.
+- Chủ phòng bật được Bộ từ người lớn: nhậu, hẹn hò, đi làm, tiền nong.
+- Tick Thêm Mũ trắng (từ 5 người, đi với kiểu từ hơi khác): thêm một Mũ trắng không có từ. Mỗi vòng bầu loại 1 người và lật vai. Mũ trắng bị loại được đoán từ, đúng thì thắng một mình. Loại hết gián điệp và Mũ trắng thì dân thắng. Hai vai này còn bằng số dân thì họ thắng.
+
+# Ô Một Lá
+
+## Một Lá
+
+**Mục tiêu**
+- Đánh hết bài trên tay trước mọi người.
+
+**Một lượt**
+- Đánh một lá cùng màu hoặc cùng số, cùng ký hiệu với lá trên cùng chồng bỏ.
+- Không đánh được thì rút một lá. Lá vừa rút đánh được thì đánh luôn.
+- Còn 2 lá và sắp đánh thì bấm "Một lá!". Quên mà bị bắt thì rút 2 lá.
+
+**Thắng thua**
+- Người hết bài đầu tiên thắng.
+- Bật tính điểm thì chơi nhiều ván, ai tới 500 điểm trước thắng.
+
+**Các lá**
+- Cấm lượt: người kế mất lượt.
+- Đảo chiều: đổi chiều chơi. Chơi 2 người thì như Cấm lượt.
+- +2: người kế rút 2 lá và mất lượt.
+- Đổi màu: chọn màu chơi tiếp.
+- Đổi màu +4: chọn màu, người kế rút 4 lá. Người kế được thách nếu nghi bạn còn lá cùng màu.
+- Lá mở rộng: Khiên chặn lá cộng dồn, Chỉ định +4, Lốc xoáy chia lại bài, Xả màu, Đổi bài.
+
+**Các kiểu chơi**
+- Cổ điển: bộ 108 lá, chủ phòng bật tắt luật nhà như cộng dồn, thách +4, số 7 đổi bài.
+- Chớp nhoáng: 2-6 người, mỗi người 5 lá, bộ 56 lá.
+- Toàn đổi màu: lá nào cũng đánh được lên lá nào.
+- Đồng đội 2 đấu 2: thấy bài đồng đội, đội hết bài cả hai người trước thì thắng.
+- Sát phạt: lá +6, +10, luôn cộng dồn, cầm từ 25 lá thì bị loại.
+- Hai mặt: lá Lật đổi cả bàn sang mặt tối với lá phạt nặng hơn.
+
+**Cần biết**
+- Mỗi màu có ký hiệu riêng cho người khó phân biệt màu: Đỏ ▲, Vàng ●, Xanh lá ■, Xanh dương ◆.
+- Hết giờ thì máy rút một lá và qua lượt.
+
+**Kiểu chơi thêm**
+- Còn 2 lá tới lượt mình thì nút "Một lá!" hiện ra. Đánh xong còn 1 lá thì có 5 giây để bấm.
+- Quá 5 giây chưa bấm thì tự rút 2 lá. Người khác bắt được từ giây thứ 3 tới hết giây thứ 5.
+
+# Ô Ổ Trứng Rồng
+
+## Ổ Trứng Rồng
+
+**Mục tiêu**
+- Đừng rút trúng Trứng rồng khi không có Hát ru. Người cuối cùng còn lại thắng.
+
+**Một lượt**
+- Đánh bao nhiêu lá chức năng cũng được, rồi rút 1 lá để hết lượt.
+- Rút trúng Trứng rồng mà có Hát ru thì được cứu, rồi chọn chỗ nhét trứng lại vào chồng rút.
+- Sau mỗi lá chức năng, cả bàn có 3 giây để đánh Không! chặn lại.
+
+**Thắng thua**
+- Rút trúng Trứng rồng mà không có Hát ru thì bị loại.
+- Còn một người thì người đó thắng.
+
+**Bộ thú cưng**
+- Đôi cùng loại: rút ngẫu nhiên 1 lá của người bạn chọn.
+- Ba cùng loại: gọi tên một lá, người đó có thì phải đưa.
+- Năm lá khác loại: lấy 1 lá bất kỳ trong chồng bỏ.
+
+**Các lá**
+- Trứng rồng: Rút trúng mà không có Hát ru thì bị loại.
+- Hát ru: Tự cứu bạn khi rút trúng Trứng rồng.
+- Không!: Chặn một lá vừa đánh. Đánh được bất cứ lúc nào trong 3 giây chờ.
+- Đẩy lượt: Hết lượt không rút. Người kế chơi 2 lượt.
+- Né: Hết một lượt không rút.
+- Xin xỏ: Một người phải tự chọn 1 lá đưa bạn.
+- Xào bài: Xào lại chồng rút.
+- Ngó trước: Xem 3 lá trên cùng.
+- Trứng xám: Lần đầu lật ngửa nhét lại. Lần sau thì bị loại.
+- Quay đầu: Đổi chiều chơi, hết một lượt không rút.
+- Rút đáy: Hết lượt bằng lá dưới cùng.
+- Đẩy chỉ định: Chọn một người phải chơi 2 lượt.
+- Sửa tương lai: Xem và xếp lại 3 lá trên cùng.
+- Thú hoang: Thay cho bất kỳ thú cưng nào.
+- Ôm trứng: Giữ trên tay. Rút trúng Trứng rồng thì ôm luôn quả trứng.
+- Né sạch: Hết mọi lượt bạn còn phải chơi.
+- Ngó 5: Xem 5 lá trên cùng.
+- Sửa 5: Xem và xếp lại 5 lá trên cùng.
+- Đổi đầu đuôi: Đổi chỗ lá trên cùng và lá dưới cùng.
+- Dọn rác: Mỗi người nhét 1 lá vào chồng rút, rồi xào.
+- Gom trứng: Đưa mọi quả trứng lên trên cùng. Hết lượt không rút.
+- Đánh dấu: Lật 1 lá của một người cho cả bàn thấy.
+- Bịt mắt: Một người không thấy bài mình đến khi rút an toàn.
+- Chuông: Ai giữ chuông còn lại phải bỏ 1 Hát ru, không có thì bị loại.
+- Rương báu: 3 lá trên cùng vào rương. Ai lấy bài của bạn phải lấy từ rương trước.
+- Tự đẩy: Bạn phải chơi thêm 2 lượt.
+- Chia sẻ tương lai: Xếp lại 3 lá trên cùng, người kế cũng được xem.
+- Chôn bài: Xem lá trên cùng rồi nhét lại chỗ bạn chọn. Hết lượt.
+- Góp nồi: Mỗi người đặt 1 lá lên trên cùng chồng rút.
+- Của tôi rồi: Lần rút tới của một người sẽ về tay bạn.
+- Rồng con: Hết Hát ru thì cứu bạn, nhưng phải hồi sinh 1 người đã bị loại.
+- Sao chép: Có tác dụng như lá chức năng trên cùng chồng bỏ.
+- Tận thế: Một người nhận ngẫu nhiên Thần Rồng hoặc Quỷ Rồng.
+- Thần Rồng: Đánh như bất kỳ lá chức năng nào, trừ Không! và Sao chép.
+- Quỷ Rồng: Như Trứng rồng.
+- Trứng hẹn giờ: Nở sau 3 lượt nữa với người đang giữ.
+- Khiên: Giữ trên tay. Tự chặn 1 lá chọn đúng bạn.
+- Đổi tay: Đổi toàn bộ bài trên tay với một người.
+
+# Ô Cờ
+
+## Cờ caro
+
+**Mục tiêu**
+- Xếp 5 quân liền nhau theo hàng ngang, dọc hoặc chéo.
+
+**Một lượt**
+- Đặt một quân vào ô trống. Bên X đi trước.
+
+**Thắng thua**
+- Có 5 quân liền nhau thì thắng, 6 quân trở lên cũng tính.
+- Bàn đầy mà chưa ai thắng thì hòa.
+
+**Cần biết**
+- Bật luật chặn hai đầu thì đường 5 quân bị chặn cả hai đầu không tính thắng. Mép bàn không tính là chặn.
+- Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
+- Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
+
+**Kiểu chơi thêm**
+- Đánh ở giao điểm như trên giấy kẻ ô, hoặc đánh trong ô.
+- Bàn 3x3: 3 quân liền là thắng.
+
+## Cờ tướng
+
+**Mục tiêu**
+- Chiếu bí Tướng đối thủ.
+
+**Một lượt**
+- Đi một quân theo luật của quân đó. Bên Đỏ đi trước.
+- Không được đi để Tướng mình bị chiếu. Hai Tướng không được đối mặt trên một cột trống.
+
+**Thắng thua**
+- Bên tới lượt mà không còn nước đi thì thua.
+- Lặp thế 3 lần mà một bên chiếu mãi thì bên đó thua, còn lại là hòa.
+- 120 nước liền không ăn quân thì hòa.
+
+**Các quân**
+- Tướng, Sĩ: đi trong cung.
+- Tượng: đi chéo 2 ô, không qua sông, bị cản mắt.
+- Mã: đi chữ L, bị cản chân.
+- Xe: đi thẳng xa bao nhiêu cũng được.
+- Pháo: đi như Xe, ăn quân phải nhảy qua đúng một quân.
+- Tốt: đi thẳng, qua sông mới được đi ngang, không đi lùi.
+
+**Cờ tướng úp**
+- Trừ hai Tướng, mọi quân được xáo rồi úp. Không ai biết quân úp là gì.
+- Quân úp đi theo quân đứng ở chỗ đó lúc đầu. Đi một nước thì lật lên.
+- Sĩ và Tượng đã lật được đi khắp bàn.
+
+**Cần biết**
+- Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
+- Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
+
+**Kiểu chơi thêm**
+- Chấp quân: bên mạnh bỏ bớt Mã, Pháo, Xe, 2 Mã, hoặc Xe và Mã.
+
+## Cờ vua
+
+**Mục tiêu**
+- Chiếu hết Vua đối thủ.
+
+**Một lượt**
+- Đi một quân theo luật của quân đó. Trắng đi trước.
+- Có nhập thành, bắt tốt qua đường và phong cấp.
+- Không được đi để Vua mình bị chiếu.
+
+**Thắng thua**
+- Chiếu hết thì thắng.
+- Hết nước đi mà không bị chiếu thì hòa. Máy tự xử hòa khi lặp thế 3 lần, 50 nước không ăn quân và không đi tốt, hoặc không đủ quân chiếu hết.
+
+**Các kiểu chơi**
+- Cổ điển.
+- Cờ vua 960: hàng sau xếp ngẫu nhiên. Muốn nhập thành thì chạm Vua rồi chạm Xe.
+- Sương mù: chỉ thấy ô quân mình đi tới được. Không có chiếu, ăn được Vua là thắng.
+
+**Cần biết**
+- Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
+- Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
+
+**Kiểu chơi thêm**
+- Chấp quân: bên mạnh bỏ bớt Mã, Xe hoặc Hậu.
+
+## Cờ tướng Nhật
+
+**Mục tiêu**
+- Chiếu bí Vua đối thủ.
+
+**Một lượt**
+- Đi một quân, hoặc thả một quân đã ăn được vào ô trống. Bên Tiên đi trước.
+- Quân vào 3 hàng cuối phía đối thủ thì được chọn phong cấp.
+
+**Thắng thua**
+- Bên tới lượt mà hết nước đi thì thua.
+- Một thế lặp lại lần thứ 4 thì hòa. Bên chiếu liên tục trong vòng lặp thì thua.
+- Quá 400 lượt đi thì hòa.
+
+**Cần biết**
+- Quân ăn được về tay mình và mất cấp.
+- Không thả Tốt để chiếu hết. Không có hai Tốt chưa phong cấp của mình trên một cột.
+- Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
+- Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
+
+**Kiểu chơi thêm**
+- Bàn nhỏ 5x5 cho người mới: mỗi bên Vua, Kim, Ngân, Tượng, Xe và 1 Tốt. Vùng phong cấp là hàng cuối.
+
+## Cờ úp lật bài
+
+**Mục tiêu**
+- Ăn hết quân đối thủ.
+
+**Một lượt**
+- Lật một quân úp, hoặc đi một quân ngửa của mình một ô ngang hay dọc.
+- Quân lật đầu tiên quyết định màu của người đi trước.
+
+**Thắng thua**
+- Bị ăn hết quân, hoặc tới lượt mà không còn nước đi, thì thua.
+- 50 lượt không lật và không ăn quân thì hòa.
+
+**Cách ăn**
+- Cấp từ cao xuống thấp: Tướng, Sĩ, Tượng, Xe, Mã, Pháo, Tốt. Ăn được quân cùng cấp hoặc thấp hơn.
+- Tướng không ăn được Tốt, Tốt ăn được Tướng.
+- Pháo ăn bằng cách nhảy qua đúng một quân, ăn được mọi cấp.
+- Không ăn được quân còn úp.
+
+**Cần biết**
+- Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
+- Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
+
+## Cờ thú
+
+**Mục tiêu**
+- Đưa một con vào hang đối thủ.
+
+**Một lượt**
+- Đi một con một ô ngang hay dọc. Bên dưới đi trước.
+
+**Thắng thua**
+- Vào được hang đối thủ thì thắng.
+- Bị ăn hết, hoặc tới lượt mà không còn nước đi, thì thua.
+- 100 lượt liền không con nào bị ăn thì hòa.
+
+**Cách ăn**
+- Cấp từ cao xuống thấp: Voi, Sư tử, Hổ, Báo, Sói, Chó, Mèo, Chuột. Ăn được con cùng cấp hoặc thấp hơn.
+- Chuột ăn được Voi, Voi không ăn được Chuột.
+- Chỉ Chuột được xuống nước. Sư tử và Hổ được nhảy qua hồ nếu không có Chuột cản.
+- Con địch đứng trong bẫy của bạn thì con nào của bạn cũng ăn được.
+
+**Cờ thú úp**
+- Bàn 4x4, 16 con úp kín. Lật, đi và ăn giống cờ úp lật bài, cấp theo cờ thú.
+
+**Cần biết**
+- Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
+- Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
+
+## Cờ vây
+
+**Mục tiêu**
+- Chiếm nhiều đất hơn đối thủ.
+
+**Một lượt**
+- Đặt một quân vào giao điểm trống, hoặc bỏ lượt. Đen đi trước.
+- Nhóm quân địch hết khí thì bị nhấc khỏi bàn.
+
+**Thắng thua**
+- Hai bên bỏ lượt liền nhau thì đếm điểm: quân trên bàn cộng đất trống chỉ giáp quân mình. Trắng được thêm 7,5 điểm.
+- Bên nhiều điểm hơn thắng.
+
+**Cần biết**
+- Không đặt quân làm nhóm mình hết khí, trừ khi nước đó ăn được quân.
+- Không đặt quân làm bàn trở lại đúng một thế đã có.
+- Lúc đếm điểm, chạm một quân để đánh dấu cả nhóm là quân chết. Hai bên cùng đồng ý thì hết ván.
+- Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
+- Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
+
+**Kiểu chơi thêm**
+- Chấp 2 tới 9 quân: bên yếu đặt sẵn quân ở các điểm sao.
+- Chủ phòng chọn điểm bù cho bên đi sau.
+
+## Cờ quân đội
+
+**Mục tiêu**
+- Ăn Cờ hiệu của đối thủ.
+
+**Một lượt**
+- Đầu ván mỗi người đổi chỗ quân mình rồi bấm "Xếp xong".
+- Mỗi lượt đi một quân một bước. Trên đường sắt được đi thẳng xa. Công binh được rẽ trên đường sắt.
+- Đi vào ô có quân địch là đánh nhau.
+
+**Thắng thua**
+- Ăn được Cờ hiệu đối thủ thì thắng.
+- Tới lượt mà không còn nước đi thì thua.
+- 100 lượt không có trận đánh thì hòa.
+
+**Đánh nhau**
+- Cấp cao hơn thắng, cùng cấp thì cả hai cùng mất.
+- Bom đụng quân nào thì cả hai cùng mất.
+- Công binh gỡ được Mìn. Quân khác đánh vào Mìn thì mất.
+- Không đánh được quân đứng trong trại.
+- Mỗi người chỉ thấy cấp quân mình.
+
+**Các kiểu chơi**
+- Lục quân đầy đủ: 25 quân, có đường sắt, trại và sở chỉ huy.
+- Bàn nhỏ dễ chơi: 10 quân, không có đường sắt hay trại.
+
+**Cần biết**
+- Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
+- Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
+
+## Cờ đam
+
+**Mục tiêu**
+- Ăn hết hoặc chặn hết quân đối thủ.
+
+**Một lượt**
+- Đi một quân chéo lên một ô. Trắng đi trước.
+- Ăn bằng cách nhảy qua quân địch sang ô trống phía sau. Ăn được thì bắt buộc ăn, và ăn tiếp tới khi hết đường.
+
+**Thắng thua**
+- Tới lượt mà không còn nước đi thì thua.
+- 60 nước liền không ăn quân thì hòa.
+
+**Cần biết**
+- Quân thường ăn được cả chéo lên và chéo lùi.
+- Tới hàng cuối bên kia thì thành vua, đi chéo xa bao nhiêu cũng được.
+- Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
+- Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
+
+**Kiểu chơi thêm**
+- Kiểu Anh-Mỹ: vua đi và ăn từng ô một, quân thường không ăn lùi.
+- Quốc tế 10x10: mỗi bên 20 quân, phải chọn cách ăn được nhiều quân nhất.
+
+## Cờ gánh
+
+**Mục tiêu**
+- Biến hết quân đối thủ thành quân mình.
+
+**Một lượt**
+- Đi một quân một bước theo đường kẻ tới điểm trống. Đỏ đi trước.
+
+**Thắng thua**
+- Hết quân, hoặc tới lượt mà không còn nước đi, thì thua.
+- 100 nước liền không ai ăn quân thì hòa.
+
+**Gánh và vây**
+- Gánh: quân vừa đi đứng giữa hai quân địch thẳng hàng thì hai quân đó đổi sang màu mình.
+- Vây: nhóm quân địch không còn điểm trống kề bên thì đổi sang màu mình.
+
+**Cần biết**
+- Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
+- Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
+
+## Cờ chín quân
+
+**Mục tiêu**
+- Bắt quân đối thủ tới khi họ còn dưới 3 quân.
+
+**Một lượt**
+- Đầu ván hai bên lần lượt đặt 9 quân vào điểm trống.
+- Đặt hết thì đi một quân sang điểm trống kề bên. Chỉ còn 3 quân thì được bay tới bất kỳ điểm trống nào.
+- Tạo được hàng 3 mới thì bắt ngay một quân đối thủ.
+
+**Thắng thua**
+- Còn dưới 3 quân, hoặc tới lượt mà không đi được, thì thua.
+- 50 nước liền không ai bắt quân thì hòa.
+
+**Cần biết**
+- Phải bắt quân không nằm trong hàng 3, trừ khi mọi quân đối thủ đều nằm trong hàng 3.
+- Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
+- Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
+
+## Cờ lục giác
+
+**Mục tiêu**
+- Nối hai cạnh cùng màu với mình bằng một dãy quân liền nhau.
+
+**Một lượt**
+- Đặt một quân vào ô trống. Quân không di chuyển, không bị ăn. Đỏ đi trước.
+
+**Thắng thua**
+- Nối được hai cạnh của mình là thắng. Cờ này không bao giờ hòa.
+
+**Cần biết**
+- Đỏ nối cạnh trên với cạnh dưới. Xanh nối cạnh trái với cạnh phải.
+- Nước đầu của Xanh được chọn "Đổi bên" để lấy luôn ô Đỏ vừa đặt.
+- Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
+- Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
+
+## Chặn đường
+
+**Mục tiêu**
+- Đưa quân của mình tới hàng bên kia trước.
+
+**Một lượt**
+- Đi quân một ô ngang hoặc dọc, hoặc đặt một bức tường dài 2 ô vào rãnh.
+- Mỗi bên có 10 bức tường. Trắng đi trước.
+
+**Thắng thua**
+- Tới hàng đích là thắng.
+- Quá 200 nước mà chưa ai tới thì hòa.
+
+**Cần biết**
+- Tường không được chồng hay cắt chéo tường khác, và không được chặn kín đường tới đích của ai.
+- Quân đối thủ đứng sát bên thì nhảy qua được. Phía sau bị chặn thì đi chéo sang bên.
+- Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
+- Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
+
+## Cờ cá ngựa
+
+**Mục tiêu**
+- Đưa đủ 4 ngựa về đích trước.
+
+**Một lượt**
+- Chạm xúc xắc để đổ, rồi chạm một con ngựa đang sáng để đi.
+- Đi hết một vòng bàn rồi lên cột màu của mình, các ô đánh số 1 tới 5, rồi vào giữa.
+- Dừng đúng ô có ngựa đối thủ thì đá ngựa đó về chuồng.
+
+**Thắng thua**
+- Đủ 4 ngựa về đích trước thì thắng.
+
+**Các kiểu chơi**
+- 1 xúc xắc, ra 1 hoặc 6 được xuất ngựa. Ra 6 được đổ tiếp.
+- 1 xúc xắc, chỉ ra 6 mới được xuất ngựa.
+- 2 xúc xắc, đi theo tổng. Ra cặp 1 và 6 hoặc cặp trùng thì được xuất ngựa và được đổ tiếp.
+
+**Luật thêm**
+- Không được đi vượt qua ngựa khác.
+- Lên cột về đích phải đổ đúng số của từng ô.
+
+**Cần biết**
+- Vào giữa phải đổ đúng số, không được dư.
+- Đổ tiếp tối đa 3 lần liền.
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+## Ô ăn quan
+
+**Mục tiêu**
+- Ăn được nhiều sỏi và quan hơn đối thủ.
+
+**Một lượt**
+- Bốc hết sỏi một ô dân của mình, chọn hướng, rải mỗi ô một viên.
+- Ô kế tiếp có sỏi thì bốc rải tiếp. Ô kế tiếp trống mà ô sau có sỏi thì ăn ô đó.
+
+**Thắng thua**
+- Hai ô quan đều hết thì kết thúc. Ai nhiều điểm hơn thắng. Mỗi quan tính bằng 10 sỏi.
+
+**Cần biết**
+- Năm ô dân của mình trống hết thì lấy 5 sỏi đã ăn ra rải lại. Không đủ thì ván kết thúc.
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+**Kiểu chơi thêm**
+- Quan non: ô quan dưới 5 sỏi thì chưa được ăn.
+
+## Nối ô vuông
+
+**Mục tiêu**
+- Khép được nhiều ô nhất.
+
+**Một lượt**
+- Nối một đường giữa hai chấm kề nhau. Nối đường thứ tư của một ô thì được ô đó và đi tiếp.
+
+**Thắng thua**
+- Hết đường thì người nhiều ô nhất thắng.
+
+**Cần biết**
+- Đừng nối đường thứ ba của một ô, người sau sẽ ăn mất.
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+## Tỷ phú đất Việt
+
+**Mục tiêu**
+- Là người cuối cùng chưa phá sản.
+
+**Một lượt**
+- Đổ 2 xúc xắc rồi đi. Đổ đôi được đổ tiếp, đôi 3 lần liền thì vào Kẹt xe.
+- Dừng ở đất trống thì mua hoặc cho cả bàn đấu giá. Dừng ở đất người khác thì trả tiền thuê.
+- Có đủ một vùng thì xây nhà rồi khách sạn.
+
+**Thắng thua**
+- Không trả nổi nợ thì phá sản. Còn một người chưa phá sản thì người đó thắng.
+- Quá 300 vòng thì người có tổng tài sản lớn nhất thắng.
+
+**Ô đặc biệt**
+- Xuất phát: đi qua hoặc dừng được 200.
+- Kẹt xe: dừng đúng ô này hoặc đổ đôi 3 lần thì bị giữ lại. Ra bằng cách trả 50, dùng vé, hoặc đổ ra đôi. Đổ 3 lượt không ra đôi thì phải trả 50.
+- Ghé chợ quê: chọn một mảnh đất của mình mở hội chợ, tiền thuê ở đó tăng lên.
+- Sân bay nội địa: chọn ô muốn bay tới.
+- 3 mảnh đất viền đỏ có giá cao hơn bình thường.
+
+**Luật thêm**
+- Ra khỏi Kẹt xe nhờ đổ đôi thì được đổ tiếp (tick sẵn).
+
+**Cần biết**
+- Lá Vé ra khỏi Kẹt xe được giữ lại tới khi dùng.
+- Thiếu tiền thì cầm cố đất hoặc bán nhà.
+- Được đổi đất và tiền với người khác.
+- Điện thoại: bấm phóng to bàn, hoặc xoay ngang màn hình.
+
+**Kiểu chơi thêm**
+- Hũ chung: tiền thuế và tiền phạt bỏ vào hũ, ai dừng ở ô Nghỉ thì lấy cả hũ.
+- Dừng đúng ô Xuất phát thì nhận gấp đôi.
+- Chủ phòng chọn giới hạn 30, 50 hay 100 vòng. Hết vòng thì ai giàu nhất thắng.
+
+## Cờ nhảy
+
+**Mục tiêu**
+- Đưa hết 10 quân sang cánh sao đối diện trước.
+
+**Một lượt**
+- Đi một quân một bước sang lỗ trống, hoặc nhảy qua quân bên cạnh. Nhảy liên tiếp được.
+
+**Thắng thua**
+- Đưa đủ quân sang cánh đối diện trước thì thắng.
+- Quá 200 vòng thì người gần đích nhất thắng.
+
+**Cần biết**
+- Sau 30 lượt mà còn quân trong cánh nhà thì bị loại.
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+**Kiểu chơi thêm**
+- Bàn nhỏ: mỗi người 6 quân, ván nhanh hơn.
+
+## Domino
+
+**Mục tiêu**
+- Đạt 100 điểm trước.
+
+**Một lượt**
+- Nối một quân vào một đầu dãy. Đầu chạm nhau phải cùng số chấm.
+- Không nối được thì bốc thêm. Kho hết thì bỏ lượt.
+
+**Thắng thua**
+- Hết quân trên tay thì thắng ván, được cộng tổng chấm của người khác.
+- Không ai đi được nữa thì người ít chấm nhất thắng ván.
+- Ai đạt 100 điểm trước thì thắng.
+
+**Cần biết**
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+**Kiểu chơi thêm**
+- Không bốc: không nối được thì bỏ lượt.
+- Tính điểm 5: tổng hai đầu dãy chia hết cho 5 thì được cộng điểm ngay.
+
+## Mạt chược
+
+**Mục tiêu**
+- Ù nhiều và ù to.
+
+**Một lượt**
+- Bốc một quân rồi đánh một quân.
+- Người khác đánh ra quân bạn cần thì được Ù, Phỗng, Kháng, hoặc Ăn nếu bạn ngồi kế tiếp.
+
+**Thắng thua**
+- Ù khi đủ 4 bộ và 1 đôi. Bộ là 3 số liên tiếp cùng hoa, hoặc 3 quân giống nhau.
+- Ù quân người khác đánh thì người đó trả. Tự bốc ù thì mọi người cùng trả.
+- Hết số ván thì người nhiều điểm nhất thắng.
+
+**Các kiểu chơi**
+- Đơn giản: 136 quân, kiểu bài nào cũng ù được.
+- Quảng Đông: 144 quân có Hoa và Mùa, phải đủ 3 phan mới được ù, có Bảy đôi và Mười ba lá lẻ.
+
+**Cần biết**
+- Thứ tự ưu tiên khi nhiều người cùng muốn một quân: Ù, rồi Phỗng hoặc Kháng, rồi Ăn.
+- Chạm một quân để chọn, chạm lần nữa để đánh.
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+# Ô Góc Tiệc
+
+## Phá băng
+
+**Mục tiêu**
+- Không phải người làm chim cánh cụt rơi.
+
+**Một lượt**
+- Chim cánh cụt đứng ở ô giữa mặt băng 7x7. Không được gõ ô đó.
+- Lần lượt mỗi người gõ vỡ 1 ô băng.
+
+**Thắng thua**
+- Ô không còn nối ra khung, hoặc nằm trong mà chỉ còn 1 ô bên cạnh giữ, thì rơi theo.
+- Ô giữa rơi thì người vừa gõ thua.
+
+**Cần biết**
+- Gõ các ô sát khung thì an toàn hơn lúc đầu.
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+## Rút gỗ tháp
+
+**Mục tiêu**
+- Không phải người làm đổ tháp.
+
+**Một lượt**
+- Tháp 18 tầng, mỗi tầng 3 thanh.
+- Lần lượt rút 1 thanh ở tầng bất kỳ rồi đặt lên đỉnh. Không rút ở tầng trên cùng, hay tầng ngay dưới khi tầng trên cùng chưa đủ 3 thanh.
+
+**Thắng thua**
+- Mỗi lần rút đều có thể làm tháp đổ. Tầng chỉ còn 1 thanh ở mép làm tháp dễ đổ hơn nhiều, tháp càng cao càng dễ đổ.
+- Tháp đổ ở lượt ai thì người đó thua.
+
+**Cần biết**
+- Không được làm trống hẳn một tầng.
+- Rút thanh giữa an toàn hơn rút thanh ở mép.
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+## Cá sấu răng
+
+**Mục tiêu**
+- Không bị cá sấu cắn.
+
+**Một lượt**
+- Cá sấu có 13 răng, 1 răng đau do máy giấu.
+- Lần lượt mỗi người ấn 1 răng chưa ấn.
+
+**Thắng thua**
+- Ấn trúng răng đau thì hàm sập, người đó thua.
+- Kiểu loại dần: người thua bị loại, cá sấu đổi răng đau mới, chơi tới khi còn 1 người.
+
+**Cần biết**
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+## Hải tặc đâm thùng
+
+**Mục tiêu**
+- Tùy kiểu: tránh làm hải tặc bật ra, hoặc làm hải tặc bật ra.
+
+**Một lượt**
+- Thùng có 24 lỗ, 1 lỗ làm hải tặc bật ra do máy giấu.
+- Lần lượt mỗi người cắm 1 thanh kiếm vào lỗ trống.
+
+**Thắng thua**
+- Kiểu mặc định: hải tặc bật ra ở lượt ai thì người đó thua.
+- Kiểu ngược lại: người đó thắng.
+
+**Cần biết**
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+## Tham thì thâm
+
+**Mục tiêu**
+- Có nhiều điểm nhất khi có người đạt 200 điểm.
+
+**Một lượt**
+- Đầu vòng mỗi người 1 lá. Tới lượt thì rút thêm 1 lá hoặc dừng.
+- Dừng thì giữ điểm vòng này. Rút trùng số đang có thì nổ, mất điểm vòng đó.
+- Lá Ngồi im và Bốc thêm 3: người rút chọn một người phải nhận.
+
+**Thắng thua**
+- Điểm vòng = tổng các số, nhân đôi nếu có lá ×2, rồi cộng các lá cộng điểm.
+- Đủ 7 số khác nhau thì thưởng 15 điểm và hết vòng ngay.
+- Hết vòng mà có người đạt 200 điểm thì người nhiều điểm nhất thắng.
+
+**Cần biết**
+- Lá số n có n lá, nên số lớn dễ trùng hơn.
+- Bùa hộ mệnh cứu một lần rút trùng. Mỗi người giữ tối đa 1 bùa.
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+## Lật hình
+
+**Mục tiêu**
+- Tìm được nhiều cặp hình nhất.
+
+**Một lượt**
+- Lật 2 ô. Trùng thì được 1 điểm và đi tiếp. Không trùng thì qua lượt.
+
+**Thắng thua**
+- Hết ô thì người nhiều điểm nhất thắng.
+
+**Cần biết**
+- Hai ô vừa lật sai được để ngửa tới lần lật kế tiếp. Nhớ kỹ nhé.
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+## Rút Joker
+
+**Mục tiêu**
+- Đừng là người cuối cùng còn giữ lá Joker. Kiểu bỏ một lá Q thì lá phải tránh là lá Q lẻ.
+
+**Một lượt**
+- Rút một lá úp của người kế tiếp. Có đôi cùng số thì tự bỏ ra.
+
+**Thắng thua**
+- Hết bài thì thoát. Người cuối cùng còn bài thì thua.
+
+**Cần biết**
+- Bộ bài bỏ lá Q♣ nên có một lá Q không bao giờ có đôi.
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+## Câu cá
+
+**Mục tiêu**
+- Gom nhiều bộ 4 lá cùng số nhất.
+
+**Một lượt**
+- Hỏi một người về một số bạn đang cầm. Có thì họ phải đưa hết, bạn hỏi tiếp.
+- Không có thì bạn rút một lá trong ao. Câu đúng số vừa hỏi thì hỏi tiếp.
+
+**Thắng thua**
+- Đủ 13 bộ thì hết ván, người nhiều bộ nhất thắng.
+
+**Cần biết**
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+## Chuyền bom
+
+**Mục tiêu**
+- Đừng để bom nổ trong tay mình.
+
+**Một lượt**
+- Cầm bom thì gõ một từ hợp lệ rồi chuyền cho người kế.
+- Chế độ chủ đề: từ hợp chủ đề. Chế độ nối từ: tiếng đầu trùng tiếng cuối của từ trước.
+
+**Thắng thua**
+- Bom nổ trong tay ai thì người đó thua.
+
+**Cần biết**
+- Bom nổ sau 20-60 giây, không ai biết trước.
+- Không lặp từ đã nói. Quá nửa số người bấm "Không hợp lệ" thì bom quay về người vừa nói.
+
+## Hai thật một giả
+
+**Mục tiêu**
+- Đoán đúng câu giả của người khác, và lừa được nhiều người.
+
+**Một lượt**
+- Mỗi người viết 3 câu về mình, chọn một câu giả.
+- Lần lượt đưa 3 câu ra, những người khác đoán câu giả.
+
+**Thắng thua**
+- Đoán đúng được 1 điểm. Mỗi người đoán sai thì người viết được 1 điểm.
+- Ai nhiều điểm nhất thắng.
+
+**Cần biết**
+- Trò này không có bot.
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+## Thật hay thách
+
+**Mục tiêu**
+- Trả lời thật lòng hoặc làm thử thách cho vui.
+
+**Một lượt**
+- Người quay chọn ngẫu nhiên một người. Người đó chọn Thật hoặc Thách, máy bốc câu.
+- Làm xong thì người đó quay tiếp.
+
+**Thắng thua**
+- Không có thắng thua. Hết số lượt chủ phòng chọn thì xong.
+
+**Cần biết**
+- Chủ phòng thêm được câu riêng ở sảnh.
+- Trò này không có bot.
+
+## Bắn tàu
+
+**Mục tiêu**
+- Bắn chìm hết tàu đối thủ trước.
+
+**Một lượt**
+- Đầu ván xếp tàu rồi bấm "Sẵn sàng".
+- Bắn một ô của đối thủ. Trúng thì được bắn tiếp.
+
+**Thắng thua**
+- Chìm hết tàu thì thua.
+
+**Cần biết**
+- Mỗi bên có 5 tàu dài 5, 4, 3, 3, 2 ô.
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+**Kiểu chơi thêm**
+- Bắn loạt: mỗi lượt bắn số phát bằng số tàu mình còn nổi. Bắn trúng không được bắn thêm.
+
+## Lô tô
+
+**Mục tiêu**
+- Đủ một hàng 5 số trước mọi người.
+
+**Một lượt**
+- Máy xướng số từ 1 tới 90.
+- Tự dò: có số trên tờ thì chạm để đánh dấu. Đủ hàng thì bấm "Kinh!".
+
+**Thắng thua**
+- Kinh đúng thì thắng. Nhiều người kinh đúng cùng lúc thì cùng thắng.
+- Kinh sai phải chờ lượt xướng sau mới được kinh lại.
+
+**Cần biết**
+- Chủ phòng chọn tự dò hay máy tự đánh dấu, và 1 hay 2 tờ.
+- Máy đọc số nếu điện thoại có giọng đọc tiếng Việt.
+
+## Đập nhanh
+
+**Mục tiêu**
+- Gom được nhiều lá nhất.
+
+**Một lượt**
+- Máy lật lá ra giữa bàn liên tục.
+- Gặp lá bàn tay, hoặc hai lá giống nhau liền nhau, thì bấm ĐẬP thật nhanh.
+
+**Thắng thua**
+- Đập đúng trước thì lấy cả chồng giữa.
+- Đập sai mất 2 lá. Đập trễ thì không sao.
+- Một người gom hết bài, hoặc sau 120 lần lật, thì người nhiều lá nhất thắng.
+
+**Cần biết**
+- Hết lá vẫn được đập để lấy lại bài.
+- Mạng chậm thì bấm cũng chậm theo.
+
+**Kiểu chơi thêm**
+- Kiểu số: lá có số 1-9. Đập khi hai lá liền nhau cộng lại bằng 10, ngoài các trường hợp thường.
+
+## Tìm hình chung
+
+**Mục tiêu**
+- Lấy được nhiều lá nhất.
+
+**Một lượt**
+- Lá của bạn và lá giữa luôn có đúng một hình chung.
+- Tìm ra thì chạm vào hình đó trước người khác.
+
+**Thắng thua**
+- Chạm đúng trước thì lấy lá giữa, lá đó thành lá mới của bạn.
+- Hết lá thì người lấy nhiều lá nhất thắng.
+
+**Cần biết**
+- Chạm sai bị khóa tới lá giữa sau.
+- Không ai tìm ra trong thời gian thì máy lật lá mới.
+
+**Kiểu chơi thêm**
+- Kiểu ngược: mỗi người cầm một chồng lá. Chạm đúng hình chung thì đặt lá của mình ra giữa. Ai hết chồng trước thì thắng.
+
+## Đào vàng
+
+**Mục tiêu**
+- Thợ đào: nối đường hầm từ cửa hầm tới ô có vàng.
+- Kẻ phá ngầm: không để ai tới vàng.
+
+**Một lượt**
+- Đánh một lá hoặc bỏ một lá, rồi bốc lá mới.
+- Đặt đường hầm phải khớp cửa với cửa, tường với tường, và nối về cửa hầm.
+
+**Thắng thua**
+- Tới vàng thì thợ đào thắng vòng, mỗi người 2 điểm.
+- Hết bài mà chưa tới vàng thì kẻ phá ngầm thắng vòng, mỗi người 3 điểm.
+- Chơi 3 vòng, nhiều điểm nhất thắng.
+
+**Các lá**
+- Đường hầm: chọn lá, bấm Xoay nếu cần, rồi chạm ô sáng. Lá cụt có cửa nhưng không thông nhau.
+- Gãy cuốc: người bị gãy không đặt được đường hầm.
+- Sửa cuốc: gỡ cuốc gãy cho một người.
+- Đèn soi: xem bí mật một ô đích.
+- Sập hầm: bỏ một đoạn hầm trên bàn.
+
+**Cần biết**
+- Chỉ mình biết phe mình. Phe được chia lại mỗi vòng.
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+# Ô Đoán chữ
+
+## Đố vui
+
+**Mục tiêu**
+- Trả lời đúng nhiều câu nhất.
+
+**Một lượt**
+- Mọi người cùng chọn một trong 4 đáp án, mỗi người chốt một lần.
+
+**Thắng thua**
+- Đúng được 10 điểm, người đúng đầu tiên thêm 5 điểm. Hết câu thì ai nhiều điểm nhất thắng.
+
+**Cần biết**
+- Chủ phòng thêm được câu hỏi riêng của nhóm ở sảnh.
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+## Sóng não
+
+**Mục tiêu**
+- Đoán đúng vị trí bí mật trên thang.
+
+**Một lượt**
+- Người gợi ý thấy vị trí bí mật giữa hai đầu thang, rồi gõ một gợi ý ngắn.
+- Những người khác kéo thanh để đoán rồi chốt.
+
+**Thắng thua**
+- Càng gần vị trí càng nhiều điểm. Người gợi ý được điểm trung bình của nhóm.
+- Hết lượt mọi người thì ai nhiều điểm nhất thắng.
+
+**Cần biết**
+- Trò này không có bot.
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+## Mật lệnh
+
+**Mục tiêu**
+- Đội mình lật hết chữ của đội trước.
+
+**Một lượt**
+- Đội trưởng gửi một từ gợi ý và một con số.
+- Đồng đội chọn chữ trên bàn. Đúng màu đội mình thì chọn tiếp, sai thì hết lượt.
+
+**Thắng thua**
+- Lật hết chữ của đội trước thì thắng. Chọn trúng bom thì đội đó thua ngay.
+- Sau 30 lượt mà chưa xong thì đội còn ít chữ hơn thắng.
+
+**Cần biết**
+- Chỉ đội trưởng thấy màu của mọi chữ.
+- Gợi ý không được trùng chữ còn úp trên bàn.
+- Trò này không có bot.
+
+**Kiểu chơi thêm**
+- Chủ phòng bật được Bộ từ người lớn.
+
+## Vẽ đoán
+
+**Mục tiêu**
+- Đoán đúng từ thật nhanh, và vẽ cho người khác đoán ra.
+
+**Một lượt**
+- Người vẽ thấy từ và vẽ lên khung. Những người khác gõ đoán.
+
+**Thắng thua**
+- Đoán đúng càng sớm càng nhiều điểm. Người vẽ được điểm cho mỗi người đoán đúng.
+- Hết lượt mọi người thì ai nhiều điểm nhất thắng.
+
+**Cần biết**
+- Gõ không dấu cũng được.
+- Người vẽ được đổi từ một lần trước nét đầu tiên.
+- Trò này không có bot.
+
+**Kiểu chơi thêm**
+- Chủ phòng bật được Bộ từ người lớn.
+
+# Ô Quán Nói Dối
+
+## Bài nói dối
+
+**Mục tiêu**
+- Là người cuối cùng chưa trúng đạn.
+
+**Một lượt**
+- Mỗi vòng máy chọn một lá bàn: K, Q hoặc A. Bộ bài có 6 K, 6 Q, 6 A và 2 Joker.
+- Tới lượt thì úp 1-3 lá và nói đó đều là lá bàn. Joker luôn tính là lá bàn.
+- Người kế tiếp đánh tiếp, hoặc bấm Bắt để lật các lá vừa úp.
+
+**Thắng thua**
+- Có lá sai thì người úp bóp cò một lần. Toàn lá thật thì người bắt bóp cò.
+- Súng có 6 ổ, 1 viên đạn. Ổ đã bắn không quay lại nên càng về sau càng dễ trúng.
+- Trúng đạn thì bị loại. Người cuối cùng còn lại thắng.
+
+**Cần biết**
+- Sau mỗi lần bắt thì chia lại bài và chọn lá bàn mới.
+- Đánh xong mà không ai khác còn bài thì người kế bắt buộc phải bắt.
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+## Xúc xắc nói dối
+
+**Mục tiêu**
+- Giữ được xúc xắc tới cuối cùng.
+
+**Một lượt**
+- Hô cược "có ít nhất N con mặt M" trên cả bàn. Cược sau phải nhiều con hơn, hoặc cùng số con nhưng mặt lớn hơn.
+- Hoặc bắt nói dối: cả bàn lật xúc xắc ra đếm.
+
+**Thắng thua**
+- Bắt sai thì người bắt mất 1 xúc xắc, bắt đúng thì người cược mất 1.
+- Hết xúc xắc thì bị loại. Người cuối cùng còn xúc xắc thắng.
+
+**Cần biết**
+- Chỉ mình thấy xúc xắc của mình.
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+**Kiểu chơi thêm**
+- Kiểu súng: thua lần bắt thì không mất xúc xắc mà bóp cò một lần. Trúng đạn thì bị loại.
+
+## Poker đạn
+
+**Mục tiêu**
+- Là người cuối cùng chưa trúng đạn.
+
+**Một lượt**
+- Mỗi vòng mỗi người 5 lá. Ai cũng đặt sẵn 1 viên đạn.
+- Vòng cược 1: theo mức đạn, tố lên (tối đa 6 viên) hoặc bỏ bài.
+- Đổi bài một lần: bỏ 0 tới 5 lá và rút lại. Rồi cược vòng 2.
+
+**Thắng thua**
+- Ngửa bài theo thứ tự tay poker. Người cao nhất an toàn.
+- Những người còn theo khác bóp cò đúng bằng mức đạn. Bỏ bài thì bóp cò 1 lần.
+- Trúng đạn thì bị loại. Người cuối cùng còn lại thắng.
+
+**Cần biết**
+- Thứ tự tay: mậu thầu, đôi, hai đôi, ba, sảnh, thùng, cù lũ, tứ quý, thùng phá sảnh.
+- Súng có 6 ổ, 1 viên đạn. Bóp cò càng nhiều càng dễ trúng.
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+## Bài vai ẩn
+
+**Mục tiêu**
+- Là người cuối cùng còn lá vai úp.
+
+**Một lượt**
+- Mỗi người 2 lá vai úp và 2 xu. Bộ bài có 5 vai, mỗi vai 3 lá.
+- Tới lượt thì làm một việc: lấy 1 xu, xin trợ cấp 2 xu, hoặc làm việc của một vai. Được nói mình là vai bất kỳ.
+- Trưởng làng thu thuế 3 xu. Kẻ trộm trộm 2 xu. Thương nhân đổi bài. Phù thủy trả 3 xu để yểm bùa một người. Có 7 xu thì được trục xuất một người.
+
+**Thắng thua**
+- Ai cũng được bắt người vừa nói mình là một vai. Người đó có vai thật thì người bắt mất 1 lá, không có thì người nói dối mất 1 lá.
+- Mất cả 2 lá thì bị loại. Người cuối cùng còn lá úp thắng.
+
+**Chặn**
+- Trưởng làng chặn xin trợ cấp.
+- Người bị trộm chặn được bằng Kẻ trộm hoặc Thương nhân.
+- Người bị yểm bùa chặn được bằng Thầy thuốc.
+- Lần chặn cũng có thể bị bắt.
+
+**Cần biết**
+- Có từ 10 xu thì bắt buộc trục xuất.
+- Kiểu súng: thua lần bắt thì bóp cò một lần thay cho mất lá.
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+# Ô Bài lá
+
+## Tiến lên
+
+**Mục tiêu**
+- Đánh hết 13 lá trước mọi người.
+
+**Một lượt**
+- Đánh một bộ đè được bộ trên bàn, hoặc bỏ lượt.
+- Bộ được đánh: lẻ, đôi, ba, tứ quý, sảnh, đôi thông.
+- Mọi người khác bỏ lượt thì người đánh sau cùng mở vòng mới.
+
+**Thắng thua**
+- Hết bài trước thì thắng ván. Người còn bài trả 10 điểm cho mỗi lá, cóng thì gấp đôi.
+- Tới trắng ngay khi chia (sảnh rồng, tứ quý heo, 6 đôi, 5 đôi thông) thì thắng luôn.
+
+**Thứ tự lá**
+- 3 nhỏ nhất, 2 (heo) lớn nhất. Cùng số thì so chất: bích, chuồn, rô, cơ.
+- Ván đầu ai có 3 bích đi trước và phải đánh lá đó.
+
+**Các kiểu chơi**
+- Miền Nam: 3 đôi thông, tứ quý, 4 đôi thông chặt được heo.
+- Miền Bắc: đôi cùng màu, sảnh và đè lẻ phải cùng chất, không có đôi thông.
+
+**Luật thêm**
+- Xếp hạng nhất, nhì, ba, bét: người hết bài được xếp hạng, những người còn lại đánh tiếp tới khi còn một người. Bét trả nhất 20, ba trả nhì 10, ai chưa đánh lá nào trả gấp đôi.
+
+**Cần biết**
+- Chỉ dùng điểm ảo, mỗi người bắt đầu 1000 điểm. Không nạp, không rút, không đổi ra gì.
+- Hết giờ thì máy làm thay theo luật của trò.
+
+**Kiểu chơi thêm**
+- Thối heo, thối hàng: hết ván còn heo hay hàng trên tay thì bị phạt điểm.
+- Chặt chồng: chặt lại người vừa chặt thì người bị chặt sau cùng chịu hết.
+
+## Xì dách
+
+**Mục tiêu**
+- Có bài gần 21 điểm hơn nhà cái mà không quá 21.
+
+**Một lượt**
+- Đặt cược rồi nhận 2 lá. Rút thêm hoặc dằn. Dưới 16 điểm thì phải rút. Tối đa 5 lá.
+- Nhà cái xoay vòng mỗi ván, chơi sau cùng.
+
+**Thắng thua**
+- So từng người với nhà cái. Quá 21 là quắc. Hai bên cùng quắc thì hòa.
+- Xì bàn thắng gấp 3, xì dách và ngũ linh thắng gấp 2.
+
+**Bài đặc biệt**
+- Xì bàn: 2 lá A.
+- Xì dách: A và một lá 10, J, Q hoặc K.
+- Ngũ linh: 5 lá không quá 21.
+- A tính 11 hoặc 1. J, Q, K tính 10.
+
+**Cần biết**
+- Chỉ dùng điểm ảo, mỗi người bắt đầu 1000 điểm. Không nạp, không rút, không đổi ra gì.
+- Hết giờ thì máy làm thay theo luật của trò.
+
+**Kiểu chơi thêm**
+- Chủ phòng chọn mức rút tối thiểu 16 hay 15 điểm.
+- Nhà cái được xét bài từng người khi đã đủ điểm.
+
+## Poker
+
+**Mục tiêu**
+- Ăn điểm cược bằng bài mạnh nhất hoặc làm người khác bỏ bài.
+
+**Một lượt**
+- Mỗi người 2 lá úp, rồi lần lượt lật 5 lá chung qua 4 vòng cược.
+- Tới lượt thì bỏ bài, xem, theo, tố hoặc tất tay.
+
+**Thắng thua**
+- Chỉ còn một người không bỏ bài thì người đó ăn hết.
+- Còn nhiều người thì so 5 lá tốt nhất trong 7 lá.
+
+**Thứ tự bài**
+- Thùng phá sảnh, tứ quý, cù lũ, thùng, sảnh, ba, hai đôi, đôi, mậu thầu.
+
+**Cần biết**
+- Mù nhỏ 5, mù lớn 10, xoay vòng mỗi ván.
+- Chỉ dùng điểm ảo, mỗi người bắt đầu 1000 điểm. Không nạp, không rút, không đổi ra gì.
+- Hết giờ thì máy làm thay theo luật của trò.
+
+**Kiểu chơi thêm**
+- Giới hạn theo hũ: mỗi lần tố không quá số tiền đang có trong hũ.
+
+## Bài cào
+
+**Mục tiêu**
+- Có điểm cao nhất bàn.
+
+**Một lượt**
+- Mỗi người 3 lá, chia xong là lật luôn.
+
+**Thắng thua**
+- Ba tây (3 lá J, Q, K) lớn nhất. Sau đó điểm cao hơn thắng.
+- Mỗi người góp 20 điểm, người lớn nhất ăn hết.
+
+**Cách tính**
+- Cộng 3 lá, chỉ lấy hàng đơn vị. A tính 1, J, Q, K tính 10.
+
+**Cần biết**
+- Chỉ dùng điểm ảo, mỗi người bắt đầu 1000 điểm. Không nạp, không rút, không đổi ra gì.
+- Hết giờ thì máy làm thay theo luật của trò.
+
+## Bầu cua tôm cá
+
+**Mục tiêu**
+- Đặt trúng linh vật máy lắc ra.
+
+**Một lượt**
+- Đặt điểm vào một hay nhiều linh vật: Bầu, Cua, Tôm, Cá, Gà, Hươu. Bấm "Đặt xong".
+- Máy lắc 3 xúc xắc.
+
+**Thắng thua**
+- Linh vật ra k lần thì ăn k lần tiền đặt. Không ra thì mất tiền đặt.
+
+**Cần biết**
+- Nhà cái là quỹ chung của bàn, tổng điểm cả phòng không đổi.
+- Chỉ dùng điểm ảo, mỗi người bắt đầu 1000 điểm. Không nạp, không rút, không đổi ra gì.
+- Hết giờ thì máy làm thay theo luật của trò.
+
+## Tránh cơ
+
+**Mục tiêu**
+- Ăn ít điểm phạt nhất.
+
+**Một lượt**
+- Phải đánh theo chất được mở nếu có. Lá lớn nhất cùng chất ăn nước đó và mở nước sau.
+- Người có 2♣ mở nước đầu.
+
+**Thắng thua**
+- Mỗi lá cơ 1 điểm phạt, Q♠ 13 điểm phạt. Ít điểm phạt nhất thì thắng.
+- Ăn trọn cả 26 điểm phạt thì được 0, ba người kia mỗi người 26.
+
+**Cần biết**
+- Chưa ai đánh cơ thì không mở bằng cơ.
+- Chỉ dùng điểm ảo, mỗi người bắt đầu 1000 điểm. Không nạp, không rút, không đổi ra gì.
+- Hết giờ thì máy làm thay theo luật của trò.
+
+## Triều đình
+
+**Mục tiêu**
+- Là người cuối cùng còn vai.
+
+**Một lượt**
+- Làm một việc: làm ruộng, dâng sớ, hoặc khai một vai để làm việc của vai đó. Được khai gian.
+- Người khác được bắt người khai. Bắt trúng khai gian thì người khai mất vai, bắt nhầm thì người bắt mất vai.
+
+**Thắng thua**
+- Mất cả hai vai thì bị loại. Người cuối cùng còn vai thắng.
+
+**Các vai**
+- Quan thuế: mỗi người khác nộp bạn 1 lượng.
+- Thích khách: trả 3 lượng, một người mất một vai. Thái y chặn được.
+- Tướng quân: bạn được 2 lượng, một người mất 1 lượng.
+- Sứ thần: xem lá trên cùng rồi đổi.
+- Thái y: xem bí mật một vai của một người.
+- Dâng sớ: trả 6 lượng, một người mất một vai, không ai chặn được. Có từ 9 lượng thì bắt buộc dâng sớ.
+
+**Cần biết**
+- Chỉ dùng điểm ảo, mỗi người bắt đầu 1000 điểm. Không nạp, không rút, không đổi ra gì.
+- Hết giờ thì máy làm thay theo luật của trò.
+
+## Thư tay
+
+**Mục tiêu**
+- Còn lại cuối cùng, hoặc cầm lá lớn nhất khi hết chồng.
+
+**Một lượt**
+- Rút 1 lá, đánh 1 trong 2 lá đang cầm và làm theo lá đó.
+
+**Thắng thua**
+- Còn một người thì người đó thắng. Hết chồng thì ai cầm lá lớn nhất thắng.
+
+**Các lá**
+- 1 Mõ làng: đoán lá một người, đúng thì người đó bị loại.
+- 2 Bà mối: hai người khác đổi lá cho nhau.
+- 3 Thầy đồ: xem lá một người, rồi được đổi lá mình.
+- 4 Võ sĩ: so lá với một người, lá nhỏ hơn bị loại.
+- 5 Lính canh: tới lượt sau không ai chọn được bạn.
+- 6 Quan án: những người khác chuyền lá cho người kế.
+- 7 Hoàng tử: bị Mõ làng đoán trúng thì không bị loại.
+- 8 Mật thư: đánh ra thì bị loại.
+
+**Cần biết**
+- Chỉ dùng điểm ảo, mỗi người bắt đầu 1000 điểm. Không nạp, không rút, không đổi ra gì.
+- Hết giờ thì máy làm thay theo luật của trò.
+
+## Mâm cỗ Tết
+
+**Mục tiêu**
+- Gom mâm cỗ nhiều điểm nhất sau 3 vòng.
+
+**Một lượt**
+- Mọi người cùng giữ 1 lá rồi cùng lật. Phần bài còn lại chuyền sang người bên cạnh.
+
+**Thắng thua**
+- Hết bài thì tính điểm vòng. Sau 3 vòng ai nhiều điểm nhất thắng.
+
+**Các món**
+- Bánh chưng: mỗi bộ 3 cái 10 điểm.
+- Giò lụa: 1 cái 2, 2 cái 4, 3 cái 7, nhiều hơn thì ngán.
+- Nem rán: cái đầu 1, mỗi cái sau 3.
+- Thịt kho 2 điểm, Dưa hành ghép với Thịt kho thêm 3.
+- Xôi gấc: chỉ mình bạn có thì mỗi đĩa 3, không thì 1.
+- Lì xì: đúng số ghi trên bao.
+- Mứt Tết: giữ qua các vòng, tính cuối ván.
+
+**Cần biết**
+- Chỉ dùng điểm ảo, mỗi người bắt đầu 1000 điểm. Không nạp, không rút, không đổi ra gì.
+- Hết giờ thì máy làm thay theo luật của trò.

@@ -1,0 +1,152 @@
+{
+  "rules": {
+    "stats": {
+      "$id": {
+        ".write": "auth != null && !data.exists()"
+      }
+    },
+    "rooms": {
+      "$code": {
+        "host": {
+          ".read": "auth != null",
+          ".write": "auth != null && !data.exists() && newData.val() === auth.uid"
+        },
+        "meta": {
+          ".read": "auth != null",
+          ".write": "auth != null && root.child('rooms').child($code).child('host').val() === auth.uid",
+          "voice": {
+            ".validate": "newData.isString() && newData.val().length <= 100 && newData.val().matches(/^https:\\/\\/(discord\\.gg|discord\\.com\\/invite)\\/[A-Za-z0-9-]{1,40}$/)"
+          },
+          "chatOff": {
+            ".validate": "newData.isBoolean()"
+          },
+          "chatEpoch": {
+            ".validate": "newData.isString() && newData.val().length <= 20"
+          }
+        },
+        "public": {
+          ".read": "auth != null",
+          ".write": "auth != null && root.child('rooms').child($code).child('host').val() === auth.uid"
+        },
+        "family": {
+          ".read": "auth != null",
+          ".write": "auth != null && root.child('rooms').child($code).child('host').val() === auth.uid",
+          "f": {
+            ".validate": "newData.isString() && newData.val().length <= 10"
+          },
+          "kind": {
+            ".validate": "newData.isString() && newData.val().length <= 20"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "pause": {
+          ".read": "auth != null",
+          ".write": "auth != null && root.child('rooms').child($code).child('host').val() === auth.uid",
+          "at": {
+            ".validate": "newData.isNumber()"
+          },
+          "total": {
+            ".validate": "newData.isNumber()"
+          },
+          "asks": {
+            "$uid": {
+              ".write": "auth != null && auth.uid === $uid",
+              ".validate": "newData.isBoolean()"
+            }
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "hostState": {
+          ".read": "auth != null && root.child('rooms').child($code).child('host').val() === auth.uid",
+          ".write": "auth != null && root.child('rooms').child($code).child('host').val() === auth.uid"
+        },
+        "players": {
+          ".read": "auth != null",
+          "$uid": {
+            ".write": "auth != null && ((auth.uid === $uid && !root.child('rooms').child($code).child('kicked').child($uid).exists()) || (!newData.exists() && root.child('rooms').child($code).child('host').val() === auth.uid))",
+            "name": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16"
+            }
+          }
+        },
+        "private": {
+          ".write": "auth != null && root.child('rooms').child($code).child('host').val() === auth.uid",
+          "$uid": {
+            ".read": "auth != null && (auth.uid === $uid || root.child('rooms').child($code).child('host').val() === auth.uid)"
+          }
+        },
+        "inbox": {
+          ".read": "auth != null && root.child('rooms').child($code).child('host').val() === auth.uid",
+          ".write": "auth != null && root.child('rooms').child($code).child('host').val() === auth.uid",
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid",
+            ".validate": "newData.isString() && newData.val().length <= 8000"
+          }
+        },
+        "extra": {
+          ".read": "auth != null && root.child('rooms').child($code).child('host').val() === auth.uid",
+          ".write": "auth != null && root.child('rooms').child($code).child('host').val() === auth.uid",
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid",
+            ".validate": "newData.isString() && newData.val().length <= 20"
+          }
+        },
+        "bots": {
+          ".read": "auth != null",
+          ".write": "auth != null && root.child('rooms').child($code).child('host').val() === auth.uid"
+        },
+        "kicked": {
+          ".read": "auth != null",
+          ".write": "auth != null && root.child('rooms').child($code).child('host').val() === auth.uid",
+          "$uid": {
+            ".validate": "newData.isBoolean()"
+          }
+        },
+        "chatAccess": {
+          ".write": "auth != null && root.child('rooms').child($code).child('host').val() === auth.uid",
+          "$ch": {
+            "$uid": {
+              ".validate": "newData.val() === true",
+              ".read": "auth != null && auth.uid === $uid"
+            }
+          }
+        },
+        "chat": {
+          "$ch": {
+            ".read": "auth != null && (root.child('rooms').child($code).child('meta').child('chatOff').val() !== true && root.child('rooms').child($code).child('chatAccess').child($ch).child(auth.uid).val() === true)",
+            "$id": {
+              ".write": "auth != null && ((!data.exists() && root.child('rooms').child($code).child('meta').child('chatOff').val() !== true && root.child('rooms').child($code).child('chatAccess').child($ch).child(auth.uid).val() === true) || (!newData.exists() && root.child('rooms').child($code).child('host').val() === auth.uid))",
+              ".validate": "newData.hasChildren(['u','t','at']) && newData.child('u').val() === auth.uid && newData.child('t').isString() && newData.child('t').val().length >= 1 && newData.child('t').val().length <= 200 && newData.child('at').isNumber() && newData.child('at').val() <= now + 60000 && (root.child('rooms').child($code).child('chatRole').child($ch).child(auth.uid).val() !== 'yesno' || newData.child('t').val() === 'Có' || newData.child('t').val() === 'Không')",
+              "u": {
+                ".validate": true
+              },
+              "t": {
+                ".validate": true
+              },
+              "at": {
+                ".validate": true
+              },
+              "$other": {
+                ".validate": false
+              }
+            }
+          },
+          ".write": "auth != null && root.child('rooms').child($code).child('host').val() === auth.uid && !newData.exists()"
+        },
+        "chatRole": {
+          ".write": "auth != null && root.child('rooms').child($code).child('host').val() === auth.uid",
+          "$ch": {
+            "$uid": {
+              ".validate": "newData.val() === 'yesno'",
+              ".read": "auth != null && auth.uid === $uid"
+            }
+          }
+        }
+      }
+    }
+  }
+}

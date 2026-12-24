@@ -1,0 +1,10 @@
+{
+  "name": "choi-chung",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "test:rules": "firebase emulators:exec --only database --project demo-choichung \"node --test rules-tests/chat.rules.mjs\"",
+    "pack": "node tools/pack.mjs"
+  }
+}

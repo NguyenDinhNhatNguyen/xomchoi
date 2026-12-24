@@ -1,0 +1,428 @@
+// Bài lá screens. The host device runs engine.js; players send actions; everyone sees only their own cards.
+import { now as roomNow } from '../../clock.js';
+import * as net from '../../net.js';
+import { h, show, toast, tiles, coach, confirmBox, logBox } from '../../ui.js';
+import { pic } from '../../pics.js';
+import { play } from '../../fx.js';
+import { deckCues } from '../../cues.js';
+import { GAMES, createGame, submit, timeout, privateFor, publicFor } from './engine.js';
+import { label, red, RANKS, SUITS, rank, suit, JOKER } from './cards.js';
+import { think } from './bot.js';
+import { BETS } from './xidach.js';
+import { ANIMALS } from './baucua.js';
+import { claimLabel } from './cheat.js';
+import { TILE_KINDS } from '../fun/tiles.js';
+import { ROLES, ACTS } from './court.js';
+import { CARDS } from './letter.js';
+import { DISHES } from './feast.js';
+import { isBot, botControls, botRunner } from '../../bots.js';
+
+export const info = { id: 'deck', name: 'Bài lá', min: 2, max: 10, color: '#2fb37a' };
+const START_POINTS = 1000;
+const TURN_SECONDS = [30, 45, 60, 90, 120, 180];
+const INTRO = {
+  tienlen: ['Đánh bộ lớn hơn bộ trên bàn, không đè được thì bỏ lượt.', 'Ai hết bài trước thì thắng.', 'Heo (lá 2) lớn nhất, chặt được bằng đôi thông và tứ quý.'],
+  baicao: ['Mỗi người 3 lá, chia xong là lật.', 'Điểm là hàng đơn vị của tổng 3 lá, J Q K tính 10.', 'Ba tây (3 lá J Q K) lớn nhất. Người thắng ăn 20 điểm của mỗi người thua.'],
+  poker: ['Mỗi người 2 lá úp, 5 lá chung lật dần.', 'Ghép 5 lá tốt nhất trong 7 lá để so.', 'Mỗi vòng được xem, theo, tố hoặc bỏ bài.'],
+  baucua: ['Mọi người đặt điểm vào 6 linh vật cùng lúc.', 'Máy lắc 3 xúc xắc. Linh vật ra mấy lần thì ăn mấy lần tiền đặt.', 'Linh vật không ra thì mất tiền đặt.'],
+  cheat: ['Úp 1 đến 4 lá và khai theo thứ tự A, 2, 3... Được khai dối.', 'Người kế tiếp có thể bắt. Ai sai thì ôm cả chồng bài.', 'Hết bài trước thì thắng.'],
+  hearts: ['4 người, mỗi người 13 lá. Phải theo chất được mở.', 'Mỗi lá cơ 1 điểm phạt, Q♠ 13 điểm phạt.', 'Ít điểm phạt nhất thì thắng. Ăn trọn 26 điểm thì đảo lại cho người khác.'],
+  court: ['Mỗi người 2 vai úp và 2 lượng. Khai vai để thu thuế, ám sát, ra trận, đi sứ, bắt mạch.', 'Được khai gian. Ai nghi thì bắt, sai bên nào bên đó mất một vai.', 'Mất cả 2 vai thì bị loại. Người cuối cùng còn lại thắng.'],
+  letter: ['Mỗi lượt rút 1 lá, đánh 1 lá và làm theo lá đó.', 'Lá số càng lớn càng mạnh. Bị loại thì ngồi xem.', 'Còn một người, hoặc hết chồng thì ai cầm lá lớn nhất thắng.'],
+  feast: ['Mọi người cùng chọn giữ 1 món, rồi chuyền phần còn lại cho người kế tiếp.', 'Mỗi món có cách tính điểm riêng, xem mục Cách tính điểm khi chơi.', 'Chơi 3 vòng. Mứt Tết tính cuối ván. Nhiều điểm nhất thắng.'],
+  xidach: ['Nhà cái đổi người mỗi ván.', 'Rút bài cho gần 21 điểm nhất, quá 21 là quắc.', 'Dưới mức non (16, hoặc 15 nếu chủ phòng chọn) thì phải rút thêm.'],
+};
+const FEAST_HELP = ['Bánh chưng: mỗi bộ 3 cái 10 điểm.', 'Giò lụa: 1 cái 2, 2 cái 4, 3 cái 7, từ 4 cái chỉ còn 3.', 'Nem rán: cái đầu 1, mỗi cái sau 3.',
+  'Thịt kho 2 điểm. Mỗi Dưa hành đi cặp với một Thịt kho thêm 3.', 'Xôi gấc: chỉ mình bạn có thì mỗi đĩa 3, không thì 1.', 'Lì xì: đúng số ghi trên bao.', 'Mứt Tết tính cuối ván: 1, 3, 6, 10, 15 điểm.'];
+const parse = (v) => { try { return typeof v === 'string' ? JSON.parse(v) : null; } catch { return null; } };
+
+// The Joker is drawn: a two-colour jester cap with three bells, JOKER written down the corners.
+const JOKER_ART = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 31 Q11 15 4 8 Q15 13 20 5 Q25 13 36 8 Q29 15 33 31 Z" fill="#c0182b"/><path d="M20 5 Q25 13 36 8 Q29 15 33 31 L20 31 Z" fill="#1b1b1f"/><rect x="6" y="31" width="28" height="5" rx="1" fill="#d9a400"/><circle cx="4" cy="8" r="2.6" fill="#d9a400"/><circle cx="20" cy="5" r="2.6" fill="#d9a400"/><circle cx="36" cy="8" r="2.6" fill="#d9a400"/></svg>';
+export function cardEl(c, props = {}) {
+  if (c === JOKER) {
+    const mid = h('span', { class: 'mid joker-art' });
+    mid.innerHTML = JOKER_ART; // fixed markup above, no user text
+    return h('button', { class: `dcard joker${props.sel ? ' sel' : ''}`, 'aria-label': 'Joker', 'aria-pressed': props.sel ? 'true' : null, disabled: !props.onclick, ...props, sel: null },
+      h('span', { class: 'idx jk', 'aria-hidden': 'true' }, 'JOKER'), mid, h('span', { class: 'idx br jk', 'aria-hidden': 'true' }, 'JOKER'));
+  }
+  const r = RANKS[rank(c)], s = SUITS[suit(c)], face = 'JQKA'.includes(r);
+  return h('button', { class: `dcard ${red(c) ? 'red' : 'black'}${face ? ' face' : ''}${props.sel ? ' sel' : ''}`, 'aria-label': label(c), 'aria-pressed': props.sel ? 'true' : null, disabled: !props.onclick, ...props, sel: null },
+    h('span', { class: 'idx', 'data-s': s, 'aria-hidden': 'true' }, r),
+    h('span', { class: 'mid', 'aria-hidden': 'true' }, 'JQK'.includes(r) ? r : s),
+    h('span', { class: 'idx br', 'data-s': s, 'aria-hidden': 'true' }, r));
+}
+const back = () => h('span', { class: 'dcard back', role: 'img', 'aria-label': 'Lá úp' });
+
+export function mount(root, ctx) {
+  const base = `rooms/${ctx.code}`;
+  let pub = null, mine = null, game = null, sel = [];
+  const setup = { kind: 'tienlen', mode: null, turnSec: 60 };
+  const name = (u) => ctx.players()[u]?.name ?? '???';
+  const timer = h('span', { class: 'muted' });
+  const updateTimer = () => {
+    const left = pub?.endsAt ? Math.max(0, Math.ceil((pub.endsAt - roomNow()) / 1000)) : null;
+    timer.textContent = left == null ? '' : `Còn ${left} giây`;
+  };
+
+  // ---------- host ----------
+  async function publish() {
+    game.endsAt = game.phase === 'play' ? roomNow() + game.turnSec * 1000 : null; // every action restarts the clock
+    await net.set(`${base}/hostState`, JSON.stringify(game));
+    await net.set(`${base}/private`, Object.fromEntries(game.seats.map((u) => [u, JSON.stringify({ ...privateFor(game, u), round: game.round })])));
+    await net.set(`${base}/public`, JSON.stringify({ ...publicFor(game), round: game.round, endsAt: game.endsAt }));
+    bots.poke();
+  }
+  const keep = (g) => ({ ...g, round: game.round, turnSec: game.turnSec, seen: game.seen });
+  const tick = setInterval(() => {
+    updateTimer();
+    if (!ctx.isHost || !game || game.phase !== 'play' || !game.endsAt || roomNow() <= game.endsAt) return;
+    game = keep(timeout(game));
+    publish();
+  }, 500);
+
+  // Bots in the game act when it waits on them; a bot removed mid-game just stops and its clock runs out.
+  const bots = botRunner(() => {
+    if (!ctx.isHost || !game || game.phase !== 'play') return;
+    const p = publicFor(game);
+    for (const u of p.waiting) {
+      const me = ctx.players()[u];
+      if (!isBot(u) || !me) continue;
+      const a = think(game.kind, privateFor(game, u).view, p.view, u, me.level);
+      if (!a) continue;
+      try { game = keep(submit(game, u, a)); } catch { continue; }
+      publish();
+      return;
+    }
+  });
+
+  async function start(again) {
+    const points = again && game?.points ? { ...game.points } : {};
+    const online = Object.entries(ctx.players()).filter(([, p]) => p.online).sort((a, b) => a[1].joinedAt - b[1].joinedAt).map(([u]) => u);
+    for (const u of online) points[u] ??= START_POINTS;
+    const v = GAMES[setup.kind];
+    const seats = online.filter((u) => points[u] > 0).slice(0, v.MAX); // D1
+    const rules = Object.fromEntries((v.RULES ?? []).map(([k, , on]) => [k, setup.rules?.[k] ?? on]));
+    const opts = { rules, mode: setup.mode ?? v.MODES?.[0]?.[0], first: again ? game?.result?.winner : null, round: pub?.round || 0 };
+    try { game = createGame({ seats, kind: setup.kind, opts, points }); } catch (e) { return toast(e.message); }
+    Object.assign(game, { round: (pub?.round || 0) + 1, turnSec: setup.turnSec, seen: {} });
+    sel = [];
+    await net.remove(`${base}/inbox`);
+    await publish();
+  }
+
+  async function onInbox(inbox) {
+    if (!game || !inbox || game.phase !== 'play') return;
+    let g = game, changed = false;
+    for (const [u, raw] of Object.entries(inbox)) {
+      const m = parse(raw);
+      if (!m || m.round !== g.round || m.n <= (g.seen[u] ?? 0)) continue; // each message once, by its number
+      g.seen[u] = m.n;
+      changed = true;
+      try { g = keep(submit(g, u, m.act)); } catch { /* not allowed now */ }
+    }
+    if (!changed) return;
+    game = g;
+    await publish();
+  }
+
+  const backToLobby = () => net.set(`${base}/public`, JSON.stringify({ phase: 'lobby', round: pub?.round || 0 }));
+
+  // ---------- player ----------
+  const send = (act) => { sel = []; net.set(`${base}/inbox/${ctx.uid}`, JSON.stringify({ round: mine.round, n: Date.now(), act })); };
+
+  function renderLobby() {
+    const n = Object.values(ctx.players()).filter((p) => p.online).length;
+    const v = GAMES[setup.kind];
+    const intro = h('ul', { class: 'muted intro' }, (INTRO[setup.kind] ?? []).map((t) => h('li', {}, t)), h('li', {}, `Mỗi người có ${START_POINTS} điểm ảo, chỉ để tính thắng thua trong phòng.`));
+    if (!ctx.isHost) return show(root, intro, h('p', {}, `Đang có ${n} người.`), h('p', { class: 'muted' }, 'Chờ chủ phòng chọn trò và bắt đầu...'));
+    return show(root,
+      h('div', { class: 'box' },
+        tiles(Object.values(GAMES).filter((x) => !TILE_KINDS.hidden.includes(x.id)).map((x) => ({ id: x.id, name: x.name })),
+          (id) => { setup.kind = id; setup.mode = null; setup.rules = null; render(); }, setup.kind, true),
+        v.MODES && h('label', {}, 'Luật', h('select', { onchange: (e) => { setup.mode = e.target.value; } },
+          v.MODES.map(([k, t]) => h('option', { value: k, selected: (setup.mode ?? v.MODES[0][0]) === k }, t)))),
+        v.RULES && h('fieldset', { class: 'rules' }, h('legend', {}, 'Luật thêm (tick để bật)'),
+          v.RULES.map(([k, label, on]) => h('label', { class: 'check' },
+            h('input', { type: 'checkbox', checked: setup.rules?.[k] ?? on, onchange: (e) => { (setup.rules ??= {})[k] = e.target.checked; } }), label))),
+        h('label', {}, 'Mỗi lượt', h('select', { onchange: (e) => { setup.turnSec = Number(e.target.value); } },
+          TURN_SECONDS.map((s) => h('option', { value: s, selected: s === setup.turnSec }, `${s} giây`)))),
+        botControls(ctx)),
+      intro,
+      h('p', { class: n < v.MIN || n > v.MAX ? 'warn' : '' }, `Đang có ${n} người, ${v.name} cần ${v.MIN}-${v.MAX}.${n > v.MAX ? ' Người vào sau sẽ xem.' : ''}`),
+      h('button', { class: 'primary', onclick: () => start(false), disabled: n < v.MIN }, 'Bắt đầu'));
+  }
+
+  function players() {
+    const vw = pub.view;
+    return h('div', { class: 'box' }, ...pub.seats.map((u) => {
+      const turn = pub.waiting.includes(u);
+      const extra = [vw.dealer === u && 'nhà cái', vw.button === u && 'nút', vw.bets?.[u] && `cược ${vw.bets[u]}`, vw.stacks && `còn ${vw.stacks[u]}`, vw.counts?.[u] && `${vw.counts[u]} lá`,
+        vw.passed?.includes(u) && 'bỏ lượt', vw.taken && `${vw.taken[u]} điểm phạt`, vw.coins && `${vw.coins[u]} lượng, ${vw.alive[u]} vai`,
+        vw.out?.includes(u) && 'bị loại', vw.safe?.includes(u) && 'được canh', vw.done && !vw.dice && (vw.done.includes(u) ? 'đã đặt' : 'đang đặt'), vw.folded?.includes(u) && 'bỏ bài'].filter(Boolean).join(', ');
+      return h('div', { class: 'row' + (turn ? ' turn' : '') },
+        h('strong', {}, `${turn ? '▶ ' : ''}${name(u)}${u === ctx.uid ? ' (bạn)' : ''}`),
+        h('span', { class: 'muted' }, extra), h('span', {}, `${pub.points[u]} điểm`));
+    }));
+  }
+
+  // Cards each other player holds face down, so the table looks like a real one. Null when the game has no hands.
+  function heldBy(vw, u) {
+    if (vw.counts?.[u] != null) return vw.counts[u];
+    switch (pub.kind) {
+      case 'poker': return vw.folded?.includes(u) ? 0 : 2;
+      case 'baicao': return 3;
+      case 'letter': return vw.out?.includes(u) ? 0 : 1;
+      case 'court': return vw.alive?.[u] ?? null;
+      default: return null;
+    }
+  }
+  function opponents() {
+    const vw = pub.view, others = pub.seats.filter((u) => u !== ctx.uid);
+    if (others.every((u) => heldBy(vw, u) == null)) return null;
+    return h('div', { class: 'opp-ring' }, others.map((u) => {
+      const n = heldBy(vw, u) ?? 0;
+      return h('div', { class: 'opp' + (pub.waiting.includes(u) ? ' turn' : '') + (n === 0 ? ' gone' : '') },
+        h('div', { class: 'opp-fan', 'aria-hidden': 'true' }, Array.from({ length: Math.min(n, 7) }, (_, i) => h('span', { class: 'dcard back', style: `--i:${i - (Math.min(n, 7) - 1) / 2}` }))),
+        h('strong', {}, name(u)), h('small', {}, n ? `${n} lá` : 'hết bài'));
+    }));
+  }
+
+  // ---------- tiến lên ----------
+  function tienlen(v, me) {
+    const lead = v.lead;
+    const myTurn = me?.waiting;
+    const toggle = (c) => { sel = sel.includes(c) ? sel.filter((x) => x !== c) : [...sel, c]; render(); };
+    const place = (i) => ['Nhất', 'Nhì', 'Ba', 'Tư'][i] ?? `Thứ ${i + 1}`, myPlace = v.out?.indexOf(ctx.uid) ?? -1;
+    return [
+      v.rank && v.out?.length > 0 && h('div', { class: 'row wrap tl-rank', role: 'status' },
+        v.out.map((u, i) => h('span', { class: 'chip' }, `${place(i)}: ${name(u)}`))),
+      myPlace >= 0 && !v.winner && h('p', { class: 'box center' }, `Bạn về ${place(myPlace).toLowerCase()}. Chờ mọi người đánh xong.`),
+      h('div', { class: 'box' }, h('p', { class: 'muted' }, lead ? `Trên bàn (${name(lead.by)}):` : 'Bàn trống, người tới lượt mở vòng mới.'),
+        lead && h('div', { class: 'hand' }, lead.cards.map((c) => cardEl(c)))),
+      me && coach(myPlace >= 0 ? '' : myTurn ? (v.mustPlay != null ? `Nước đầu phải có lá ${label(v.mustPlay)}. Chạm các lá muốn đánh rồi bấm Đánh.`
+        : !lead || lead.by === ctx.uid ? 'Bạn mở vòng mới: chạm các lá muốn đánh rồi bấm Đánh.' : `Chạm các lá đè được bộ của ${name(lead.by)} rồi bấm Đánh, hoặc Bỏ lượt.`)
+        : `Chờ ${name(v.turn)} đánh...`, myTurn),
+      me && h('div', { class: 'hand dhand' }, v.hand.map((c) => cardEl(c, { sel: sel.includes(c), onclick: () => toggle(c) }))),
+      me && h('div', { class: 'row act-row' },
+        h('button', { class: 'primary', disabled: !myTurn || !sel.length, onclick: () => send({ kind: 'play', cards: sel }) }, 'Đánh'),
+        h('button', { disabled: !myTurn || !lead || lead.by === ctx.uid, onclick: () => send({ kind: 'pass' }) }, 'Bỏ lượt'),
+        sel.length > 0 && h('button', { class: 'link', onclick: () => { sel = []; render(); } }, 'Bỏ chọn')),
+    ];
+  }
+  // ---------- xì dách ----------
+  function xidach(v, me) {
+    const myTurn = me?.waiting;
+    if (v.phase === 'bet') {
+      return [h('p', {}, `Nhà cái ván này: ${name(v.dealer)}.`),
+        me && myTurn && h('div', { class: 'row' }, h('span', {}, 'Chọn mức cược:'), BETS.map((b) => h('button', { class: 'primary', onclick: () => send({ kind: 'bet', amount: b }) }, String(b)))),
+        me && !myTurn && h('p', { class: 'muted' }, ctx.uid === v.dealer ? 'Bạn làm nhà cái, chờ mọi người cược.' : 'Đã cược, chờ người khác.')];
+    }
+    return [
+      me && coach(myTurn ? (v.total < v.min ? `Bạn có ${v.total} điểm, dưới ${v.min} nên phải rút thêm.` : v.total > 21 ? `Bạn ${v.total} điểm, quá 21 rồi. Dằn để chờ kết quả.` : `Bạn có ${v.total} điểm: rút thêm hay dằn?`) : `Chờ ${name(v.turn)}...`, myTurn),
+      me && h('div', { class: 'box' }, h('p', {}, `Bài của bạn: ${v.total} điểm${ctx.uid === v.dealer ? ' (nhà cái)' : ''}`), h('div', { class: 'hand' }, v.hand.map((c) => cardEl(c)))),
+      me && myTurn && h('div', { class: 'row' },
+        h('button', { class: 'primary', disabled: v.hand.length >= 5, onclick: () => send({ kind: 'hit' }) }, 'Rút thêm'),
+        h('button', { disabled: v.total < v.min, onclick: () => send({ kind: 'stand' }) }, ctx.uid === v.dealer ? 'Dằn và lật bài' : 'Dằn')),
+      me && myTurn && v.check && ctx.uid === v.dealer && v.total >= v.min && h('div', { class: 'row' }, h('span', { class: 'muted' }, 'Xét bài:'),
+        v.players.filter((u) => !v.checked.includes(u)).map((u) => h('button', { onclick: () => send({ kind: 'check', target: u }) }, `Xét ${name(u)}`))),
+      v.checked?.length > 0 && h('p', { class: 'muted' }, `Đã xét: ${v.checked.map(name).join(', ')}`),
+
+    ];
+  }
+  // ---------- poker ----------
+  function poker(v, me) {
+    const o = me?.waiting ? v.options : null;
+    const raise = o?.canRaise && h('input', { type: 'number', min: o.minTo, max: o.maxTo, step: 5, value: o.minTo, 'aria-label': 'Tố lên mức', class: 'num' });
+    const folded = v.folded?.includes(ctx.uid);
+    return [
+      me && coach(folded ? 'Bạn đã bỏ bài, chờ ván kết thúc.' : o ? (o.canCheck ? 'Tới lượt bạn: Xem (không cược thêm), Tố hoặc Bỏ bài.' : `Tới lượt bạn: Theo ${o.toCall} để ở lại, Tố để nâng cược, hoặc Bỏ bài.`) : `Chờ ${name(v.turn)}...`, !!o),
+      h('div', { class: 'box' }, h('p', { class: 'muted' }, `Lá chung (${v.street}). Tổng cược: ${v.pot}`),
+        h('div', { class: 'hand' }, v.board.length ? v.board.map((c) => cardEl(c)) : [back(), back(), back()])),
+      me && h('div', { class: 'box' }, h('p', {}, `Bài của bạn${v.best ? `: ${v.best}` : ''}`), h('div', { class: 'hand' }, v.hand.map((c) => cardEl(c)))),
+      o && h('div', { class: 'row' },
+        h('button', { onclick: () => send({ kind: 'fold' }) }, 'Bỏ bài'),
+        o.canCheck ? h('button', { class: 'primary', onclick: () => send({ kind: 'check' }) }, 'Xem') : h('button', { class: 'primary', onclick: () => send({ kind: 'call' }) }, `Theo ${o.toCall}`)),
+      o?.canRaise && h('div', { class: 'row' }, raise,
+        h('button', { onclick: () => send({ kind: 'raise', to: Number(raise.value) }) }, 'Tố'),
+        h('button', { class: 'link', onclick: async () => { if (await confirmBox(`${o.allIn ? 'Tất tay' : 'Tố tối đa'} ${o.maxTo}?`, o.allIn ? 'Tất tay' : 'Tố')) send({ kind: 'allin' }); } }, o.allIn ? 'Tất tay' : `Tố tối đa (${o.maxTo})`)),
+    ];
+  }
+  // ---------- bầu cua ----------
+  let stakes = {}, chip = 10;
+  function baucua(v, me) {
+    const mineDone = v.done.includes(ctx.uid), left = (v.points[ctx.uid] ?? 0) - Object.values(stakes).reduce((a, b) => a + b, 0);
+    const add = (k) => { if (left >= chip) { stakes = { ...stakes, [k]: (stakes[k] ?? 0) + chip }; render(); } };
+    const shown = mineDone ? v.placed[ctx.uid] ?? {} : stakes;
+    const others = (k) => Object.entries(v.placed).filter(([u]) => u !== ctx.uid).reduce((n, [, b]) => n + (b[k] ?? 0), 0);
+    return [
+      h('div', { class: 'bc-board' }, ANIMALS.map(([k, n, ic]) => h(me?.waiting ? 'button' : 'div', {
+        class: 'bc-cell' + (shown[k] ? ' on' : ''), 'aria-label': `${n}, bạn đặt ${shown[k] ?? 0}`, onclick: me?.waiting ? () => add(k) : null,
+      }, h('span', { class: 'bc-ic', 'aria-hidden': 'true' }, pic(ic)), h('strong', {}, n),
+        shown[k] ? h('span', { class: 'bc-mine' }, String(shown[k])) : null,
+        others(k) ? h('span', { class: 'muted' }, `người khác ${others(k)}`) : null))),
+      me?.waiting && pickRow([10, 20, 50, 100], chip, (c) => { chip = c; render(); }),
+      me && coach(me.waiting ? `Chọn mức đặt rồi chạm linh vật để đặt thêm ${chip}. Còn ${left} điểm. Xong bấm Đặt xong.` : mineDone ? `Đã chốt. Chờ ${pub.waiting.length} người nữa rồi lắc.` : 'Chờ lắc...', !!me.waiting),
+      me?.waiting && h('div', { class: 'row' },
+        h('button', { class: 'primary', onclick: () => { const b = stakes; stakes = {}; send({ kind: 'bet', bets: b }); } }, Object.keys(stakes).length ? 'Đặt xong' : 'Không đặt ván này'),
+        Object.keys(stakes).length > 0 && h('button', { class: 'link', onclick: () => { stakes = {}; render(); } }, 'Xóa cược')),
+    ];
+  }
+  const pickRow = (vals, cur, on) => h('div', { class: 'chips', role: 'group', 'aria-label': 'Mức đặt' },
+    vals.map((x) => h('button', { class: 'chip-btn' + (x === cur ? ' on' : ''), 'aria-pressed': x === cur ? 'true' : 'false', onclick: () => on(x) }, String(x))));
+
+  // ---------- ăn gian nói dối ----------
+  function cheat(v, me) {
+    const myTurn = me?.waiting, want = claimLabel(v.claim);
+    const toggle = (c) => { sel = sel.includes(c) ? sel.filter((x) => x !== c) : sel.length < 4 ? [...sel, c] : sel; render(); };
+    const rv = v.reveal;
+    return [
+      h('div', { class: 'box center' }, h('p', { class: 'muted' }, `Chồng bài giữa bàn: ${v.pile} lá`),
+        v.last ? h('p', {}, `${name(v.last.u)} vừa úp ${v.last.n} lá, khai là ${v.last.n} lá ${claimLabel(v.last.claim)}.`) : h('p', {}, 'Chưa ai úp bài.'),
+        h('h2', {}, `Tới lượt khai: ${want}`)),
+      rv && h('p', { class: 'muted' }, `Lần bắt trước: ${name(rv.by)} bắt ${name(rv.liar)}, ${rv.honest ? 'khai thật' : 'nói dối'}. ${name(rv.taker)} ôm ${rv.n} lá.`),
+      rv && h('div', { class: 'hand small' }, rv.cards.map((c) => cardEl(c))),
+      me && coach(myTurn ? `Tới lượt bạn: chọn 1 đến 4 lá để úp, khai là lá ${want} (được khai dối).${v.last && v.last.u !== ctx.uid ? ` Nghi ${name(v.last.u)} nói dối thì bấm Bắt.` : ''}` : `Chờ ${name(v.turn)} úp bài...`, myTurn),
+      me && h('div', { class: 'hand dhand' }, v.hand.map((c) => cardEl(c, { sel: sel.includes(c), onclick: myTurn ? () => toggle(c) : null }))),
+      me && myTurn && h('div', { class: 'row act-row' },
+        h('button', { class: 'primary', disabled: !sel.length, onclick: () => send({ kind: 'play', cards: sel }) }, sel.length ? `Úp ${sel.length} lá, khai ${sel.length} lá ${want}` : 'Chọn 1 đến 4 lá để úp'),
+        v.last && v.last.u !== ctx.uid && h('button', { onclick: () => send({ kind: 'call' }) }, 'Bắt nói dối!')),
+    ];
+  }
+
+  // ---------- tránh cơ ----------
+  function hearts(v, me) {
+    const myTurn = me?.waiting;
+    const shownTrick = v.trick.length ? v.trick : v.lastTrick?.cards ?? [];
+    return [
+      h('div', { class: 'box' }, h('p', { class: 'muted' }, v.trick.length ? `Nước ${v.tricks + 1}` : v.lastTrick ? `${name(v.lastTrick.by)} ăn nước vừa rồi${v.lastTrick.pts ? `, dính ${v.lastTrick.pts} điểm phạt` : ''}.` : 'Người có 2♣ mở nước đầu.'),
+        h('div', { class: 'trick' }, shownTrick.map((t) => h('div', { class: 'tcell' }, cardEl(t.c), h('span', { class: 'muted' }, name(t.u))))),
+        h('p', { class: 'muted' }, v.broken ? 'Cơ đã vỡ.' : 'Cơ chưa vỡ, chưa được mở bằng cơ.')),
+      me && h('div', { class: 'hand dhand' }, v.hand.map((c) => cardEl(c, { onclick: myTurn && v.legal.includes(c) ? () => send({ kind: 'play', card: c }) : null }))),
+      me && coach(myTurn ? (v.trick.length ? 'Tới lượt bạn: chạm một lá sáng để đánh. Có chất đang mở thì phải theo chất đó.' : 'Bạn mở nước: chạm một lá sáng để đánh.') : `Chờ ${name(v.turn)} đánh...`, myTurn),
+    ];
+  }
+  // ---------- triều đình ----------
+  let tgt = null;
+  const ROLE_IC = { thue: '💰', khach: '🗡️', tuong: '⚔️', su: '📜', y: '🌿' };
+  const roleCard = (r, extra = {}) => h(extra.onclick ? 'button' : 'div', { class: 'rcard' + (extra.lost ? ' lost' : ''), ...extra, lost: null },
+    h('span', { class: 'bc-ic', 'aria-hidden': 'true' }, pic(ROLE_IC[r])), h('strong', {}, ROLES[r]), extra.lost ? h('span', { class: 'muted' }, 'đã mất') : null);
+  function court(v, me) {
+    const myTurn = me?.waiting, others = pub.seats.filter((u) => u !== ctx.uid && v.alive[u]);
+    if (!others.includes(tgt)) tgt = others[0] ?? null;
+    const coins = v.coins[ctx.uid] ?? 0, forced = coins >= 9;
+    const actBtn = (a, cost = 0, targeted = false) => h('button', { class: a === 'farm' ? '' : 'primary', disabled: (forced && a !== 'petition') || coins < cost || (targeted && !tgt),
+      onclick: () => send({ kind: 'act', act: a, target: targeted ? tgt : undefined }) }, `${ACTS[a]}${a in ROLES ? ` (${ROLES[a]})` : ''}${cost ? `, ${cost} lượng` : ''}`);
+    const p = v.p, claim = p && (v.phase === 'respondBlock' ? `${name(p.target)} khai Thái y để chặn ám sát` : `${name(p.actor)} khai ${ROLES[p.act] ?? ''} để ${ACTS[p.act]?.toLowerCase()}${p.target ? ` ${name(p.target)}` : ''}`);
+    const live = (v.mine ?? []).filter((c) => !c.lost);
+    const courtHint = !myTurn ? `Chờ ${v.phase === 'turn' ? name(v.turn) : 'mọi người'}...`
+      : v.phase === 'turn' ? (forced ? 'Bạn có từ 9 lượng nên phải dâng sớ: chọn người rồi bấm Dâng sớ.' : 'Tới lượt bạn: chọn người (nếu cần) rồi chọn một việc bên dưới.')
+      : v.phase === 'respond' || v.phase === 'respondBlock' ? 'Có người vừa khai vai. Nghi khai gian thì bấm Bắt, không thì Bỏ qua.'
+      : v.phase === 'block' ? 'Bạn bị ám sát: chặn bằng Thái y (được khai gian) hoặc chịu mất một vai.'
+      : v.phase === 'lose' ? 'Bạn mất một vai: chạm vai muốn lật ngửa.' : v.phase === 'exchange' ? 'Đi sứ: chọn một lá trả lại chồng.' : 'Tới lượt bạn.';
+    return [
+      me && coach(courtHint, myTurn),
+      me && h('div', { class: 'box' }, h('p', { class: 'muted' }, `Vai của bạn. Bạn có ${coins} lượng.`), h('div', { class: 'roles' }, v.mine.map((c) => roleCard(c.r, { lost: c.lost })))),
+      v.shown && h('p', { class: 'muted' }, `${name(v.shown.caller)} bắt ${name(v.shown.claimer)} khai ${ROLES[v.shown.role]}: ${v.shown.truth ? 'khai thật' : 'khai gian'}.`),
+      v.peek && h('p', {}, `Bắt mạch: ${name(v.peek.u)} có một vai ${ROLES[v.peek.r]}.`),
+      myTurn && v.phase === 'turn' && h('div', { class: 'box' },
+        h('p', { class: 'muted' }, forced ? 'Bạn có từ 9 lượng nên phải dâng sớ.' : 'Chọn người (nếu cần) rồi chọn việc. Được khai vai mình không có.'),
+        h('div', { class: 'chips', role: 'group', 'aria-label': 'Chọn người' }, others.map((u) => h('button', { class: 'chip-btn' + (u === tgt ? ' on' : ''), 'aria-pressed': u === tgt ? 'true' : 'false', onclick: () => { tgt = u; render(); } }, name(u)))),
+        h('div', { class: 'acts' }, actBtn('farm'), actBtn('petition', 6, true), actBtn('thue'), actBtn('khach', 3, true), actBtn('tuong', 0, true), actBtn('su'), actBtn('y', 0, true))),
+      (v.phase === 'respond' || v.phase === 'respondBlock') && h('div', { class: 'box center' }, h('h2', {}, claim),
+        myTurn ? h('div', { class: 'row' }, h('button', { class: 'primary', onclick: () => send({ kind: 'challenge' }) }, 'Bắt! Khai gian'), h('button', { onclick: () => send({ kind: 'pass' }) }, 'Bỏ qua'))
+          : h('p', { class: 'muted' }, 'Chờ mọi người quyết định có bắt hay không.')),
+      v.phase === 'block' && h('div', { class: 'box center' }, h('h2', {}, `${name(p.actor)} ám sát ${name(p.target)}`),
+        myTurn ? h('div', { class: 'row' }, h('button', { class: 'primary', onclick: () => send({ kind: 'block' }) }, 'Chặn bằng Thái y'), h('button', { onclick: () => send({ kind: 'allow' }) }, 'Chịu, mất một vai'))
+          : h('p', { class: 'muted' }, `Chờ ${name(p.target)} chặn hay chịu.`)),
+      v.phase === 'lose' && myTurn && h('div', { class: 'box' }, h('p', {}, 'Bạn mất một vai. Chọn vai để lật:'), h('div', { class: 'roles' }, live.map((c, i) => roleCard(c.r, { onclick: () => send({ kind: 'lose', i }) })))),
+      v.phase === 'exchange' && myTurn && v.offer && h('div', { class: 'box' }, h('p', {}, 'Đi sứ: chọn một lá để trả lại chồng.'),
+        h('div', { class: 'roles' }, [...live.map((c) => c.r), v.offer].map((r, i) => roleCard(r, { onclick: () => send({ kind: 'return', i }) })))),
+      !myTurn && v.phase === 'turn' && h('p', { class: 'muted' }, `Đang chờ ${name(v.turn)}.`),
+      h('p', { class: 'muted' }, `Vai đã lật: ${pub.seats.filter((u) => v.lost[u].length).map((u) => `${name(u)} ${v.lost[u].map((r) => ROLES[r]).join(', ')}`).join(' · ') || 'chưa có'}`),
+    ];
+  }
+
+  // ---------- thư tay ----------
+  let lpick = null, lt = [], lguess = null;
+  const lcard = (val, extra = {}) => h(extra.onclick ? 'button' : 'div', { class: 'lcard' + (extra.on ? ' on' : ''), 'aria-pressed': extra.onclick ? String(!!extra.on) : null, onclick: extra.onclick },
+    h('span', { class: 'lnum' }, String(val)), h('strong', {}, CARDS[val][0]), h('span', { class: 'ltext' }, CARDS[val][2]));
+  function letter(v, me) {
+    const myTurn = me?.waiting;
+    const others = pub.seats.filter((u) => u !== ctx.uid && !v.out.includes(u) && !v.safe.includes(u));
+    const val = lpick != null ? v.hand?.[lpick] : null, need = { 1: 1, 2: 2, 3: 1, 4: 1 }[val] ?? 0, can = others.length >= need;
+    lt = lt.filter((u) => others.includes(u));
+    const ready = val != null && (!need || !can || (lt.length === need && (val !== 1 || lguess)));
+    const pickT = (u) => { lt = lt.includes(u) ? lt.filter((x) => x !== u) : [...lt, u].slice(-need); render(); };
+    return [
+      me && coach(!myTurn ? `Chờ ${name(v.turn)}...` : v.phase === 'tutor' ? 'Thầy đồ: đổi lá của bạn với lá trên chồng bài, hoặc giữ nguyên.'
+        : val == null ? 'Tới lượt bạn: chạm một trong hai lá để đánh.' : need && can && lt.length < need ? (need === 2 ? 'Chọn hai người cho lá này.' : 'Chọn một người cho lá này.')
+        : val === 1 && !lguess ? 'Đoán lá người đó đang cầm.' : 'Bấm nút Đánh bên dưới.', myTurn),
+      h('p', { class: 'muted' }, `Chồng bài còn ${v.deck} lá.`),
+      v.peek && h('p', {}, v.peek.duel != null ? `Võ sĩ: bạn ${v.peek.duel}, ${name(v.peek.u)} ${v.peek.v}.` : `Thầy đồ: ${name(v.peek.u)} đang cầm ${v.peek.v} ${CARDS[v.peek.v][0]}.`),
+      me && v.hand?.length > 0 && h('div', { class: 'lhand' }, v.hand.map((x, i) => lcard(x, { on: lpick === i, onclick: myTurn && v.phase === 'play' ? () => { lpick = i; lt = []; lguess = null; render(); } : null }))),
+      myTurn && v.phase === 'play' && val != null && need > 0 && (can
+        ? h('div', { class: 'box' }, h('p', { class: 'muted' }, need === 2 ? 'Chọn hai người:' : 'Chọn một người:'),
+          h('div', { class: 'chips' }, others.map((u) => h('button', { class: 'chip-btn' + (lt.includes(u) ? ' on' : ''), 'aria-pressed': String(lt.includes(u)), onclick: () => pickT(u) }, name(u)))),
+          val === 1 && h('p', { class: 'muted' }, 'Đoán lá:'),
+          val === 1 && h('div', { class: 'chips' }, [2, 3, 4, 5, 6, 7, 8].map((x) => h('button', { class: 'chip-btn' + (lguess === x ? ' on' : ''), title: CARDS[x][0], onclick: () => { lguess = x; render(); } }, `${x} ${CARDS[x][0]}`))))
+        : h('p', { class: 'muted' }, 'Không còn ai để chọn, lá sẽ được đánh mà không có tác dụng.')),
+      myTurn && v.phase === 'play' && h('button', { class: 'primary', disabled: !ready, onclick: () => { const a = { kind: 'play', i: lpick, target: lt[0], target2: lt[1], guess: lguess }; lpick = null; lt = []; lguess = null; send(a); } },
+        val === 8 ? 'Đánh Mật thư (bạn sẽ bị loại)' : val != null ? `Đánh ${CARDS[val][0]}` : 'Chạm một lá để chọn'),
+      myTurn && v.phase === 'tutor' && h('div', { class: 'row' }, h('button', { class: 'primary', onclick: () => send({ kind: 'swap' }) }, 'Đổi lá với chồng bài'), h('button', { onclick: () => send({ kind: 'keep' }) }, 'Giữ lá')),
+      h('div', { class: 'box' }, h('p', { class: 'muted' }, 'Lá đã đánh'), pub.seats.map((u) => h('div', { class: 'row' }, h('strong', {}, name(u)), h('span', { class: 'muted' }, v.played[u].map((x) => CARDS[x][0]).join(', ') || 'chưa đánh')))),
+    ];
+  }
+
+  // ---------- mâm cỗ tết ----------
+  const dish = (k, extra = {}) => h(extra.onclick ? 'button' : 'span', { class: 'dish', title: DISHES[k][0], onclick: extra.onclick, 'aria-label': DISHES[k][0] },
+    h('span', { 'aria-hidden': 'true' }, pic(DISHES[k][1])), h('small', {}, DISHES[k][0]));
+  function feast(v, me) {
+    const myTurn = me?.waiting;
+    return [
+      h('p', { class: 'muted' }, `Vòng ${v.round}/3.`),
+      me && coach(myTurn ? 'Chạm một món để giữ. Phần còn lại sẽ chuyền cho người bên cạnh.' : 'Đã chọn, chờ mọi người.', myTurn),
+      me && h('div', { class: 'box' }, h('p', {}, 'Món trên tay:'),
+        h('div', { class: 'dishes' }, v.hand.map((k, i) => dish(k, { onclick: myTurn ? () => send({ kind: 'pick', i }) : null })))),
+      h('div', { class: 'box' }, pub.seats.map((u) => h('div', { class: 'tab-row' }, h('strong', {}, `${name(u)} · ${v.scores[u]} điểm cỗ${v.mut[u] ? ` · ${v.mut[u]} mứt` : ''}`),
+        h('div', { class: 'dishes small' }, v.table[u].map((k) => dish(k)))))),
+      h('details', { class: 'box' }, h('summary', {}, 'Cách tính điểm'), h('ul', { class: 'muted intro' }, FEAST_HELP.map((t) => h('li', {}, t)))),
+    ];
+  }
+  const RENDER = { tienlen, xidach, poker, baucua, cheat, hearts, court, letter, feast };
+
+  function render() {
+    updateTimer();
+    if (!pub || pub.phase === 'lobby') return renderLobby();
+    const me = mine && pub.seats.includes(ctx.uid) ? mine : null;
+    const v = me?.view ?? pub.view;
+    const log = logBox(pub.lines.slice(-6).map((l) => h('li', {}, `${name(l.uid)}: ${l.text}`)));
+    if (pub.phase === 'over') {
+      const r = pub.result, mineChange = r.change[ctx.uid];
+      return show(root,
+        h('div', { class: 'card ' + (mineChange > 0 ? 'win' : mineChange < 0 ? 'lose' : '') }, h('h2', {}, r.winner ? `${name(r.winner)} thắng (${r.text})` : r.text),
+          v.dice && h('div', { class: 'bc-dice', 'aria-hidden': 'true' }, v.dice.map((d) => h('span', {}, pic(ANIMALS.find(([k]) => k === d)[2]))))),
+        h('div', { class: 'box' }, pub.seats.map((u) => h('div', { class: 'row' }, h('strong', {}, name(u)),
+          h('span', {}, `${r.change[u] > 0 ? '+' : ''}${r.change[u]}`), h('span', { class: 'muted' }, `${pub.points[u]} điểm`),
+          v.totals?.[u] && h('span', { class: 'muted' }, v.totals[u]),
+          v.reveal?.[u] && h('div', { class: 'hand small' }, v.reveal[u].map((c) => cardEl(c)))))),
+        log,
+        ctx.isHost && h('div', { class: 'row' }, h('button', { class: 'primary', onclick: () => start(true) }, 'Ván mới, giữ điểm'), h('button', { onclick: backToLobby }, 'Về sảnh')));
+    }
+    return show(root, players(),
+      !me && h('p', { class: 'muted' }, 'Bạn đang xem ván này.'),
+      me && h('p', { class: me.waiting ? '' : 'muted' }, me.waiting ? 'Tới lượt bạn. ' : 'Chờ người khác... ', timer),
+      h('div', { class: 'deck-table' }, opponents(), ...RENDER[pub.kind](v, me)),
+      log);
+  }
+
+  const unsubs = [
+    net.watch(`${base}/public`, (v) => { const old = pub; pub = parse(v); play(deckCues(old, pub, ctx.uid)); render(); }),
+    net.watch(`${base}/private/${ctx.uid}`, (v) => { mine = parse(v); sel = sel.filter((c) => mine?.view?.hand?.includes(c)); render(); }),
+  ];
+  if (ctx.isHost) {
+    net.get(`${base}/hostState`).then((v) => { game = parse(v); });
+    unsubs.push(net.watch(`${base}/inbox`, onInbox));
+  }
+  render();
+  return { rerender: render, kind: () => (pub?.kind && pub.phase !== 'lobby' ? pub.kind : setup.kind), unmount: () => { clearInterval(tick); bots.stop(); unsubs.forEach((f) => f()); } };
+}

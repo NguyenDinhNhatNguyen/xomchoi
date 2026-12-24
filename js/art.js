@@ -1,0 +1,90 @@
+// Line drawings for the game tiles, one hand-drawn set instead of emoji.
+// All on a 24x24 grid, 1.75 stroke, round ends. Main strokes follow the text colour,
+// class "a" takes the tile colour (--tc), class "f" is a filled dot.
+const dot = (x, y, a = true) => `<circle class="f${a ? ' a' : ''}" cx="${x}" cy="${y}" r="1.3"/>`;
+const backCard = '<path d="M4.5 17V5.5A1.5 1.5 0 0 1 6 4h8"/>';
+const front = '<rect x="7" y="6.5" width="11" height="14.5" rx="1.5"/>';
+
+const ART = {
+  // home tiles
+  wolf: '<path d="M4 3l4.5 5h7L20 3l-.5 8 1.5 2-2 1-1 3L12 21.5 6 17l-1-3-2-1 1.5-2z"/><path d="M10 14.5l2 4 2-4"/><path class="a" d="M7.5 11.2l2.3 1M16.5 11.2l-2.3 1"/>',
+  liar: '<path d="M5 4h14v7a7 7 0 0 1-14 0z"/><path class="a" d="M8 9h2.5M13.5 9H16M9.5 15c1.5-.8 3.5-.8 5 0"/>',
+  card: `<path d="M4 8v11.5A1.5 1.5 0 0 0 5.5 21"/><rect x="7" y="3" width="12" height="17" rx="1.5"/><path class="a" d="M11.5 9 13.5 7.5v8"/>`,
+  egg: '<path d="M12 3c-3.9 0-7 6-7 11a7 7 0 0 0 14 0c0-5-3.1-11-7-11z"/><path class="a" d="m6.5 12.5 3 1.5 2-2 2 2 3-1.5"/>',
+  board: '<circle cx="12" cy="5.5" r="2.5"/><path d="M9.5 10h5M10.5 10c0 3-1.2 5-2.5 7h8c-1.3-2-2.5-4-2.5-7"/><path class="a" d="M6.5 17h11v3.5h-11z"/>',
+  deck: '<path d="M12 3c-3 4-7 6.5-7 10a3.5 3.5 0 0 0 6 2.5c0 1.6-.6 3.2-2 4.5h6c-1.4-1.3-2-2.9-2-4.5a3.5 3.5 0 0 0 6-2.5c0-3.5-4-6-7-10z"/>',
+  fun: '<path d="M12 3c3 0 5.5 2.9 5.5 6.5S14.5 16 12 16s-5.5-3-5.5-6.5S9 3 12 3z"/><path d="m11 16 1 1.5 1-1.5"/><path class="a" d="M12 17.5c-1.5 1.3 1.5 2.2 0 3.5"/>',
+  words: '<path d="M4 4.5h16v11.5H10l-4 4v-4H4z"/><path class="a" d="M9.5 13.5 12 7.5l2.5 6M10.4 11.5h3.2"/>',
+  bar: '<path d="M4 9h16v10H4z"/><path d="M4 13h16M8 9v10M12 9v10M16 9v10"/><path class="a" d="M5 9c1-3 3-5 7-5s6 2 7 5"/>', // the mousetrap box
+
+  // Cờ
+  caro: '<path d="M9 4v16M15 4v16M4 9h16M4 15h16"/><path class="a" d="m4.8 4.8 2.4 2.4m0-2.4L4.8 7.2"/><circle class="a" cx="12" cy="12" r="1.6"/>',
+  xiangqi: '<circle cx="12" cy="12" r="8.5"/><circle class="a" cx="12" cy="12" r="5.5"/><path d="M10 10l4 4M14 10l-4 4"/>',
+  chess: '<path d="M8.5 19.5c0-3.5 2.5-4.5 3-7.5l-3 1.5L7 11.5 11 7l.8-3 1.6 2.4C16 7.3 17.4 10.3 17 14l-.5 5.5"/><path class="a" d="M6.5 19.5h11"/><circle class="f a" cx="12.6" cy="9" r=".9"/>',
+  shogi: '<path d="M12 3l5 2.5L19 21H5L7 5.5z"/><path class="a" d="M9.5 11h5M12 9v7M9.5 16h5"/>',
+  banqi: '<circle cx="8.5" cy="12" r="5.5"/><circle class="a" cx="15.5" cy="12" r="5.5"/><path class="a" d="M13 9.5l5 5M13 14.5l5-5"/>',
+  jungle: '<ellipse cx="12" cy="15.5" rx="4" ry="3.5"/><circle class="a" cx="6.5" cy="10" r="1.6"/><circle class="a" cx="9.5" cy="6.5" r="1.6"/><circle class="a" cx="14.5" cy="6.5" r="1.6"/><circle class="a" cx="17.5" cy="10" r="1.6"/>',
+  go: '<path d="M3 9h18M3 15h18M9 3v18M15 3v18"/><circle class="f" cx="9" cy="9" r="3.4"/><circle class="f a" cx="15" cy="15" r="3.4"/><circle class="f a" cx="15" cy="9" r="3.4"/>',
+  army: '<path d="M6 21V3.5"/><path class="a" d="M6 4h11l-2.5 3.5L17 11H6"/><path d="M3.5 21h5"/>',
+  draughts: '<ellipse cx="12" cy="8" rx="7" ry="3"/><path d="M5 8v3c0 1.7 3.1 3 7 3s7-1.3 7-3V8"/><path class="a" d="M5 13.5v3c0 1.7 3.1 3 7 3s7-1.3 7-3v-3"/>',
+  ganh: '<path d="M4 4h16v16H4zM4 12h16M12 4v16"/><path class="a" d="M4 4l16 16M20 4 4 20"/>',
+  morris: '<path d="M3.5 3.5h17v17h-17zM8 8h8v8H8z"/><path class="a" d="M12 3.5V8M12 16v4.5M3.5 12H8M16 12h4.5"/>',
+  hex: '<path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><path class="a" d="M12 8.5l3 1.75v3.5L12 15.5l-3-1.75v-3.5z"/>',
+  quoridor: '<path d="M4 4h16v16H4z"/><path class="a" d="M9.5 4v10M4 14h11"/><circle cx="15" cy="9" r="2"/>',
+
+  // Bài lá
+  tienlen: `${backCard}${front}<path class="a" d="M11 11.5a1.75 1.75 0 1 1 3 1.2L11 16.5h3.5"/>`,
+  xidach: `${backCard}${front}<path class="a" d="m10.5 17 2-6 2 6M11.2 15h2.6"/>`,
+  poker: '<circle cx="12" cy="12" r="8.5"/><circle class="a" cx="12" cy="12" r="4.5"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3"/>',
+  baicao: `${backCard}${front}<path class="a" d="M11 10.6c.4-.8 1-1.1 1.7-1.1 1 0 1.7.6 1.7 1.4s-.8 1.4-1.8 1.4c1.1 0 1.9.6 1.9 1.5s-.8 1.5-1.9 1.5c-.8 0-1.4-.4-1.8-1.1"/>`,
+  baucua: `<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>${dot(12, 7.4)}${dot(7.5, 13)}${dot(16.5, 13)}`,
+  cheat: `${backCard}${front}<path class="a" d="M11 11.5a1.6 1.6 0 1 1 2.4 1.4c-.5.3-.9.7-.9 1.3"/>${dot(12.5, 17.3)}`,
+  hearts: '<path class="a" d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+  court: '<path d="M5 17 4 7.5l4.5 3.5L12 4.5l3.5 6.5L20 7.5 19 17z"/><path class="a" d="M5 20.5h14"/>',
+  letter: '<rect x="3" y="5.5" width="18" height="13" rx="1"/><path class="a" d="m3.5 6.5 8.5 6.5 8.5-6.5"/>',
+  feast: '<path d="M4 12h16c0 4.4-3.6 8-8 8s-8-3.6-8-8z"/><path class="a" d="m13 3.5-2.5 8.5M18 4.5l-5 7.5"/>',
+
+  // Góc Tiệc and Đoán chữ
+  guess: '<path d="M9.5 4 7.5 20M16.5 4l-2 16M4.5 9h15M3.5 15h15"/>',
+  memory: '<rect x="3" y="5" width="8" height="14" rx="1.2"/><rect x="13" y="5" width="8" height="14" rx="1.2"/><path d="M5.5 8.5l3 2.5-3 2.5 3 2.5"/><circle class="a" cx="17" cy="12" r="2"/>',
+  oldmaid: `<path d="M6 20V10a6 6 0 0 1 12 0v10l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5z"/>${dot(9.8, 10.5)}${dot(14.2, 10.5)}`,
+  gofish: `<path d="M16 12c-2.5 3.8-8.5 4.3-12 0 3.5-4.3 9.5-3.8 12 0zM16 12l4.5-3.5v7z"/>${dot(8, 11.2)}`,
+  bomb: '<circle cx="11" cy="14" r="6.5"/><path d="M15.5 9.5 17 8"/><path class="a" d="m18.8 6.2 1.2-1.2M19.3 9h1.7M16.2 4.7V3"/>',
+  whomost: '<circle cx="11" cy="8" r="3.2"/><path d="M5 20.5c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path class="a" d="M19.5 3.5 16 7M19.5 3.5h-3M19.5 3.5v3"/>',
+  twotruths: '<path d="m4 6.5 1.5 1.5 3-3M4 12.5 5.5 14l3-3"/><path class="a" d="m4.5 18 3 3m0-3-3 3"/><path d="M11.5 6.5H20M11.5 12.5H20M11.5 19.5H20"/>',
+  truthdare: '<circle cx="12" cy="13" r="8"/><path d="M12 5v16M4 13h16M6.3 7.3l11.4 11.4M17.7 7.3 6.3 18.7"/><path class="a" d="M10.5 2h3L12 4.5z"/>',
+  ships: '<path d="M3 15h18l-2.5 5h-13z"/><path d="M7 15v-4h8l2 4"/><path class="a" d="M11 11V4l4 2-4 1.5"/>',
+  bluffdeck: '<rect x="3" y="6" width="9" height="13" rx="1.2"/><rect x="9" y="4" width="9" height="13" rx="1.2"/><path class="a" d="M15 19h6v2h-6zM16 19v-2.5M20 19v-2.5"/>', // cards and the trap
+  bluffpoker: '<rect x="3" y="5" width="9" height="13" rx="1.2"/><rect x="8" y="7" width="9" height="13" rx="1.2"/><path class="a" d="M19 6v8M19 17v1.5"/>', // cards and a bold claim mark
+  roles: '<rect x="4" y="4" width="9" height="14" rx="1.2"/><rect x="11" y="6" width="9" height="14" rx="1.2"/><path class="a" d="M13 12q2.5-2 5 0-1 3-2.5 2-1.5 1-2.5-2z"/>', // role cards with a mask
+  ice: '<rect x="3" y="12" width="18" height="8"/><path d="M9 12v8M15 12v8"/><path class="a" d="M12 4c-2 0-3 2-3 4v4h6V8c0-2-1-4-3-4z"/>', // ice blocks and a penguin
+  tower: '<rect x="7" y="4" width="10" height="3"/><rect x="7" y="8" width="10" height="3"/><rect x="7" y="12" width="4" height="3"/><rect class="a" x="13" y="12" width="4" height="3"/><rect x="7" y="16" width="10" height="3"/>', // wooden tower with a block out
+  croc: '<path d="M3 13q2-6 9-6h7q3 0 3 3H8"/><path d="M3 13q2 4 9 4h10"/><path class="a" d="M9 10l1 3 1-3M13 10l1 3 1-3"/>', // open jaws
+  pirate: '<path d="M6 8h12v12H6z"/><path d="M6 12h12M6 16h12"/><path class="a" d="M8 8q4-5 8 0"/>', // barrel with a hat
+  greed: '<rect x="3" y="6" width="8" height="12" rx="1"/><rect x="9" y="4" width="8" height="12" rx="1"/><path class="a" d="M18 13l3 3-3 3M15 16h6"/>', // stacked number cards, keep going
+  gunpoker: '<rect x="3" y="5" width="9" height="13" rx="1.2"/><rect x="8" y="7" width="9" height="13" rx="1.2"/><path class="a" d="M18.5 14q1.5-4 3 0v6h-3z"/>', // cards and a round
+  liardice: `<path d="M8 6V4.5A1.5 1.5 0 0 1 9.5 3h9A1.5 1.5 0 0 1 20 4.5v9a1.5 1.5 0 0 1-1.5 1.5H16"/><rect x="4" y="7" width="12" height="13" rx="2"/>${dot(7.5, 10.5)}${dot(10, 13.5)}${dot(12.5, 16.5)}`,
+  loto: '<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 9.7h18M3 14.3h18M9 5v14M15 5v14"/><circle class="a" cx="6" cy="7.35" r="1.4"/><circle class="a" cx="12" cy="12" r="1.4"/><circle class="a" cx="18" cy="16.65" r="1.4"/>',
+  slap: '<rect x="7" y="9" width="10" height="12" rx="1.5"/><path class="a" d="M12 2.5v3M6.5 4l1.8 2.5M17.5 4l-1.8 2.5M3.5 9H5.5M20.5 9h-2"/>',
+  spot: `<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>${dot(12, 12)}`,
+  gold: '<path d="M4.5 9.5C9 5.5 15 5.5 19.5 9.5M12 6.5V21"/><path class="a" d="m15 20.5 1.2-2.2h2.6l1.2 2.2z"/>',
+  quiz: `<rect x="5" y="3" width="14" height="18" rx="1"/><path class="a" d="M10 9.5a2 2 0 1 1 3 1.7c-.6.4-1 .8-1 1.6"/>${dot(12, 16)}`,
+  wave: '<path d="M3 18a9 9 0 0 1 18 0zM7.5 18a4.5 4.5 0 0 1 9 0"/><path class="a" d="m12 18 4-7"/>',
+  codes: '<path d="M4 4h16v16H4zM4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16"/><path class="f a" d="M9.3 9.3h5.4v5.4H9.3z"/>',
+  draw: '<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="m14 7 3 3"/><path class="a" d="M12.5 20.5c2-2 4 1 7.5-1"/>',
+  ludo: '<path d="M4 4h16v16H4zM4 12h16M12 4v16"/><circle class="a" cx="8" cy="8" r="2"/><circle class="a" cx="16" cy="16" r="2"/>',
+  oanquan: `<path d="M7 8h10M7 16h10M7 8a4 4 0 0 0 0 8M17 8a4 4 0 0 1 0 8M10.5 8v8M13.5 8v8"/>${dot(5.5, 12)}${dot(18.5, 12)}`,
+  dots: `<path class="a" d="M5 5h7v7H5z"/>${[5, 12, 19].map((y) => [5, 12, 19].map((x) => dot(x, y, false)).join('')).join('')}`,
+  estate: '<path d="m4 11 8-7 8 7M6 9.5V20h12V9.5"/><path class="a" d="M10 20v-5h4v5"/>',
+  halma: `<path d="M12 2.5l2.74 4.75h5.49L17.48 12l2.75 4.75h-5.49L12 21.5l-2.74-4.75H3.77L6.52 12 3.77 7.25h5.49z"/>${dot(12, 12)}`,
+  domino: `<rect x="7" y="2.5" width="10" height="19" rx="1.5"/><path d="M7 12h10"/>${dot(12, 7.25)}${dot(9.8, 14.8)}${dot(14.2, 18.8)}`,
+  mahjong: '<rect x="5" y="3" width="14" height="18" rx="2"/><circle class="a" cx="12" cy="12" r="3.5"/><circle class="f a" cx="12" cy="12" r="1.1"/>',
+};
+
+export function art(id) {
+  if (!ART[id]) return null;
+  const s = document.createElement('span');
+  s.className = 'art';
+  s.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${ART[id]}</svg>`;
+  return s;
+}

@@ -1,0 +1,95 @@
+// Shared rules for the party games, F1-F3 in docs/fun-rules.md: turns, the log, the result. No points.
+// Each game module exports create, waitingOn, apply, timeout, end, view, and optionally deadline (a clock of its own).
+import * as guess from './guess.js';
+import * as memory from './memory.js';
+import * as oldmaid from './oldmaid.js';
+import * as gofish from './gofish.js';
+import * as bomb from './bomb.js';
+import * as whomost from './whomost.js';
+import * as twotruths from './twotruths.js';
+import * as truthdare from './truthdare.js';
+import * as ships from './ships.js';
+import * as ludo from './ludo.js';
+import * as oanquan from './oanquan.js';
+import * as dots from './dots.js';
+import * as liardice from './liardice.js';
+import * as quiz from './quiz.js';
+import * as wave from './wave.js';
+import * as codes from './codes.js';
+import * as draw from './draw.js';
+import * as estate from './estate.js';
+import * as halma from './halma.js';
+import * as domino from './domino.js';
+import * as mahjong from './mahjong.js';
+import * as loto from './loto.js';
+import * as slap from './slap.js';
+import * as spot from './spot.js';
+import * as gold from './gold.js';
+import * as bluffdeck from './bluffdeck.js';
+import * as bluffpoker from './bluffpoker.js';
+import * as roles from './roles.js';
+import * as gunpoker from './gunpoker.js';
+import * as greed from './greed.js';
+import * as ice from './ice.js';
+import * as tower from './tower.js';
+import * as croc from './croc.js';
+import * as pirate from './pirate.js';
+
+export const GAMES = { guess, memory, oldmaid, gofish, bomb, whomost, twotruths, truthdare, ships, ludo, oanquan, dots, liardice, quiz, wave, codes, draw, estate, halma, domino, mahjong, loto, slap, spot, gold, bluffdeck, bluffpoker, roles, gunpoker, greed, ice, tower, croc, pirate };
+
+export function createGame({ seats, kind, opts = {}, rng = Math.random }) {
+  const v = GAMES[kind];
+  if (!v) throw new Error('Không có trò này');
+  if (seats.length < v.MIN || seats.length > v.MAX) throw new Error(`${v.name} cần ${v.MIN}-${v.MAX} người`);
+  const s = { kind, opts, seats: [...seats], g: v.create(seats, opts, rng), phase: 'play', result: null, lines: [], step: 0 };
+  const e = v.end(s.g);
+  if (e) finish(s, e);
+  return s;
+}
+
+function finish(s, e) {
+  s.phase = 'over';
+  s.result = { winners: e.winners ?? [], losers: e.losers ?? [], text: e.text };
+}
+
+function after(s, r) {
+  s.g = r.g;
+  s.step++;
+  if (r.text) s.lines.push({ uid: r.by, text: r.text });
+  if (s.lines.length > 60) s.lines.splice(0, s.lines.length - 60); // only the tail is shown; long games (Tỷ phú) would grow the room state forever
+  const e = GAMES[s.kind].end(s.g);
+  if (e) finish(s, e);
+  return s;
+}
+
+export function submit(state, u, act, rng = Math.random) {
+  if (state.phase !== 'play') throw new Error('Ván đã xong');
+  if (!state.seats.includes(u)) throw new Error('Bạn không chơi ván này');
+  const s = structuredClone(state);
+  const r = GAMES[s.kind].apply(s.g, u, act, rng);
+  return after(s, { ...r, by: r.by ?? u });
+}
+
+// F2: the clock ran out on whoever the game waits for.
+export function timeout(state, rng = Math.random) {
+  if (state.phase !== 'play') return state;
+  const s = structuredClone(state);
+  const v = GAMES[s.kind];
+  const by = v.waitingOn(s.g)[0];
+  const r = v.timeout(s.g, rng);
+  return after(s, { ...r, by: r.by ?? by });
+}
+
+export function privateFor(s, u) {
+  if (!s.seats.includes(u)) return null;
+  const v = GAMES[s.kind];
+  return { view: v.view(s.g, u), waiting: s.phase === 'play' && v.waitingOn(s.g).includes(u) };
+}
+
+export function publicFor(s) {
+  const v = GAMES[s.kind];
+  return {
+    kind: s.kind, opts: s.opts, seats: s.seats, phase: s.phase, result: s.result,
+    lines: s.lines.slice(-30), step: s.step, waiting: s.phase === 'play' ? v.waitingOn(s.g) : [], view: v.view(s.g, null),
+  };
+}
