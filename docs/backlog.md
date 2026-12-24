@@ -96,7 +96,8 @@ Cập nhật: 23/12/2026. Mỗi game sẽ được chốt luật và lập kế 
 
 ## Việc khác chưa làm
 - [x] Nút Cách chơi ở đầu phòng cho cả 52 trò, nội dung trong `js/help.js`.
-- [ ] Đưa trang lên mạng: tạo Firebase và GitHub Pages, chơi thử trên điện thoại thật.
+- [x] Đưa trang lên mạng.
+- [ ] Chơi thử trên điện thoại thật, nhiều người cùng lúc.
 - [ ] Rà giao diện các game bằng bước đánh giá thiết kế.
 - [ ] Một Lá đợt 2: các chế độ Chồng phạt, Hai chồng bài, Máy bắn bài, Vòng quay, Tiệc đông người, Điểm thấp thắng, Bẻ màu.
 - [ ] Bạn xem lại các luật mình tự quyết trong `docs/wolf-rules.md`, `docs/card-rules.md`, `docs/egg-rules.md`, `docs/board-rules.md`.
@@ -123,6 +124,7 @@ Cập nhật: 23/12/2026. Mỗi game sẽ được chốt luật và lập kế 
 - [x] Miền Tây: Cảnh sát trưởng công khai, phe ẩn, bắn theo khoảng cách. Bối cảnh cao bồi (đã chốt).
 - [x] Vụ án ở làng: tìm hung thủ, hung khí, nơi gây án bằng lá bác bỏ (đã chốt).
 - [x] Khai hoang đảo: gieo xúc xắc ra tài nguyên, xây đường và làng, đổi hàng (đã chốt).
+- [ ] Cờ kiểu Cờ Tư Lệnh: bàn 11x12 có biển, sông, 19 quân mỗi bên, hải lục không quân. Chờ duyệt kế hoạch. Tên, hình, câu chữ tự đặt.
 - [ ] Chinh phạt bản đồ: đặt quân, tấn công vùng bên cạnh bằng xúc xắc (đã chốt).
 - [x] Ghép đất: đặt ô đất nối đường và thành để ghi điểm (đã chốt).
 - [x] Gom menu theo chủ đề mới, mọi trò hiện ngay trên menu.

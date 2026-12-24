@@ -1035,20 +1035,20 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 
 **Cách đi từng quân**
 - Mọi con thú: Đi 1 ô ngang hoặc dọc, không xuống nước, không vào hang của mình.
-- Chuột: Đi như trên và được bơi xuống nước. Đang ở dưới nước thì không ăn được con trên bờ, kể cả Voi. Lên bờ rồi mới ăn được.
-- Sư tử, Hổ: Được nhảy thẳng qua hồ sang bờ bên kia. Có Chuột đang bơi trên đường nhảy thì không nhảy được.
+- Chuột, Chó: Đi như trên và được bơi xuống nước. Đang ở dưới nước thì không ăn được con trên bờ, kể cả Voi. Lên bờ rồi mới ăn được.
+- Sư tử, Hổ: Được nhảy thẳng qua hồ sang bờ bên kia. Có con đang bơi trên đường nhảy thì không nhảy được.
 
 **Cách ăn**
 - Cấp từ cao xuống thấp: Voi, Sư tử, Hổ, Báo, Sói, Chó, Mèo, Chuột. Ăn được con thấp hơn. Cùng cấp thì không ăn được nhau.
 - Chuột ăn được Voi, Voi không ăn được Chuột.
 - Con dưới nước và con trên bờ không ăn được nhau.
-- Chỉ Chuột được xuống nước. Sư tử và Hổ được nhảy qua hồ nếu không có Chuột cản.
+- Chỉ Chuột và Chó được xuống nước. Sư tử và Hổ được nhảy qua hồ nếu không có con nào đang bơi cản đường.
 - Bẫy là chỗ trú: con đứng trong bẫy quanh hang nhà mình thì địch không ăn được. Đứng trong bẫy của địch thì vẫn bị ăn theo cấp.
 
 **Luật thêm (tick ở sảnh, không áp dụng cho Cờ thú úp)**
 - Cùng cấp ăn được nhau, cả hai cùng mất.
 - Phá bẫy: con lớn hơn ăn được con đang trú trong bẫy, cả hai cùng mất.
-- Chó cũng bơi được.
+- Chó cũng bơi được: đang bật sẵn, bỏ tick thì chỉ Chuột bơi được.
 
 **Cờ thú úp**
 - Bàn 4x4, 16 con úp kín. Lật, đi và ăn giống cờ úp lật bài, cấp theo cờ thú, cùng cấp vẫn ăn được.

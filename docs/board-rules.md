@@ -93,7 +93,7 @@ Các điểm đánh dấu (mình tự quyết) đang chờ bạn xem lại.
 - **J9 (mình tự quyết):** 100 lượt đi liền không có con nào bị ăn thì hòa.
 - **J10 (ô tick, mặc định tắt):** Cùng cấp ăn được nhau, cả hai cùng mất.
 - **J11 Phá bẫy (ô tick, mặc định tắt):** Con lớn hơn ăn được con đang trú trong bẫy nhà nó, cả hai cùng mất. Cùng cấp hoặc nhỏ hơn thì không.
-- **J12 (ô tick, mặc định tắt):** Chó cũng bơi được, theo cùng luật dưới nước với Chuột (J3, J5).
+- **J12 (ô tick, mặc định bật, bạn chốt):** Chó cũng bơi được, theo cùng luật dưới nước với Chuột (J3, J5).
 - Hai bên cùng hết quân một lúc thì hòa (mình tự quyết). J10-J12 không áp dụng cho Cờ thú úp.
 
 ## Cờ thú úp (mình tự quyết theo kiểu chơi phổ biến)

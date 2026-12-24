@@ -7,7 +7,7 @@ export const id = 'jungle';
 export const name = 'Cờ thú';
 export const SIDES = ['Đỏ', 'Xanh'];
 export const MODES = [['standard', 'Cổ điển'], ['dark', 'Cờ thú úp']];
-export const RULES = [['tie', 'Cùng cấp ăn được nhau, cả hai cùng mất', false], ['trapDie', 'Phá bẫy: con lớn hơn ăn được con đang trú trong bẫy, cả hai cùng mất', false], ['dogSwim', 'Chó cũng bơi được', false]]; // J10-J12, classic board only
+export const RULES = [['tie', 'Cùng cấp ăn được nhau, cả hai cùng mất', false], ['trapDie', 'Phá bẫy: con lớn hơn ăn được con đang trú trong bẫy, cả hai cùng mất', false], ['dogSwim', 'Chó cũng bơi được', true]]; // J10-J12, classic board only
 const W = 7, H = 9;
 const RANK = { E: 8, L: 7, T: 6, P: 5, W: 4, D: 3, C: 2, R: 1 };
 const GLYPH = { E: '🐘', L: '🦁', T: '🐯', P: '🐆', W: '🐺', D: '🐶', C: '🐱', R: '🐭' };
@@ -41,7 +41,7 @@ export function parse(rows, turn = 0) {
 }
 
 export function create(opts = {}, rng = Math.random) {
-  return opts.mode === 'dark' ? dark.create(opts, rng) : { ...parse(START, 0), ...Object.fromEntries(RULES.map(([k]) => [k, !!opts.rules?.[k]])) };
+  return opts.mode === 'dark' ? dark.create(opts, rng) : { ...parse(START, 0), ...Object.fromEntries(RULES.map(([k, , on]) => [k, !!(opts.rules?.[k] ?? on)])) };
 }
 
 function boardMoves(g, side) {

@@ -34,7 +34,7 @@ test('J11: tick phá bẫy thì con lớn hơn ăn được con đang trú, cả
   assert.ok(keys(on({ '3,2': 'R', '3,1': 'e' })).includes('3,2-3,1'), 'Chuột vẫn trị được Voi');
 });
 
-test('J12: tick chó bơi được: xuống nước, đánh nhau với Chuột dưới nước, không ăn lên bờ', () => {
+test('J12: chó bơi được: xuống nước, đánh nhau với Chuột dưới nước, không ăn lên bờ', () => {
   const o = { '0,4': 'D', '0,0': 'e' }; assert.ok(!keys(at(o)).includes('0,4-1,4')); assert.ok(keys(at(o, { dogSwim: true })).includes('0,4-1,4'));
   const w = at({ '1,4': 'D', '2,4': 'r', '0,4': 'c', '0,0': 'e' }, { dogSwim: true }); assert.ok(keys(w).includes('1,4-2,4')); assert.ok(!keys(w).includes('1,4-0,4'));
   assert.ok(!keys(at({ '0,4': 'L', '1,4': 'd', '0,0': 'e' }, { dogSwim: true })).includes('0,4-3,4'), 'Chó đang bơi cũng cản được cú nhảy');
@@ -44,8 +44,8 @@ test('Hai con cuối cùng mất cùng lúc thì hòa', () => {
   const r = J.apply(at({ '3,6': 'W', '4,6': 'w' }, { tie: true }), 0, '3,6-4,6'); assert.deepEqual(J.end(r.g), { winner: null, reason: 'bothGone' });
 });
 
-test('Tick ở sảnh vào tới ván, mặc định đều tắt, bot vẫn đi được', () => {
-  assert.deepEqual(J.RULES.map(([k, , on]) => [k, on]), [['tie', false], ['trapDie', false], ['dogSwim', false]]);
+test('Tick ở sảnh vào tới ván, mặc định chỉ bật Chó bơi, bot vẫn đi được', () => {
+  assert.deepEqual(J.RULES.map(([k, , on]) => [k, on]), [['tie', false], ['trapDie', false], ['dogSwim', true]]); assert.deepEqual([J.create().tie, J.create().trapDie, J.create().dogSwim], [false, false, true]); assert.equal(J.create({ rules: { dogSwim: false } }).dogSwim, false);
   const g = createGame({ seats: ['a', 'b'], kind: 'jungle', opts: { mode: 'standard', rules: { tie: true, trapDie: true, dogSwim: true } } });
   assert.ok(g.g.tie && g.g.trapDie && g.g.dogSwim); assert.equal(think(g, 0, 'medium').kind, 'move');
 });
