@@ -281,7 +281,7 @@ export function mount(root, ctx) {
       h('p', {}, `Đang có ${n} người, đã chọn ${roles.length} vai.`),
       h('button', { onclick: () => { setup.counts = {}; for (const r of suggest(Math.max(n, MIN), { noPlain: setup.noPlain })) setup.counts[r] = (setup.counts[r] || 0) + 1; render(); } },
         'Gợi ý bộ vai theo số người'),
-      h('label', { class: 'row' }, h('input', { type: 'checkbox', checked: !!setup.noPlain, onchange: (e) => { setup.noPlain = e.target.checked; } }), 'Ai cũng có chức năng (gợi ý không có Dân thường)'),
+      h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: !!setup.noPlain, onchange: (e) => { setup.noPlain = e.target.checked; } }), 'Ai cũng có chức năng (gợi ý không có Dân thường)'),
       h('div', {}, SIDES.map(([sd, label]) =>h('div', { class: 'box' }, h('h2', {}, label), Object.entries(ROLES).filter(([, x]) => x.side === sd && !x.mode).map(([r, x]) => {
         const c = setup.counts[r] || 0;
         return h('div', { class: 'role-row' },

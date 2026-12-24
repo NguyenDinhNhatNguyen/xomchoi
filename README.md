@@ -1,4 +1,4 @@
-# Chơi chung
+# Xóm Chơi
 
 Game chơi chung trên điện thoại cho bạn bè và gia đình. Có 9 nhóm trò, từ Ma sói, bài lá, cờ đến trò đoán chữ.
 

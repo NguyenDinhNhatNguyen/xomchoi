@@ -75,7 +75,7 @@ function home(prefill = '') {
   // One centred column: title, one "join" strip, then the game grid. Same order on phone and desktop.
   show(app,
     h('header', { class: 'hero' },
-      h('h1', {}, 'Chơi chung'),
+      h('h1', {}, 'Xóm Chơi'),
       h('p', {}, 'Game cho cả nhà và bạn bè. Mỗi người một điện thoại, không cần tài khoản.')),
     h('form', { class: 'join-bar', onsubmit: (e) => { e.preventDefault(); join(); } },
       h('label', {}, 'Biệt danh', nameIn),

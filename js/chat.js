@@ -59,7 +59,7 @@ export function mountChat({ base, uid, isHost, names, onVoice }) {
         ? h('div', { class: 'row chat-send' }, h('small', { class: 'muted' }, 'Con Ma chỉ trả lời:'), YES_NO.map((a) => h('button', { onclick: () => send(a) }, a)))
         : h('div', { class: 'row chat-send' }, input, h('button', { class: 'primary', onclick: () => send() }, 'Gửi'))],
       isHost && h('div', { class: 'chat-host' },
-        h('label', { class: 'row' }, h('input', { type: 'checkbox', checked: !meta.chatOff, onchange: (e) => net.set(`${base}/meta/chatOff`, !e.target.checked) }), 'Bật chat cho phòng'),
+        h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: !meta.chatOff, onchange: (e) => net.set(`${base}/meta/chatOff`, !e.target.checked) }), 'Bật chat cho phòng'),
         h('label', {}, 'Link mời kênh thoại Discord', h('input', { value: meta.voice ?? '', placeholder: 'https://discord.gg/...', maxlength: 100,
           onchange: (e) => { const v = e.target.value.trim(); if (!v) net.remove(`${base}/meta/voice`); else if (validVoice(v)) net.set(`${base}/meta/voice`, v); else { e.target.value = meta.voice ?? ''; e.target.setCustomValidity('Chỉ nhận link https://discord.gg/... hoặc https://discord.com/invite/...'); e.target.reportValidity(); } } })))].flat().filter(Boolean));
     if (open) list.scrollTop = list.scrollHeight;

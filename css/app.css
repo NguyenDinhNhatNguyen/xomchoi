@@ -46,7 +46,7 @@ summary { cursor: pointer; min-height: 32px; }
 .role-row button { min-width: 48px; }
 .count { min-width: 2ch; text-align: center; font-weight: 700; }
 label.check { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--text); }
-label.check input { width: 24px; min-height: 24px; }
+label.check input { flex: none; width: 24px; min-height: 24px; }
 .warn { color: var(--lose); font-weight: 600; }
 .spread { justify-content: space-between; }
 .people, .log { margin: 0; padding-left: 20px; display: grid; gap: 4px; line-height: 1.4; }
@@ -868,7 +868,7 @@ button.word-card { cursor: pointer; }
 .ec .fairtag { position: absolute; top: 0; right: 0; display: flex; align-items: center; padding: 0 2px; line-height: 1; font-size: .85em; background: #fff3d6; border-radius: 0 0 0 3px; } .ec .fairtag .art.pic { width: 1.4em; height: 1.4em; }
 .logbox details summary { cursor: pointer; color: var(--muted); font-size: .85rem; margin-bottom: 4px; }
 /* Room chat */
-.chat { margin-top: 12px; border: 1px solid var(--line); background: var(--card, transparent); }
+.chat { position: fixed; right: 16px; bottom: 16px; z-index: 40; border: 1px solid var(--line); background: var(--panel); box-shadow: 0 4px 16px #0008; }
 .chat > summary { padding: 10px 12px; cursor: pointer; font-weight: 600; display: flex; gap: 8px; align-items: center; }
 .chat-badge { background: var(--accent); color: #111; font-size: .75rem; padding: 0 6px; min-width: 20px; text-align: center; }
 .chat-tabs { display: flex; gap: 4px; padding: 0 12px; flex-wrap: wrap; }
@@ -883,8 +883,13 @@ button.word-card { cursor: pointer; }
 .chat-send { flex-wrap: nowrap; align-items: stretch; }
 .chat-send input { flex: 1 1 auto; width: auto; }
 .chat-send button { flex: 0 0 auto; width: auto; padding: 0 16px; }
-.chat-host label.row { flex-wrap: nowrap; gap: 8px; align-items: center; }
-.chat-host input[type="checkbox"] { flex: 0 0 auto; width: 20px; height: 20px; min-height: 0; }
 /* Touch target: chat tabs at least 44px tall. */
 .chat-tabs button { min-height: 44px; }
 .role-card .role-art .art.pic, .villager .face .art.pic { width: 1em; height: 1em; }
+/* Live chat sits bottom right: a small button that opens a panel. */
+.chat > summary { min-height: 48px; }
+.chat[open] { width: min(360px, calc(100vw - 32px)); max-height: min(70vh, 560px); overflow-y: auto; }
+.chat[open] > summary { position: sticky; top: 0; background: var(--panel); border-bottom: 1px solid var(--line); }
+main:not(.home) { padding-bottom: 88px; }
+@media (max-width: 1239px) { .act-row, .toast, .toasts { bottom: 76px; } } /* keep the turn buttons clear of the chat button */
+.chat[open] > summary::after { content: "\00d7"; margin-left: auto; font-size: 1.4rem; line-height: 1; }
