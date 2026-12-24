@@ -13,6 +13,7 @@ import { arrange as tsArrange, locked as tsLocked, typeOf as tsType } from './tu
 import { hot as slapHot } from './slap.js';
 import { isTrue as bdTrue } from './bluffdeck.js';
 import { exists as bpExists, valid as bpValid, key as bpKey } from './bluffpoker.js';
+import { west } from './west-bot.js';
 import { CLAIM as VA_CLAIM, BLOCK as VA_BLOCK } from './roles.js';
 import { best as pokerBest } from '../deck/poker.js';
 import { legal as iceLegal, dropsPenguin } from './ice.js';
@@ -484,7 +485,7 @@ function tusac(v, _p, _me, level, rng) {
   return { kind: 'discard', card: from.reduce((a, b) => (friends(b) < friends(a) ? b : a)) };
 }
 
-const BRAINS = { ice, tower, croc: pickFree, pirate: pickFree, greed, gunpoker, roles, bluffpoker, bluffdeck, guess, memory, oldmaid, gofish, bomb, whomost, ships, liardice, dots, oanquan, ludo, quiz, estate, halma, domino, loto, mahjong, tusac, slap, spot, gold };
+const BRAINS = { west, ice, tower, croc: pickFree, pirate: pickFree, greed, gunpoker, roles, bluffpoker, bluffdeck, guess, memory, oldmaid, gofish, bomb, whomost, ships, liardice, dots, oanquan, ludo, quiz, estate, halma, domino, loto, mahjong, tusac, slap, spot, gold };
 export function think(kind, view, pub, me, level, rng = Math.random) {
   return view && BRAINS[kind] ? BRAINS[kind](view, pub, me, level, rng) : null;
 }

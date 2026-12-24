@@ -920,3 +920,21 @@ dialog.report .row button { margin: 0; }
 .tsseat { padding: 8px 10px; border: 1px solid var(--line); background: var(--panel); } .tsseat.turn { border-color: var(--accent); }
 .tslast summary { cursor: pointer; min-height: 40px; color: var(--muted); text-align: center; }
 .act-row .tscard { vertical-align: middle; margin-left: 2px; }
+/* Miền Tây: worn paper cards on a wooden table */
+.wpic { display: block; line-height: 0; } .wpic svg { width: 100%; height: 100%; }
+.wcard { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; width: 78px; min-height: 104px; padding: 6px 4px; background: #f2e3c2; color: #3b2412; border: 2px solid #8a5a2c; border-radius: 6px; font-weight: 400; }
+.wcard.gear { border-color: #35608a; } .wcard .wpic { width: 54px; height: 54px; } .wcard b { font-size: .74rem; line-height: 1.15; text-align: center; }
+.wcard.sm { width: 46px; min-height: 0; padding: 2px; gap: 1px; border-width: 1px; border-radius: 4px; } .wcard.sm .wpic { width: 26px; height: 26px; } .wcard.sm b { font-size: .52rem; }
+.wcard.sel { transform: translateY(-10px); outline: 3px solid var(--accent); }
+.whand { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 14px 0; }
+.wtable { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 10px; background: #4b2f1a; border: 2px solid #2d1a0c; margin: 10px 0; }
+@media (min-width: 720px) { .wtable { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.wman { display: block; text-align: left; font-weight: 400; min-width: 0; padding: 8px; background: #2a1a0f; border: 2px solid #6b4526; color: #f5e8d2; }
+.wman small { display: block; color: #d9c3a0; } .wman .whero { color: #f0cf7a; }
+.wman.turn { border-color: #e9d7b0; } .wman.asked { border-color: var(--lose); } .wman.out { opacity: .5; }
+.wman.ok { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); } .wman.sel { background: #5a3a12; }
+.wname { display: flex; align-items: center; gap: 4px; } .wname strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .wname .wpic, .wrole > .wpic { width: 22px; height: 22px; flex: none; }
+.wlife { display: flex; gap: 3px; margin: 5px 0; } .wlife i { width: 8px; height: 15px; border-radius: 4px 4px 1px 1px; border: 1px solid #a37a45; } .wlife i.on { background: linear-gradient(#d8883c 45%, #e8c25a 45%); }
+.wgear { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 5px; }
+.wrole { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-left: 5px solid #8a93a0; background: var(--panel); } .wrole small { display: block; color: var(--muted); }
+.wrole.r-sheriff, .wrole.r-deputy { border-color: #4c8fd0; } .wrole.r-outlaw { border-color: #c2414b; } .wrole.r-traitor { border-color: #a87bd1; }

@@ -1251,6 +1251,62 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Kiểu súng: thua lần bắt thì bóp cò một lần thay cho mất lá.
 - Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
 
+## Miền Tây
+
+**Mục tiêu**
+- Cảnh sát trưởng và Phó cảnh sát: hạ hết Băng cướp và Kẻ phản bội.
+- Băng cướp: hạ Cảnh sát trưởng.
+- Kẻ phản bội: là người sống cuối cùng, hạ Cảnh sát trưởng sau cùng.
+
+**Một lượt**
+- Đầu lượt máy rút cho bạn 2 lá.
+- Đánh bao nhiêu lá cũng được, nhưng chỉ 1 lá Bắn mỗi lượt.
+- Cuối lượt chỉ được giữ số lá bằng số máu.
+
+**Thắng thua**
+- Chỉ Cảnh sát trưởng lộ vai. Ai gục thì lật vai.
+- Hạ một tên cướp thì được rút 3 lá. Cảnh sát trưởng hạ nhầm Phó cảnh sát thì phải bỏ hết bài.
+- Phe cảnh sát hoặc Băng cướp thắng thì cả phe cùng thắng, kể cả người đã gục.
+
+**Khoảng cách**
+- Đếm số ghế gần nhất giữa hai người, người đã gục không tính.
+- Không có súng thì chỉ bắn được người ngồi cạnh. Súng tốt hơn thì bắn xa hơn.
+- Ngựa phòng thủ làm bạn xa thêm 1. Ngựa tấn công làm người khác gần lại 1.
+
+**Các lá bài**
+- Bắn: Bắn một người trong tầm súng. Họ phải Né, không thì mất 1 máu.
+- Né: Tránh một phát bắn. Chỉ dùng khi bị bắn.
+- Hồi máu: Thêm 1 máu. Tự cứu khi sắp chết.
+- Cướp bài: Lấy 1 lá của người ở khoảng cách 1.
+- Phá bài: Bắt một người bất kỳ bỏ 1 lá.
+- Đấu súng: Thách một người. Luân phiên ra lá Bắn, ai không ra thì mất 1 máu.
+- Bắn cả bàn: Mọi người khác phải Né, không thì mất 1 máu.
+- Bầy sói: Mọi người khác phải bỏ 1 lá Bắn, không thì mất 1 máu.
+- Tiếp tế: Rút 2 lá.
+- Nhà giam: Nhốt một người. Đầu lượt họ gieo 5-6 mới ra được.
+- Thuốc nổ: Đầu lượt gieo, ra 1 thì nổ mất 3 máu, không thì chuyền tiếp.
+- Thùng gỗ: Bị bắn thì gieo, ra 5-6 là né được.
+- Ngựa phòng thủ: Người khác thấy bạn xa hơn 1.
+- Ngựa tấn công: Bạn thấy người khác gần hơn 1.
+- Súng liên thanh: Tầm 1, bắn bao nhiêu phát cũng được.
+- Súng lục nòng dài: Bắn xa 2.
+- Súng săn: Bắn xa 3.
+- Súng trường: Bắn xa 4.
+- Súng ngắm: Bắn xa 5.
+
+**Nhân vật (luật thêm)**
+- Tám Ống Nhòm: Thấy người khác gần hơn 1.
+- Ba Lì: Thêm 1 máu.
+- Hai Nhanh Tay: Được 2 lá Bắn mỗi lượt.
+- Út Hên: Gieo xúc xắc được cộng 1.
+- Năm Thuốc: Mỗi lá Hồi máu được 2 máu.
+- Tư Kho: Cuối lượt giữ thêm 2 lá.
+- Bảy Ghi Thù: Mất máu mà còn sống thì rút 1 lá cho mỗi máu.
+- Chín Buôn: Đầu lượt rút 3 lá, nhưng ít hơn 1 máu.
+
+**Thời gian**
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
 # Ô Bài lá
 
 ## Tiến lên

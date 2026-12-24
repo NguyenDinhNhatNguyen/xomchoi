@@ -1,5 +1,6 @@
 // How-to-play guides, short versions of docs/*-rules.md. guide(kind) -> { title, sections: [[heading, [lines]]] }.
 import { ROLES } from './games/wolf/roles.js';
+import { CARDS, HEROES } from './games/fun/west.js';
 import { ONE_ROLES } from './games/wolf/onenight.js';
 import { EVENTS } from './games/wolf/events.js';
 import { NAME as EGG_NAME, HELP as EGG_HELP } from './games/egg/cards.js';
@@ -114,6 +115,12 @@ const GUIDES = {
     ['Ai cũng được bắt người vừa nói mình là một vai. Người đó có vai thật thì người bắt mất 1 lá, không có thì người nói dối mất 1 lá.', 'Mất cả 2 lá thì bị loại. Người cuối cùng còn lá úp thắng.'],
     ['Chặn', ['Trưởng làng chặn xin trợ cấp.', 'Người bị trộm chặn được bằng Kẻ trộm hoặc Thương nhân.', 'Người bị yểm bùa chặn được bằng Thầy thuốc.', 'Lần chặn cũng có thể bị bắt.']],
     ['Cần biết', ['Có từ 10 xu thì bắt buộc trục xuất.', 'Kiểu súng: thua lần bắt thì bóp cò một lần thay cho mất lá.', ...FUN_TIMER]]),
+  west: G('Miền Tây', ['Cảnh sát trưởng và Phó cảnh sát: hạ hết Băng cướp và Kẻ phản bội.', 'Băng cướp: hạ Cảnh sát trưởng.', 'Kẻ phản bội: là người sống cuối cùng, hạ Cảnh sát trưởng sau cùng.'],
+    ['Đầu lượt máy rút cho bạn 2 lá.', 'Đánh bao nhiêu lá cũng được, nhưng chỉ 1 lá Bắn mỗi lượt.', 'Cuối lượt chỉ được giữ số lá bằng số máu.'],
+    ['Chỉ Cảnh sát trưởng lộ vai. Ai gục thì lật vai.', 'Hạ một tên cướp thì được rút 3 lá. Cảnh sát trưởng hạ nhầm Phó cảnh sát thì phải bỏ hết bài.', 'Phe cảnh sát hoặc Băng cướp thắng thì cả phe cùng thắng, kể cả người đã gục.'],
+    ['Khoảng cách', ['Đếm số ghế gần nhất giữa hai người, người đã gục không tính.', 'Không có súng thì chỉ bắn được người ngồi cạnh. Súng tốt hơn thì bắn xa hơn.', 'Ngựa phòng thủ làm bạn xa thêm 1. Ngựa tấn công làm người khác gần lại 1.']],
+    ['Các lá bài', Object.values(CARDS).map(([n, , d]) => `${n}: ${d}`)],
+    ['Nhân vật (luật thêm)', Object.values(HEROES).map(([n, d]) => `${n}: ${d}`)], ['Thời gian', FUN_TIMER]),
   ice: G('Phá băng', ['Không phải người làm chim cánh cụt rơi.'], ['Chim cánh cụt đứng ở ô giữa mặt băng 7x7. Không được gõ ô đó.', 'Lần lượt mỗi người gõ vỡ 1 ô băng.'],
     ['Ô không còn nối ra khung, hoặc nằm trong mà chỉ còn 1 ô bên cạnh giữ, thì rơi theo.', 'Ô giữa rơi thì người vừa gõ thua.'], ['Cần biết', ['Gõ các ô sát khung thì an toàn hơn lúc đầu.', ...FUN_TIMER]]),
   tower: G('Rút gỗ tháp', ['Không phải người làm đổ tháp.'], ['Tháp 18 tầng, mỗi tầng 3 thanh.', 'Lần lượt rút 1 thanh ở tầng bất kỳ rồi đặt lên đỉnh. Không rút ở tầng trên cùng, hay tầng ngay dưới khi tầng trên cùng chưa đủ 3 thanh.'],

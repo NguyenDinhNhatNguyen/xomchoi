@@ -120,7 +120,7 @@ Cập nhật: 23/12/2026. Mỗi game sẽ được chốt luật và lập kế 
 Đã gộp: Nối từ thành một chế độ của Chuyền bom. Vẽ chuyền thành một chế độ của Vẽ đoán.
 
 ### 6. Bài mới (chờ chốt luật)
-- [ ] Miền Tây: Cảnh sát trưởng công khai, phe ẩn, bắn theo khoảng cách. Bối cảnh cao bồi (đã chốt).
+- [x] Miền Tây: Cảnh sát trưởng công khai, phe ẩn, bắn theo khoảng cách. Bối cảnh cao bồi (đã chốt).
 - [ ] Vụ án ở làng: tìm hung thủ, hung khí, nơi gây án bằng lá bác bỏ (đã chốt).
 - [ ] Khai hoang đảo: gieo xúc xắc ra tài nguyên, xây đường và làng, đổi hàng (đã chốt).
 - [ ] Chinh phạt bản đồ: đặt quân, tấn công vùng bên cạnh bằng xúc xắc (đã chốt).

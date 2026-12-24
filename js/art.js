@@ -78,6 +78,7 @@ const ART = {
   estate: '<path d="m4 11 8-7 8 7M6 9.5V20h12V9.5"/><path class="a" d="M10 20v-5h4v5"/>',
   halma: `<path d="M12 2.5l2.74 4.75h5.49L17.48 12l2.75 4.75h-5.49L12 21.5l-2.74-4.75H3.77L6.52 12 3.77 7.25h5.49z"/>${dot(12, 12)}`,
   domino: `<rect x="7" y="2.5" width="10" height="19" rx="1.5"/><path d="M7 12h10"/>${dot(12, 7.25)}${dot(9.8, 14.8)}${dot(14.2, 18.8)}`,
+  west: '<path class="a" d="M12 2.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6.1-5.4-3-5.4 3 1.2-6.1-4.5-4.2 6.1-.7z"/><circle cx="12" cy="11.5" r="2"/>',
   tusac: '<rect x="3" y="5" width="4" height="14"/><rect x="7.7" y="3" width="4" height="14"/><rect x="12.4" y="5" width="4" height="14"/><rect class="a" x="17.1" y="7" width="4" height="14"/>',
   mahjong: '<rect x="5" y="3" width="14" height="18" rx="2"/><circle class="a" cx="12" cy="12" r="3.5"/><circle class="f a" cx="12" cy="12" r="1.1"/>',
 };

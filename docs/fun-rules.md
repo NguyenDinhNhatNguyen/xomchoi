@@ -338,3 +338,17 @@ Nguồn: bộ bài theo pagat.com/rummy/si_se_pai.html, cách chơi theo cs.cmu.
 - **TS10:** Chơi 1, 4 hoặc 8 ván. Người tới đi đầu ván sau, ván hòa thì chuyển sang người kế. Hết ván ai nhiều điểm nhất thắng.
 - **TS11 Luật thêm (tick để bật):** Có quằn thì nhân đôi điểm. Người đánh ra lá cho người khác tới phải trả thay cả bàn.
 - **TS12 Hết giờ:** Máy bỏ qua, khui, hoặc đánh giúp một lá lẻ.
+
+## Miền Tây (4-7 người)
+Kiểu chơi phe ẩn bắn nhau theo khoảng cách. Tên, nhân vật, hình, số lá và cách gieo may rủi do mình tự đặt.
+- **MT1 Vai:** 4 người: 1 Cảnh sát trưởng, 1 Kẻ phản bội, 2 Băng cướp. 5 người thêm 1 Phó cảnh sát. 6 người thêm 1 Băng cướp nữa. 7 người thêm 1 Phó cảnh sát nữa. Chỉ Cảnh sát trưởng lật vai và đi trước.
+- **MT2 Thắng:** Cảnh sát trưởng chết thì Băng cướp thắng, trừ khi chỉ còn đúng Kẻ phản bội sống thì Kẻ phản bội thắng. Hết Băng cướp và Kẻ phản bội thì Cảnh sát trưởng và mọi Phó cảnh sát thắng, kể cả người đã chết.
+- **MT3 Máu:** 4 máu, Cảnh sát trưởng 5. Chia số lá bằng số máu.
+- **MT4 Lượt:** Rút 2 lá, đánh bao nhiêu lá cũng được nhưng chỉ 1 lá Bắn. Cuối lượt bỏ bớt cho số lá trên tay không quá số máu.
+- **MT5 Khoảng cách:** Đếm số ghế gần nhất giữa hai người, bỏ qua người đã chết. Ngựa phòng thủ của họ cộng 1, ngựa tấn công của mình trừ 1, ít nhất là 1. Không có súng thì bắn được khoảng cách 1. Súng bắn xa 2, 3, 4, 5. Súng liên thanh bắn xa 1 nhưng không giới hạn số lá Bắn.
+- **MT6 Lá đánh ngay:** Bắn (cần Né, không thì mất 1 máu). Hồi máu (thêm 1 máu, vô dụng khi chỉ còn 2 người). Cướp bài (lấy 1 lá của người ở khoảng cách 1). Phá bài (bắt ai cũng được bỏ 1 lá). Đấu súng (người bị thách ra lá Bắn trước, luân phiên, ai không ra thì mất 1 máu). Bắn cả bàn (mọi người khác phải Né). Bầy sói (mọi người khác phải bỏ 1 lá Bắn). Tiếp tế (rút 2 lá).
+- **MT7 Lá để trước mặt:** Súng (mỗi người 1 khẩu), 2 loại ngựa, Thùng gỗ, Nhà giam (đặt trước người khác, trừ Cảnh sát trưởng), Thuốc nổ (đặt trước mình). Không có hai lá giống tên trước mặt.
+- **MT8 Gieo xúc xắc:** Thùng gỗ ra 5-6 thì né được phát bắn. Nhà giam đầu lượt ra 5-6 thì ra được, không thì mất lượt. Nhà giam bỏ đi sau khi gieo. Thuốc nổ đầu lượt ra 1 thì nổ mất 3 máu, không thì chuyền cho người kế. Thuốc nổ gieo trước, Nhà giam sau.
+- **MT9 Chết:** Hết máu thì lá Hồi máu trên tay tự dùng để cứu. Không cứu được thì lật vai, bỏ hết bài. Ai hạ Băng cướp thì rút 3 lá. Cảnh sát trưởng hạ nhầm Phó cảnh sát thì bỏ hết bài của mình.
+- **MT10 Luật thêm (tick để bật), Nhân vật:** Mỗi người có một nhân vật công khai. Tám Ống Nhòm: thấy người khác gần hơn 1. Ba Lì: thêm 1 máu. Hai Nhanh Tay: được 2 lá Bắn mỗi lượt. Út Hên: gieo xúc xắc được cộng 1. Năm Thuốc: Hồi máu được 2. Tư Kho: cuối lượt giữ thêm 2 lá. Bảy Ghi Thù: mỗi lần mất máu mà còn sống thì rút 1 lá cho mỗi máu mất. Chín Buôn: đầu lượt rút 3 lá nhưng ít hơn 1 máu.
+- **MT11 Hết giờ:** Không Né, kết thúc lượt, hoặc bỏ các lá cuối.
