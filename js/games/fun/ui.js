@@ -150,6 +150,7 @@ export function mount(root, ctx) {
 
   const bots = botRunner(() => {
     if (!ctx.isHost || !game || game.phase !== 'play' || GAMES[game.kind].pace) return;
+    if (game.kind === 'slap' && game.endsAt - roomNow() > game.turnSec * 1000 - 900) return void setTimeout(() => bots.now(), 900); // people need time to see the card
     const p = publicFor(game);
     for (const u of p.waiting) {
       const me = ctx.players()[u];
@@ -457,12 +458,12 @@ export function mount(root, ctx) {
     const quan = (i) => h('div', { class: 'quan' + (busy && fr.cell === i ? ' now' : ''), 'aria-label': `Ô quan: ${v.big[i === 0 ? 0 : 1] ? 'còn viên quan, ' : ''}${v.stones[i]} sỏi` },
       v.big[i === 0 ? 0 : 1] && h('span', { class: 'mandarin', 'aria-hidden': 'true' }), pebbles(v.stones[i]), h('b', { class: 'cnt' }, String(v.stones[i] + (v.big[i === 0 ? 0 : 1] ? QUAN_VALUE : 0))), carried(i));
     return [
+      h('div', { class: 'oaq-score' }, (flip ? [1, 0] : [0, 1]).map((k) => h('div', { class: !busy && pub.phase === 'play' && v.turn === v.order[k] ? 'on' : '' }, h('span', {}, you(v.order[k])), h('strong', {}, String(v.totals[k])), h('small', {}, 'điểm')))),
       h('div', { class: 'oaq' }, quan(L), h('div', { class: 'holes' }, top.map(hole), bottom.map(hole)), quan(R)),
-      h('p', { class: 'muted' }, `Điểm: ${v.order.map((u, k) => `${name(u)} ${v.totals[k]}`).join(' · ')}`),
       coach(me?.waiting ? (pickHole == null ? 'Tới lượt bạn: chạm một ô dân bên mình (hàng dưới) để bốc sỏi.' : 'Chọn hướng rải sỏi.') : busy ? (fr.kind === 'take' ? 'Ăn!' : 'Đang rải sỏi...') : 'Chờ bên kia rải sỏi...', !!me?.waiting),
       me?.waiting && (pickHole == null ? null
-        : h('div', { class: 'row' }, h('button', { class: 'primary', onclick: () => { const i = pickHole; pickHole = null; send({ kind: 'sow', i, dir: -1 }); } }, flip ? 'Rải sang phải ▶' : '◀ Rải sang trái'),
-          h('button', { class: 'primary', onclick: () => { const i = pickHole; pickHole = null; send({ kind: 'sow', i, dir: 1 }); } }, flip ? '◀ Rải sang trái' : 'Rải sang phải ▶'))),
+        : h('div', { class: 'row' }, h('button', { class: 'primary', onclick: () => { const i = pickHole; pickHole = null; send({ kind: 'sow', i, dir: -1 }); } }, '◀ Rải sang trái'),
+          h('button', { class: 'primary', onclick: () => { const i = pickHole; pickHole = null; send({ kind: 'sow', i, dir: 1 }); } }, 'Rải sang phải ▶'))),
     ];
   }
 
@@ -824,15 +825,18 @@ export function mount(root, ctx) {
   }
 
   // ---------- đập nhanh ----------
+  let slapSeen = {};
   function slap(v, me) {
     const [under, top] = [v.mid.at(-2), v.mid.at(-1)];
+    if (slapSeen.flips !== v.flips) slapSeen = { flips: v.flips, at: performance.now() };
+    // DN4: nobody reads a new card within a quarter second, so such a tap was meant for the card before.
+    const hit = () => { const late = performance.now() - slapSeen.at < 250; if (late) root.querySelector('.slapsay').textContent = 'Chậm một nhịp, không bị phạt.'; send({ kind: 'slap', at: v.flips - (late ? 1 : 0) }); };
+    const card = (c, label) => h('figure', { class: 'slapcard' }, h('span', { class: 'scard' + (c ? '' : ' none'), 'aria-label': c ? `${label}: ${c}` : `${label}: chưa có` }, c && pic(c)), h('figcaption', {}, label));
     return [
       h('div', { class: 'slapmid' + (v.last ? (v.last.ok ? ' won' : ' miss') : '') },
-        under && h('span', { class: 'scard under', 'aria-hidden': 'true' }, pic(under)),
-        top ? h('span', { class: 'scard', 'aria-label': `Lá trên cùng ${top}` }, pic(top)) : h('span', { class: 'muted' }, 'Chồng giữa trống')),
-      h('p', { class: 'muted center' }, `Chồng giữa ${v.midCount} lá · lần lật ${v.flips}`),
-      v.last && h('p', { class: 'center' }, `${you(v.last.u)} ${v.last.ok ? 'đập đúng!' : 'đập sai'}`),
-      me && h('button', { class: 'primary slapbtn', onclick: () => send({ kind: 'slap', at: v.flips }) }, 'ĐẬP!'),
+        card(under, 'Lá trước'), card(top, 'Lá mới')),
+      h('p', { class: 'center slapsay' }, v.last ? `${you(v.last.u)} đập ${v.last.ok ? 'đúng' : 'sai'}: ${v.last.why}.` : `Chồng giữa ${v.midCount} lá`),
+      me && h('button', { class: 'primary slapbtn', onpointerdown: hit, onclick: (e) => { if (!e.detail) hit(); } }, 'ĐẬP!'),
     ];
   }
 
@@ -1032,7 +1036,7 @@ export function mount(root, ctx) {
     songs: (v) => (v.q ? 'Nghe nhạc rồi gõ câu bạn đoán.' : 'Bạn làm DJ: chọn bài, gõ đáp án rồi bấm Ra đề.'),
     rebus: 'Các hình này là câu tục ngữ, thành ngữ hay ca dao nào?',
     loto: (v) => (v.auto ? 'Máy tự dò số cho bạn. Ngồi nghe xướng và chờ kinh.' : 'Nghe số được xướng, chạm số đó trên tờ dò. Đủ một hàng ngang thì bấm Kinh!'),
-    slap: (v) => `Không có lượt: gặp lá Đập!, hai lá liền nhau giống nhau${v.ten ? ', hoặc hai lá cộng lại bằng 10' : ''} thì bấm ĐẬP! thật nhanh.`,
+    slap: (v) => `Bấm ĐẬP! khi lá mới là bàn tay, hoặc hai lá giống nhau${v.ten ? ', hoặc hai lá cộng lại bằng 10' : ''}. Không có lượt, ai nhanh thì được.`,
     spot: (v) => (v.reverse ? 'Không có lượt: tìm hình chung giữa lá giữa và lá trên chồng của bạn, chạm trước thì bỏ được lá đó. Hết chồng trước thì thắng.' : 'Không có lượt: tìm hình có ở cả lá giữa và lá của bạn, chạm vào thật nhanh.'),
     wave: 'Làm theo khung bên dưới.',
     codes: 'Làm theo khung bên dưới.',

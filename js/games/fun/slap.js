@@ -23,21 +23,23 @@ export function create(seats, opts, rng) {
 
 const sum10 = (g) => g.ten && g.mid.length > 1 && /^\d$/.test(g.mid.at(-1)) && /^\d$/.test(g.mid.at(-2)) && Number(g.mid.at(-1)) + Number(g.mid.at(-2)) === 10; // DN7
 export const hot = (g) => g.mid.length > 0 && (g.mid.at(-1) === SLAP || (g.mid.length > 1 && g.mid.at(-1) === g.mid.at(-2)) || sum10(g));
+const reason = (g) => (g.mid.at(-1) === SLAP ? 'lá mới là bàn tay' : !hot(g) ? (g.mid.length > 1 ? 'hai lá khác nhau' : 'chưa có hai lá để so') : sum10(g) ? 'hai lá cộng lại bằng 10' : 'hai lá giống nhau');
 export const waitingOn = (g) => (end(g) ? [] : g.seats);
 
 export function apply(g, u, act) {
   if (act?.kind !== 'slap') fail('Chỉ có thể đập');
-  if (Number(act.at) !== g.flips) fail('Chậm rồi'); // DN4: someone already took it, no penalty
+  if (Number(act.at) !== g.flips || g.last?.ok) fail('Chậm rồi'); // DN4: a new card is up, or this pile was just taken: no penalty
+  const why = reason(g);
   if (hot(g)) {
     const n = g.mid.length;
     g.piles[u].push(...g.mid);
     g.mid = [];
-    g.last = { u, ok: true };
+    g.last = { u, ok: true, why };
     return { g, text: `đập đúng, lấy ${n} lá` };
   }
   const lose = g.piles[u].splice(0, 2);
   g.mid.unshift(...lose);
-  g.last = { u, ok: false };
+  g.last = { u, ok: false, why };
   return { g, text: lose.length ? `đập sai, mất ${lose.length} lá` : 'đập sai' };
 }
 

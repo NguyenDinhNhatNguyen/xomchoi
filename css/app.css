@@ -437,10 +437,9 @@ button.mj.new { box-shadow: 0 0 0 2px #f0b429; }
 .lx.on { background: #e5484d; color: #fff; border-color: #a5252a; }
 button.big { width: 100%; font-size: 1.3rem; padding: 14px; }
 /* Đập nhanh */
-.slapmid { position: relative; height: 170px; display: grid; place-items: center; margin: 8px auto; }
+.slapmid { display: flex; justify-content: center; gap: 16px; margin: 8px auto; } .slapcard { margin: 0; text-align: center; } .slapcard:first-child .scard { opacity: .8; } .slapcard figcaption { margin-top: 4px; color: var(--muted); font-size: .85rem; } .scard.none { background: none; border-style: dashed; box-shadow: none; } .slapsay { min-height: 1.5em; }
 .scard { width: 104px; height: 140px; display: grid; place-items: center; font-size: 3.6rem; border-radius: 12px; background: #f6f1e4; border: 2px solid #8a7a5c; box-shadow: 0 6px 14px #0006; grid-area: 1 / 1; }
-.scard.under { transform: rotate(-9deg) translate(-14px, 4px); opacity: .85; }
-.slapmid.won .scard:not(.under) { border-color: #2fb37a; } .slapmid.miss .scard:not(.under) { border-color: #e5484d; }
+.slapmid.won .scard { border-color: #2fb37a; } .slapmid.miss .scard { border-color: #e5484d; }
 .slapbtn { width: 100%; min-height: 88px; font-size: 2rem; font-weight: 800; letter-spacing: .1em; }
 @media (prefers-reduced-motion: no-preference) { .slapbtn:active { transform: scale(.96); } }
 /* Tìm hình chung */
@@ -1137,3 +1136,10 @@ dialog.pick { width: min(860px, calc(100vw - 20px)); } .pick-head { justify-cont
 .ar-foes { display: flex; flex-wrap: wrap; gap: 8px 14px; justify-content: center; } .ar-foe { display: grid; justify-items: center; min-width: 72px; } .ar-foe small { color: var(--muted); font-variant-numeric: tabular-nums; } .ar-foe.out { opacity: .55; } .ar-mini { width: 72px; height: 84px; } .ar-face { width: 44px; height: 34px; } .ar-strip { width: min(100%, 340px); aspect-ratio: 340 / 46; display: block; margin: 0 auto 6px; }
 @media (pointer: coarse) { .ar-btn kbd { display: none; } .ar { padding-bottom: 72px; } } @media (max-width: 799px) { .ar { scroll-margin-top: 8px; } }
 body:has(.ar:not(.done)) .callout { top: 64px; }
+/* Ô ăn quan: score board right above the board, the side to move is lit */
+.oaq-score { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.oaq-score > div { display: flex; align-items: baseline; justify-content: center; gap: 8px; min-width: 0; padding: 6px 10px; background: #5b3d1e; color: #fff; border: 2px solid #4b2f12; }
+.oaq-score > .on { border-color: var(--accent); }
+.oaq-score span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .oaq-score strong { font-size: 1.9rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.oaq { grid-template-columns: minmax(0, 1fr) minmax(0, 5fr) minmax(0, 1fr); } .oaq .holes { grid-template-columns: repeat(5, minmax(0, 1fr)); } .oaq .hole, .oaq .quan { min-width: 0; padding: 0; }
+@media (max-width: 700px) { .game .slapbtn { width: calc(100% - 72px); } } /* clear of the chat button */

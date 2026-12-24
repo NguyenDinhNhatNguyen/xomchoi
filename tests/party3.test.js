@@ -198,3 +198,23 @@ test('Bot đấu bot: Đập nhanh, Tìm hình chung, Đào vàng đều kết t
     assert.equal(g.phase, 'over', `gold ${level} ${seed}`);
   }
 });
+
+test('DN4: chồng vừa bị lấy thì ai đập sau, kể cả người vừa lấy chạm hai lần, không bị phạt', () => {
+  const g = dn.create(['a', 'b'], {}, seeded(3));
+  g.piles.a = [dn.SLAP, '🍌', '🍉']; g.piles.b = ['🍇', '🍓', '🍒'];
+  dn.timeout(g);
+  dn.apply(g, 'a', { kind: 'slap', at: g.flips });
+  for (const u of ['a', 'b']) assert.throws(() => dn.apply(g, u, { kind: 'slap', at: g.flips }), /Chậm/);
+  assert.deepEqual([g.piles.a.length, g.piles.b.length], [3, 3]);
+  dn.timeout(g);
+  dn.apply(g, 'a', { kind: 'slap', at: g.flips });
+  assert.equal(g.last.ok, false, 'lá mới lật thì đập sai vẫn bị phạt');
+});
+
+test('Đập xong thì nói rõ vì sao đúng, vì sao sai', () => {
+  const play = (mid, ten) => { const g = dn.create(['a', 'b'], { mode: ten ? 'ten' : 'fruit' }, seeded(3)); g.mid = mid; dn.apply(g, 'a', { kind: 'slap', at: 0 }); return dn.view(g).last.why; };
+  assert.match(play([dn.SLAP]), /bàn tay/);
+  assert.match(play(['🍎', '🍎']), /giống nhau/);
+  assert.match(play(['4', '6'], true), /bằng 10/);
+  assert.match(play(['🍎', '🍌']), /khác nhau/);
+});

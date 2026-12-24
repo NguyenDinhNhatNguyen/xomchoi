@@ -29,6 +29,7 @@ export function botRunner(step) {
   let t = null;
   const run = { // while the room is paused the bot waits and checks again
     poke() { if (!t) t = setTimeout(() => { t = null; if (paused()) run.poke(); else step(); }, 1600 + Math.random() * 1000); }, // slow enough for people to follow each move and its callout
+    now() { if (!t) { if (paused()) run.poke(); else step(); } },
     stop() { clearTimeout(t); t = null; },
   };
   return run;

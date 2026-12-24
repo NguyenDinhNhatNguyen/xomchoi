@@ -214,7 +214,7 @@ Chỉ lấy kiểu chơi chung của game mua bán đất. Tên, bàn, giá, lá
 - **DN1 Bộ lá:** 12 hình trái cây, mỗi hình 4 lá, thêm 6 lá "Đập!" 👋, tổng 54 lá. Xáo rồi chia đều, úp thành chồng của mỗi người. Lá dư bỏ ra.
 - **DN2 Lật:** Cứ mỗi 2, 3 hoặc 4 giây (chủ phòng chọn), máy lật lá trên cùng của người kế tiếp còn lá, đặt lên chồng giữa.
 - **DN3 Đập đúng:** Lá vừa lật là "Đập!", hoặc giống lá ngay dưới nó. Người đập đúng đầu tiên lấy cả chồng giữa, cho xuống dưới chồng của mình.
-- **DN4 Đập sai hoặc chậm:** Đập khi không có gì để đập thì mất 2 lá trên cùng, cho vào dưới chồng giữa. Đập trễ (lá đã bị người khác lấy) thì không sao.
+- **DN4 Đập sai hoặc chậm:** Đập khi không có gì để đập thì mất 2 lá trên cùng, cho vào dưới chồng giữa. Đập trễ thì không sao: chồng vừa bị lấy, hoặc bấm trong 0,25 giây sau khi lật lá mới (mình tự quyết, vì cú bấm đó là cho lá trước).
 - **DN5:** Hết lá vẫn được đập để lấy lại bài.
 - **DN6 Kết thúc (mình tự quyết):** Một người giữ hết bài, hoặc sau 120 lần lật. Người nhiều lá nhất thắng.
 - **DN7 (kiểu chơi Tổng 10):** Bộ bài gồm các số 1 tới 9 (mỗi số 5 lá) và 6 lá Đập!. Ngoài các lúc đập như cũ, hai lá liền nhau cộng lại bằng 10 cũng được đập.
