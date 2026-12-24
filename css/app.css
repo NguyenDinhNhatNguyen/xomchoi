@@ -893,3 +893,14 @@ button.word-card { cursor: pointer; }
 main:not(.home) { padding-bottom: 88px; }
 @media (max-width: 1239px) { .act-row, .toast, .toasts { bottom: 76px; } } /* keep the turn buttons clear of the chat button */
 .chat[open] > summary::after { content: "\00d7"; margin-left: auto; font-size: 1.4rem; line-height: 1; }
+dialog.report { width: min(420px, calc(100vw - 32px)); max-width: none; }
+dialog.report textarea { width: 100%; font: inherit; padding: 10px 12px; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: var(--r); resize: vertical; }
+footer.site { align-items: center; }
+a.icon-btn { text-decoration: none; }
+/* Colour: each tile is tinted with its own colour, and its picture is drawn in it. */
+.tile { background: color-mix(in srgb, var(--tc) 12%, var(--panel)); border-color: color-mix(in srgb, var(--tc) 35%, var(--line)); }
+.tile .tile-icon { color: color-mix(in srgb, var(--tc) 85%, #fff); }
+.tile.on { background: color-mix(in srgb, var(--tc) 28%, var(--panel)); }
+main.home .hero h1 { color: var(--accent); }
+dialog.report .row button { margin: 0; }
+@media (max-width: 480px) { .room-head .row { gap: 4px; } .room-head .icon-btn { padding: 0 8px; gap: 5px; font-size: .85rem; } .room-head .icon-btn.icon-only { padding: 0; width: 40px; } }

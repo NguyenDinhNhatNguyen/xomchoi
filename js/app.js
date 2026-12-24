@@ -1,6 +1,6 @@
 // Lobby: create or join a room, list players, mount the chosen game.
 import * as net from './net.js';
-import { h, show, toast, tiles, icon, confirmBox, helpBox } from './ui.js';
+import { reportBox, h, show, toast, tiles, icon, confirmBox, helpBox } from './ui.js';
 import { guide, familyOf } from './help.js';
 import { supportUrl } from './config.js';
 import * as liar from './games/liar/ui.js';
@@ -17,7 +17,7 @@ import * as fun from './games/fun/ui.js';
 import * as words from './games/words/ui.js';
 import * as bar from './games/bar/ui.js';
 import { mountChat, accessMap } from './chat.js';
-import { openAccess } from './chatrules.js';
+import { roomAccess } from './chatrules.js';
 const GAMES = { wolf, liar, card, egg, board, deck, fun, words, bar };
 const COMING = [];
 const app = document.getElementById('app');
@@ -32,6 +32,13 @@ const store = {
 const cleanName = (s) => s.trim().replace(/\s+/g, ' ').slice(0, 16);
 const cleanCode = (s) => s.trim().toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
 const joinUrl = (code) => `${location.origin}${location.pathname}?r=${code}${net.isLocal ? '&local' : ''}`;
+
+// Bug reports go to reports/ in the database: anyone may write one, nobody can read them from the site.
+let lastErr = '';
+window.addEventListener('error', (e) => { lastErr = `${e.message} @ ${e.filename?.split('/').pop()}:${e.lineno}`; });
+window.addEventListener('unhandledrejection', (e) => { lastErr = String(e.reason?.message ?? e.reason); });
+const report = (where) => reportBox((t) => net.set(`reports/${Date.now()}${Math.random().toString(36).slice(2, 6)}`,
+  { t, at: Date.now(), where: where.slice(0, 40), ua: navigator.userAgent.slice(0, 250), ...(lastErr && { err: lastErr.slice(0, 300) }) }));
 
 async function newCode() {
   for (let i = 0; i < 20; i++) {
@@ -85,7 +92,8 @@ function home(prefill = '') {
     h('section', { class: 'games' }, h('h2', {}, 'Hoặc tạo phòng mới: chạm vào một game'), gameTiles),
     h('footer', { class: 'site' },
       h('span', {}, 'Làm cho gia đình và bạn bè chơi vui. Điểm trong game là điểm ảo.'),
-      supportUrl && h('a', { href: supportUrl, target: '_blank', rel: 'noopener' }, 'Mời mình ly cà phê'),
+      h('button', { class: 'icon-btn', onclick: () => report('home') }, icon('bug'), 'Báo lỗi'),
+      supportUrl && h('a', { class: 'icon-btn', href: supportUrl, target: '_blank', rel: 'noopener' }, icon('coffee'), 'Mời mình ly cà phê'),
       net.isLocal && h('span', {}, 'Chế độ thử: mở nhiều tab để giả làm nhiều người.')));
 }
 
@@ -196,7 +204,9 @@ async function enter(code) {
   let lastAccess = '', pubKnown = false; // pubKnown: never overwrite a running game's access before we have read its state
   const syncAccess = () => {
     if (host !== uid || !pubKnown || (Game.info.id === 'wolf' && playing)) return;
-    const a = JSON.stringify(accessMap(openAccess(Object.keys(people).filter((u) => people[u]?.name), true)));
+    const open = roomAccess(people, uid);
+    if (!open) return;
+    const a = JSON.stringify(accessMap(open));
     if (a !== lastAccess) { lastAccess = a; net.set(`${base}/chatAccess`, JSON.parse(a)); }
   };
 
@@ -209,6 +219,7 @@ async function enter(code) {
         pauseBtn,
         h('button', { class: 'icon-btn', onclick: () => { const k = game.kind?.() ?? Game.info.id; helpBox(guide, familyOf(Game.info.id), k); } }, icon('help'), 'Cách chơi'),
         inviteBtn,
+        h('button', { class: 'icon-btn icon-only', title: 'Báo lỗi', 'aria-label': 'Báo lỗi', onclick: () => report(`${Game.info.id} ${game.kind?.() ?? ''}`.trim()) }, icon('bug')),
         voiceBtn,
         host === uid && lobbyBtn,
         h('button', { class: 'icon-btn quiet', onclick: leave }, icon('exit'), 'Rời'))),

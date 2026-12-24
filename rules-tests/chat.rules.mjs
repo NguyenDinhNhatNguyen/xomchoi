@@ -93,3 +93,17 @@ test('CH15: mốc xóa chat chỉ chủ phòng ghi, phải là chữ ngắn', as
   assert.equal((await put(`${R}/meta/chatEpoch`, 'host', 5)).ok, false);
   assert.equal((await put(`${R}/meta/chatEpoch`, 'an', '3d')).ok, false);
 });
+
+test('Báo lỗi: ai đã đăng nhập cũng gửi được, không ai đọc hay sửa được', async () => {
+  const rep = (t, more = {}) => ({ t, at: Date.now(), where: 'wolf', ua: 'test', ...more });
+  assert.ok((await put('reports/1', 'an', rep('Bấm nút không ăn'))).ok);
+  assert.ok((await put('reports/2', 'an', rep('Có kèm lỗi', { err: 'TypeError: x' }))).ok);
+  assert.equal((await get('reports', 'an')).ok, false, 'đọc cả danh sách');
+  assert.equal((await get('reports/1', 'an')).ok, false, 'đọc một báo lỗi');
+  assert.equal((await put('reports/1', 'an', rep('sửa'))).ok, false, 'sửa báo lỗi cũ');
+  assert.equal((await del('reports/1', 'an')).ok, false, 'xóa báo lỗi');
+  assert.equal((await put('reports/3', null, rep('x'))).ok, false, 'chưa đăng nhập');
+  assert.equal((await put('reports/4', 'an', rep(''))).ok, false, 'rỗng');
+  assert.equal((await put('reports/5', 'an', rep('x'.repeat(501)))).ok, false, 'quá dài');
+  assert.equal((await put('reports/6', 'an', rep('x', { la: 1 }))).ok, false, 'trường lạ');
+});

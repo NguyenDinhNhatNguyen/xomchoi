@@ -105,14 +105,12 @@ Cập nhật: 23/12/2026. Mỗi game sẽ được chốt luật và lập kế 
 | Bỏ | Trùng với | Lý do |
 |---|---|---|
 | Nhiệm vụ bí mật | Ma sói | Cùng kiểu phe ẩn, bỏ phiếu tìm kẻ xấu |
-| Miền Tây | Ma sói, Triều đình | Phe ẩn loại người chơi |
 | Hoa hay sọ | Xúc xắc nói dối | Cùng kiểu hô cược rồi bắt người nói quá |
 | Liều thì ăn | Xì dách | Cùng kiểu rút tiếp hay dừng, quá thì mất |
 | Một gợi ý | Mật lệnh | Cùng kiểu gợi ý một từ để người khác đoán |
 | Ai nhanh tay | Úp bài đập nhanh | Cùng kiểu ai bấm nhanh nhất thắng |
 | Rắn và thang | Cờ cá ngựa | Cùng kiểu gieo xúc xắc chạy về đích |
 | Cờ thổ | Cờ cá ngựa | Cùng kiểu gieo xúc xắc chạy về đích, đá quân |
-| Đảo khai hoang | Cờ tỷ phú | Cùng kiểu kinh tế xây dựng, lại lớn và khó nhất |
 | Cờ lật | Cờ gánh | Cùng kiểu đổi màu quân đối thủ |
 | Thả bi 4 hàng | Cờ caro | Cùng kiểu xếp quân liền hàng |
 | Ca-rô lồng nhau | Cờ caro | Cùng kiểu xếp quân liền hàng |
@@ -122,6 +120,12 @@ Cập nhật: 23/12/2026. Mỗi game sẽ được chốt luật và lập kế 
 Đã gộp: Nối từ thành một chế độ của Chuyền bom. Vẽ chuyền thành một chế độ của Vẽ đoán.
 
 ### 6. Bài mới (chờ chốt luật)
+- [ ] Miền Tây: Cảnh sát trưởng công khai, phe ẩn, bắn theo khoảng cách. Bối cảnh cao bồi (đã chốt).
+- [ ] Vụ án ở làng: tìm hung thủ, hung khí, nơi gây án bằng lá bác bỏ (đã chốt).
+- [ ] Khai hoang đảo: gieo xúc xắc ra tài nguyên, xây đường và làng, đổi hàng (đã chốt).
+- [ ] Chinh phạt bản đồ: đặt quân, tấn công vùng bên cạnh bằng xúc xắc (đã chốt).
+- [ ] Ghép đất: đặt ô đất nối đường và thành để ghi điểm (đã chốt).
+- [ ] Gom menu theo chủ đề mới, mọi trò hiện ngay trên menu.
 - [ ] Tứ sắc: 112 lá 4 màu (tướng, sĩ, tượng, xe, pháo, mã, chốt), ăn, khui, tới.
 - [ ] Các trò bài khác bạn muốn thêm: chờ bạn chọn danh sách.
 

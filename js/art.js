@@ -47,7 +47,7 @@ const ART = {
   // Góc Tiệc and Đoán chữ
   guess: '<path d="M9.5 4 7.5 20M16.5 4l-2 16M4.5 9h15M3.5 15h15"/>',
   memory: '<rect x="3" y="5" width="8" height="14" rx="1.2"/><rect x="13" y="5" width="8" height="14" rx="1.2"/><path d="M5.5 8.5l3 2.5-3 2.5 3 2.5"/><circle class="a" cx="17" cy="12" r="2"/>',
-  oldmaid: `<path d="M6 20V10a6 6 0 0 1 12 0v10l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5z"/>${dot(9.8, 10.5)}${dot(14.2, 10.5)}`,
+  oldmaid: `<path d="M6.5 13C3 12.5 2.5 8.5 4 6c2 0 3.5 1 4.5 3C9 6 10 4 12 2.5 14 4 15 6 15.5 9c1-2 2.5-3 4.5-3 1.5 2.5 1 6.5-2.5 7"/><path d="M6.5 13h11v2.5a5.5 5.5 0 0 1-11 0z"/><path d="M9.5 17.5q2.5 2 5 0"/>${dot(9.8, 15)}${dot(14.2, 15)}${dot(4, 6)}${dot(12, 2.5)}${dot(20, 6)}`, // a jester's cap and grin
   gofish: `<path d="M16 12c-2.5 3.8-8.5 4.3-12 0 3.5-4.3 9.5-3.8 12 0zM16 12l4.5-3.5v7z"/>${dot(8, 11.2)}`,
   bomb: '<circle cx="11" cy="14" r="6.5"/><path d="M15.5 9.5 17 8"/><path class="a" d="m18.8 6.2 1.2-1.2M19.3 9h1.7M16.2 4.7V3"/>',
   whomost: '<circle cx="11" cy="8" r="3.2"/><path d="M5 20.5c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path class="a" d="M19.5 3.5 16 7M19.5 3.5h-3M19.5 3.5v3"/>',

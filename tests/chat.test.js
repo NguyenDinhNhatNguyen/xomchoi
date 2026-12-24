@@ -112,3 +112,10 @@ test('CH15: mốc xóa chat đổi khi đêm sang ngày và ngày sang đêm, gi
   assert.equal(oneEpoch({ phase: 'day' }), oneEpoch({ phase: 'vote' }));
   assert.equal(oneEpoch({ phase: 'over' }), null);
 });
+
+test('CH7: chủ phòng vào lại, chưa đọc được danh sách người thì không ghi quyền chat', async () => {
+  const { roomAccess } = await import('../js/chatrules.js');
+  assert.equal(roomAccess({}, 'host'), null); // an empty write would revoke everyone's chat for a moment
+  assert.equal(roomAccess({ khach: { name: 'K' } }, 'host'), null);
+  assert.deepEqual(roomAccess({ host: { name: 'H' }, khach: { name: 'K' }, cu: { online: false } }, 'host').all, ['host', 'khach']);
+});

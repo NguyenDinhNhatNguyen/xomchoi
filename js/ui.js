@@ -47,10 +47,11 @@ export function toast(msg) {
 }
 
 // A grid of big tappable choices: items = [{ id, name, note?, color?, disabled? }]. The picture comes from art.js by id.
+const TILE_COLORS = ['#f0b429', '#ff7a59', '#ff5d8f', '#c77dff', '#7f8cff', '#35b8e0', '#2fc49a', '#9bcf4a']; // tiles without their own colour take turns
 export function tiles(items, onPick, selected, compact = false) {
-  return h('div', { class: compact ? 'tiles compact' : 'tiles' }, items.map((it) => h('button', {
+  return h('div', { class: compact ? 'tiles compact' : 'tiles' }, items.map((it, i) => h('button', {
     type: 'button', class: 'tile' + (it.id === selected ? ' on' : ''), 'aria-pressed': selected !== undefined ? String(it.id === selected) : null,
-    disabled: it.disabled, style: it.color ? `--tc:${it.color}` : null, onclick: () => onPick(it.id),
+    disabled: it.disabled, style: `--tc:${it.color ?? TILE_COLORS[i % TILE_COLORS.length]}`, onclick: () => onPick(it.id),
   }, h('span', { class: 'tile-icon', 'aria-hidden': 'true' }, art(it.id)), h('strong', {}, it.name), it.note && h('small', {}, it.note))));
 }
 
@@ -66,6 +67,8 @@ const ICONS = {
     + '<circle cx="18" cy="8" r="5" style="fill:var(--panel);stroke:none"/><path d="M18 4.5v7M14.5 8h7" style="stroke:var(--accent)"/>',
   play: '<path d="M7 4l13 8-13 8z"/>',
   help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5v.01"/>',
+  bug: '<path d="M7.5 10.5a4.5 4.5 0 0 1 9 0V15a4.5 4.5 0 0 1-9 0z"/><path d="M9 7a3 3 0 0 1 6 0"/><path d="M12 10.5v9"/><path d="M7.5 11 4 9M7.5 14H3M8 17l-3.5 2.5M16.5 11 20 9M16.5 14H21M16 17l3.5 2.5M9.5 4.5 8 2.5M14.5 4.5 16 2.5"/>',
+  coffee: '<path d="M4 10h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M17 11.5h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 7c-1.2-1.5 1.2-2.5 0-4M12.5 7c-1.2-1.5 1.2-2.5 0-4"/>',
   exit: '<path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/>',
 };
 export function icon(name) {
@@ -89,6 +92,27 @@ export function confirmBox(question, yes) {
     document.body.append(d);
     d.showModal();
   });
+}
+
+// Bug report form. send(text) saves it; the form stays open with the text kept when that fails.
+export function reportBox(send) {
+  const text = h('textarea', { rows: 5, maxlength: 500, placeholder: 'Ví dụ: đang chơi Ma sói, tới lượt mình mà không có nút nào để bấm' });
+  const ok = h('button', { class: 'primary' }, 'Gửi');
+  const close = () => { if (d.open) d.close(); d.remove(); };
+  const d = h('dialog', { class: 'confirm report', 'aria-label': 'Báo lỗi' },
+    h('form', { onsubmit: async (e) => {
+      e.preventDefault();
+      const t = text.value.trim();
+      if (!t) return text.focus();
+      ok.disabled = true;
+      try { await send(t); close(); toast('Đã gửi, cảm ơn bạn'); } catch { ok.disabled = false; toast('Chưa gửi được, thử lại nhé'); }
+    } },
+      h('label', {}, 'Bạn gặp lỗi gì?', text),
+      h('p', { class: 'muted' }, 'Gửi kèm tên game và loại trình duyệt để dễ tìm lỗi. Không gửi biệt danh hay mã phòng.'),
+      h('div', { class: 'row' }, h('button', { type: 'button', onclick: close }, 'Đóng'), ok)));
+  d.addEventListener('close', () => d.remove()); // Esc
+  document.body.append(d);
+  d.showModal();
 }
 
 // How-to-play dialog: guide = { title, sections: [[heading, [lines]]] }. Other games of the same tile are chips on top.

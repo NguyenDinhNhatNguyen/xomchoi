@@ -5,6 +5,18 @@
         ".write": "auth != null && !data.exists()"
       }
     },
+    "reports": {
+      "$id": {
+        ".write": "auth != null && !data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['t', 'at', 'where', 'ua'])",
+        "t": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 500" },
+        "at": { ".validate": "newData.isNumber() && newData.val() <= now + 60000" },
+        "where": { ".validate": "newData.isString() && newData.val().length <= 40" },
+        "ua": { ".validate": "newData.isString() && newData.val().length <= 250" },
+        "err": { ".validate": "newData.isString() && newData.val().length <= 300" },
+        "$other": { ".validate": false }
+      }
+    },
     "rooms": {
       "$code": {
         "host": {
