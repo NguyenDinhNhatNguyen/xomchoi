@@ -2,6 +2,7 @@
 import { now as roomNow } from '../../clock.js';
 import * as net from '../../net.js';
 import { h, show, toast, coach, confirmBox, logBox, callout, icon } from '../../ui.js';
+import { seatOrder, spinSeats } from '../../seats.js';
 import { pic } from '../../pics.js';
 import { play } from '../../fx.js';
 import { deckCues } from '../../cues.js';
@@ -106,11 +107,11 @@ export function mount(root, ctx) {
 
   async function start(again) {
     const points = again && game?.points ? { ...game.points } : {};
-    const online = Object.entries(ctx.players()).filter(([, p]) => p.online).sort((a, b) => a[1].joinedAt - b[1].joinedAt).map(([u]) => u);
+    const online = seatOrder(ctx.players());
     for (const u of online) points[u] ??= START_POINTS;
     const v = GAMES[setup.kind];
     const mode = setup.mode ?? v.MODES?.[0]?.[0];
-    const seats = online.filter((u) => points[u] > 0).slice(0, v.MAX); // D1
+    const seats = spinSeats(online.filter((u) => points[u] > 0).slice(0, v.MAX), again ? game?.seats : null); // D1
     const rules = Object.fromEntries((v.RULES ?? []).map(([k, , on]) => [k, setup.rules?.[k] ?? on]));
     const opts = { rules, mode, prev: again ? game?.g : null, first: again ? game?.result?.winner : null, round: pub?.round || 0 };
     try { game = createGame({ seats, kind: setup.kind, opts, points }); } catch (e) { return toast(e.message); }

@@ -2,6 +2,7 @@
 import { now as roomNow, paused } from '../../clock.js';
 import * as net from '../../net.js';
 import { h, show, toast, coach, logBox, callout, icon } from '../../ui.js';
+import { seatOrder, spinSeats } from '../../seats.js';
 import { art } from '../../art.js';
 import { pic } from '../../pics.js';
 import { play, isMuted } from '../../fx.js';
@@ -160,8 +161,7 @@ export function mount(root, ctx) {
 
   async function start() {
     const v = GAMES[setup.kind];
-    const seats = Object.entries(ctx.players()).filter(([u, p]) => p.online && !(v.noBots && isBot(u)))
-      .sort((a, b) => a[1].joinedAt - b[1].joinedAt).map(([u]) => u).slice(0, v.MAX);
+    const seats = spinSeats(seatOrder(ctx.players()).filter((u) => !(v.noBots && isBot(u))).slice(0, v.MAX));
     const rules = Object.fromEntries((v.RULES ?? []).map(([k, , on]) => [k, setup.rules?.[k] ?? on]));
     const opts = { rules, host: ctx.uid, mode: setup.mode ?? v.MODES?.[0]?.[0], max: setup.max, rounds: setup.rounds, turns: setup.turns, truths: lines(setup.truths), dares: lines(setup.dares), questions: lines(setup.questions) };
     try { game = createGame({ seats, kind: setup.kind, opts }); } catch (e) { return toast(e.message); }

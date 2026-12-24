@@ -64,7 +64,7 @@ Các chỗ ghi "(mình tự quyết)" là luật mình chọn khi luật dân gi
 ## Bắn tàu (2 người)
 - **BT1:** Mỗi bên có bàn 10x10 với 5 tàu dài 5, 4, 3, 3, 2 ô, nằm ngang hoặc dọc, không chồng nhau.
 - **BT2:** Máy xếp sẵn tàu ngẫu nhiên. Người chơi kéo tàu tới chỗ khác, chạm vào tàu để xoay, hoặc bấm "Xếp ngẫu nhiên". Xong thì bấm "Sẵn sàng". Tàu được nằm sát nhau.
-- **BT3:** Hai bên lần lượt bắn một ô của đối thủ. Trúng thì được bắn tiếp (mình tự quyết).
+- **BT3:** Máy chọn ngẫu nhiên bên bắn trước. Hai bên lần lượt bắn một ô của đối thủ. Trúng thì được bắn tiếp (mình tự quyết).
 - **BT4:** Tàu bị trúng hết ô thì chìm và hiện ra cho cả hai bên. Chìm hết tàu thì thua.
 - **BT5:** Hết giờ thì máy bắn ngẫu nhiên một ô chưa bắn.
 - **BT6 (kiểu chơi Bắn loạt):** Mỗi lượt bắn số phát bằng số tàu mình còn nổi. Trúng không được bắn thêm, bắn đủ số phát thì đổi lượt.
