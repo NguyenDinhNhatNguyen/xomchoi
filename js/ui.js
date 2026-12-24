@@ -18,7 +18,7 @@ export const show = (root, ...nodes) => { root.replaceChildren(...nodes.filter((
 
 // Card rows: a card that was not in the same row last render flies in (dealing, drawing, a card played to the table).
 // Rows are matched by class and order, cards by their label, so only new cards move.
-const ROWS = '.hand, .lhand, .dishes, .mjhand, .dm-hand, .dm-line, .ghand';
+const ROWS = '.hand, .lhand, .dishes, .mjhand, .tshand, .dm-hand, .dm-line, .ghand';
 function dealIn(root) {
   const prev = root.dealt, next = new Map(), ord = {};
   for (const row of root.querySelectorAll(ROWS)) {

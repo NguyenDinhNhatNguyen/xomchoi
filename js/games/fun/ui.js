@@ -27,6 +27,7 @@ import { TILE_KINDS } from './tiles.js';
 import { barScreens, trapBox } from '../bar/screens.js';
 import { greedScreen } from './greed-ui.js';
 import { toyScreens } from './toys-ui.js';
+import { tusacScreen } from './tusac-ui.js';
 import { isBot, botControls, botRunner } from '../../bots.js';
 
 export const info = { id: 'fun', name: 'Góc Tiệc', min: 1, max: 16, color: '#22b8cf' };
@@ -51,6 +52,7 @@ const INTRO = {
   truthdare: ['Quay để chọn người. Người đó chọn Thật hoặc Thách.', 'Làm xong thì tới lượt người đó quay.', 'Chủ phòng thêm được câu riêng cho nhóm.'],
   domino: ['Mỗi người 5 hoặc 7 quân domino. Nối quân vào hai đầu dãy, đầu chạm nhau phải cùng số chấm.', 'Không nối được thì bốc thêm. Hết quân trước thì được cộng chấm trên tay người khác.', 'Ai đạt 100 điểm trước thì thắng.'],
   mahjong: ['4 người, thiếu thì thêm bot. Mỗi lượt bốc một quân rồi đánh một quân.', 'Ghép đủ 4 bộ (3 số liên tiếp cùng hoa, hoặc 3 quân giống nhau) và 1 đôi là Ù.', 'Người khác đánh ra quân bạn cần thì được Phỗng, Kháng, Ăn hoặc Ù.'],
+  tusac: ['Bộ bài 4 màu, mỗi người 20 lá. Ăn lá người trước đánh hoặc khui một lá, ghép thành bộ rồi đánh ra một lá.', 'Bộ gồm: đôi, khạp, quằn, Tướng Sĩ Tượng, Xe Pháo Mã, 3-4 Chốt khác màu. Tướng đứng lẻ cũng được.', 'Không còn lá lẻ nào là tới. Điểm là điểm ảo.'],
   slap: ['Máy lật lá ra giữa bàn liên tục.', 'Gặp lá bàn tay hoặc hai lá giống nhau liền nhau thì bấm ĐẬP thật nhanh để lấy cả chồng.', 'Đập sai mất 2 lá. Ai nhiều lá nhất thì thắng.'],
   spot: ['Lá của bạn và lá giữa luôn có đúng một hình chung.', 'Tìm ra thì chạm vào hình đó trước người khác để lấy lá giữa.', 'Chạm sai bị khóa tới lá sau. Lấy nhiều lá nhất thì thắng.'],
   gold: ['Mỗi người có phe bí mật: thợ đào hoặc kẻ phá ngầm.', 'Thợ đào nối đường hầm từ cửa hầm tới ô có vàng. Kẻ phá ngầm tìm cách cản.', 'Có lá làm gãy cuốc, sửa cuốc, soi ô đích và làm sập hầm. Chơi 3 vòng.'],
@@ -984,8 +986,9 @@ function mountWith(kinds, root, ctx) {
   };
   const BAR = barScreens({ you, name, send: (a) => send(a), render: () => render(), uid: ctx.uid });
   const greed = greedScreen({ you, send: (a) => send(a), uid: ctx.uid });
+  const tusac = tusacScreen({ you, send: (a) => send(a), render: () => render(), uid: ctx.uid });
   const TOYS = toyScreens({ you, send: (a) => send(a) });
-  const RENDER = { ...BAR, ...TOYS, greed, guess, memory, oldmaid, gofish, bomb, whomost, twotruths, truthdare, ships, liardice, dots, oanquan, ludo, quiz, wave, codes, draw, estate, halma, domino, mahjong, loto, slap, spot, gold };
+  const RENDER = { ...BAR, ...TOYS, greed, tusac, guess, memory, oldmaid, gofish, bomb, whomost, twotruths, truthdare, ships, liardice, dots, oanquan, ludo, quiz, wave, codes, draw, estate, halma, domino, mahjong, loto, slap, spot, gold };
 
   function summary(v) {
     if (pub.kind === 'whomost') return (v.results ?? []).map((r) => {

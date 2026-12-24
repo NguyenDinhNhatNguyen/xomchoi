@@ -12,12 +12,13 @@ test('Chưa dừng thì đồng hồ phòng chạy như đồng hồ thật', ()
 test('Lúc dừng thì đứng yên, chạy tiếp thì giữ thời gian còn lại', async () => {
   clock.setPause(null);
   const deadline = clock.now() + 1000; // a turn with 1 s left
-  clock.setPause({ at: Date.now(), total: 0 });
+  const at = Date.now();
+  clock.setPause({ at, total: 0 });
   assert.equal(clock.paused(), true);
   const frozen = clock.now();
   await new Promise((r) => setTimeout(r, 120));
   assert.equal(clock.now(), frozen, 'không chạy lúc dừng');
-  const pausedFor = 120;
+  const pausedFor = Date.now() - at; // the real wait: a busy machine sleeps longer than asked
   clock.setPause({ at: null, total: pausedFor });
   assert.equal(clock.paused(), false);
   assert.ok(Math.abs(deadline - clock.now() - (deadline - frozen)) <= 20, 'còn lại gần như cũ');

@@ -126,7 +126,7 @@ Cập nhật: 23/12/2026. Mỗi game sẽ được chốt luật và lập kế 
 - [ ] Chinh phạt bản đồ: đặt quân, tấn công vùng bên cạnh bằng xúc xắc (đã chốt).
 - [ ] Ghép đất: đặt ô đất nối đường và thành để ghi điểm (đã chốt).
 - [ ] Gom menu theo chủ đề mới, mọi trò hiện ngay trên menu.
-- [ ] Tứ sắc: 112 lá 4 màu (tướng, sĩ, tượng, xe, pháo, mã, chốt), ăn, khui, tới.
+- [x] Tứ sắc: 112 lá 4 màu (tướng, sĩ, tượng, xe, pháo, mã, chốt), ăn, khui, tới.
 - [ ] Các trò bài khác bạn muốn thêm: chờ bạn chọn danh sách.
 
 ### 7. Rà soát toàn bộ (yêu cầu ngày 24/12)

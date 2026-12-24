@@ -9,6 +9,7 @@ import { legal as legalQ, sow as sowQ } from './oanquan.js';
 import { movable, target, abs as absL, HOME, TRACK } from './ludo.js';
 import { bestMove as halmaBest, reach as halmaReach } from './halma.js';
 import { isSuit as mjSuit } from './mahjong.js';
+import { arrange as tsArrange, locked as tsLocked, typeOf as tsType } from './tusac.js';
 import { hot as slapHot } from './slap.js';
 import { isTrue as bdTrue } from './bluffdeck.js';
 import { exists as bpExists, valid as bpValid, key as bpKey } from './bluffpoker.js';
@@ -459,7 +460,31 @@ function pickFree(v, _p, _me, _level, rng) {
   return { kind: 'pick', i: free[Math.floor(rng() * free.length)] };
 }
 
-const BRAINS = { ice, tower, croc: pickFree, pirate: pickFree, greed, gunpoker, roles, bluffpoker, bluffdeck, guess, memory, oldmaid, gofish, bomb, whomost, ships, liardice, dots, oanquan, ludo, quiz, estate, halma, domino, loto, mahjong, slap, spot, gold };
+// Tứ sắc: take a card when it leaves no more loose cards than before (a loose one is discarded right after), throw the loose card with the fewest partners.
+function tusac(v, _p, _me, level, rng) {
+  const hand = v.hand, less = (use) => { const h = [...hand]; for (const k of use) h.splice(h.indexOf(k), 1); return h; }, loose = (h) => tsArrange(h).loose.length;
+  if (v.canWin || v.claim?.win) return { kind: 'win' };
+  if (v.claim) {
+    if (level === 'easy' && rng() < 0.4) return { kind: 'pass' };
+    const now = loose(hand), card = v.open.card;
+    const ways = v.claim.eats.map((use) => ({ act: { kind: 'eat', use }, n: loose(less(use)) }));
+    if (v.claim.khap) ways.push({ act: { kind: 'khap' }, n: loose(less([card, card])) });
+    const best = ways.sort((a, b) => a.n - b.n || b.act.use?.length - a.act.use?.length)[0];
+    return best && best.n <= now ? best.act : { kind: 'pass' };
+  }
+  if (v.phase === 'draw') return { kind: 'draw' };
+  const cands = tsArrange(hand).loose, from = cands.length ? cands : hand.filter((k) => !tsLocked(hand, k));
+  if (level === 'easy') return { kind: 'discard', card: pick(from, rng) };
+  const seen = [...Object.values(v.discards).flat(), ...Object.values(v.melds).flat().flatMap((m) => m.cards)];
+  const friends = (k) => { // cards still out that could pair with k, plus trio partners already in the hand
+    const t = tsType(k), trio = t === 6 ? [6, 13, 20, 27] : (t < 3 ? [0, 1, 2] : [3, 4, 5]).map((x) => k - t + x);
+    const out = 4 - [...seen, ...hand].filter((x) => x === k).length;
+    return (level === 'hard' ? out : 0) + 2 * trio.filter((x) => x !== k && hand.includes(x) && !tsLocked(hand, x)).length;
+  };
+  return { kind: 'discard', card: from.reduce((a, b) => (friends(b) < friends(a) ? b : a)) };
+}
+
+const BRAINS = { ice, tower, croc: pickFree, pirate: pickFree, greed, gunpoker, roles, bluffpoker, bluffdeck, guess, memory, oldmaid, gofish, bomb, whomost, ships, liardice, dots, oanquan, ludo, quiz, estate, halma, domino, loto, mahjong, tusac, slap, spot, gold };
 export function think(kind, view, pub, me, level, rng = Math.random) {
   return view && BRAINS[kind] ? BRAINS[kind](view, pub, me, level, rng) : null;
 }

@@ -904,3 +904,19 @@ a.icon-btn { text-decoration: none; }
 main.home .hero h1 { color: var(--accent); }
 dialog.report .row button { margin: 0; }
 @media (max-width: 480px) { .room-head .row { gap: 4px; } .room-head .icon-btn { padding: 0 8px; gap: 5px; font-size: .85rem; } .room-head .icon-btn.icon-only { padding: 0; width: 40px; } }
+/* Tứ sắc: long narrow cards in the four colours of the real deck */
+.tscard { display: inline-flex; flex-direction: column; align-items: center; justify-content: space-between; width: 38px; height: 92px; min-height: 0; padding: 8px 0 6px; border: 1px solid #0006; border-radius: 4px; background: #d9483b; color: #fff8ec; box-shadow: 0 1px 2px #0006; font-weight: 400; }
+.tscard b { font: 700 1.7rem/1 "KaiTi", "STKaiti", "Noto Serif CJK TC", "PMingLiU", serif; } .tscard small { font-size: .62rem; font-weight: 700; line-height: 1; }
+.tscard.c1 { background: #efc53f; color: #3a2a05; } .tscard.c2 { background: #3d9a62; } .tscard.c3 { background: #f4efe2; color: #22202b; }
+.tscard.sm { width: 26px; height: 50px; padding: 5px 0 4px; } .tscard.sm b { font-size: 1.15rem; } .tscard.sm small { font-size: .46rem; }
+.tscard.xs { width: 20px; height: 30px; padding: 0; justify-content: center; } .tscard.xs b { font-size: .95rem; } .tscard.xs small { display: none; }
+.tscard.big { width: 48px; height: 112px; } .tscard.big b { font-size: 2.1rem; } .tscard.big small { font-size: .75rem; }
+.tshand { display: flex; flex-wrap: wrap; gap: 8px 3px; margin-top: 12px; padding-top: 8px; }
+.tshand .tscard.ge { margin-right: 9px; } .tshand .tscard.loose { outline: 2px solid var(--accent); outline-offset: 1px; margin-right: 3px; }
+.tshand .tscard.stuck { cursor: default; box-shadow: inset 0 -4px 0 #0006; } .tshand .tscard.sel { transform: translateY(-12px); box-shadow: 0 8px 14px #000a; }
+.tsrow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; } .tsrow.pond { gap: 2px; opacity: .75; }
+.tsmeld { display: inline-flex; gap: 1px; padding: 2px; background: #0003; } .tsmeld.big { box-shadow: 0 0 0 2px var(--accent); }
+.tsseats { display: grid; gap: 8px; } @media (min-width: 760px) { .tsseats { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); } }
+.tsseat { padding: 8px 10px; border: 1px solid var(--line); background: var(--panel); } .tsseat.turn { border-color: var(--accent); }
+.tslast summary { cursor: pointer; min-height: 40px; color: var(--muted); text-align: center; }
+.act-row .tscard { vertical-align: middle; margin-left: 2px; }

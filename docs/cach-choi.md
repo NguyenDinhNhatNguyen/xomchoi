@@ -772,6 +772,37 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Chạm một quân để chọn, chạm lần nữa để đánh.
 - Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
 
+## Tứ sắc
+
+**Mục tiêu**
+- Ghép hết bài trên tay thành bộ, không còn lá lẻ nào. Làm được trước thì gọi là tới.
+
+**Một lượt**
+- Người trước đánh ra lá bạn ghép được thì ăn, hạ bộ đó xuống rồi đánh ra một lá.
+- Không ăn thì chạm nọc để khui một lá. Ghép được thì lấy, không thì lá đó tới người kế.
+- Có 2 lá giống lá vừa lật thì được chen làm khạp. Có sẵn khạp mà lá thứ tư lật ra thì tự thành quằn.
+
+**Thắng thua**
+- Người tới được mỗi người còn lại trả số điểm của bài mình.
+- Hết nọc mà chưa ai tới thì ván hòa.
+- Hết số ván đã chọn, ai nhiều điểm nhất thì thắng.
+
+**Các bộ và điểm**
+- Tướng đứng lẻ: 1 điểm. Đôi giống nhau: 0 điểm.
+- Tướng Sĩ Tượng cùng màu: 1 điểm. Xe Pháo Mã cùng màu: 1 điểm.
+- 3 Chốt khác màu: 1 điểm. 4 Chốt khác màu: 2 điểm.
+- Khạp là 3 lá giống hệt: 1 điểm, có sẵn từ lúc chia thì 3 điểm.
+- Quằn là 4 lá giống hệt: 6 điểm, có sẵn hoặc quằn Tướng thì 8 điểm.
+
+**Nên nhớ**
+- Khạp có sẵn không được đánh ra hay xé.
+- Bộ đã hạ thì không đổi được nữa.
+- Lá lẻ của bạn nằm cuối hàng và có viền vàng.
+- Mỗi vùng chơi hơi khác. Luật ở đây theo một gia đình người Việt, chủ phòng bật thêm được nhân đôi khi có quằn.
+
+**Thời gian**
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
 # Ô Góc Tiệc
 
 ## Phá băng

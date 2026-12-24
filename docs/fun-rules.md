@@ -323,3 +323,18 @@ Chỉ lấy kiểu chơi chung của game mua bán đất. Tên, bàn, giá, lá
 - **HT2:** Tới lượt thì cắm 1 thanh kiếm vào một lỗ còn trống.
 - **HT3:** Kiểu "Bật trúng là thua" (mặc định): người làm hải tặc bật ra thua, hết ván. Kiểu "Bật trúng là thắng": người đó thắng, hết ván.
 - **HT4:** Hết giờ thì máy cắm giúp một lỗ ngẫu nhiên.
+
+## Tứ sắc (2-4 người)
+Nguồn: bộ bài theo pagat.com/rummy/si_se_pai.html, cách chơi theo cs.cmu.edu/~tnt/rules.html (luật một gia đình người Việt). Mỗi vùng chơi hơi khác.
+- **TS1:** 112 lá: 4 màu (đỏ, vàng, xanh, trắng), mỗi màu có Tướng, Sĩ, Tượng, Xe, Pháo, Mã, Chốt, mỗi loại 4 lá. Người đi đầu 21 lá và đánh trước, người khác 20 lá.
+- **TS2 Bộ hợp lệ:** Tướng lẻ. Đôi (không tính đôi Tướng). Khạp: 3 lá giống hệt. Quằn: 4 lá giống hệt. Tướng-Sĩ-Tượng cùng màu. Xe-Pháo-Mã cùng màu. 3 hoặc 4 Chốt khác màu nhau.
+- **TS3:** Quằn có sẵn trong bài được hạ ngay lúc chia. Khạp có sẵn thì giữ trên tay, không được đánh ra hay xé để ghép bộ khác.
+- **TS4 Lượt:** Lá người trước vừa đánh thì người kế được ăn. Không ăn thì khui một lá từ nọc, lật cho cả bàn thấy. Lá khui thì người khui được ăn trước, rồi tới người kế.
+- **TS5 Ăn:** Lá ăn phải ghép ngay thành một bộ với bài trên tay. Bộ đó hạ ngửa và không đổi nữa. Ăn xong thì đánh một lá.
+- **TS6 Chen lượt:** Lá lật ra giúp ai tới thì người đó được lấy trước hết. Kế đến là người làm được quằn hoặc khạp. Tướng không được chen để làm khạp. Có khạp sẵn mà lá thứ tư lật ra thì tự động thành quằn.
+- **TS7 Tới:** Lá vừa lật cộng với bài trên tay và các bộ đã hạ đủ 21 lá, lá nào cũng nằm trong bộ. Nhiều người cùng tới thì ưu tiên người khui hoặc người kế, rồi theo vòng. Người đi đầu có 21 lá tròn bộ thì tới ngay.
+- **TS8 Điểm:** Đôi 0. Tướng lẻ 1. Bộ ba thường hoặc khạp đã hạ 1. Khạp có sẵn 3. Bốn Chốt 2. Quằn 6. Quằn có sẵn 8. Quằn Tướng 8. Tổng điểm bài tới luôn là số lẻ. Mỗi người thua trả người tới số điểm đó.
+- **TS9 Hết nọc (mình tự quyết):** Tới lượt khui mà hết nọc thì ván hòa, không ai trả điểm.
+- **TS10:** Chơi 1, 4 hoặc 8 ván. Người tới đi đầu ván sau, ván hòa thì chuyển sang người kế. Hết ván ai nhiều điểm nhất thắng.
+- **TS11 Luật thêm (tick để bật):** Có quằn thì nhân đôi điểm. Người đánh ra lá cho người khác tới phải trả thay cả bàn.
+- **TS12 Hết giờ:** Máy bỏ qua, khui, hoặc đánh giúp một lá lẻ.

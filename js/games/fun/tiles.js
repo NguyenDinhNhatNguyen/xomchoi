@@ -5,5 +5,5 @@ export const TILE_KINDS = {
   bar: ['bluffdeck', 'liardice', 'gunpoker', 'roles'],
   // Hidden by the user's choice on 2026-12-24: code kept, move an id back to a tile to show it again.
   hidden: ['guess', 'whomost', 'bluffpoker', 'cheat'], // cheat is a Bài lá game: same idea as Bài nói dối
-  board: ['ludo', 'oanquan', 'dots', 'estate', 'halma', 'domino', 'mahjong'],
+  board: ['ludo', 'oanquan', 'dots', 'estate', 'halma', 'domino', 'mahjong', 'tusac'],
 };
