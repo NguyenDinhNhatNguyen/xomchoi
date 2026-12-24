@@ -89,8 +89,8 @@ Cập nhật: 23/12/2026. Mỗi game sẽ được chốt luật và lập kế 
 - [x] Chặn đường.
 
 ### 5. Bot cho game phe ẩn (sau cùng)
-- [ ] Ma sói, chế độ Ngôi làng: mỗi người có nhà cửa. Chưa có luật chi tiết.
-- [ ] Ma sói, chế độ Thị trấn bí ẩn: có di chúc. Sói chat riêng ban đêm đã có sẵn. Chưa có luật chi tiết.
+- [x] Ma sói, chế độ Ngôi làng: mỗi người một căn nhà, ban đêm ghé nhà nhau.
+- [x] Ma sói, chế độ Thị trấn bí ẩn: có di chúc, Sói xé được một lần.
 - [ ] Ma sói: bot dùng năng lực theo những gì vai đó biết và bỏ phiếu theo nghi ngờ. Chỉ để lấp chỗ.
 - [ ] Kẻ nói dối: cần thêm danh sách từ gợi ý cho mỗi cặp từ.
 

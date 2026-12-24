@@ -7,9 +7,10 @@ import { ROLES } from './roles.js';
 import { EVENTS } from './events.js';
 
 export const MIN = 5, MAX = 20;
-const DEFAULTS = { reveal: false, seerRole: false, elderPenalty: true, mode: 'classic', events: [], eventChance: 0.5 };
+export const WILL_MAX = 300; // TT1
+const DEFAULTS = { will: false, reveal: false, seerRole: false, elderPenalty: true, mode: 'classic', events: [], eventChance: 0.5 };
 // F3, F4: Mafia shows roles on death, has no Elder penalty; K3, F4: no event cards.
-const MODE_OPTS = { mafia: { reveal: true, elderPenalty: false, events: [] }, blitz: { events: [] } };
+const MODE_OPTS = { town: { will: true, reveal: false }, mafia: { reveal: true, elderPenalty: false, events: [] }, blitz: { events: [] } };
 const PEEK_RATE = 0.08, PEEK_MAX = 0.8; // M2-5
 
 const alive = (s) => s.seats.filter((u) => s.players[u].alive);
@@ -63,7 +64,7 @@ export function createGame({ seats, roles, opts = {}, shuffle = true, rng = Math
     personal: [], won: null, bomb: null, banned: null, lastBan: null, raven: null, voteOnly: null,
     noBite: 0, rust: 0, fogDay: false, sleeping: {}, lastSleep: {}, double: 0, revote: false,
     powersLost: false, idiotUsed: false, prompts: [], after: null, pending: null, winner: null,
-    ev: {}, evUsed: [], hidden: null,
+    ev: {}, evUsed: [], hidden: null, wills: {}, torn: null,
   };
   const brothers = seats.filter((u) => role(s, u) === 'brother');
   for (const u of seats) {
@@ -135,6 +136,7 @@ function nightAction(s, u, p, others) {
       whitewolf: s.n % 2 === 0 && pack.length > 0 && 'betray',
     }[p.role];
     if (extra) a.extra = { kind: extra, options: extra === 'betray' ? pack : ['bigbite', 'meteor'].includes(extra) ? prey : others };
+    if (s.opts.will) a.tear = !s.used.tear; // TT3
     if (p.role === 'cursed') a.curse = !s.used.curse;
     if (p.role === 'meteor') a.meteor = !s.used.meteor;
     if (p.role === 'mystic') a.see = others;
@@ -196,6 +198,13 @@ export const needed = (s) => s.seats.filter((u) => actionFor(s, u));
 // Everyone acted and nobody is still peeking: the host may move on by itself.
 export const ready = (s) => needed(s).every((u) => u in s.acts && !s.acts[u].peeking);
 
+// TT1: a living player may rewrite their will at any time; it never counts as a move.
+export function setWill(s, u, text) {
+  const t = typeof text === 'string' ? text.trim() : null;
+  if (!s.opts?.will || !s.players?.[u]?.alive || s.phase === 'over' || t == null || t.length > WILL_MAX || t === (s.wills?.[u] ?? '')) return s;
+  return { ...s, wills: { ...s.wills, [u]: t } };
+}
+
 export function submit(s, u, act = {}) {
   const a = actionFor(s, u);
   if (!a) throw new Error('Bạn không có lượt lúc này');
@@ -214,6 +223,7 @@ export function submit(s, u, act = {}) {
       if (a.two ? !list(act.targets, 2) : !inOpts(act.target)) bad('Không chọn người này được');
       if (act.extra != null && !a.extra?.options.includes(act.extra)) bad('Không chọn người này được');
       if ((act.curse && !a.curse) || (act.meteor && !a.meteor)) bad('Đã dùng rồi');
+      if (act.tear && !a.tear) bad('Đã dùng rồi');
       if (act.see != null && (!a.see?.includes(act.see) || act.target != null)) bad('Đêm soi thì không bầu cắn');
       break;
     case 'witch': {
@@ -645,13 +655,14 @@ function dawn(s, w, rng) {
   const charmed = s.charmed.filter((v) => s.players[v].alive && !deaths.includes(v));
   if (P.acts[holder(s, 'piper')]?.targets) for (const v of charmed) note(s, v, { t: 'charmed', all: charmed });
   const mark = s.lines.length;
+  if (deaths.includes(P.bitten) && how[P.bitten] === 'bite' && Object.values(P.acts).some((a) => a?.tear)) { s.torn = P.bitten; s.used.tear = true; } // TT3
   for (const u of deaths) kill(s, u, 'night');
   if (s.ev.thickFog === s.n) {
     const late = s.lines.splice(mark);
-    const hid = late.filter((l) => l.t === 'died');
-    s.lines.push(...late.filter((l) => l.t !== 'died'));
+    const secret = (l) => l.t === 'died' || l.t === 'will', hid = late.filter(secret);
+    s.lines.push(...late.filter((l) => !secret(l)));
     // shortcut: a Hunter or Mayor prompt of a hidden death still shows who is waiting, fine among friends.
-    if (hid.length) s.hidden = { n: s.n + 1, lines: hid, uids: hid.map((l) => l.uid) };
+    if (hid.length) s.hidden = { n: s.n + 1, lines: hid, uids: hid.filter((l) => l.t === 'died').map((l) => l.uid) };
   }
   if (s.ev.lastWords === s.n) for (const u of deaths) s.prompts.push({ uid: u, kind: 'lastWords', options: [] });
   // P1: role changes chosen tonight take effect from the next night.
@@ -807,6 +818,7 @@ function kill(s, u, by) {
   if (!p.alive) return;
   p.alive = false;
   s.lines.push(deathLine(s, u, by));
+  if (s.opts.will) s.lines.push(s.torn === u ? { t: 'will', uid: u, torn: true } : { t: 'will', uid: u, text: s.wills?.[u] ?? '' }); // TT2
   if (s.jailed === u) s.jailed = null;
   if (counts(s, u)) s.wolfDied = true;
   if (p.role === 'cub') s.cubRage = s.n + 1;
@@ -991,7 +1003,7 @@ function pickTop(values, rng, n, prefer) {
 export function privateFor(s, u) {
   const p = s.players[u];
   if (!p) return null;
-  const v = { role: p.role, alive: p.alive, notes: s.notes[u], action: actionFor(s, u), mine: s.acts[u] ?? null, jailed: s.jailed === u };
+  const v = { role: p.role, alive: p.alive, notes: s.notes[u], action: actionFor(s, u), mine: s.acts[u] ?? null, jailed: s.jailed === u, will: s.opts.will ? s.wills?.[u] ?? '' : null };
   if (inPack(s, u) || p.role === 'minion') {
     v.pack = s.seats.filter((w) => inPack(s, w));
     if (s.phase === 'night' && inPack(s, u) && s.ev.wisp !== s.n) v.packVotes = Object.fromEntries(s.seats.filter((w) => biter(s, w) && s.acts[w]).map((w) => [w, s.acts[w].target ?? null]));
@@ -1015,6 +1027,7 @@ export function publicFor(s) {
     phase: s.phase, n: s.n, step: s.step, seats: s.seats, alive: s.seats.filter((u) => s.players[u].alive || s.hidden?.uids.includes(u)), mayor: s.mayor, lines: s.lines,
     acted: Object.keys(s.acts).length, needed: needed(s).length,
     waitingFor: q && q.kind !== 'ghostAnswer' ? q.uid : null, // do not show who the ghost is
+    will: !!s.opts.will,
     winner: s.winner, roles: over ? Object.fromEntries(s.seats.map((u) => [u, role(s, u)])) : null,
     lovers: over ? s.lovers : null, won: over ? s.won : null,
   };

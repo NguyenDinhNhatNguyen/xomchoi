@@ -2,6 +2,7 @@
 import { ROLES } from './games/wolf/roles.js';
 import { CARDS, HEROES } from './games/fun/west.js';
 import { ONE_ROLES } from './games/wolf/onenight.js';
+import { VROLES, TRADES } from './games/wolf/village.js';
 import { EVENTS } from './games/wolf/events.js';
 import { NAME as EGG_NAME, HELP as EGG_HELP } from './games/egg/cards.js';
 import { HOWTO } from './games/board/howto.js';
@@ -24,11 +25,13 @@ const GUIDES = {
     ['Phe Dân tìm và treo cổ hết Ma Sói.', 'Phe Sói cắn tới khi số Sói bằng hoặc hơn số người còn lại.', 'Một số vai có phe riêng và cách thắng riêng.'],
     ['Đêm: các vai có năng lực lần lượt thức dậy làm việc trên điện thoại của mình. Bầy Sói chọn một người để cắn.', 'Sáng: máy báo ai chết. Cả làng thảo luận rồi bỏ phiếu treo cổ một người. Được bầu chính mình.', 'Người chết không được nói, chỉ xem tiếp.'],
     ['Hết Sói thì phe Dân thắng.', 'Số Sói bằng hoặc hơn số người còn lại thì phe Sói thắng.', 'Cặp đôi của Cupid gồm một Sói và một Dân thành phe thứ ba, thắng khi chỉ còn hai người họ.'],
-    ['Các kiểu chơi', ['Cổ điển: chủ phòng chọn bộ vai.', 'Hỗn loạn: máy chia vai ngẫu nhiên, không ai biết ván có vai nào.', 'Chớp nhoáng: ván nhanh cho 5-8 người.', 'Mafia: bộ vai riêng cho 6-15 người, người chết được lật vai.', 'Một đêm: chỉ một đêm và một lần bỏ phiếu, có 3 lá úp giữa bàn.']],
+    ['Các kiểu chơi', ['Cổ điển: chủ phòng chọn bộ vai.', 'Hỗn loạn: máy chia vai ngẫu nhiên, không ai biết ván có vai nào.', 'Chớp nhoáng: ván nhanh cho 5-8 người.', 'Mafia: bộ vai riêng cho 6-15 người, người chết được lật vai.', 'Thị trấn bí ẩn: như Cổ điển, thêm di chúc. Viết sẵn di chúc lúc còn sống, chết thì cả làng đọc. Bầy Sói xé được di chúc của người bị cắn một lần mỗi ván.', 'Ngôi làng: cho 5-12 người. Mỗi người một căn nhà, ban đêm chạm một nhà để ghé và dùng năng lực, hoặc ở nhà. Ngày đầu chỉ bàn. Từ ngày hai phải quá nửa tổng số phiếu mới treo cổ được, người chết lật vai. Có một người hoang tưởng bị máy báo sai vai.', 'Một đêm: chỉ một đêm và một lần bỏ phiếu, có 3 lá úp giữa bàn.']],
     ['Cần biết', ['Khi chết không lật vai. Cả làng chỉ biết ai chết.', 'Thị trưởng được bầu sáng ngày đầu, phiếu tính gấp đôi.', 'Bật lá sự kiện thì đầu mỗi ngày có thể bốc một sự kiện đổi luật.']],
     ['Vai phe Dân', roleLines('village')],
     ['Vai phe Sói', roleLines('wolf')],
     ['Vai phe riêng', Object.values(ROLES).filter((r) => r.side !== 'village' && r.side !== 'wolf').map((r) => `${r.name}: ${r.desc}`)],
+    ['Vai chế độ Ngôi làng', Object.values(VROLES).map((r) => `${r.name}: ${r.desc}`)],
+    ['Nghề của Sói trong Ngôi làng', Object.values(TRADES).map((r) => `${r.name[0].toUpperCase()}${r.name.slice(1)}: ${r.desc}`)],
     ['Vai chế độ Một đêm', Object.values(ONE_ROLES).map((r) => `${r.name}: ${r.desc}`)],
     ['Lá sự kiện', Object.values(EVENTS).map((e) => `${e.name}: ${e.desc}`)]),
   liar: G('Ai là gián điệp',

@@ -16,6 +16,8 @@ const chicken = '<circle cx="11" cy="12" r="5.5"/><path class="a" d="M8 7c0-2 1.
 const flower5 = () => petals(5, 12, 12, 4.5, 3, 4) + d(12, 12, 2.2);
 
 const P = {
+  '🪤': ['#b7793f', '<path d="M3 17h18v3H3z"/><path class="a" d="M6 17V9a6 6 0 0 1 12 0v8M8.5 17v-3M12 17v-3.5M15.5 17v-3"/><path d="M9 9.5l1.5 2L12 9.5l1.5 2 1.5-2"/>'],
+  '📣': ['#f08c2e', '<path d="M4 10v4h3l9 5V5L7 10z"/><path class="a" d="M19 9a4 4 0 0 1 0 6M8 14l1.5 5.5h2.5L10.500 15.500"/>'],
   // ---- animals ----
   '🐶': ['#b7793f', '<path d="M7 9c0-3 2.2-5 5-5s5 2 5 5v5c0 3-2.2 5-5 5s-5-2-5-5z"/><path class="a" d="M7 8C5 7 3.5 9 4 12.5L7 12M17 8c2-1 3.5 1 3 4.5L17 12"/>' + eyes(10.5) + '<path class="f a" d="M10.8 14h2.4L12 15.5z"/>'],
   '🐱': ['#f08c2e', '<path d="M5 4l4 3.5h6L19 4v8a7 7 0 0 1-14 0z"/><path class="a" d="M2.5 13.5h4M2.5 16.5l4-1.2M21.5 13.5h-4M21.5 16.5l-4-1.2"/>' + eyes(11.5)],

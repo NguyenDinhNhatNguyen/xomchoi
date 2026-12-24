@@ -33,7 +33,7 @@ Tests in `tests/wolf.test.js` are derived from this file. Change the rule here f
 
 ## Chế độ chơi
 - **Làm ngay:** Cổ điển, Một đêm, Hỗn loạn (vai ngẫu nhiên, không công bố bộ vai), Chớp nhoáng (Cổ điển rút gọn), Mafia (bộ vai riêng).
-- **Làm sau:** Thị trấn bí ẩn (di chúc, Sói chat riêng ban đêm), Ngôi làng (nhà cửa).
+- **Đợt 2:** Thị trấn bí ẩn (di chúc), Ngôi làng (nhà cửa).
 - **Game riêng:** Đoán từ.
 - **Công tắc khi tạo phòng:** Sự kiện (tick chọn từng lá). Luật nhà: Tiên Tri soi phe hay vai, lật vai khi chết, phạt Già Làng.
 
@@ -426,3 +426,23 @@ Dùng toàn bộ luật Cổ điển, chỉ khác những điểm dưới đây.
 - **QT3:** Quản trò xem được vai mọi người, nhưng vai bị che sẵn, phải bấm "Xem vai mọi người" mới hiện. Máy quản trò đặt giữa bàn thì người khác không nhìn trộm được.
 - **QT4:** Quản trò được vào kênh chat Cả làng lúc kênh đó mở. Quản trò không vào các kênh khác.
 - **QT5:** Máy chủ phòng nhớ các lựa chọn ở sảnh Ma sói: chế độ, bộ vai, luật nhà, lá sự kiện, thời gian, ô tick quản trò và Ai cũng có chức năng. Tải lại trang hay về sảnh vẫn còn. Vai hay lá đã bị bỏ khỏi game thì bị bỏ qua.
+
+# Thị trấn bí ẩn (đã chốt ngày 25/12)
+Dùng toàn bộ luật Cổ điển, thêm di chúc.
+- **TT1:** Mỗi người có một tờ di chúc, sửa được lúc nào cũng được khi còn sống, tối đa 300 chữ cái. Chỉ mình thấy.
+- **TT2:** Khi chết thì di chúc hiện cho cả làng. Vai vẫn giấu. Có lá Sương dày thì di chúc hiện cùng lúc với cái chết.
+- **TT3:** Một lần mỗi ván, bầy Sói xé được di chúc của người bị cắn đêm đó. Người đó không chết vì bị cắn thì vẫn còn lần xé.
+- **TT4:** Di chúc là một ô tick luật nhà cho Cổ điển, Hỗn loạn, Chớp nhoáng, Mafia.
+
+# Ngôi làng (đã chốt ngày 25/12)
+Bộ máy riêng trong `js/games/wolf/village.js`. 5-12 người, có bot. Chỗ ghi "tự đặt" là phần kế hoạch chưa nói rõ.
+- **NL1 Nhà:** Mỗi người một căn nhà có số trên bản đồ. Ban đêm chọn một nhà của người còn sống để ghé, hoặc ở nhà. Ghé nhà là dùng năng lực lên chủ nhà.
+- **NL2 Phe Dân:** Thầy thuốc cứu chủ nhà, không tự cứu. Người khóa cửa làm chủ nhà không ra ngoài được. Người canh đêm thấy ai ghé nhà đó. Người dò la nhận hai vai, một vai là thật. Người đặt bẫy làm một khách ngẫu nhiên mất năng lực đêm đó. Người xúi giục hai lần mỗi ván cho một người bắt đầu ngày với 2 phiếu. Đêm 1 chưa xúi giục được vì ngày đầu không bỏ phiếu (tự đặt).
+- **NL3 Người hoang tưởng:** Phe Dân. Máy báo một vai Dân có trong ván, không bao giờ là Người xúi giục. Năng lực không tác dụng, kết quả ngẫu nhiên. Dò la hay lật vai cũng ra vai tưởng. Hết ván mới lộ.
+- **NL4 Phe Sói:** Biết đồng bọn và nghề của nhau. Mỗi đêm mỗi Sói chọn cắn hoặc dùng nghề. Cả bầy cắn tối đa một người mỗi đêm, theo nhà được nhiều Sói chọn nhất, hòa thì ngẫu nhiên, một con Sói đi cắn, các con khác ở nhà (tự đặt). Nghề: khóa cửa, canh đêm, dò la, đặt bẫy, xúi giục, xóa dấu (giấu vai người chết), đổ tội (người chết hiện thành Sói). Xóa dấu và đổ tội có tác dụng tới hết ngày hôm sau, cả hai cùng lúc thì tính xóa dấu (tự đặt).
+- **NL5 Phe riêng, chủ phòng tick:** Kẻ sống sót tự bảo vệ 3 đêm, còn sống tới cuối là thắng. Kẻ sát nhân mỗi đêm giết một người, khóa cửa và bẫy không cản được. Kẻ đặt pháo mỗi đêm giấu một quả hoặc ở nhà châm nổ hết. Kẻ đặt pháo chết thì pháo mất.
+- **NL6 Thứ tự đêm:** Sát nhân, khóa cửa, bẫy, pháo, Sói cắn, đổ tội và xóa dấu, cứu và tự bảo vệ, xúi giục, dò la, canh đêm. Người bị giết vẫn làm xong việc đêm đó. Người khóa cửa ra ngoài trước nên không bị khóa hay dính bẫy (tự đặt).
+- **NL7 Ban ngày:** Ngày đầu chỉ bàn. Từ ngày hai phải quá nửa tổng số phiếu mới treo cổ. Tổng số phiếu là số người còn sống cộng phiếu xúi giục, phiếu trắng vẫn tính. Người chết lật vai, trừ khi bị xóa dấu hoặc đổ tội. Sói chết chỉ lật là Ma Sói, không lật nghề.
+- **NL8 Thắng:** Dân thắng khi hết Sói, Sát nhân và Kẻ đặt pháo. Sói thắng khi số Sói bằng hoặc hơn số người còn lại và không còn hai vai kia. Sát nhân, Kẻ đặt pháo thắng khi chỉ còn mình, hoặc còn thêm Kẻ sống sót. Không còn ai thì hòa.
+- **NL9 Bộ vai:** 5-6 người 1 Sói, 7-9 người 2 Sói, 10-12 người 3 Sói. Từ 6 người có 1 Người hoang tưởng. Chủ phòng bật tắt từng vai. Phải còn ít nhất 3 người phe Dân.
+- **NL10 Chat:** Ban đêm chỉ bầy Sói có kênh. Ban ngày người sống chat chung. Người chết có kênh riêng.

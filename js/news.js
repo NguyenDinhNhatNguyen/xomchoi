@@ -63,7 +63,7 @@ export function tableNews(prev, next, uid, you, { title } = {}) {
   return [...out, ...commonNews(prev, next, uid, you, { title, mine, winners: (p) => p.result?.winners ?? (p.result?.winner ? [p.result.winner] : []) })];
 }
 
-const NIGHT = ['night', 'witch'], QUIET = ['morning', 'votes', 'pass'];
+const NIGHT = ['night', 'witch'], QUIET = ['morning', 'votes', 'pass', 'will'];
 // lineText(l) is the sentence the log shows; win is the headline of the result page
 export function wolfNews(prev, next, uid, you, lineText, win) {
   if (started(prev, next)) return [say('Ván bắt đầu. Xem vai của bạn!')];

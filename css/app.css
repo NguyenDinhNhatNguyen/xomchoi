@@ -1114,3 +1114,17 @@ dialog.pick { width: min(860px, calc(100vw - 20px)); } .pick-head { justify-cont
 .pot-pile { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; } .pot-pile span { display: flex; padding-left: 16px; } .pot-pile i { width: 24px; height: 34px; margin-left: -16px; border-radius: 3px; background: #c62f3b; border: 2px solid #fff; box-shadow: 0 1px 2px #0008; }
 .spin-box { display: flex; align-items: center; gap: 14px; } .spin-wheel { width: 124px; flex: none; } .spin-wheel svg { display: block; width: 100%; } .spin-wheel text { font: 800 15px system-ui, sans-serif; } .sw-turn { transform-origin: 80px 88px; transform: rotate(var(--to)); }
 .spin-wheel.go .sw-turn { animation: sw-spin 2.2s cubic-bezier(.15,.75,.2,1) both; animation-delay: var(--ago, 0ms); } @keyframes sw-spin { from { transform: rotate(0); } } @media (prefers-reduced-motion: reduce) { .spin-wheel.go .sw-turn { animation: none; } }
+
+/* Ma sói: wills on old paper */
+.will-box summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; } .will-box textarea { width: 100%; font: inherit; padding: 10px 12px; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: var(--r); } .will-box .row button { width: auto; flex: none; margin: 0; }
+.wills { display: grid; gap: 10px; margin: 10px 0; } .will-paper { padding: 12px 16px; background: #eadbb4; color: #3a2a12; border: 1px solid #a98d55; border-left: 6px solid #8d3b2b; } .will-paper p { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.will-paper.torn { clip-path: polygon(0 0, 100% 0, 97% 18%, 100% 34%, 96% 52%, 99% 70%, 95% 100%, 82% 90%, 66% 100%, 50% 88%, 34% 100%, 18% 90%, 0 100%); padding-bottom: 22px; }
+
+/* Ma sói, Ngôi làng: the map, one lot per player */
+.vmap { position: relative; width: 100%; max-width: 620px; margin: 12px auto; aspect-ratio: 1 / 1.22; overflow: hidden; border: 1px solid var(--line); } .vground { position: absolute; inset: 0; width: 100%; height: 100%; }
+@media (min-width: 700px) { .vmap { aspect-ratio: 1 / .95; } }
+.vlot { position: absolute; transform: translate(-50%, -50%); width: 21%; min-height: 0; padding: 0; margin: 0; display: grid; justify-items: center; gap: 0; background: none; border: 0; border-radius: 0; color: #fff; line-height: 1.15; opacity: 1; cursor: default; }
+.vhouse { width: 74%; line-height: 0; } .vhouse svg { width: 100%; height: auto; display: block; }
+.vlot strong { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .8rem; padding: 1px 5px; background: #16120eD9; color: #fff; } .vlot small { font-size: .68rem; padding: 0 4px 1px; background: #16120eD9; color: #ffd866; }
+.vlot.can { cursor: pointer; } .vlot.can .vhouse { filter: drop-shadow(0 0 3px #ffe9a8); } .vlot.on strong { background: #ffd866; color: #1c1408; } .vlot.on .vhouse { outline: 3px solid #ffd866; outline-offset: 2px; } .vlot.me strong { text-decoration: underline; } .vlot.dead strong { color: #b8b2a8; }
+.vlot:disabled { opacity: 1; } .vlot.dead .vhouse { opacity: .85; }

@@ -9,10 +9,12 @@ import { play } from '../../fx.js';
 import { wolfCues } from '../../cues.js';
 import { feed, wolfNews } from '../../news.js';
 import { ROLES } from './roles.js';
-import { MIN, MAX, createGame, submit, advance, ready, privateFor, publicFor, bombTimeout, chatAccess, chatEpoch } from './engine.js';
+import { MIN, MAX, WILL_MAX, setWill, createGame, submit, advance, ready, privateFor, publicFor, bombTimeout, chatAccess, chatEpoch } from './engine.js';
 import { suggest, total, chaosSet, blitzSet, mafiaSet } from './balance.js';
 import { EVENTS, DEFAULT_EVENTS } from './events.js';
 import * as ON from './onenight.js';
+import * as VG from './village.js';
+import { villageLobby, villageScreen, villageLine, villageLog, villageRole } from './village-ui.js';
 import { restoreSetup } from './setup.js';
 import { isBot, botControls, botRunner } from '../../bots.js';
 import { botAct } from './bot.js';
@@ -26,17 +28,18 @@ const SECONDS = { night: 60, witch: 30, mayor: 60, discuss: 180, vote: 60, promp
 const AUTO = ['night', 'witch', 'prompt']; // move on by itself once everyone has acted
 const WIN = { village: 'Dân làng thắng!', wolf: 'Ma Sói thắng!', lovers: 'Cặp đôi thắng!', draw: 'Hòa, không ai thắng.', arsonist: 'Kẻ đốt người thắng!',
   piper: 'Người Thổi Sáo thắng!', killer: 'Sát nhân thắng!', vampire: 'Ma cà rồng thắng!', chupacabra: 'Chupacabra thắng!',
-  whitewolf: 'Sói Trắng thắng!', goblin: 'Yêu tinh cướp chiến thắng!' };
+  whitewolf: 'Sói Trắng thắng!', bomber: 'Kẻ đặt pháo thắng!', goblin: 'Yêu tinh cướp chiến thắng!' };
 const W1 = { village: 'Dân làng thắng!', wolf: 'Ma Sói thắng!', tanner: 'Chán đời thắng!', minion: 'Tay sai thắng!', none: 'Không ai thắng.' };
-const MODES = [['classic', 'Cổ điển'], ['chaos', 'Hỗn loạn'], ['blitz', 'Chớp nhoáng'], ['mafia', 'Mafia'], ['onenight', 'Một đêm']];
+const MODES = [['classic', 'Cổ điển'], ['chaos', 'Hỗn loạn'], ['blitz', 'Chớp nhoáng'], ['mafia', 'Mafia'], ['town', 'Thị trấn bí ẩn'], ['village', 'Ngôi làng'], ['onenight', 'Một đêm']];
 const MODE_INFO = {
   chaos: 'Máy chia vai ngẫu nhiên từ mọi vai. Không ai biết ván có những vai nào.',
   blitz: 'Ván nhanh cho 5-8 người: Ma Sói, Tiên Tri, Bảo Vệ, một vai Dân ngẫu nhiên, còn lại là Dân thường. Đêm 10 giây, thảo luận 2 phút, không bầu Thị trưởng.',
+  town: 'Như Cổ điển, thêm di chúc. Mỗi người viết sẵn một tờ, chết thì cả làng đọc. Bầy Sói được xé di chúc của người bị cắn một lần.',
   mafia: 'Cho 6-15 người: Mafia, Trùm Mafia, Bác sĩ, Thám tử và Thị dân. Người chết được lật vai.',
 };
-const MODE_RANGE = { blitz: [5, 8], mafia: [6, 15], onenight: [ON.MIN, ON.MAX] };
+const MODE_RANGE = { blitz: [5, 8], mafia: [6, 15], onenight: [ON.MIN, ON.MAX], village: [VG.MIN, VG.MAX] };
 // Rule 21: the host picks these before the game. Mafia and Hỗn loạn use the classic ones.
-const TIME_DEFAULT = { classic: { night: 60, discuss: 180, vote: 60, bomb: 30 }, blitz: { night: 10, discuss: 120, vote: 60, bomb: 30 }, onenight: { night: 15, day: 300, vote: 60 } };
+const TIME_DEFAULT = { classic: { night: 60, discuss: 180, vote: 60, bomb: 30 }, blitz: { night: 10, discuss: 120, vote: 60, bomb: 30 }, onenight: { night: 15, day: 300, vote: 60 }, village: { night: 60, discuss: 180, vote: 60 } };
 const TIME_CHOICES = { night: [10, 15, 20, 30, 45, 60, 90, 120], discuss: [60, 120, 180, 240, 300, 420, 600], day: [180, 300, 420, 600], vote: [30, 45, 60, 90, 120], bomb: [15, 20, 30, 45, 60] };
 const TIME_LABEL = { night: 'Đêm', discuss: 'Thảo luận', day: 'Thảo luận', vote: 'Bỏ phiếu', bomb: 'Mỗi người giữ bom' };
 const clock = (s) => (s < 60 ? `${s} giây` : s % 60 ? `${Math.floor(s / 60)} phút ${s % 60} giây` : `${s / 60} phút`);
@@ -49,6 +52,7 @@ const HOUSE = [
   ['seerRole', 'Tiên Tri thấy đúng tên vai (mặc định chỉ thấy phe)', false],
   ['reveal', 'Lật vai khi chết', false],
   ['elderPenalty', 'Phạt khi làng treo cổ Già Làng', true],
+  ['will', 'Di chúc: ai chết thì cả làng đọc di chúc của người đó, bầy Sói xé được một lần', false],
 ];
 const parse = (v) => { try { return typeof v === 'string' ? JSON.parse(v) : null; } catch { return null; } };
 
@@ -81,15 +85,15 @@ export function mount(root, ctx) {
   }
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem(SAVE_KEY)); } catch { /* bad save: start from defaults */ }
-  const setup = restoreSetup(saved, { oneDeck: {}, times: {}, mode: 'classic', counts: {}, opts: Object.fromEntries(HOUSE.map(([k, , d]) => [k, d])), eventsOn: false, events: [...DEFAULT_EVENTS], chance: 0.5 },
-    { roles: ROLES, oneRoles: ON.ONE_ROLES, events: EVENTS, house: HOUSE.map(([k]) => k), modes: MODES.map(([k]) => k), times: TIME_CHOICES });
+  const setup = restoreSetup(saved, { oneDeck: {}, villageOn: { ...VG.DEFAULT_ON }, times: {}, mode: 'classic', counts: {}, opts: Object.fromEntries(HOUSE.map(([k, , d]) => [k, d])), eventsOn: false, events: [...DEFAULT_EVENTS], chance: 0.5 },
+    { roles: ROLES, oneRoles: ON.ONE_ROLES, villageRoles: Object.keys(VG.DEFAULT_ON), events: EVENTS, house: HOUSE.map(([k]) => k), modes: MODES.map(([k]) => k), times: TIME_CHOICES });
   const saveSetup = () => { if (ctx.isHost) try { localStorage.setItem(SAVE_KEY, JSON.stringify(setup)); } catch { /* storage full or blocked: choices just are not kept */ } };
   root.addEventListener('change', saveSetup); // checkboxes that change setup without a redraw
   // Phase length, shortened by the mode and by some event cards (K2, Xử nhanh, Gà gáy sớm).
-  const E = () => (game?.mode === 'onenight' ? ONE : CL);
+  const E = () => ({ onenight: ONE, village: VG }[game?.mode] ?? CL);
   const secondsFor = (g) => {
     const t = g.times;
-    if (g.mode === 'onenight') return t[g.phase];
+    if (g.mode) return t[g.phase];
     if (g.phase === 'night') return g.ev.rooster === g.n ? Math.min(10, t.night) : t.night;
     if (g.phase === 'discuss') return g.ev.quick === g.n ? Math.min(60, t.discuss) : t.discuss;
     if (g.phase === 'vote') return t.vote;
@@ -168,6 +172,14 @@ export function mount(root, ctx) {
       await net.remove(`${base}/extra`);
       return publish();
     }
+    if (m === 'village') {
+      try { game = VG.createVillage({ seats, on: setup.villageOn }); } catch (e) { return toast(e.message); }
+      Object.assign(game, { times: { ...timesFor(m) }, round: (pub?.round || 0) + 1, roleSet: game.roleList.reduce((c, r) => ({ ...c, [r]: (c[r] || 0) + 1 }), {}) });
+      game.endsAt = roomNow() + secondsFor(game) * 1000;
+      await net.remove(`${base}/inbox`);
+      await net.remove(`${base}/extra`);
+      return publish();
+    }
     const roles = m === 'chaos' ? chaosSet(seats.length) : m === 'blitz' ? blitzSet(seats.length) : m === 'mafia' ? mafiaSet(seats.length)
       : Object.entries(setup.counts).flatMap(([r, n]) => Array(n).fill(r));
     if (roles.length !== seats.length) return toast(`Đang có ${seats.length} người nhưng chọn ${roles.length} vai`);
@@ -202,7 +214,7 @@ export function mount(root, ctx) {
     if (!u) return;
     const act = botAct(E().privateFor(game, u), u);
     try { game = E().submit(game, u, act); } catch { try { game = E().submit(game, u, {}); } catch { return; } }
-    if ((AUTO.includes(game.phase) || game.mode === 'onenight') && E().ready(game)) return next();
+    if ((AUTO.includes(game.phase) || game.mode) && E().ready(game)) return next(); // game.mode: Một đêm, Ngôi làng
     await publish();
   });
 
@@ -211,13 +223,14 @@ export function mount(root, ctx) {
     let g = game;
     for (const [u, raw] of Object.entries(inbox)) {
       const m = parse(raw);
-      if (!m || m.round !== g.round || m.step !== g.step) continue;
+      if (m?.round === g.round && m.will != null && g.opts) g = setWill(g, u, m.will); // TT1: not tied to a step
+      if (!m?.act || m.round !== g.round || m.step !== g.step) continue;
       if (JSON.stringify(g.acts[u]) === JSON.stringify(m.act)) continue;
       try { g = E().submit(g, u, m.act); } catch { /* stale or not allowed */ }
     }
     if (g === game) return;
     game = g;
-    if ((AUTO.includes(game.phase) || game.mode === 'onenight') && E().ready(game)) return next();
+    if ((AUTO.includes(game.phase) || game.mode) && E().ready(game)) return next(); // game.mode: Một đêm, Ngôi làng
     await publish();
   }
 
@@ -238,7 +251,27 @@ export function mount(root, ctx) {
       `${done ? 'Đã xin thêm giờ' : 'Xin thêm giờ'} (${x.asked}/${x.need})`);
   };
 
-  const send = (act) => net.set(`${base}/inbox/${ctx.uid}`, JSON.stringify({ round: mine.round, step: mine.step, act }));
+  // One inbox slot per player: the will goes along with every move, so neither overwrites the other.
+  const send = (act) => net.set(`${base}/inbox/${ctx.uid}`, JSON.stringify({ round: mine.round, step: mine.step, act, ...(pub.will && { will: willText.value }) }));
+  const willText = h('textarea', { rows: 4, maxlength: WILL_MAX, placeholder: 'Ví dụ: Tôi là Tiên Tri. Đêm 1 soi Lan, là Sói.', 'aria-label': 'Di chúc của bạn' });
+  let willRound = null, willOpen = false;
+  function willBox() {
+    if (!pub.will || !mine.alive || mine.will == null) return null;
+    if (willRound !== mine.round) { willRound = mine.round; willText.value = mine.will; }
+    const saved = willText.value.trim() === mine.will;
+    const note = h('small', { class: 'muted' }, !mine.will ? 'Chưa có di chúc.' : saved ? 'Đã lưu. Sửa lúc nào cũng được.' : 'Có chỗ sửa chưa lưu.');
+    willText.oninput = () => { note.textContent = 'Có chỗ sửa chưa lưu.'; };
+    const typing = document.activeElement === willText;
+    queueMicrotask(() => { if (typing && willText.isConnected) willText.focus(); }); // redrawing must not close the phone's keyboard
+    return h('details', { class: 'box will-box', open: willOpen, ontoggle: (e) => { willOpen = e.target.open; } }, h('summary', {}, 'Di chúc của bạn'),
+      h('p', { class: 'muted' }, 'Chỉ bạn thấy. Khi bạn chết thì cả làng đọc được.'), willText,
+      h('div', { class: 'row spread' }, note, h('button', { onclick: () => { send(mine.mine ?? null); toast('Đã lưu di chúc'); } }, 'Lưu di chúc')));
+  }
+  // The wills read out since this morning.
+  function willsToday() {
+    const from = pub.lines.findLastIndex((l) => l.t === 'morning'), list = pub.lines.slice(from + 1).filter((l) => l.t === 'will');
+    return list.length > 0 && h('div', { class: 'wills' }, list.map((l) => h('div', { class: 'will-paper' + (l.torn ? ' torn' : '') }, h('strong', {}, `Di chúc của ${name(l.uid)}`), h('p', {}, l.torn ? 'Di chúc đã bị xé.' : l.text || 'Không để lại lời nào.'))));
+  }
 
   function renderLobby() {
     const n = seatList().length;
@@ -265,11 +298,12 @@ export function mount(root, ctx) {
         favorCount('wolf') !== favorCount('village') && h('p', { class: 'warn' },
           `E8: Đang có ${favorCount('wolf')} lá lợi cho Sói và ${favorCount('village')} lá lợi cho Dân.`),
       ]);
-    const houseBox = h('div', { class: 'box' }, h('h2', {}, 'Luật nhà'), HOUSE.filter(([k]) => m !== 'mafia' || k === 'seerRole').map(([k, label]) =>
+    const houseBox = h('div', { class: 'box' }, h('h2', {}, 'Luật nhà'), HOUSE.filter(([k]) => (m === 'mafia' ? ['seerRole', 'will'].includes(k) : m !== 'town' || !['will', 'reveal'].includes(k))).map(([k, label]) =>
       h('label', { class: 'check' },
         h('input', { type: 'checkbox', checked: setup.opts[k], onchange: (e) => { setup.opts[k] = e.target.checked; } }), label)));
     if (m === 'onenight') return renderOneLobby(n, intro, modeBar);
-    if (m !== 'classic') {
+    if (m === 'village') return villageLobby(root, ctx, { n, intro: null, modeBar, timeBox: timeBox(m), setup, start, render });
+    if (!['classic', 'town'].includes(m)) {
       const [lo, hi] = MODE_RANGE[m] || [MIN, MAX];
       return show(root, intro, modeBar, botControls(ctx), h('p', {}, MODE_INFO[m]),
         h('p', { class: n < lo || n > hi ? 'warn' : '' }, `Đang có ${n} người. Chế độ này cần ${lo}-${hi} người. Máy tự chia vai khi bắt đầu.`),
@@ -279,7 +313,7 @@ export function mount(root, ctx) {
     const roles = Object.entries(setup.counts).flatMap(([r, c]) => Array(c).fill(r));
     const set = (r, c) => { setup.counts[r] = Math.max(0, Math.min(ROLES[r].max, c)); render(); };
     const pts = total(roles);
-    return show(root, intro, modeBar, botControls(ctx),
+    return show(root, intro, modeBar, botControls(ctx), m === 'town' && h('p', {}, MODE_INFO.town),
       h('p', {}, `Đang có ${n} người, đã chọn ${roles.length} vai.`),
       h('button', { onclick: () => { setup.counts = {}; for (const r of suggest(Math.max(n, MIN), { noPlain: setup.noPlain })) setup.counts[r] = (setup.counts[r] || 0) + 1; render(); } },
         'Gợi ý bộ vai theo số người'),
@@ -457,6 +491,7 @@ export function mount(root, ctx) {
     gunner: 'bị Xạ thủ bắn chết', bomb: 'bị bom nổ chết', blast: 'chết vì Kẻ ôm bom', scapegoat: 'chết thay vì hòa phiếu',
     martyr: 'chết thay cho người bị treo', wounds: 'chết vì vết thương', well: 'chết vì Giếng ước' };
   function lineText(l) {
+    if (pub.mode === 'village') return villageLine(l, name);
     const role = l.role ? ` (${ROLES[l.role].name})` : '';
     switch (l.t) {
       case 'morning': return h('strong', {}, `Sáng ngày ${l.n}`);
@@ -490,6 +525,7 @@ export function mount(root, ctx) {
       case 'shuffle': return 'Vòng ngồi vừa được xáo lại.';
       case 'census': return `Làng còn ${l.wolves} Sói.`;
       case 'torch': return `Đêm qua có ${l.count} lượt ghé nhà.`;
+      case 'will': return l.torn ? `Di chúc của ${name(l.uid)} đã bị xé.` : l.text ? `Di chúc của ${name(l.uid)}: ${l.text}` : `${name(l.uid)} không để lại di chúc.`;
       case 'lastWords': return `Lời trăng trối của ${name(l.uid)}: ${l.text}`;
       default: return '';
     }
@@ -670,6 +706,7 @@ export function mount(root, ctx) {
           h('button', { class: 'primary', disabled: pairSel.length !== Math.min(2, a.options.length), onclick: () => send({ targets: pairSel }) }, 'Cắn')]
         : h('div', { class: 'choices' }, a.options.map((u) => btn(u, cur.target === u, () => pick({ target: u })))),
       a.fog && h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: !!cur.fog, onchange: (e) => pick({ fog: e.target.checked }) }), 'Phủ sương: ngày mai làng không họp (1 lần)'),
+      a.tear && h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: !!cur.tear, onchange: (e) => pick({ tear: e.target.checked }) }), 'Xé di chúc của người bị cắn (cả bầy 1 lần mỗi ván)'),
       a.curse && h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: !!cur.curse, onchange: (e) => pick({ curse: e.target.checked }) }), 'Nguyền người bị cắn thành Sói (1 lần)'),
       a.extra && [h('p', { class: 'muted' }, EX[a.extra.kind] + ':'),
         h('div', { class: 'choices' }, a.extra.options.map((u) => btn(u, cur.extra === u, () => pick({ extra: cur.extra === u ? undefined : u, meteor: a.extra.kind === 'meteor' ? cur.extra !== u : undefined }))))],
@@ -691,6 +728,9 @@ export function mount(root, ctx) {
     updateTimer();
     if (!pub || pub.phase === 'lobby') return renderLobby();
     if (pub.mode === 'onenight') return renderOne();
+    if (pub.mode === 'village') return villageScreen(root, ctx, { pub, mine, name, send, timer, extraBtn, backToLobby, render, win: W1[pub.winner] || WIN[pub.winner],
+      hostBtn: ctx.isHost && h('button', { class: 'primary', onclick: next }, pub.phase === 'discuss' && pub.n > 1 ? 'Mở bỏ phiếu' : pub.phase === 'vote' ? 'Kết thúc bỏ phiếu' : pub.phase === 'discuss' ? 'Trời tối' : 'Sang bước tiếp'),
+      gmBox: () => gmBox((u) => villageRole(game.players[u])), log: villageLog(pub.lines, name) });
     const inGame = pub.seats.includes(ctx.uid);
     const hostBtn = ctx.isHost && pub.phase !== 'over' &&
       h('button', { class: 'primary', onclick: next }, pub.phase === 'discuss' ? 'Mở bỏ phiếu' : 'Sang bước tiếp');
@@ -717,10 +757,10 @@ export function mount(root, ctx) {
     if (ctx.isHost && !inGame) {
       return show(root, h('div', { class: 'row spread' }, h('h2', {}, phaseTitle()), timer),
         gmBox((u) => ROLES[game.players[u].role].name + (game.players[u].alive ? '' : ' (đã chết)')),
-        h('p', { class: 'muted' }, `Đã xong ${pub.acted}/${pub.needed}.`), hostBtn, h('h3', {}, 'Người chơi'), people, roleSet, log);
+        willsToday(), h('p', { class: 'muted' }, `Đã xong ${pub.acted}/${pub.needed}.`), hostBtn, h('h3', {}, 'Người chơi'), people, roleSet, log);
     }
     if (!inGame || !mine) {
-      return show(root, h('p', {}, 'Ván đang chạy, chờ ván sau nhé.'), h('h2', {}, phaseTitle()), people, log);
+      return show(root, h('p', {}, 'Ván đang chạy, chờ ván sau nhé.'), h('h2', {}, phaseTitle()), willsToday(), people, log);
     }
     const a = mine.action, night = pub.phase === 'night' || pub.phase === 'witch';
     return show(root, h('div', { class: 'wolf-stage ' + (night ? 'is-night' : 'is-day') },
@@ -728,7 +768,9 @@ export function mount(root, ctx) {
       coach(wolfHint(a), !!a),
       roleCard()),
       mine.notes.length > 0 && h('div', { class: 'box' }, h('h2', {}, 'Bạn biết'), h('ul', {}, mine.notes.map((n) => h('li', {}, noteText(n))))),
+      !night && willsToday(),
       a && actionBox(a),
+      willBox(),
       extraBtn(),
       pub.phase !== 'discuss' && h('p', { class: 'muted' }, `Đã xong ${pub.acted}/${pub.needed}.`),
       hostBtn,

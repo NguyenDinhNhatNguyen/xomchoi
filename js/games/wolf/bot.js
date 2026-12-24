@@ -9,7 +9,7 @@ const two = (xs, rng) => {
 };
 
 // Wolves a seer bot has already found, from its private notes.
-const knownWolves = (v) => (v.notes ?? []).filter((n) => n?.t === 'seer' && n.wolf).map((n) => n.target);
+const knownWolves = (v) => (v.notes ?? []).filter((n) => (n?.t === 'seer' && n.wolf) || (n?.t === 'find' && n.roles.includes('wolf'))).map((n) => n.target);
 
 export function botAct(v, me, rng = Math.random) {
   const a = v?.action;
@@ -22,6 +22,17 @@ export function botAct(v, me, rng = Math.random) {
       const followed = Object.values(v.packVotes ?? {}).find((t) => t && a.options.includes(t));
       const target = followed ?? pick(a.options.filter((x) => !pack.includes(x)), rng);
       return a.two ? { targets: two(a.options.filter((x) => !pack.includes(x)), rng) } : { target };
+    }
+    case 'house': { // Ngôi làng: visit a house, bite with the pack, or use the home-only choices
+      if (a.bite) {
+        const followed = Object.values(v.packVotes ?? {}).find((x) => x.use === 'bite');
+        if (a.trade && rng() < (followed ? 0.6 : 0.2)) return { target: pick(others, rng), use: 'trade' };
+        return { target: followed?.target ?? pick(a.bite, rng), use: 'bite' };
+      }
+      if (a.protect && rng() < 0.6) return { protect: true };
+      if (a.bombs?.length && (rng() < 0.35 || !others.length)) return { detonate: true };
+      if ((a.can === false || a.protect === false) && rng() < 0.7) return {};
+      return others.length ? { target: pick(others, rng) } : {};
     }
     case 'vote': {
       if (!a.options.length) return {}; // Người hòa bình never votes

@@ -26,6 +26,8 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Hỗn loạn: máy chia vai ngẫu nhiên, không ai biết ván có vai nào.
 - Chớp nhoáng: ván nhanh cho 5-8 người.
 - Mafia: bộ vai riêng cho 6-15 người, người chết được lật vai.
+- Thị trấn bí ẩn: như Cổ điển, thêm di chúc. Viết sẵn di chúc lúc còn sống, chết thì cả làng đọc. Bầy Sói xé được di chúc của người bị cắn một lần mỗi ván.
+- Ngôi làng: cho 5-12 người. Mỗi người một căn nhà, ban đêm chạm một nhà để ghé và dùng năng lực, hoặc ở nhà. Ngày đầu chỉ bàn. Từ ngày hai phải quá nửa tổng số phiếu mới treo cổ được, người chết lật vai. Có một người hoang tưởng bị máy báo sai vai.
 - Một đêm: chỉ một đêm và một lần bỏ phiếu, có 3 lá úp giữa bàn.
 
 **Cần biết**
@@ -126,6 +128,28 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Yêu tinh: Còn sống khi ván kết thúc thì cướp chiến thắng. Cần từ 8 người.
 - Thiên thần: Thắng nếu chết trong đêm đầu hoặc ngày đầu. Ván vẫn tiếp tục.
 - Kẻ nhận hợp đồng: Nhận một mục tiêu bí mật. Mục tiêu bị treo cổ thì bạn thắng. Mục tiêu chết kiểu khác thì bạn thành Chán đời.
+
+**Vai chế độ Ngôi làng**
+- Thầy thuốc: Ghé một nhà. Đêm đó chủ nhà bị tấn công thì được cứu. Không tự cứu mình.
+- Người khóa cửa: Khóa cửa một nhà. Đêm đó chủ nhà không ra ngoài được.
+- Người canh đêm: Canh một nhà. Sáng ra biết những ai đã ghé nhà đó.
+- Người dò la: Dò một người. Sáng ra nhận hai vai, trong đó có một vai là thật.
+- Người đặt bẫy: Đặt bẫy ở một nhà. Một người khách ghé nhà đó mất năng lực đêm nay.
+- Người xúi giục: Hai lần mỗi ván, từ đêm 2: một người bắt đầu ngày mai với sẵn 2 phiếu.
+- Người hoang tưởng: Tưởng mình có một vai khác. Năng lực không có tác dụng, kết quả nhận được là ngẫu nhiên. Hết ván mới biết.
+- Ma Sói: Biết mặt đồng bọn. Mỗi đêm chọn đi cắn hoặc dùng nghề riêng. Cả bầy cắn tối đa một người mỗi đêm.
+- Kẻ sống sót: Tự bảo vệ mình được 3 đêm. Còn sống tới cuối ván là thắng, phe nào thắng cũng được.
+- Kẻ sát nhân: Mỗi đêm giết một người. Khóa cửa và bẫy không cản được. Thắng khi chỉ còn một mình.
+- Kẻ đặt pháo: Mỗi đêm giấu một quả pháo ở một nhà, hoặc ở nhà châm cho nổ hết. Thắng khi chỉ còn một mình.
+
+**Nghề của Sói trong Ngôi làng**
+- Khóa cửa: Chủ nhà không ra ngoài được đêm nay.
+- Canh đêm: Biết ai ghé nhà đó.
+- Dò la: Nhận hai vai, một vai là thật.
+- Đặt bẫy: Một người khách mất năng lực đêm nay.
+- Xúi giục: Hai lần, từ đêm 2: người đó bắt đầu ngày mai với 2 phiếu.
+- Xóa dấu: Người đó chết đêm nay hoặc ngày mai thì cả làng không biết vai.
+- Đổ tội: Người đó chết đêm nay hoặc ngày mai thì hiện thành Ma Sói.
 
 **Vai chế độ Một đêm**
 - Kẻ song trùng: Xem bài một người, trở thành vai đó và làm luôn hành động của vai đó.
