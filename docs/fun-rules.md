@@ -411,3 +411,18 @@ Tên, hình và tên lá là của riêng mình.
 - **KH10 Thắng:** Làng 1 điểm, phố 2 điểm. Đủ 10 điểm trong lượt của mình thì thắng. Kiểu ván nhanh: 8 điểm. Quá 80 vòng thì ai nhiều điểm nhất thắng (mình tự quyết).
 - **KH11 Cướp nương tay (ô tick, mặc định tắt):** Không được đặt cướp cạnh nhà của người mới có 2 điểm trở xuống, trừ khi không còn ô nào khác.
 - **KH12 Hết giờ:** Máy đặt giúp, đổ xúc xắc giúp, bỏ hàng giúp, dời cướp giúp, hoặc kết thúc lượt.
+
+## Chinh phạt bản đồ
+Quần đảo tưởng tượng, tên đảo và tên vùng tự đặt.
+- **CP1 Bản đồ:** 2-6 người. 6 đảo, 30 vùng. Hai vùng kề nhau khi chung biên giới, hoặc có đường biển (nét đứt) nối với nhau.
+- **CP2 Mở đầu:** Máy chia ngẫu nhiên các vùng, rồi rải quân. Tổng quân mỗi người: 28, 24, 21, 18, 15 khi có 2, 3, 4, 5, 6 người. Người đi sau hơn người đi liền trước 1 quân.
+- **CP3 Nhận quân:** Đầu lượt nhận số vùng chia 3 (bỏ phần lẻ), ít nhất 3. Giữ trọn một đảo thì được thêm: Sương 3, Lửa 4, Ngọc 3, Rừng 4, Cát 3, Mây 2. Đặt hết quân vào vùng của mình rồi mới đánh.
+- **CP4 Tấn công:** Từ vùng có ít nhất 2 quân, đánh vùng kề của người khác. Đánh bao nhiêu lần cũng được.
+- **CP5 Xúc xắc:** Bên đánh đổ tối đa 3 xúc xắc và phải ít hơn số quân trong vùng. Bên thủ đổ tối đa 2. So con lớn nhất với nhau, rồi con lớn nhì. Thua một cặp thì mất 1 quân, bằng nhau thì bên đánh mất. "Đánh tới cùng" là đổ liên tiếp tới khi chiếm được hoặc chỉ còn 1 quân.
+- **CP6 Chiếm vùng:** Diệt hết quân thì chiếm. Phải đưa sang ít nhất bằng số xúc xắc vừa đổ, và để lại ít nhất 1 quân. Ai mất hết vùng thì bị loại, người loại họ lấy hết thẻ của họ.
+- **CP7 Dời quân:** Cuối lượt được dời quân một lần giữa hai vùng của mình, rồi hết lượt. Tick "Dời quân qua nhiều vùng liền nhau" (bật sẵn): đi qua chuỗi vùng của mình. Bỏ tick: chỉ sang vùng kề.
+- **CP8 Thẻ tiếp tế** (tick, bật sẵn): Lượt nào chiếm được ít nhất một vùng thì cuối lượt nhận 1 thẻ. Đổi 3 thẻ lấy quân: 3 Bộ binh 4 quân, 3 Kỵ binh 6, 3 Pháo binh 8, ba loại khác nhau 10. Thẻ Đa năng thay được mọi loại. Máy tự chọn bộ lợi nhất. Có từ 5 thẻ thì phải đổi.
+- **CP9 Nhiệm vụ bí mật:** Mỗi người một nhiệm vụ: chiếm trọn hai đảo, chiếm 17 vùng, chiếm 14 vùng mỗi vùng ít nhất 2 quân, hoặc loại một người (từ 3 người). Ván 2 người thì cần 21 và 18 vùng. Người cần loại bị người khác loại trước thì đổi thành chiếm 17 vùng. Xong nhiệm vụ trong lượt của mình thì thắng ngay.
+- **CP10 Đấu 12 vòng:** Hết 12 vòng thì tính điểm: mỗi vùng 1 điểm, cộng điểm thưởng của đảo giữ trọn. Bằng điểm thì ai nhiều quân hơn thắng.
+- **CP11 Chiếm hết bản đồ:** Người cuối cùng còn vùng thì thắng. Kiểu này và kiểu nhiệm vụ dừng ở vòng 40, rồi tính điểm như CP10.
+- **CP12 Hết giờ:** Máy đặt quân giúp vào vùng biên giới đông quân nhất, đưa quân sang ít nhất, hoặc kết thúc lượt.

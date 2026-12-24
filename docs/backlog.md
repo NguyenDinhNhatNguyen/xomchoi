@@ -125,7 +125,7 @@ Cập nhật: 23/12/2026. Mỗi game sẽ được chốt luật và lập kế 
 - [x] Vụ án ở làng: tìm hung thủ, hung khí, nơi gây án bằng lá bác bỏ (đã chốt).
 - [x] Khai hoang đảo: gieo xúc xắc ra tài nguyên, xây đường và làng, đổi hàng (đã chốt).
 - [x] Cờ Tư Lệnh: bàn 11x12 có biển, sông, 19 quân mỗi bên, đủ luật và ván dễ. Cờ quân đội cũ đổi tên thành Lục quân kỳ.
-- [ ] Chinh phạt bản đồ: đặt quân, tấn công vùng bên cạnh bằng xúc xắc (đã chốt).
+- [x] Chinh phạt bản đồ: đặt quân, tấn công vùng bên cạnh bằng xúc xắc (đã chốt).
 - [x] Ghép đất: đặt ô đất nối đường và thành để ghi điểm (đã chốt).
 - [x] Gom menu theo chủ đề mới, mọi trò hiện ngay trên menu.
 - [x] Tứ sắc: 112 lá 4 màu (tướng, sĩ, tượng, xe, pháo, mã, chốt), ăn, khui, tới.

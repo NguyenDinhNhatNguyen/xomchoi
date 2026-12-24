@@ -1089,3 +1089,15 @@ dialog.pick { width: min(860px, calc(100vw - 20px)); } .pick-head { justify-cont
 @media (min-width: 900px) { .board-tools .zoomer { display: none; } }
 @media (max-width: 899px) { .tri-pick { padding-right: 76px; } .board-tools button { font-size: .85rem; padding: 0 10px; } }
 @media (min-width: 900px) { .board.zoom { max-height: none; } .board.zoom .bsvg { width: 100%; } }
+
+/* Chinh phạt bản đồ */
+.cq-map { background: #2f6f8f; } .cq-map svg { max-height: 82vh; } .cq-map text { text-anchor: middle; dominant-baseline: central; font-weight: 800; pointer-events: none; }
+.cq-r path { stroke: #1a1712; stroke-width: 2.5; stroke-linejoin: round; fill-opacity: .74; } .cq-r { outline: none; } .cq-r.can, .cq-r.aim { cursor: pointer; } .cq-r.can path { fill-opacity: 1; }
+.cq-r.aim path { stroke: #ffd23f; stroke-width: 7; fill-opacity: 1; } .cq-r.on path { stroke: #fff; stroke-width: 8; fill-opacity: 1; } .cq-r:focus-visible path { stroke: #fff; stroke-width: 6; }
+.cq-tok { pointer-events: none; } .cq-map .cq-name { font-size: 16px; font-weight: 700; fill: #fff; stroke: #15120d; stroke-width: 4; paint-order: stroke; } .cq-map .cq-isle { font-size: 19px; fill: #f6ecd0; stroke: #173a4b; stroke-width: 4; paint-order: stroke; }
+.cq-dice { flex-wrap: wrap; } .cq-dice span { display: inline-flex; gap: 4px; } .cq-dice .cq-a svg { filter: sepia(1) saturate(6) hue-rotate(-38deg); } .cq-goal { grid-column: 1 / -1; } .is-people .out { opacity: .5; }
+.cq-num { display: flex; align-items: center; gap: 8px; } .cq-num button { width: auto; min-width: 48px; margin: 0; } .cq-num b { min-width: 2ch; text-align: center; font-size: 1.4rem; }
+.cq-cards { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; } .cq-cards button { width: auto; margin: 0; } .cq-card { display: grid; justify-items: center; align-content: center; gap: 4px; width: 66px; height: 88px; background: #f3e8cd; color: #5a2d12; border: 2px solid #5a2d12; border-radius: 4px; box-shadow: 0 2px 4px #0007; } .cq-card.c1 { color: #1c4a7a; border-color: #1c4a7a; } .cq-card.c2 { color: #3c5a1f; border-color: #3c5a1f; } .cq-card.c3 { color: #8a5b00; border-color: #8a5b00; } .cq-card small { font-size: .68rem; font-weight: 700; } .cq-ic svg { width: 38px; height: 38px; display: block; }
+@media (max-width: 599px) { .cq-map .cq-name { font-size: 18px; } }
+.cq-turn { position: sticky; bottom: 0; z-index: 6; background: var(--bg); padding: 6px 0 8px; } .cq-turn .row { margin: 6px 0 0; } .cq-turn .row button { width: auto; }
+@media (max-width: 899px) { .cq-turn { padding-right: 72px; } }

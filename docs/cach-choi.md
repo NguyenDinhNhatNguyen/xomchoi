@@ -1301,6 +1301,42 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 
 # Cả nhà quanh bàn
 
+## Chinh phạt bản đồ
+
+**Mục tiêu**
+- Đặt quân, đánh chiếm các vùng trên quần đảo và hoàn thành nhiệm vụ trước mọi người.
+
+**Một lượt**
+- Nhận quân: số vùng của bạn chia 3, ít nhất 3. Giữ trọn một đảo thì được thêm, số thưởng ghi cạnh tên đảo. Đặt hết quân rồi mới đánh.
+- Đánh: chạm vùng của bạn có từ 2 quân, chạm vùng viền vàng, rồi bấm "Đánh tới cùng" hoặc "Đổ một lần". Đánh bao nhiêu lần cũng được.
+- Chiếm được vùng thì chọn số quân đưa sang.
+- Cuối lượt được dời quân một lần, hoặc bấm "Hết lượt".
+
+**Thắng thua**
+- Nhiệm vụ bí mật: xong nhiệm vụ trong lượt của mình thì thắng ngay.
+- Đấu 12 vòng: mỗi vùng 1 điểm, giữ trọn đảo được cộng điểm thưởng. Ai nhiều điểm nhất thắng.
+- Chiếm hết bản đồ: người cuối cùng còn vùng thì thắng.
+- Kiểu nhiệm vụ và chiếm hết dừng ở vòng 40 rồi tính điểm.
+
+**Xúc xắc**
+- Bên đánh đổ tối đa 3 xúc xắc, luôn ít hơn số quân đang có. Bên thủ đổ tối đa 2.
+- So con lớn nhất với nhau, rồi con lớn nhì. Thua một cặp thì mất 1 quân, bằng nhau thì bên đánh mất.
+- Nên đánh khi quân của bạn đông hơn rõ.
+
+**Thẻ tiếp tế**
+- Lượt nào chiếm được vùng thì cuối lượt nhận 1 thẻ.
+- Đổi 3 thẻ đầu lượt: 3 Bộ binh lấy 4 quân, 3 Kỵ binh 6, 3 Pháo binh 8, ba loại khác nhau 10. Thẻ Đa năng thay được mọi loại.
+- Có từ 5 thẻ thì phải đổi. Loại được ai thì lấy hết thẻ của người đó.
+
+**Luật thêm (tick ở sảnh)**
+- Có thẻ tiếp tế: đang bật.
+- Dời quân qua nhiều vùng liền nhau: đang bật. Bỏ tick thì chỉ dời sang vùng kề.
+
+**Cần biết**
+- Nét đứt trên biển là đường biển, hai vùng ở hai đầu tính là kề nhau.
+- Không ai thấy nhiệm vụ và thẻ của người khác, chỉ thấy số thẻ.
+- Hết giờ thì máy đặt quân giúp hoặc cho hết lượt.
+
 ## Khai hoang đảo
 
 **Mục tiêu**

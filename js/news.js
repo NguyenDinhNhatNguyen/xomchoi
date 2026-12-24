@@ -22,7 +22,7 @@ export const HOT = {
   ludo: /đá một|về đích|xuất/, oanquan: /ăn \d/, dots: /khép/, halma: /về đích|loại/, domino: /hết quân|Ván tắc/, mahjong: /^(phỗng|kháng|ăn|Ù|Tự bốc|Hết quân)/,
   estate: /phá sản|Kẹt xe|^mua|đấu giá|hội chợ|bay tới|đồng ý đổi|trả nợ|thuê|hội|thưởng|phạt/i, tusac: /^(ăn|làm khạp)/, loto: /kinh/i, slap: /đập/, spot: /tìm ra|chạm sai/,
   gold: /gãy|sửa|sập|vàng|soi/, bomb: /không hợp lệ|gạch từ/, oldmaid: /đôi/, gofish: /được \d+ lá|trúng lá/, memory: /trúng cặp/, liardice: /cược|bắt nói dối/,
-  wall: /đứng ngoài/, land: /^xong/, island: /đổ ra 7|xây làng|lên phố|dời bọn cướp|dùng lá|đổi hàng với/, quiz: /hết giờ/, jumble: /Đáp án/, rebus: /Đáp án/, wave: /gợi ý|hết giờ/, codes: /gợi ý|:|dừng/, draw: /đoán đúng|hết giờ|bỏ lượt/, truthdare: /quay trúng/, twotruths: /lật câu/, whomost: null, guess: null,
+  wall: /đứng ngoài/, land: /^xong/, conquest: /chiếm được|bị loại|đổi thẻ/, island: /đổ ra 7|xây làng|lên phố|dời bọn cướp|dùng lá|đổi hàng với/, quiz: /hết giờ/, jumble: /Đáp án/, rebus: /Đáp án/, wave: /gợi ý|hết giờ/, codes: /gợi ý|:|dừng/, draw: /đoán đúng|hết giờ|bỏ lượt/, truthdare: /quay trúng/, twotruths: /lật câu/, whomost: null, guess: null,
   ships: null, ice: /rơi thêm/, tower: null, croc: null, pirate: null, greed: /nổ|bắt một người/, bluffdeck: /úp/, bluffpoker: /hô/, gunpoker: /tố|bỏ bài/, roles: /./,
   west: /^(bắn|thách|giam|cướp|phá|thả)|nổ tung|ngồi tù/, case: /nghi |kết án/,
   tienlen: /tứ quý|đôi thông|hết bài|tới trắng/, xidach: /xét bài/, poker: /tố|tất tay|bỏ bài/, baicao: null, baucua: null, cheat: /bắt nói dối/, hearts: /phạt/, court: /khai|bắt|chặn|dâng sớ|mất vai/, letter: /./, feast: null, sam: /tứ quý|sâm|hết bài|tới trắng/, phom: /ăn lá|móm|hạ phỏm|ù!/, maubinh: null,
@@ -50,6 +50,11 @@ export function tableNews(prev, next, uid, you, { title } = {}) {
     const hot = HOT[next.kind];
     for (const l of hot ? newLines(prev.lines, next.lines) : []) {
       if (!l.text || !hot.test(l.text)) continue;
+      if (next.kind === 'conquest' && !/^đổi thẻ/.test(l.text)) { // bots take many regions a turn: tell only what matters to this player
+        const [, place, foe] = l.text.match(/^đánh (.+?) của \{([^{}]+)\}/) ?? [], gone = l.text.match(/\{([^{}]+)\} bị loại/)?.[1];
+        if (gone) out.push(say(`${you(gone)} bị loại!`, gone === uid ? 'bad' : 'good')); else if (l.uid === uid) out.push(say(`Chiếm được ${place}!`, 'good')); else if (foe === uid) out.push(say(`${you(l.uid)} chiếm ${place} của bạn!`, 'bad'));
+        continue;
+      }
       const text = l.text.split(/\. |, chờ/)[0].replace(/\{([^{}]+)\}/g, (_, u) => you(u));
       out.push(say(l.uid ? `${you(l.uid)} ${text}` : cap(text)));
     }
