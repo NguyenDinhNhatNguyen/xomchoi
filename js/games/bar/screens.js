@@ -145,14 +145,21 @@ export function barScreens({ you, name, send, render, uid }) {
       const c = v.coins[v.turn];
       if (aim) panel = [h('p', {}, `${ACT[aim] ?? 'Trục xuất'}: chọn người`), h('div', { class: 'row' }, others.map((u) => h('button', { onclick: () => { const k = aim; aim = null; send({ kind: k, target: u }); } }, name(u))), h('button', { onclick: () => { aim = null; render(); } }, 'Thôi'))];
       else if (c >= 10) panel = [h('p', {}, 'Bạn có từ 10 xu, phải trục xuất một người.'), h('button', { class: 'primary', onclick: () => { aim = 'banish'; render(); } }, 'Trục xuất (7 xu)')];
-      else panel = [h('p', { class: 'muted' }, 'Làm một việc. Nói mình là vai nào cũng được, nhưng có thể bị bắt.'), h('div', { class: 'row wrap' },
-        h('button', { onclick: () => send({ kind: 'income' }) }, 'Lấy 1 xu'),
-        h('button', { onclick: () => send({ kind: 'aid' }) }, 'Xin trợ cấp 2 xu'),
-        h('button', { onclick: () => send({ kind: 'tax' }) }, 'Trưởng làng: thu thuế 3 xu'),
-        h('button', { onclick: () => { aim = 'steal'; render(); } }, 'Kẻ trộm: trộm 2 xu'),
-        h('button', { onclick: () => send({ kind: 'swap' }) }, 'Thương nhân: đổi bài'),
-        h('button', { disabled: c < 3, onclick: () => { aim = 'hex'; render(); } }, 'Phù thủy: yểm bùa (3 xu)'),
-        h('button', { disabled: c < 7, onclick: () => { aim = 'banish'; render(); } }, 'Trục xuất (7 xu)'))];
+      else {
+        // each action says whose power it is and whether you really hold that role
+        const have = (r) => myCards.some((x) => !x.up && x.role === r);
+        const job = (title, what, role, on, off) => h('button', { class: 'va-act' + (role && have(role) ? ' real' : ''), disabled: !!off, onclick: on },
+          h('strong', {}, title), h('span', {}, what), h('small', {}, off || (!role ? 'Ai cũng làm được' : have(role) ? 'Bạn có lá này, cứ làm' : 'Bạn không có lá này, làm là nói dối')));
+        const pickWho = (k) => () => { aim = k; render(); };
+        panel = [h('h3', {}, 'Tới lượt bạn: bấm một việc'), h('div', { class: 'va-acts' },
+          job('Lấy 1 xu', 'Không ai cản được', null, () => send({ kind: 'income' })),
+          job('Xin trợ cấp', 'Lấy 2 xu, Trưởng làng được chặn', null, () => send({ kind: 'aid' })),
+          job('Trưởng làng', 'Thu thuế 3 xu', 'chief', () => send({ kind: 'tax' })),
+          job('Kẻ trộm', 'Trộm 2 xu của một người', 'thief', pickWho('steal')),
+          job('Thương nhân', 'Đổi bài với chồng giữa', 'merchant', () => send({ kind: 'swap' })),
+          job('Phù thủy', 'Trả 3 xu, một người mất 1 lá', 'witch', pickWho('hex'), c < 3 && `Cần 3 xu, bạn có ${c}`),
+          job('Trục xuất', 'Trả 7 xu, một người mất 1 lá', null, pickWho('banish'), c < 7 && `Cần 7 xu, bạn có ${c}`))];
+      }
     } else if (my && v.phase === 'react') {
       const blocks = (BLOCK[p.kind] ?? []).filter(() => p.kind === 'aid' || p.target === uid);
       panel = [h('p', {}, actLine(p)), h('div', { class: 'row wrap' },
@@ -174,13 +181,13 @@ export function barScreens({ you, name, send, render, uid }) {
     const status = !p ? `${you(v.turn)} đang chọn việc` : v.phase === 'blockReact' ? `${you(v.block.by)} chặn bằng ${ROLE_NAME[v.block.role]}. Chờ xem có ai bắt không.` : v.phase === 'lose' ? `${you(v.losing)} đang chọn lá để mất` : v.phase === 'swap' ? `${you(p.actor)} đang đổi bài` : `${actLine(p)}. Chờ xem có ai bắt hay chặn không.`;
     return [
       h('div', { class: 'box bar-table' }, h('div', { class: 'bar-pile' }, h('small', {}, `Chồng giữa: ${v.deck} lá`), h('p', {}, status))),
+      panel && h('div', { class: 'box va-panel' }, panel),
       h('div', { class: 'bar-seats' }, Object.keys(v.cards).map((u) => h('div', { class: 'bar-seat' + (u === v.turn ? ' turn' : '') + (v.out.includes(u) ? ' gone' : '') },
         h('strong', {}, you(u)), h('small', {}, v.out.includes(u) ? 'bị loại' : `${v.coins[u]} xu`),
         h('div', { class: 'rolecards small' }, v.cards[u].map((c) => (c.up ? roleCard(c.role, { up: true, small: true }) : u === uid && c.role ? roleCard(c.role, { small: true }) : roleBack()))),
         v.traps && trapBox(v.traps[u], v.out.includes(u))))),
       myCards && h('div', { class: 'box' }, h('p', { class: 'muted' }, 'Lá của bạn'), h('div', { class: 'rolecards' }, myCards.map((c, i) =>
         roleCard(c.role, { up: c.up, onclick: my && v.phase === 'lose' && !c.up ? () => send({ kind: 'lose', i }) : null })))),
-      panel && h('div', { class: 'box' }, panel),
     ];
   }
 

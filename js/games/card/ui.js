@@ -3,7 +3,7 @@
 import { wheel } from '../../piles.js';
 import { now as roomNow } from '../../clock.js';
 import * as net from '../../net.js';
-import { h, show, toast, felt, coach, seatsBar, callout, logBox } from '../../ui.js';
+import { h, show, toast, felt, coach, seatsBar, callout, logBox, icon } from '../../ui.js';
 import { play } from '../../fx.js';
 import { cardCues } from '../../cues.js';
 import { feed, commonNews } from '../../news.js';
@@ -13,7 +13,6 @@ import { isBot, botControls, botRunner } from '../../bots.js';
 import { COLORS, COLOR_NAME, SHAPE, LABEL } from './deck.js';
 import { pic } from '../../pics.js';
 
-export const info = { id: 'card', name: 'Một Lá', min: MIN, max: MAX, color: '#ff7a1a' };
 
 const RULE_TEXT = {
   L1: 'Cộng dồn +2 và +4', L2: 'Cộng dồn chéo +2 với +4', L3: 'Rút đến khi đánh được', L4: 'Đánh chen bằng lá giống hệt',
@@ -359,7 +358,7 @@ export function mount(root, ctx) {
         log,
         ctx.isHost && h('div', { class: 'row' },
           pub.rules.L11 && !champ && h('button', { class: 'primary', onclick: () => start(true) }, 'Ván tiếp, giữ điểm'),
-          h('button', { onclick: backToLobby }, 'Về sảnh')));
+          h('button', { onclick: backToLobby }, icon('home'), 'Về sảnh')));
     }
     if (!mine) return show(root, h('p', {}, 'Ván đang chạy, chờ ván sau nhé.'), ...table(), log);
     if (!mine.can.color) sel = sel.filter((id) => mine.hand.some((c) => c.id === id));

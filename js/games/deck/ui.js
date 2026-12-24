@@ -1,7 +1,7 @@
 // Bài lá screens. The host device runs engine.js; players send actions; everyone sees only their own cards.
 import { now as roomNow } from '../../clock.js';
 import * as net from '../../net.js';
-import { h, show, toast, tiles, coach, confirmBox, logBox, callout } from '../../ui.js';
+import { h, show, toast, coach, confirmBox, logBox, callout, icon } from '../../ui.js';
 import { pic } from '../../pics.js';
 import { play } from '../../fx.js';
 import { deckCues } from '../../cues.js';
@@ -12,15 +12,15 @@ import { think } from './bot.js';
 import { BETS } from './xidach.js';
 import { ANIMALS } from './baucua.js';
 import { claimLabel } from './cheat.js';
-import { TILE_KINDS } from '../fun/tiles.js';
 import { ROLES, ACTS } from './court.js';
 import { CARDS } from './letter.js';
 import { DISHES } from './feast.js';
 import { pokerHelp } from './poker-help.js';
 import { isBot, botControls, botRunner } from '../../bots.js';
 
-export const info = { id: 'deck', name: 'Bài lá', min: 2, max: 10, color: '#2fb37a' };
 const START_POINTS = 1000;
+const SPIN_MS = 3200, REEL_LEN = 25; // Bầu cua reels
+const CHIP_COLORS = ['#ffd23f', '#4dabf7', '#ff6b6b', '#51cf66', '#cc8bff', '#ff922b', '#22d3d3', '#f783ac', '#f1f3f5', '#a9e34b'];
 const TURN_SECONDS = [30, 45, 60, 90, 120, 180];
 const INTRO = {
   tienlen: ['Đánh bộ lớn hơn bộ trên bàn, không đè được thì bỏ lượt.', 'Ai hết bài trước thì thắng.', 'Heo (lá 2) lớn nhất, chặt được bằng đôi thông và tứ quý.'],
@@ -32,7 +32,7 @@ const INTRO = {
   court: ['Mỗi người 2 vai úp và 2 lượng. Khai vai để thu thuế, ám sát, ra trận, đi sứ, bắt mạch.', 'Được khai gian. Ai nghi thì bắt, sai bên nào bên đó mất một vai.', 'Mất cả 2 vai thì bị loại. Người cuối cùng còn lại thắng.'],
   letter: ['Mỗi lượt rút 1 lá, đánh 1 lá và làm theo lá đó.', 'Lá số càng lớn càng mạnh. Bị loại thì ngồi xem.', 'Còn một người, hoặc hết chồng thì ai cầm lá lớn nhất thắng.'],
   feast: ['Mọi người cùng chọn giữ 1 món, rồi chuyền phần còn lại cho người kế tiếp.', 'Mỗi món có cách tính điểm riêng, xem mục Cách tính điểm khi chơi.', 'Chơi 3 vòng. Mứt Tết tính cuối ván. Nhiều điểm nhất thắng.'],
-  xidach: ['Nhà cái đổi người mỗi ván.', 'Rút bài cho gần 21 điểm nhất, quá 21 là quắc.', 'Dưới mức non (16, hoặc 15 nếu chủ phòng chọn) thì phải rút thêm.'],
+  xidach: ['Nhà cái đổi người mỗi ván.', 'Rút bài cho gần 21 điểm nhất, quá 21 là quắc.', 'Tay con dưới 16, nhà cái dưới 15 thì phải rút thêm.', 'Quắc trên 24 điểm thì phải đền, dù bên kia cũng quắc.'],
 };
 const FEAST_HELP = ['Bánh chưng: mỗi bộ 3 cái 10 điểm.', 'Giò lụa: 1 cái 2, 2 cái 4, 3 cái 7, từ 4 cái chỉ còn 3.', 'Nem rán: cái đầu 1, mỗi cái sau 3.',
   'Thịt kho 2 điểm. Mỗi Dưa hành đi cặp với một Thịt kho thêm 3.', 'Xôi gấc: chỉ mình bạn có thì mỗi đĩa 3, không thì 1.', 'Lì xì: đúng số ghi trên bao.', 'Mứt Tết tính cuối ván: 1, 3, 6, 10, 15 điểm.'];
@@ -58,7 +58,7 @@ const back = () => h('span', { class: 'dcard back', role: 'img', 'aria-label': '
 export function mount(root, ctx) {
   const base = `rooms/${ctx.code}`;
   let pub = null, mine = null, game = null, sel = [];
-  const setup = { kind: 'tienlen', mode: null, turnSec: 60 };
+  const setup = { kind: GAMES[ctx.initial] ? ctx.initial : 'tienlen', mode: null, turnSec: 60 };
   const tell = feed(callout);
   const name = (u) => ctx.players()[u]?.name ?? '???';
   const timer = h('span', { class: 'muted' });
@@ -137,11 +137,9 @@ export function mount(root, ctx) {
     const n = Object.values(ctx.players()).filter((p) => p.online).length;
     const v = GAMES[setup.kind];
     const intro = h('ul', { class: 'muted intro' }, (INTRO[setup.kind] ?? []).map((t) => h('li', {}, t)), h('li', {}, `Mỗi người có ${START_POINTS} điểm ảo, chỉ để tính thắng thua trong phòng.`));
-    if (!ctx.isHost) return show(root, intro, h('p', {}, `Đang có ${n} người.`), h('p', { class: 'muted' }, 'Chờ chủ phòng chọn trò và bắt đầu...'));
+    if (!ctx.isHost) return show(root, intro, h('p', {}, `Đang có ${n} người.`), h('p', { class: 'muted' }, 'Chờ chủ phòng bắt đầu...'));
     return show(root,
       h('div', { class: 'box' },
-        tiles(Object.values(GAMES).filter((x) => !TILE_KINDS.hidden.includes(x.id)).map((x) => ({ id: x.id, name: x.name })),
-          (id) => { setup.kind = id; setup.mode = null; setup.rules = null; render(); }, setup.kind, true),
         v.MODES && h('label', {}, 'Luật', h('select', { onchange: (e) => { setup.mode = e.target.value; } },
           v.MODES.map(([k, t]) => h('option', { value: k, selected: (setup.mode ?? v.MODES[0][0]) === k }, t)))),
         v.RULES && h('fieldset', { class: 'rules' }, h('legend', {}, 'Luật thêm (tick để bật)'),
@@ -221,7 +219,7 @@ export function mount(root, ctx) {
         me && !myTurn && h('p', { class: 'muted' }, ctx.uid === v.dealer ? 'Bạn làm nhà cái, chờ mọi người cược.' : 'Đã cược, chờ người khác.')];
     }
     return [
-      me && coach(myTurn ? (v.total < v.min ? `Bạn có ${v.total} điểm, dưới ${v.min} nên phải rút thêm.` : v.total > 21 ? `Bạn ${v.total} điểm, quá 21 rồi. Dằn để chờ kết quả.` : `Bạn có ${v.total} điểm: rút thêm hay dằn?`) : `Chờ ${name(v.turn)}...`, myTurn),
+      me && coach(myTurn ? (v.total < v.min ? `Bạn có ${v.total} điểm, dưới ${v.min} nên phải rút thêm.` : v.total > 21 ? `Bạn ${v.total} điểm, ${v.house && v.total > 24 ? 'trên 24 nên phải đền' : 'quá 21 rồi'}. Dằn để chờ kết quả.` : `Bạn có ${v.total} điểm: rút thêm hay dằn?`) : `Chờ ${name(v.turn)}...`, myTurn),
       me && h('div', { class: 'box' }, h('p', {}, `Bài của bạn: ${v.total} điểm${ctx.uid === v.dealer ? ' (nhà cái)' : ''}`), h('div', { class: 'hand' }, v.hand.map((c) => cardEl(c)))),
       me && myTurn && h('div', { class: 'row' },
         h('button', { class: 'primary', disabled: v.hand.length >= 5, onclick: () => send({ kind: 'hit' }) }, 'Rút thêm'),
@@ -253,17 +251,46 @@ export function mount(root, ctx) {
   }
   // ---------- bầu cua ----------
   let stakes = {}, chip = 10;
+  // One colour per seat, so everyone sees whose chips lie where.
+  const chipCol = (u) => CHIP_COLORS[pub.seats.indexOf(u) % CHIP_COLORS.length];
+  let flown = new Set(), flownRound = null, spinAt = -Infinity; // chips already on the table; when the reels started
+  const spinning = () => pub?.kind === 'baucua' && pub.phase === 'over' && performance.now() - spinAt < SPIN_MS;
+  function bcBoard(v, { bets, onAdd }) {
+    const hits = (k) => (v.dice && !spinning() ? v.dice.filter((d) => d === k).length : 0);
+    return [
+      h('div', { class: 'bc-who' }, pub.seats.map((u) => h('span', { class: v.done.includes(u) ? 'set' : '', style: `--cc:${chipCol(u)}`, 'data-u': u },
+        h('i', { 'aria-hidden': 'true' }), u === ctx.uid ? 'Bạn' : name(u), v.done.includes(u) ? h('small', {}, v.placed[u] && Object.keys(v.placed[u]).length ? 'đã đặt' : 'không đặt') : ''))),
+      h('div', { class: 'bc-board' }, ANIMALS.map(([k, n, ic]) => h(onAdd ? 'button' : 'div', {
+        class: 'bc-cell' + (hits(k) ? ' hit' : v.dice && !spinning() ? ' miss' : ''), 'aria-label': `${n}, bạn đặt ${bets[ctx.uid]?.[k] ?? 0}`, onclick: onAdd ? () => onAdd(k) : null,
+      }, h('span', { class: 'bc-ic', 'aria-hidden': 'true' }, pic(ic)), h('strong', {}, n, hits(k) > 1 ? ` x${hits(k)}` : ''),
+        h('span', { class: 'bc-chips' }, pub.seats.filter((u) => bets[u]?.[k]).map((u) => h('span', { class: 'bc-chip', style: `--cc:${chipCol(u)}`, 'data-u': u, 'data-k': `${u}:${k}:${bets[u][k]}`, title: `${name(u)} đặt ${bets[u][k]}` }, String(bets[u][k])))))))];
+  }
+  // New chips fly from their owner's name to the cell. Chips already seen stay still when the screen redraws.
+  function flyChips() {
+    if (flownRound !== pub.round) { flown = new Set(); flownRound = pub.round; }
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let n = 0;
+    for (const c of root.querySelectorAll('.bc-chip')) {
+      if (flown.has(c.dataset.k)) continue;
+      flown.add(c.dataset.k);
+      const from = [...root.querySelectorAll('.bc-who > span')].find((x) => x.dataset.u === c.dataset.u)?.getBoundingClientRect(), to = c.getBoundingClientRect();
+      if (calm || !from) continue;
+      c.animate([{ transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) rotate(-200deg)`, opacity: 0.6 }, { transform: 'translateY(-8px) rotate(10deg)', offset: 0.8 }, { transform: 'none', opacity: 1 }],
+        { duration: 480, delay: 70 * n++, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'backwards' });
+    }
+  }
+  // Three reels run through the animals and stop one after another on the rolled ones.
+  // The negative delay keeps them in step when the screen redraws while they turn.
+  const icOf = (k) => pic(ANIMALS.find(([x]) => x === k)[2]);
+  const reels = (dice) => h('div', { class: 'bc-reels', role: 'img', 'aria-label': 'Đang lắc' }, dice.map((d, i) => {
+    const strip = [...Array.from({ length: REEL_LEN - 1 }, (_, n) => ANIMALS[(n + i * 2) % 6][0]), d];
+    return h('div', { class: 'bc-reel' }, h('div', { class: 'bc-strip', style: `--n:${REEL_LEN - 1};animation-duration:${SPIN_MS - 500 - (2 - i) * 600}ms;animation-delay:${Math.round(spinAt - performance.now())}ms` }, strip.map((k) => h('span', {}, icOf(k)))));
+  }));
   function baucua(v, me) {
     const mineDone = v.done.includes(ctx.uid), left = (v.points[ctx.uid] ?? 0) - Object.values(stakes).reduce((a, b) => a + b, 0);
     const add = (k) => { if (left >= chip) { stakes = { ...stakes, [k]: (stakes[k] ?? 0) + chip }; render(); } };
-    const shown = mineDone ? v.placed[ctx.uid] ?? {} : stakes;
-    const others = (k) => Object.entries(v.placed).filter(([u]) => u !== ctx.uid).reduce((n, [, b]) => n + (b[k] ?? 0), 0);
     return [
-      h('div', { class: 'bc-board' }, ANIMALS.map(([k, n, ic]) => h(me?.waiting ? 'button' : 'div', {
-        class: 'bc-cell' + (shown[k] ? ' on' : ''), 'aria-label': `${n}, bạn đặt ${shown[k] ?? 0}`, onclick: me?.waiting ? () => add(k) : null,
-      }, h('span', { class: 'bc-ic', 'aria-hidden': 'true' }, pic(ic)), h('strong', {}, n),
-        shown[k] ? h('span', { class: 'bc-mine' }, String(shown[k])) : null,
-        others(k) ? h('span', { class: 'muted' }, `người khác ${others(k)}`) : null))),
+      ...bcBoard(v, { bets: mineDone || !me ? v.placed : { ...v.placed, [ctx.uid]: stakes }, onAdd: me?.waiting ? add : null }),
       me?.waiting && pickRow([10, 20, 50, 100], chip, (c) => { chip = c; render(); }),
       me && coach(me.waiting ? `Chọn mức đặt rồi chạm linh vật để đặt thêm ${chip}. Còn ${left} điểm. Xong bấm Đặt xong.` : mineDone ? `Đã chốt. Chờ ${pub.waiting.length} người nữa rồi lắc.` : 'Chờ lắc...', !!me.waiting),
       me?.waiting && h('div', { class: 'row' },
@@ -400,27 +427,42 @@ export function mount(root, ctx) {
     const me = mine && pub.seats.includes(ctx.uid) ? mine : null;
     const v = me?.view ?? pub.view;
     const log = logBox(pub.lines.slice(-6).map((l) => h('li', {}, `${name(l.uid)}: ${l.text}`)));
+    if (spinning()) return show(root, h('div', { class: 'deck-table' }, reels(v.dice), ...bcBoard(v, { bets: v.placed })));
     if (pub.phase === 'over') {
       const r = pub.result, mineChange = r.change[ctx.uid];
       return show(root,
         h('div', { class: 'card ' + (mineChange > 0 ? 'win' : mineChange < 0 ? 'lose' : '') }, h('h2', {}, r.winner ? `${name(r.winner)} thắng (${r.text})` : r.text),
           v.dice && h('div', { class: 'bc-dice', 'aria-hidden': 'true' }, v.dice.map((d) => h('span', {}, pic(ANIMALS.find(([k]) => k === d)[2]))))),
+        v.dice && h('div', { class: 'deck-table' }, ...bcBoard(v, { bets: v.placed })),
         h('div', { class: 'box' }, pub.seats.map((u) => h('div', { class: 'row' }, h('strong', {}, name(u)),
           h('span', {}, `${r.change[u] > 0 ? '+' : ''}${r.change[u]}`), h('span', { class: 'muted' }, `${pub.points[u]} điểm`),
           v.totals?.[u] && h('span', { class: 'muted' }, v.totals[u]),
           v.reveal?.[u] && h('div', { class: 'hand small' }, v.reveal[u].map((c) => cardEl(c)))))),
         log,
-        ctx.isHost && h('div', { class: 'row' }, h('button', { class: 'primary', onclick: () => start(true) }, 'Ván mới, giữ điểm'), h('button', { onclick: backToLobby }, 'Về sảnh')));
+        ctx.isHost && h('div', { class: 'row' }, h('button', { class: 'primary', onclick: () => start(true) }, 'Ván mới, giữ điểm'), h('button', { onclick: backToLobby }, icon('home'), 'Về sảnh')));
     }
-    return show(root, players(),
+    show(root, players(),
       !me && h('p', { class: 'muted' }, 'Bạn đang xem ván này.'),
       me && h('p', { class: me.waiting ? '' : 'muted' }, me.waiting ? 'Tới lượt bạn. ' : 'Chờ người khác... ', timer),
       h('div', { class: 'deck-table' }, opponents(), ...RENDER[pub.kind](v, me)),
       log);
+    if (pub.kind === 'baucua') flyChips();
   }
 
+  let spinTimer;
   const unsubs = [
-    net.watch(`${base}/public`, (v) => { const old = pub; pub = parse(v); play(deckCues(old, pub, ctx.uid)); tell(old, pub, (a, b) => tableNews(a, b, ctx.uid, (u) => (u === ctx.uid ? 'Bạn' : name(u)), { title: GAMES[b.kind]?.name })); render(); }),
+    net.watch(`${base}/public`, (v) => {
+      const old = pub; pub = parse(v);
+      const cues = deckCues(old, pub, ctx.uid), news = () => tell(old, pub, (a, b) => tableNews(a, b, ctx.uid, (u) => (u === ctx.uid ? 'Bạn' : name(u)), { title: GAMES[b.kind]?.name }));
+      // the result, its sound and its announcement wait until the reels stop
+      if (pub?.kind === 'baucua' && pub.phase === 'over' && old?.phase === 'play' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        spinAt = performance.now();
+        play(['dice']);
+        const round = pub.round;
+        spinTimer = setTimeout(() => { if (pub?.round !== round || pub.phase !== 'over') return; play(cues); news(); render(); }, SPIN_MS + 20);
+      } else { play(cues); news(); }
+      render();
+    }),
     net.watch(`${base}/private/${ctx.uid}`, (v) => { mine = parse(v); sel = sel.filter((c) => mine?.view?.hand?.includes(c)); render(); }),
   ];
   if (ctx.isHost) {
@@ -428,5 +470,5 @@ export function mount(root, ctx) {
     unsubs.push(net.watch(`${base}/inbox`, onInbox));
   }
   render();
-  return { rerender: render, kind: () => (pub?.kind && pub.phase !== 'lobby' ? pub.kind : setup.kind), unmount: () => { clearInterval(tick); bots.stop(); unsubs.forEach((f) => f()); } };
+  return { rerender: render, kind: () => (pub?.kind && pub.phase !== 'lobby' ? pub.kind : setup.kind), unmount: () => { clearInterval(tick); clearTimeout(spinTimer); bots.stop(); unsubs.forEach((f) => f()); } };
 }

@@ -106,3 +106,18 @@ test('bot xì dách: mọi mức, ván nào cũng kết thúc, tổng điểm kh
     assert.equal(Object.values(s.points).reduce((x, y) => x + y), seats.length * 1000);
   }
 });
+
+test('XD12: kiểu nhà cái non 15, con non 16, trên 24 đền', () => {
+  assert.equal(xd.MODES[0][0], 'nha');
+  const mk = (turn, hands) => Object.assign(xd.create(['d', 'p', 'q'], { mode: 'nha' }), { phase: 'play', turn, bets: { p: 10, q: 50 }, hands, draw: cs('2c 3c 4c') });
+  const fifteen = '10s 5h';
+  assert.throws(() => xd.apply(mk('p', { d: cs('10d 7c'), p: cs(fifteen), q: cs('10h 8h') }), 'p', { kind: 'stand' }), /16/, 'con 15 điểm phải rút');
+  const g = mk('d', { d: cs(fifteen), p: cs('10d 7c'), q: cs('10h 4h') });
+  assert.equal(xd.view(g, 'd').min, 15); assert.equal(xd.view(g, 'p').min, 16);
+  assert.doesNotThrow(() => xd.apply(g, 'd', { kind: 'stand' }), 'nhà cái 15 điểm được dằn');
+  const pay = (d, p) => xd.end(Object.assign(mk('d', { d: cs(d), p: cs(p), q: cs('10h 8h') }), { over: true })).transfers.filter((t) => t.includes('p'));
+  assert.deepEqual(pay('10d 6c 7c', '10s 6h 8d'), [], 'cả hai quắc, cùng tới 24: hòa');
+  assert.deepEqual(pay('10d 6c 7c', '10s 5h Kh'), [['p', 'd', 10]], 'con 25 điểm đền dù nhà cái cũng quắc');
+  assert.deepEqual(pay('10d 5c Kc', '10s 6h 7d'), [['d', 'p', 10]], 'nhà cái 25 điểm đền cả người quắc');
+  assert.deepEqual(pay('10d 5c Kc', '10s 6h Kh'), [], 'cả hai trên 24: hòa');
+});

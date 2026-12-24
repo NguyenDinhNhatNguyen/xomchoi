@@ -39,20 +39,16 @@ button.rolecard { cursor: pointer; }
 .bullets .bl-tip { fill: #b87333; stroke: #5a3412; stroke-width: 1; }
 .bullets .bl-case { fill: #d9a400; stroke: #6b5000; stroke-width: 1; }
 /* Tham thì thâm */
-.greed-row { display: grid; grid-template-columns: minmax(120px, 30%) 1fr; gap: 8px; padding: 6px 0; border-top: 1px solid var(--line); }
-.greed-row.turn { box-shadow: inset 3px 0 0 var(--accent); padding-left: 8px; }
-.greed-row.s-bust .greed-cards { opacity: .45; }
-.greed-who { display: grid; gap: 2px; }
-.greed-charm { color: #d06aa0; }
-.greed-cards { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
-.gcard { width: 44px; height: 62px; border: 2px solid #2b2b2b; background: #fbf8f1; color: #1d1d1d; display: inline-grid; place-items: center; text-align: center; }
-.gcard.small { width: 32px; height: 44px; }
-.gcard b { font-size: 1.5rem; }
-.gcard.small b { font-size: 1.05rem; }
-.gcard.g-mod { background: #fff1c9; }
-.gcard.g-act { background: #e3ecff; }
-.gcard small { font-size: .55rem; line-height: 1; }
-.gcard.small small { display: none; }
+.greed-board { background: radial-gradient(ellipse at 50% 20%, #3d2a63, #1f1636 75%); border: 5px solid #6b4a1f; }
+.greed-pile { display: flex; align-items: center; gap: 14px; margin: 0 0 12px; } .greed-stack .greed-card { filter: drop-shadow(1px 1px 0 #f0e6d0) drop-shadow(2px 2px 0 #57407a) drop-shadow(calc(var(--d) * 1px) calc(var(--d) * 1px) 0 #1a1030); }
+.greed-row { display: grid; grid-template-columns: 150px 1fr; gap: 14px; padding: 12px 10px; border-top: 1px solid #ffffff22; align-items: center; }
+.greed-row.turn { background: #ffffff12; box-shadow: inset 4px 0 0 var(--accent); } .greed-row.s-stay .greed-state { color: #7fe0a8; } .greed-row.s-bust .greed-state { color: #ff8f8f; }
+.greed-who { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: baseline; } .greed-state { font-size: .85rem; } .greed-now { font-size: 1.35rem; font-weight: 800; color: var(--accent); grid-row: 2; } .greed-who small { grid-row: 2; }
+.greed-now { grid-column: 2; } .greed-bar { grid-column: 1 / -1; display: flex; height: 8px; background: #0006; overflow: hidden; } .greed-bar i { background: var(--accent); } .greed-bar .plus { background: #7fe0a8; }
+.greed-cards { display: flex; flex-wrap: wrap; gap: 6px; min-height: 90px; } .greed-seven { color: #cfc4e6; }
+.greed-card { display: inline-block; width: 64px; line-height: 0; flex: none; filter: drop-shadow(0 3px 3px #0008); } .greed-card svg { width: 100%; height: auto; display: block; } .greed-card .gt { font-family: inherit; font-weight: 900; text-anchor: middle; }
+.greed-row.s-bust .greed-card:not(.dup) { filter: grayscale(.85) brightness(.6); } .greed-card.dup { transform: rotate(8deg); outline: 3px solid #ff5a5a; outline-offset: -1px; border-radius: 6px; }
+@media (max-width: 560px) { .greed-row { grid-template-columns: 1fr; gap: 8px; } .greed-who { grid-template-columns: 1fr auto auto; } .greed-now { grid-column: 3; grid-row: 1; } .greed-who small { grid-column: 1 / -1; } .greed-card { width: 52px; } .greed-cards { min-height: 73px; } }
 .g-art svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; }
 /* Phá băng */
 .scene { max-width: 420px; margin: 8px auto; } .scene svg { display: block; width: 100%; height: auto; overflow: visible; }
@@ -67,3 +63,9 @@ button.rolecard { cursor: pointer; }
 .pirateview .pop { transition: transform .35s cubic-bezier(.2, 1.6, .5, 1); } .pirateview.sprung .pop { transform: translateY(-84px) rotate(5deg); transform-origin: 180px 260px; }
 .iceview .ripple { animation: t-ripple .8s ease-out; } @keyframes t-ripple { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .scene * { transition: none !important; animation: none !important; } }
+
+/* Bài vai ẩn: the actions come first, each a big button */
+.va-panel { border: 2px solid var(--accent); } .va-panel h3 { margin: 0 0 10px; } .va-acts { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+.va-act { display: grid; gap: 3px; text-align: left; align-content: start; padding: 10px 12px; min-height: 84px; margin: 0; } .va-act span { font-size: .88rem; } .va-act small { color: #ffb59a; } .va-act.real { border-color: #4fcf8a; background: #1d3a2c; } .va-act.real small { color: #7fe0a8; } .va-act:disabled small { color: var(--muted); }
+.va-act:nth-child(-n+2) small { color: var(--muted); }
+@media (max-width: 480px) { .va-acts { grid-template-columns: 1fr 1fr; } .va-act { padding: 8px; } }

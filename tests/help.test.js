@@ -1,11 +1,11 @@
 // Every game has a how-to-play guide (backlog: "Cách chơi").
 import test from 'node:test';
+import { groupOf } from '../js/games/catalog.js';
 import assert from 'node:assert/strict';
 import { guide, familyOf, KINDS } from '../js/help.js';
 import { VARIANTS } from '../js/games/board/engine.js';
 import { GAMES as FUN } from '../js/games/fun/engine.js';
 import { GAMES as DECK } from '../js/games/deck/engine.js';
-import { TILE_KINDS } from '../js/games/fun/tiles.js';
 
 const ALL = ['wolf', 'liar', 'card', 'egg', ...Object.keys(VARIANTS), ...Object.keys(FUN), ...Object.keys(DECK)];
 
@@ -22,15 +22,10 @@ test('Mọi trò có hướng dẫn với Mục tiêu, Một lượt, Thắng th
   }
 });
 
-test('Mỗi ô trên trang chủ liệt kê đủ các trò của nó', () => {
-  const board = familyOf('board').map(([k]) => k);
-  // every tile list in TILE_KINDS, plus the hidden list: each party game sits in exactly one of them
-  const places = Object.keys(TILE_KINDS).map((t) => (t === 'hidden' ? TILE_KINDS.hidden : familyOf(t).map(([k]) => k)));
-  for (const k of Object.keys(VARIANTS)) assert.ok(board.includes(k), k);
-  for (const k of Object.keys(FUN)) assert.equal(places.filter((l) => l.includes(k)).length, 1, `${k} phải nằm ở đúng một ô`);
-  assert.deepEqual(familyOf('deck').map(([k]) => k), Object.keys(DECK).filter((k) => !TILE_KINDS.hidden.includes(k)), 'Bài lá shows every deck game that is not hidden');
-  assert.deepEqual(familyOf('wolf'), [['wolf', 'Ma sói']]);
-  for (const [, label] of [...familyOf('board'), ...familyOf('fun'), ...familyOf('deck')]) assert.ok(label && !/^[a-z]+$/.test(label), label);
+test('Hộp Cách chơi liệt kê các trò cùng nhóm', () => {
+  assert.deepEqual(familyOf('ice').map(([k]) => k), groupOf('ice').games);
+  assert.ok(familyOf('wolf').some(([k, label]) => k === 'liar' && label === 'Ai là gián điệp'));
+  assert.deepEqual(familyOf('cheat'), [['cheat', 'Ăn gian nói dối']], 'trò đang ẩn chỉ có chính nó');
 });
 
 test('Ma sói liệt kê vai của cả ba phe', () => {

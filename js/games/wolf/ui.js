@@ -21,7 +21,6 @@ const CL = { submit, advance, ready, privateFor, publicFor, chatAccess, chatEpoc
 // Một đêm: vote auto-advances once everyone voted; the night only moves on the clock (M3).
 const ONE = { ...ON, ready: (s) => s.phase === 'vote' && Object.keys(s.acts).length === s.seats.length };
 
-export const info = { id: 'wolf', name: 'Ma sói', min: MIN, max: MAX, color: '#7c5cff' };
 
 const SECONDS = { night: 60, witch: 30, mayor: 60, discuss: 180, vote: 60, prompt: 30 };
 const AUTO = ['night', 'witch', 'prompt']; // move on by itself once everyone has acted

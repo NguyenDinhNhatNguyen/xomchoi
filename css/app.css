@@ -988,3 +988,24 @@ dialog.report .row button { margin: 0; }
 .pk-ranks li { flex-wrap: nowrap; } .pk-ranks .hand.small { gap: 2px; flex: none; }
 .felt b.now-color { display: inline-block; padding: 3px 12px; font-size: 1rem; border: 2px solid #fff; }
 .tsdish svg { overflow: visible; }
+
+/* Menu by theme: buttons to narrow it, then one block of small tiles per theme */
+.themes { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 14px; } .theme { min-height: 44px; padding: 6px 14px; border: 1px solid color-mix(in srgb, var(--tc) 55%, var(--line)); border-bottom: 3px solid var(--tc); background: var(--panel); } .theme.on { background: var(--tc); color: #14110a; font-weight: 700; }
+.theme-block { margin: 0 0 22px; padding: 0; } .theme-block h3 { display: flex; align-items: baseline; gap: 10px; margin: 0 0 10px; padding-left: 10px; border-left: 5px solid var(--tc); font-size: 1.1rem; color: var(--text); } .theme-block h3 small { color: var(--muted); font-weight: 400; }
+main.home .theme-block .tiles.compact, .pick .tiles.compact { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; } main.home .theme-block .tiles.compact .tile, .pick .tiles.compact .tile { min-height: 96px; }
+@media (max-width: 480px) { main.home .theme-block .tiles.compact, .pick .tiles.compact { grid-template-columns: repeat(3, 1fr); gap: 6px; } main.home .theme-block .tiles.compact .tile, .pick .tiles.compact .tile { min-height: 92px; padding: 8px; } .theme-block .tile strong { font-size: .84rem; line-height: 1.2; } .theme-block .tile small { font-size: .72rem; } .theme { padding: 6px 10px; font-size: .88rem; } }
+dialog.pick { width: min(860px, calc(100vw - 20px)); } .pick-head { justify-content: space-between; position: sticky; top: -18px; background: var(--card, #1d1d24); z-index: 2; margin: 0 0 8px !important; padding: 8px 0; bottom: auto !important; } .pick-head h2 { margin: 0; }
+.game-bar { --tc: var(--accent); display: flex; align-items: center; gap: 12px; margin: 14px 0 0; padding: 12px 14px; border: 1px solid color-mix(in srgb, var(--tc) 45%, var(--line)); border-left: 5px solid var(--tc); background: color-mix(in srgb, var(--tc) 12%, var(--panel)); } .game-bar[hidden] { display: none; }
+.game-bar .tile-icon { width: 40px; height: 40px; flex: none; color: var(--tc); } .game-bar > div { flex: 1; } .game-bar strong { display: block; font-size: 1.15rem; } .game-bar small { color: var(--muted); }
+
+/* Bầu cua: a chip colour per player, and reels that turn through the animals */
+.bc-who { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 10px; } .bc-who > span { display: inline-flex; align-items: center; gap: 6px; opacity: .8; } .bc-who > .set { opacity: 1; } .bc-who small { color: var(--muted); }
+.bc-who i { width: 16px; height: 16px; border-radius: 50%; background: var(--cc); box-shadow: inset 0 0 0 3px #0004; }
+.bc-cell { align-content: start; min-height: 128px; } .bc-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; min-height: 34px; margin-top: 4px; }
+.bc-chip { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--cc); color: #14110a; font-size: .74rem; font-weight: 800; border: 3px dashed #fffb; outline: 1px solid #0006; box-shadow: 0 2px 4px #0007; position: relative; z-index: 3; }
+.bc-cell.hit { border-color: #ffe27a; background: #a62f1f; box-shadow: 0 0 0 3px #ffe27a; } .bc-cell.miss { opacity: .5; }
+.bc-reels { display: flex; justify-content: center; gap: 12px; margin: 4px 0 16px; } .bc-reel { --s: 84px; width: var(--s); height: var(--s); box-sizing: content-box; overflow: hidden; border: 4px solid #b8862b; border-radius: 10px; background: #7a1f1f; box-shadow: inset 0 10px 14px -8px #0008, inset 0 -10px 14px -8px #0008; }
+.bc-strip { animation: bcspin linear both; animation-timing-function: cubic-bezier(.15,.55,.25,1); } .bc-strip > span { display: grid; place-items: center; height: var(--s); font-size: 3.2rem; line-height: 1; }
+@keyframes bcspin { from { transform: none; } to { transform: translateY(calc(var(--n) * var(--s) * -1 + 0px)); } }
+@media (min-width: 700px) { .bc-reel { --s: 110px; } .bc-strip > span { font-size: 4.2rem; } }
+.row > button:not(.icon-btn):not(.bot-add) > .ico { width: 1.2em; height: 1.2em; margin-right: 8px; vertical-align: -.22em; }

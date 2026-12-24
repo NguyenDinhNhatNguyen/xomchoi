@@ -1,11 +1,12 @@
-// Xì dách, rules XD1-XD9 in docs/deck-rules.md. Pure functions.
+// Xì dách, rules XD1-XD12 in docs/deck-rules.md. Pure functions.
 import { deck, pokerRank, points10 } from './cards.js';
 
 export const id = 'xidach';
 export const name = 'Xì dách';
 export const MIN = 2, MAX = 8;
 export const BETS = [10, 50, 100];
-export const MODES = [['n16', 'Non 16'], ['n15', 'Non 15']]; // XD10
+export const MODES = [['nha', 'Nhà cái non 15, con non 16, trên 24 đền'], ['n16', 'Non 16'], ['n15', 'Non 15']]; // XD10, XD12
+const PAY_OVER = 24; // XD12
 export const RULES = [['check', 'Nhà cái được xét bài từng người trước khi lật', false]]; // XD11
 const MULT = { xiban: 3, xidach: 2, ngulinh: 2, normal: 1 }; // XD8
 const KIND_NAME = { xiban: 'xì bàn', xidach: 'xì dách', ngulinh: 'ngũ linh', normal: '', bust: 'quắc' };
@@ -29,8 +30,10 @@ export function kind(cards) {
 const ORDER = { bust: 0, normal: 1, ngulinh: 2, xidach: 3, xiban: 4 };
 
 // XD7: +1 player wins, -1 dealer wins, 0 draw.
-export function compare(player, dealer) {
+// house (XD12): a bust over 24 pays even when the other side is bust too.
+export function compare(player, dealer, house = false) {
   const p = kind(player), d = kind(dealer);
+  if (house && p === 'bust' && d === 'bust') return (total(dealer) > PAY_OVER) - (total(player) > PAY_OVER);
   if (p === 'bust' && d === 'bust') return total(dealer) > 28 ? 1 : 0;
   if (ORDER[p] !== ORDER[d]) return ORDER[p] > ORDER[d] ? 1 : -1;
   if (p !== 'normal') return 0;
@@ -40,7 +43,7 @@ export function compare(player, dealer) {
 export function create(seats, opts = {}, rng = Math.random) {
   const dealer = seats[(opts.round ?? 0) % seats.length]; // XD1
   const players = [...seats.slice(seats.indexOf(dealer) + 1), ...seats.slice(0, seats.indexOf(dealer))];
-  return { seats: [...seats], dealer, players, bets: {}, hands: {}, draw: deck(rng), phase: 'bet', turn: null, done: [], over: false, min: opts.mode === 'n15' ? 15 : 16, check: !!opts.rules?.check, checked: {} };
+  return { seats: [...seats], dealer, players, bets: {}, hands: {}, draw: deck(rng), phase: 'bet', turn: null, done: [], over: false, min: opts.mode === 'n15' ? 15 : 16, house: opts.mode === 'nha', check: !!opts.rules?.check, checked: {} };
 }
 
 const special = (cards) => ['xiban', 'xidach'].includes(kind(cards));
@@ -56,7 +59,7 @@ function nextTurn(g) {
   g.turn = g.players.find((u) => !g.done.includes(u)) ?? g.dealer;
 }
 
-const minOf = (g) => g.min ?? 16;
+const minOf = (g, u) => (g.house && u === g.dealer ? 15 : g.min ?? 16);
 export const waitingOn = (g) => (g.over ? [] : g.phase === 'bet' ? g.players.filter((u) => !(u in g.bets)) : [g.turn]);
 
 export function apply(g0, u, act) {
@@ -77,13 +80,13 @@ export function apply(g0, u, act) {
     if (hand.length < 5) return { g, text: 'rút thêm' };
   } else if (act.kind === 'check') { // XD11
     if (!g.check || u !== g.dealer) throw new Error('Không được xét bài');
-    if (total(hand) < minOf(g)) throw new Error(`Dưới ${minOf(g)} điểm thì phải rút`);
+    if (total(hand) < minOf(g, u)) throw new Error(`Dưới ${minOf(g, u)} điểm thì phải rút`);
     if (!g.players.includes(act.target) || g.checked[act.target]) throw new Error('Người này đã được xét');
     g.checked[act.target] = [...hand];
     if (g.players.every((x) => g.checked[x])) g.over = true;
     return { g, text: `xét bài một tay con${g.over ? ', đã xét hết' : ''}` };
   } else if (act.kind === 'stand') {
-    if (total(hand) < minOf(g)) throw new Error(`Dưới ${minOf(g)} điểm thì phải rút`); // XD6, XD10
+    if (total(hand) < minOf(g, u)) throw new Error(`Dưới ${minOf(g, u)} điểm thì phải rút`); // XD6, XD10
   } else throw new Error('Không hiểu thao tác này');
   if (u === g.dealer) { g.over = true; return { g, text: act.kind === 'hit' ? 'rút thêm, đủ 5 lá, lật bài' : 'dằn, lật bài' }; }
   g.done.push(u);
@@ -94,7 +97,7 @@ export function apply(g0, u, act) {
 // XD2, XD9
 export function timeout(g) {
   if (g.phase === 'bet') return apply(g, waitingOn(g)[0], { kind: 'bet', amount: BETS[0] });
-  return apply(g, g.turn, { kind: total(g.hands[g.turn]) < minOf(g) ? 'hit' : 'stand' });
+  return apply(g, g.turn, { kind: total(g.hands[g.turn]) < minOf(g, g.turn) ? 'hit' : 'stand' });
 }
 
 export function end(g) {
@@ -102,7 +105,7 @@ export function end(g) {
   const transfers = [], final = g.hands[g.dealer];
   for (const u of g.players) {
     const d = g.checked?.[u] ?? final; // XD11: a checked player was settled with the dealer's hand at that time
-    const r = compare(g.hands[u], d);
+    const r = compare(g.hands[u], d, g.house);
     if (!r) continue;
     const winnerKind = kind(r > 0 ? g.hands[u] : d);
     const amt = g.bets[u] * (MULT[winnerKind] ?? 1);
@@ -115,7 +118,7 @@ export function end(g) {
 export function view(g, u) {
   const show = g.over;
   return {
-    dealer: g.dealer, phase: g.phase, turn: g.turn, bets: g.bets, min: minOf(g), check: !!g.check, checked: Object.keys(g.checked ?? {}), players: g.players,
+    dealer: g.dealer, phase: g.phase, turn: g.turn, bets: g.bets, min: minOf(g, u), house: !!g.house, check: !!g.check, checked: Object.keys(g.checked ?? {}), players: g.players,
     hand: u && g.hands[u] ? g.hands[u] : null, total: u && g.hands[u] ? total(g.hands[u]) : null,
     counts: Object.fromEntries(Object.entries(g.hands).map(([x, h]) => [x, h.length])),
     reveal: show ? Object.fromEntries(Object.entries(g.hands).map(([x, h]) => [x, h])) : null,

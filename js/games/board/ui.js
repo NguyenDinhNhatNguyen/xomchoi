@@ -1,7 +1,7 @@
 // Board game screens. The host device runs engine.js; the two players send moves, everyone else watches.
 import { now as roomNow } from '../../clock.js';
 import * as net from '../../net.js';
-import { h, show, toast, tiles, coach, confirmBox, logBox, callout } from '../../ui.js';
+import { h, show, toast, coach, confirmBox, logBox, callout, icon } from '../../ui.js';
 import { picSvg } from '../../pics.js';
 import { play } from '../../fx.js';
 import { boardCues } from '../../cues.js';
@@ -9,10 +9,7 @@ import { feed, boardNews } from '../../news.js';
 import { VARIANTS, createGame, submit, tick, privateFor, publicFor } from './engine.js';
 import { think } from './bot.js';
 import { isBot, botControls, botRunner } from '../../bots.js';
-import { makeMount, tilesFor } from '../fun/ui.js';
-import { TILE_KINDS } from '../fun/tiles.js';
 
-export const info = { id: 'board', name: 'Cờ', min: 2, max: 16, color: '#c9a227' };
 
 const CLOCKS = [[5, '5 phút'], [10, '10 phút'], [15, '15 phút'], [30, '30 phút'], [0, 'Không giới hạn']];
 const REASON = {
@@ -37,8 +34,6 @@ const mmss = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Ma
 
 // The Cờ tile shows the 2-player boards (this file) and three multi-player board games run by the
 // Góc Tiệc screen. rooms/$code/family says which screen the room uses; the host switches it in the lobby.
-const FUN_KINDS = TILE_KINDS.board;
-const mountFun = makeMount(FUN_KINDS);
 // ---------- piece drawings and coordinates (pure, so they sit outside mount) ----------
 // Army chess: the titles printed on real pieces; the engine's rank or symbol stays as a small corner mark.
 const ARMY_TITLE = { 9: '司令', 8: '军长', 7: '师长', 6: '旅长', 5: '团长', 4: '营长', 3: '连长', 2: '排长', '⛏': '工兵', '💣': '炸弹', '💥': '地雷', '🚩': '军旗' };
@@ -98,31 +93,9 @@ function coordsFor(kind, b) {
 
 export function mount(root, ctx) {
   const base = `rooms/${ctx.code}`;
-  const boardTiles = Object.values(VARIANTS).map((x) => ({ id: x.id, name: x.name }));
-  let family = null, inner = null;
-  const pick = async (id) => {
-    if (!ctx.isHost) return;
-    await net.remove(`${base}/hostState`); // the other screen must not load this screen's game
-    await net.remove(`${base}/inbox`);
-    await net.set(`${base}/public`, JSON.stringify({ phase: 'lobby', round: 0 }));
-    await net.set(`${base}/family`, { f: FUN_KINDS.includes(id) ? 'fun' : 'board', kind: id });
-  };
-  const off = net.watch(`${base}/family`, (v) => {
-    const f = v?.f === 'fun' ? 'fun' : 'board';
-    if (f === family) return;
-    inner?.unmount();
-    family = f;
-    root.replaceChildren();
-    const sub = { ...ctx, initial: v?.kind, pick, tiles: [...boardTiles, ...tilesFor(FUN_KINDS)] }; // same order on both screens
-    inner = (f === 'fun' ? mountFun : mountBoard)(root, sub);
-  });
-  return { rerender: () => inner?.rerender(), kind: () => inner?.kind?.(), unmount: () => { off(); inner?.unmount(); } };
-}
-
-function mountBoard(root, ctx) {
-  const base = `rooms/${ctx.code}`;
   let pub = null, mine = null, game = null, sel = null, choice = null;
-  const setup = { kind: VARIANTS[ctx.initial] ? ctx.initial : 'xiangqi', mode: 'standard', clock: 10, block: true, a: null, b: null };
+  const kind0 = VARIANTS[ctx.initial] ? ctx.initial : 'xiangqi';
+  const setup = { kind: kind0, mode: VARIANTS[kind0].MODES?.[0]?.[0] ?? 'standard', clock: 10, block: true, a: null, b: null };
   const tell = feed(callout);
   const name = (u) => ctx.players()[u]?.name ?? '???';
   const clocks = [h('span'), h('span')];
@@ -204,15 +177,13 @@ function mountBoard(root, ctx) {
     if (!online.includes(setup.a)) setup.a = online[0] ?? null;
     if (!online.includes(setup.b) || setup.b === setup.a) setup.b = online.find((u) => u !== setup.a) ?? null;
     const intro = h('p', { class: 'muted' }, 'Hai người chơi, những người còn lại xem trực tiếp.');
-    if (!ctx.isHost) return show(root, intro, h('p', { class: 'muted' }, 'Chờ chủ phòng chọn loại cờ và người chơi...'));
+    if (!ctx.isHost) return show(root, intro, h('p', { class: 'muted' }, 'Chờ chủ phòng chọn hai người chơi...'));
     const v = VARIANTS[setup.kind];
     const pick = (key, label) => h('label', {}, label,
       h('select', { onchange: (e) => { setup[key] = e.target.value; renderLobby(); } },
         online.map((u) => h('option', { value: u, selected: setup[key] === u }, name(u)))));
     return show(root, intro,
       h('div', { class: 'box' },
-        tiles(ctx.tiles ?? Object.values(VARIANTS).map((x) => ({ id: x.id, name: x.name })),
-          (id) => { if (!VARIANTS[id]) return ctx.pick(id); setup.kind = id; setup.mode = VARIANTS[id].MODES?.[0]?.[0] ?? 'standard'; setup.rules = null; setup.opt = null; renderLobby(); }, setup.kind, true),
         setup.kind === 'caro' && h('label', { class: 'check' },
           h('input', { type: 'checkbox', checked: setup.block, onchange: (e) => { setup.block = e.target.checked; } }), 'Chặn hai đầu thì không tính thắng'),
         v.MODES && h('label', {}, 'Kiểu chơi', h('select', { onchange: (e) => { setup.mode = e.target.value; } },
@@ -405,7 +376,7 @@ function mountBoard(root, ctx) {
       const title = r.winner == null ? 'Hòa' : `${name(r.winner)} thắng`;
       return show(root, h('div', { class: 'card ' + (r.winner === ctx.uid ? 'win' : r.winner == null ? '' : 'lose') }, h('h2', {}, `${title} (${REASON[r.reason] ?? r.reason})`)),
         players(), ...board, log,
-        ctx.isHost && h('div', { class: 'row' }, h('button', { class: 'primary', onclick: () => start(true) }, 'Ván mới, đổi lượt đi trước'), h('button', { onclick: backToLobby }, 'Về sảnh')));
+        ctx.isHost && h('div', { class: 'row' }, h('button', { class: 'primary', onclick: () => start(true) }, 'Ván mới, đổi lượt đi trước'), h('button', { onclick: backToLobby }, icon('home'), 'Về sảnh')));
     }
     const offerBox = me && pub.offer === 1 - me.side && h('div', { class: 'box stack' }, h('p', {}, `${name(pub.seats[pub.offer])} xin hòa.`),
       h('div', { class: 'row' }, h('button', { class: 'primary', onclick: () => send({ kind: 'accept' }) }, 'Đồng ý hòa'), h('button', { onclick: () => send({ kind: 'decline' }) }, 'Từ chối')));

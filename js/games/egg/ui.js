@@ -1,7 +1,7 @@
 // Ổ Trứng Rồng screens. The host device runs engine.js and is the only one that holds the draw pile.
 import { now as roomNow } from '../../clock.js';
 import * as net from '../../net.js';
-import { h, show, toast, felt, coach, seatsBar, logBox, callout } from '../../ui.js';
+import { h, show, toast, felt, coach, seatsBar, logBox, callout, icon } from '../../ui.js';
 import { pic } from '../../pics.js';
 import { play } from '../../fx.js';
 import { eggCues } from '../../cues.js';
@@ -11,7 +11,6 @@ import { think } from './bot.js';
 import { isBot, botControls, botRunner } from '../../bots.js';
 import { NAME, HELP, PETS, SETS, RECIPES } from './cards.js';
 
-export const info = { id: 'egg', name: 'Ổ Trứng Rồng', min: MIN, max: MAX, color: '#e5484d' };
 
 const NOPE_SECONDS = 3; // E7
 const TURN_SECONDS = [30, 45, 60, 90, 120, 180];
@@ -286,7 +285,7 @@ export function mount(root, ctx) {
     if (pub.phase === 'over') {
       return show(root, h('div', { class: 'card ' + (pub.winner === ctx.uid ? 'win' : 'lose') }, h('h2', {}, `${name(pub.winner)} thắng!`)),
         ...table(), log,
-        ctx.isHost && h('div', { class: 'row' }, h('button', { class: 'primary', onclick: start }, 'Chơi ván mới'), h('button', { onclick: backToLobby }, 'Về sảnh')));
+        ctx.isHost && h('div', { class: 'row' }, h('button', { class: 'primary', onclick: start }, 'Chơi ván mới'), h('button', { onclick: backToLobby }, icon('home'), 'Về sảnh')));
     }
     if (!mine) return show(root, h('p', {}, 'Ván đang chạy, chờ ván sau nhé.'), ...table(), log);
     sel = sel.filter((id) => mine.hand.some((c) => c.id === id));

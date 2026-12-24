@@ -1,7 +1,7 @@
 // Góc Tiệc screens. The host device runs engine.js; players send actions; each sees only what is theirs.
 import { now as roomNow } from '../../clock.js';
 import * as net from '../../net.js';
-import { h, show, toast, tiles, coach, logBox, callout } from '../../ui.js';
+import { h, show, toast, coach, logBox, callout, icon } from '../../ui.js';
 import { art } from '../../art.js';
 import { pic } from '../../pics.js';
 import { play, isMuted } from '../../fx.js';
@@ -24,7 +24,6 @@ import { BOARD, GROUPS, houseCost, unmortgageCost, canBuild, canSell, canMortgag
 import { RANKS, rank } from '../deck/cards.js';
 import { cardEl } from '../deck/ui.js';
 import { think } from './bot.js';
-import { TILE_KINDS } from './tiles.js';
 import { barScreens, trapBox } from '../bar/screens.js';
 import { greedScreen } from './greed-ui.js';
 import { toyScreens } from './toys-ui.js';
@@ -34,7 +33,6 @@ import { caseScreen } from './case-ui.js';
 import { shipsScreen } from './ships-ui.js';
 import { isBot, botControls, botRunner } from '../../bots.js';
 
-export const info = { id: 'fun', name: 'Góc Tiệc', min: 1, max: 16, color: '#22b8cf' };
 const TURN_SECONDS = [15, 30, 45, 60, 90, 120];
 const INTRO = {
   ice: ['Chim cánh cụt đứng giữa mặt băng.', 'Lần lượt gõ vỡ 1 ô. Ô hết chỗ bám thì rơi theo.', 'Ai làm chim cánh cụt rơi thì thua.'],
@@ -78,17 +76,12 @@ const INTRO = {
 const parse = (v) => { try { return typeof v === 'string' ? JSON.parse(v) : null; } catch { return null; } };
 const lines = (s) => String(s ?? '').split('\n').map((x) => x.trim()).filter(Boolean);
 
-// One screen module for several home tiles: each tile passes the games it shows.
-export const makeMount = (kinds) => (root, ctx) => mountWith(kinds, root, ctx);
-export const mount = makeMount(TILE_KINDS.fun);
-// Lobby tiles for a list of games, also shown by the Cờ tile next to its own.
-export const tilesFor = (kinds) => kinds.map((k) => GAMES[k]).map((x) => ({ id: x.id, name: x.name, note: x.MIN === x.MAX ? `${x.MIN} người` : `${x.MIN}-${x.MAX} người` }));
-
-function mountWith(kinds, root, ctx) {
+// One screen module for all these games; the room says which one through ctx.initial.
+export function mount(root, ctx) {
   const base = `rooms/${ctx.code}`;
   let pub = null, mine = null, game = null;
   let askTo = null, askRank = null; // Câu cá: what the player is about to ask
-  const setup = { kind: kinds.includes(ctx.initial) ? ctx.initial : kinds[0], questions: '', mode: null, turnSec: 60, max: 100, rounds: 8, turns: 10, truths: '', dares: '' };
+  const setup = { kind: GAMES[ctx.initial] ? ctx.initial : 'ice', questions: '', mode: null, turnSec: 60, max: 100, rounds: 8, turns: 10, truths: '', dares: '' };
   const tell = feed((...n) => (pub?.kind === 'oanquan' ? oaqNews.push(n) : callout(...n)));
   const oaqNews = []; // Ô ăn quan announces after the stones have been sown, not before
   const oaqTell = () => { if (!oaqNow) for (const n of oaqNews.splice(0)) callout(...n); };
@@ -184,12 +177,10 @@ function mountWith(kinds, root, ctx) {
     const v = GAMES[setup.kind];
     const n = Object.entries(ctx.players()).filter(([u, p]) => p.online && !(v.noBots && isBot(u))).length; // same rule as the seats in start()
     const intro = h('ul', { class: 'muted intro' }, (INTRO[setup.kind] ?? []).map((t) => h('li', {}, t)));
-    if (!ctx.isHost) return show(root, intro, h('p', {}, `Đang có ${n} người.`), h('p', { class: 'muted' }, 'Chờ chủ phòng chọn trò và bắt đầu...'));
+    if (!ctx.isHost) return show(root, intro, h('p', {}, `Đang có ${n} người.`), h('p', { class: 'muted' }, 'Chờ chủ phòng bắt đầu...'));
     const opt = (k) => (e) => { setup[k] = e; };
     return show(root,
       h('div', { class: 'box' },
-        tiles(ctx.tiles ?? tilesFor(kinds),
-          (id) => { if (!kinds.includes(id)) return ctx.pick(id); setup.kind = id; setup.mode = null; setup.rules = null; fitSetup(); render(); }, setup.kind, true),
         v.MODES && select('Kiểu chơi', v.MODES, setup.mode ?? v.MODES[0][0], opt('mode')),
         // Optional house rules: each game lists [key, label, on by default] in RULES; the host ticks them here.
         v.RULES && h('fieldset', { class: 'rules' }, h('legend', {}, 'Luật thêm (tick để bật)'),
@@ -993,7 +984,7 @@ function mountWith(kinds, root, ctx) {
     pirate: 'Chạm một lỗ để cắm kiếm.',
     greed: (v) => (v.phase === 'target' ? 'Chọn người phải nhận lá vừa rút.' : 'Rút thêm nếu dám, hoặc dừng để giữ điểm vòng này.'),
     gunpoker: (v) => (v.phase === 'draw' ? 'Chạm các lá muốn đổi rồi bấm Đổi, hoặc giữ nguyên.' : 'Theo mức đạn hiện tại, tố lên, hoặc bỏ bài.'),
-    roles: (v) => ({ act: 'Chọn một việc trong khung bên dưới.', react: 'Để yên, bắt người vừa nói, hoặc chặn nếu được.', blockReact: 'Để yên hoặc bắt người vừa chặn.', lose: 'Chạm một lá của bạn để mất.', swap: 'Chọn các lá muốn giữ.' })[v.phase] ?? 'Làm theo khung bên dưới.',
+    roles: (v) => ({ act: 'Bấm một việc trong khung vàng bên dưới. Được nói dối mình là vai nào cũng được.', react: 'Để yên, bắt người vừa nói, hoặc chặn nếu được.', blockReact: 'Để yên hoặc bắt người vừa chặn.', lose: 'Chạm một lá của bạn để mất.', swap: 'Chọn các lá muốn giữ.' })[v.phase] ?? 'Làm theo khung bên dưới.',
     bluffdeck: (v) => (v.must ? 'Không ai còn bài, bạn phải bắt.' : 'Chạm 1-3 lá để úp và nói là lá bàn, hoặc bắt người vừa úp.'),
     gold: 'Đặt một lá đường hầm, đánh lá dụng cụ, soi ô đích, hoặc bỏ một lá.',
     dots: 'Chạm một đoạn giữa hai chấm để nối. Khép được ô vuông thì đi tiếp.',
@@ -1039,7 +1030,7 @@ function mountWith(kinds, root, ctx) {
         h('div', { class: 'card ' + (won ? 'win' : lost ? 'lose' : '') }, h('h2', {}, title), title !== r.text && h('p', { class: 'muted' }, r.text)),
         players(v), ...summary(v),
         log,
-        ctx.isHost && h('div', { class: 'row' }, h('button', { class: 'primary', onclick: start }, 'Chơi ván mới'), h('button', { onclick: backToLobby }, 'Về sảnh')));
+        ctx.isHost && h('div', { class: 'row' }, h('button', { class: 'primary', onclick: start }, 'Chơi ván mới'), h('button', { onclick: backToLobby }, icon('home'), 'Về sảnh')));
     }
     const hidden = GAMES[pub.kind].hidden;
     return show(root, h('p', { class: 'game-title' }, GAMES[pub.kind].name), players(v),

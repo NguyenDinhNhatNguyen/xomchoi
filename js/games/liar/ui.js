@@ -10,7 +10,6 @@ import { PAIRS } from './words.js';
 import { ADULT_PAIRS } from '../adultwords.js';
 import { isBot, botControls, botRunner } from '../../bots.js';
 
-export const info = { id: 'liar', name: 'Ai là gián điệp', min: MIN_PLAYERS, max: MAX_PLAYERS, color: '#ff5d8f' };
 // A folded note with a question mark: the word card's back, drawn instead of an emoji.
 const NOTE = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 6h18l6 6v22H8z" fill="#fbf8f1" stroke="currentColor" stroke-width="2"/><path d="M26 6v6h6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 17q0-4 4-4t4 4q0 3-4 4v3M20 28v1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 const noteArt = () => { const s = h('span', { class: 'word-art' }); s.innerHTML = NOTE; return s; }; // fixed markup

@@ -49,6 +49,7 @@ Bộ 52 lá. Chỉ dùng điểm ảo: mỗi người bắt đầu 1000 điểm,
 - **XD8 (mình tự quyết):** Thắng bằng xì bàn được gấp 3 tiền cược, xì dách và ngũ linh gấp 2, còn lại gấp 1.
 - **XD9:** Hết giờ: dưới 16 thì máy rút, từ 16 trở lên thì máy dằn.
 - **XD10 (kiểu chơi Non 15):** Chủ phòng chọn mức non 15 hoặc 16 (mặc định 16). Dưới mức đó thì phải rút, không được dằn. Hết giờ thì máy rút khi dưới mức đó.
+- **XD12 (kiểu mặc định, theo nhà bạn):** Nhà cái non 15, tay con non 16. Quắc trên 24 điểm thì đền: phải trả tiền cược dù bên kia cũng quắc. Cả hai cùng trên 24, hoặc cùng quắc mà không quá 24, thì hòa (mình tự hiểu chữ đền như vậy).
 - **XD11 (luật thêm Nhà cái xét bài):** Tới lượt nhà cái, khi đã đủ điểm dằn, nhà cái được chọn xét từng tay con: lật bài so ngay với bài nhà cái lúc đó và trả tiền xong cho người đó. Sau đó nhà cái vẫn được rút thêm rồi xét hoặc dằn với những người còn lại.
 
 ## Poker Texas Hold'em
@@ -131,3 +132,33 @@ Bộ 52 lá. Chỉ dùng điểm ảo: mỗi người bắt đầu 1000 điểm,
   - Lì xì: được đúng số ghi trên bao (1, 2 hoặc 3).
 - **MC5:** Mứt Tết giữ qua các vòng, tính cuối ván: 1 cái 1 điểm, 2 cái 3, 3 cái 6, 4 cái 10, từ 5 cái 15.
 - **MC6:** Nhiều điểm nhất thì thắng, bằng nhau thì ai nhiều mứt hơn thắng, vẫn bằng thì cùng thắng. Người thắng ăn 20 điểm của mỗi người thua.
+
+## Sâm lốc (2-5 người)
+- **SL1:** Mỗi người 10 lá. Không xét chất. Lớn nhỏ: 3 tới 10, J, Q, K, A, 2.
+- **SL2:** Bộ hợp lệ: lẻ, đôi, ba, tứ quý, sảnh từ 3 lá. Trong sảnh, A và 2 được đứng đầu (A 2 3, 2 3 4), hoặc A đứng cuối (Q K A). Không có sảnh K A 2.
+- **SL3:** Đè bằng bộ cùng loại, cùng số lá, lớn hơn. Tứ quý chặt được một lá 2, người bị chặt trả 100.
+- **SL4:** Bỏ lượt thì nghỉ tới hết vòng đó. Mọi người bỏ hết thì người đánh cuối mở vòng mới.
+- **SL5 (báo sâm):** Chia xong, ai cũng chọn Báo sâm hoặc Không. Người báo được đánh trước. Không ai đè được tới khi hết bài thì mỗi người trả 200. Bị đè một lần là hỏng, phải trả mỗi người 200. Nhiều người cùng báo thì người ngồi gần người đi trước nhất được sâm (mình tự quyết).
+- **SL6 (báo 1):** Người kế tiếp còn đúng 1 lá mà bạn đánh lẻ, thì phải đánh lá lẻ lớn nhất của mình.
+- **SL7:** Ai hết bài trước thì thắng. Người thua trả 10 mỗi lá còn lại, mỗi lá 2 còn trên tay thêm 50. Chưa đánh lá nào (cóng) thì trả 150 thay cho tiền lá.
+- **SL8 (tới trắng):** Sảnh 10 lá từ 3, tứ quý 2, 5 đôi, hoặc 10 lá cùng màu thì thắng ngay, mỗi người trả 200.
+- **SL9:** Ván đầu người đi trước là ngẫu nhiên, ván sau là người thắng. Hết giờ: không báo sâm, bỏ lượt, hoặc đánh lá nhỏ nhất nếu đang mở vòng.
+
+## Phỏm (2-4 người)
+- **PH1:** Mỗi người 9 lá, người đi trước 10 lá và đánh trước. A tính 1, J 11, Q 12, K 13.
+- **PH2:** Phỏm là 3-4 lá cùng số, hoặc từ 3 lá liền nhau cùng chất. A chỉ đứng dưới 2.
+- **PH3:** Tới lượt thì ăn lá người trước vừa đánh, hoặc bốc một lá, rồi đánh một lá. Chỉ được ăn khi lá đó ghép thành phỏm. Mỗi phỏm chỉ chứa một lá ăn. Không được đánh lá làm hỏng phỏm có lá đã ăn.
+- **PH4:** Mỗi người đánh 4 lá. Đánh lá thứ tư xong thì máy tự hạ phỏm theo cách ít điểm nhất, rồi gửi lá lẻ vào phỏm đã hạ của mọi người. Không tính tái và gửi cây (mình tự quyết).
+- **PH5:** Ít điểm nhất thì thắng, bằng nhau thì ai hạ trước thắng. Nhì trả 10, ba trả 20, bét trả 30. Không có phỏm nào là móm, trả 40.
+- **PH6 (ù):** Đủ 9 lá nằm trong phỏm thì ù ngay, mỗi người trả 50.
+- **PH7:** Bị ăn một lá thì trả 10, bị ăn lá cuối (chốt) thì trả 40, tính lúc hết ván.
+- **PH8:** Hết giờ thì máy bốc, rồi đánh lá lẻ lớn nhất.
+
+## Mậu binh (2-4 người)
+- **MB1:** Mỗi người 13 lá, cùng lúc xếp thành chi cuối 5 lá, chi giữa 5 lá, chi đầu 3 lá. Chi cuối phải mạnh hơn hoặc bằng chi giữa, chi giữa mạnh hơn hoặc bằng chi đầu. Sai là binh lủng.
+- **MB2:** Thứ tự mạnh yếu theo Poker. Chi đầu chỉ có mậu thầu, đôi, ba lá.
+- **MB3:** So từng cặp người chơi, từng chi. Thắng một chi được 1 phần, mỗi phần 10 điểm. Thắng cả ba chi (sập) thì gấp đôi.
+- **MB4:** Chi đặc biệt khi thắng: ba lá ở chi đầu 3 phần. Chi giữa: cù lũ 2, tứ quý 8, thùng phá sảnh 10. Chi cuối: tứ quý 4, thùng phá sảnh 5.
+- **MB5:** Binh lủng trả 6 phần cho mỗi người không lủng.
+- **MB6 (tới trắng):** Sảnh rồng (đủ 13 số) 13 phần, 6 đôi, ba thùng, ba sảnh 6 phần mỗi người. Hai người cùng tới trắng thì so số phần.
+- **MB7:** Hết giờ thì máy xếp giúp. Nút Xếp giúp cũng dùng cách xếp đó.

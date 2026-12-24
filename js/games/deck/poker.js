@@ -9,7 +9,7 @@ const STREET = ['trước khi lật', 'lật 3 lá', 'lá thứ tư', 'lá thứ
 export const HAND_NAME = ['mậu thầu', 'đôi', 'hai đôi', 'ba', 'sảnh', 'thùng', 'cù lũ', 'tứ quý', 'thùng phá sảnh'];
 
 // PK7: a score array for 5 cards; compare with cmp().
-function score5(cs) {
+export function score5(cs) {
   const r = cs.map(pokerRank).sort((a, b) => b - a);
   const flush = cs.every((c) => suit(c) === suit(cs[0]));
   const uniq = [...new Set(r)];

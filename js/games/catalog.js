@@ -1,0 +1,34 @@
+// The menu: every game once, under one theme. Home, the "Đổi trò" dialog and the how-to-play guide all read this.
+import { GAMES as FUN } from './fun/engine.js';
+import { GAMES as DECK } from './deck/engine.js';
+import { VARIANTS } from './board/engine.js';
+import { MIN as WMIN, MAX as WMAX } from './wolf/engine.js';
+import { MIN_PLAYERS, MAX_PLAYERS } from './liar/liar.js';
+import { MIN as CMIN, MAX as CMAX } from './card/engine.js';
+import { MIN as EMIN, MAX as EMAX } from './egg/engine.js';
+
+export const GROUPS = [
+  { id: 'hidden-side', name: 'Phe ẩn, lừa nhau', color: '#8b6cff', games: ['wolf', 'liar', 'west', 'case', 'gold', 'bluffdeck', 'liardice', 'gunpoker', 'roles', 'court'] },
+  { id: 'cards', name: 'Đánh bài', color: '#e5484d', games: ['card', 'egg', 'tienlen', 'tusac', 'xidach', 'poker', 'baicao', 'hearts', 'letter', 'feast', 'oldmaid', 'gofish', 'greed'] },
+  { id: 'duel', name: 'Cờ hai người', color: '#e0b040', games: ['xiangqi', 'chess', 'caro', 'go', 'draughts', 'ganh', 'jungle', 'banqi', 'army', 'shogi', 'morris', 'hex', 'quoridor', 'oanquan', 'ships'] },
+  { id: 'table', name: 'Cả nhà quanh bàn', color: '#2fb37a', games: ['ludo', 'estate', 'halma', 'domino', 'mahjong', 'dots', 'loto', 'baucua'] },
+  { id: 'luck', name: 'Nhanh tay, hên xui', color: '#22b8cf', games: ['ice', 'tower', 'croc', 'pirate', 'slap', 'spot', 'memory', 'bomb'] },
+  { id: 'talk', name: 'Đoán và tám chuyện', color: '#e86fa3', games: ['quiz', 'wave', 'codes', 'draw', 'twotruths', 'truthdare'] },
+];
+// Hidden by the user's choice on 2026-12-24: code kept, move an id into a group to show it again.
+export const HIDDEN = ['guess', 'whomost', 'bluffpoker', 'cheat'];
+
+const SINGLE = { wolf: ['Ma sói', WMIN, WMAX], liar: ['Ai là gián điệp', MIN_PLAYERS, MAX_PLAYERS], card: ['Một Lá', CMIN, CMAX], egg: ['Ổ Trứng Rồng', EMIN, EMAX] };
+// screen: which ui module draws the game. null for an unknown id.
+export function entry(id) {
+  if (Object.hasOwn(SINGLE, id)) { const [name, min, max] = SINGLE[id]; return { id, screen: id, name, min, max }; }
+  if (Object.hasOwn(VARIANTS, id)) return { id, screen: 'board', name: VARIANTS[id].name, min: 2, max: 2 };
+  for (const [screen, list] of [['deck', DECK], ['fun', FUN]]) if (Object.hasOwn(list, id)) return { id, screen, name: list[id].name, min: list[id].MIN, max: list[id].MAX };
+  return null;
+}
+// Rooms made before the themes stored a tile name instead of a game.
+const OLD = { fun: 'ice', words: 'quiz', bar: 'bluffdeck', board: 'xiangqi', deck: 'tienlen' };
+export const roomGame = (meta, family) => entry(family?.kind) ?? entry(meta?.game) ?? entry(OLD[meta?.game]);
+
+export const groupOf = (id) => GROUPS.find((g) => g.games.includes(id)) ?? null;
+export const seatsText = (e) => (e.min === e.max ? `${e.min} người` : `${e.min}-${e.max} người`);

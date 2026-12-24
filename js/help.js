@@ -7,7 +7,7 @@ import { NAME as EGG_NAME, HELP as EGG_HELP } from './games/egg/cards.js';
 import { VARIANTS } from './games/board/engine.js';
 import { GAMES as FUN } from './games/fun/engine.js';
 import { GAMES as DECK } from './games/deck/engine.js';
-import { TILE_KINDS } from './games/fun/tiles.js';
+import { groupOf, entry } from './games/catalog.js';
 
 const G = (title, goal, turn, win, ...extra) => ({ title, sections: [['Mục tiêu', goal], ['Một lượt', turn], ['Thắng thua', win], ...extra] });
 const CLOCK_BOARD = ['Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.', 'Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.'];
@@ -212,7 +212,7 @@ const GUIDES = {
     ['Các kiểu chơi', ['Miền Nam: 3 đôi thông, tứ quý, 4 đôi thông chặt được heo.', 'Miền Bắc: đôi cùng màu, sảnh và đè lẻ phải cùng chất, không có đôi thông.']],
     ['Luật thêm', ['Xếp hạng nhất, nhì, ba, bét: người hết bài được xếp hạng, những người còn lại đánh tiếp tới khi còn một người. Bét trả nhất 20, ba trả nhì 10, ai chưa đánh lá nào trả gấp đôi.']],
     ['Cần biết', DECK_POINTS]),
-  xidach: G('Xì dách', ['Có bài gần 21 điểm hơn nhà cái mà không quá 21.'], ['Đặt cược rồi nhận 2 lá. Rút thêm hoặc dằn. Dưới 16 điểm thì phải rút. Tối đa 5 lá.', 'Nhà cái xoay vòng mỗi ván, chơi sau cùng.'],
+  xidach: G('Xì dách', ['Có bài gần 21 điểm hơn nhà cái mà không quá 21.'], ['Đặt cược rồi nhận 2 lá. Rút thêm hoặc dằn. Tay con dưới 16, nhà cái dưới 15 thì phải rút. Tối đa 5 lá.', 'Quắc trên 24 điểm thì đền: phải trả tiền dù bên kia cũng quắc.', 'Nhà cái xoay vòng mỗi ván, chơi sau cùng.'],
     ['So từng người với nhà cái. Quá 21 là quắc. Hai bên cùng quắc thì hòa.', 'Xì bàn thắng gấp 3, xì dách và ngũ linh thắng gấp 2.'],
     ['Bài đặc biệt', ['Xì bàn: 2 lá A.', 'Xì dách: A và một lá 10, J, Q hoặc K.', 'Ngũ linh: 5 lá không quá 21.', 'A tính 11 hoặc 1. J, Q, K tính 10.']], ['Cần biết', DECK_POINTS]),
   poker: G('Poker', ['Ăn điểm cược bằng bài mạnh nhất hoặc làm người khác bỏ bài.'], ['Mỗi người 2 lá úp, rồi lần lượt lật 5 lá chung qua 4 vòng cược.', 'Tới lượt thì bỏ bài, xem, theo, tố hoặc tất tay.'],
@@ -259,7 +259,7 @@ const MORE = {
   halma: ['Bàn nhỏ: mỗi người 6 quân, ván nhanh hơn.'],
   estate: ['Hũ chung: tiền thuế và tiền phạt bỏ vào hũ, ai dừng ở ô Nghỉ thì lấy cả hũ.', 'Dừng đúng ô Xuất phát thì nhận gấp đôi.', 'Chủ phòng chọn giới hạn 30, 50 hay 100 vòng. Hết vòng thì ai giàu nhất thắng.'],
   tienlen: ['Thối heo, thối hàng: hết ván còn heo hay hàng trên tay thì bị phạt điểm.', 'Chặt chồng: chặt lại người vừa chặt thì người bị chặt sau cùng chịu hết.'],
-  xidach: ['Chủ phòng chọn mức rút tối thiểu 16 hay 15 điểm.', 'Nhà cái được xét bài từng người khi đã đủ điểm.'],
+  xidach: ['Hai kiểu khác: mọi người cùng non 16, hoặc cùng non 15. Ở hai kiểu này chỉ nhà cái trên 28 mới phải đền.', 'Nhà cái được xét bài từng người khi đã đủ điểm.'],
   poker: ['Giới hạn theo hũ: mỗi lần tố không quá số tiền đang có trong hũ.'],
   ships: ['Bắn loạt: mỗi lượt bắn số phát bằng số tàu mình còn nổi. Bắn trúng không được bắn thêm.'],
   spot: ['Kiểu ngược: mỗi người cầm một chồng lá. Chạm đúng hình chung thì đặt lá của mình ra giữa. Ai hết chồng trước thì thắng.'],
@@ -270,9 +270,6 @@ for (const [k, lines] of Object.entries(MORE)) GUIDES[k]?.sections.push(['Kiểu
 
 export const guide = (kind) => GUIDES[kind] ?? { title: 'Cách chơi', sections: [['Mục tiêu', ['Chưa có hướng dẫn cho trò này.']]] };
 
-// The other games under the same home tile, shown as chips in the dialog.
-export function familyOf(tile) {
-  const list = tile === 'board' ? [...Object.keys(VARIANTS), ...TILE_KINDS.board] : TILE_KINDS[tile] ? TILE_KINDS[tile] : tile === 'deck' ? Object.keys(DECK).filter((k) => !TILE_KINDS.hidden.includes(k)) : [tile];
-  return list.map((k) => [k, VARIANTS[k]?.name ?? FUN[k]?.name ?? DECK[k]?.name ?? GUIDES[k]?.title ?? k]);
-}
+// The games of the same theme, shown as chips in the dialog.
+export const familyOf = (id) => (groupOf(id)?.games ?? [id]).map((k) => [k, entry(k)?.name ?? k]);
 export const KINDS = Object.keys(GUIDES);
