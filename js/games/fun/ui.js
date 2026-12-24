@@ -2,7 +2,7 @@
 import { now as roomNow, paused } from '../../clock.js';
 import * as net from '../../net.js';
 import { h, show, toast, coach, logBox, callout, icon } from '../../ui.js';
-import { seatOrder, spinSeats } from '../../seats.js';
+import { seatOrder, seatsFor } from '../../seats.js';
 import { art } from '../../art.js';
 import { pic } from '../../pics.js';
 import { play, isMuted } from '../../fx.js';
@@ -31,6 +31,7 @@ import { greedScreen } from './greed-ui.js';
 import { toyScreens } from './toys-ui.js';
 import { wordScreens } from './wordrace-ui.js';
 import { wallScreen } from './wall-ui.js';
+import { arcadeScreen } from './arcade-ui.js';
 import { landScreen } from './land-ui.js';
 import { islandScreen } from './island-ui.js';
 import { conquestScreen } from './conquest-ui.js';
@@ -77,6 +78,9 @@ const INTRO = {
   conquest: ['Đầu lượt nhận quân, đặt vào vùng của mình rồi đánh vùng bên cạnh bằng xúc xắc.', 'Chạm vùng của bạn, chạm vùng viền vàng, rồi bấm Đánh tới cùng hoặc Đổ một lần.', 'Giữ trọn một đảo thì mỗi lượt được thêm quân. Lượt nào chiếm được vùng thì có thẻ tiếp tế.', 'Kiểu mặc định: ai xong nhiệm vụ bí mật trước thì thắng.'],
   island: ['Đổ xúc xắc để nhận gỗ, gạch, lúa, cừu, đá từ các ô cạnh nhà mình.', 'Dùng hàng để làm đường, xây làng, nâng lên phố. Thiếu món nào thì đổi với kho hoặc với mọi người.', 'Ra 7 thì bọn cướp tới.', 'Đủ điểm trước thì thắng. Cần 3 người, thiếu thì thêm bot.'],
   land: ['Rút một ô đất, xoay cho khớp rồi ghép vào bản đồ chung.', 'Đặt người lên đường, thành, miếu để nhận điểm khi phần đó xong.', 'Hết ô đất thì ai nhiều điểm nhất thắng.'],
+  stack: ['Khối gỗ chạy qua lại trên đỉnh tháp. Bấm để thả.', 'Lệch bao nhiêu bị cắt bấy nhiêu. Thả thật khớp thì không mất gì.', 'Khớp 3 lần liền thì khối rộng ra lại một chút.'],
+  dash: ['Mỗi lần bấm chạy một bước, ai về đích nhanh nhất thắng.', 'Đèn xanh thì chạy. Bấm lúc đèn đỏ là ngã và lùi 5 bước.'],
+  hop: ['Con vật tự chạy. Bấm để nhảy qua hàng rào, vũng nước, đống rơm.', 'Giữ lâu hơn thì nhảy cao hơn.', 'Đường nhanh dần, mọi người gặp cùng chướng ngại.'],
   wall: ['Gạch rơi xuống tường của bạn. Xoay, đẩy cho khớp.', 'Kín một hàng thì hàng đó mất và bạn có điểm. Xóa nhiều hàng một lúc thì điểm cao hơn.', 'Trụ lại cuối cùng: Xóa 2 hàng trở lên thì đẩy gạch vụn sang tường người khác.', 'Máy tính: mũi tên trái phải để đẩy, mũi tên lên để xoay, mũi tên xuống để rơi nhanh, phím cách để thả thẳng.', 'Điện thoại: 5 nút dưới tường, giữ nút để đẩy liên tục.'],
   jumble: ['Các chữ của một từ, hoặc các tiếng của một câu, bị xáo lên.', 'Chạm từng ô để xếp lại cho đúng.', 'Đúng được 10 điểm, ba người nhanh nhất thêm 5, 3, 1.'],
   songs: ['DJ mở nhạc từ máy mình hoặc ngân nga, rồi ra đề. Trang không phát nhạc.', 'Mọi người nghe tại chỗ hoặc qua Discord, rồi gõ tên bài, tên ca sĩ hoặc từ còn thiếu.', 'Đúng được 10 điểm, ba người nhanh nhất thêm 5, 3, 1.'],
@@ -161,9 +165,9 @@ export function mount(root, ctx) {
 
   async function start() {
     const v = GAMES[setup.kind];
-    const seats = spinSeats(seatOrder(ctx.players()).filter((u) => !(v.noBots && isBot(u))).slice(0, v.MAX));
+    const seats = seatsFor(`${ctx.code}:${setup.kind}`, seatOrder(ctx.players()).filter((u) => !(v.noBots && isBot(u))).slice(0, v.MAX), game?.kind === setup.kind ? game.seats : null);
     const rules = Object.fromEntries((v.RULES ?? []).map(([k, , on]) => [k, setup.rules?.[k] ?? on]));
-    const opts = { rules, host: ctx.uid, mode: setup.mode ?? v.MODES?.[0]?.[0], max: setup.max, rounds: setup.rounds, turns: setup.turns, truths: lines(setup.truths), dares: lines(setup.dares), questions: lines(setup.questions) };
+    const opts = { rules, host: ctx.uid, mode: setup.mode ?? v.MODES?.[0]?.[0], sec: setup.turnSec, max: setup.max, rounds: setup.rounds, turns: setup.turns, truths: lines(setup.truths), dares: lines(setup.dares), questions: lines(setup.questions) };
     try { game = createGame({ seats, kind: setup.kind, opts }); } catch (e) { return toast(e.message); }
     Object.assign(game, { round: (pub?.round || 0) + 1, turnSec: setup.turnSec, seen: {}, clockFor: null });
     askTo = askRank = null;
@@ -1046,6 +1050,8 @@ export function mount(root, ctx) {
   const conquest = conquestScreen({ you, name, send: (a) => send(a), render: () => render(), uid: ctx.uid });
   const land = landScreen({ you, send: (a) => send(a), render: () => render(), uid: ctx.uid });
   const wall = wallScreen({ you, name, uid: ctx.uid, timer, send: (a) => { if (mine?.round === pub.round) send(a); }, rerender: () => render() });
+  const arcadeUi = arcadeScreen({ you, name, uid: ctx.uid, send: (a) => { if (mine?.round === pub.round) send(a); }, rerender: () => render() });
+  const LIVE = { wall, stack: arcadeUi, dash: arcadeUi, hop: arcadeUi }; // each device runs its own game and draws it by itself
   const TOYS = toyScreens({ you, send: (a) => send(a), render: () => render() });
   const RENDER = { songs, conquest, island, land, ...BAR, ...TOYS, ...WORDS, greed, tusac, west, case: casefile, guess, memory, oldmaid, gofish, bomb, whomost, twotruths, truthdare, ships, liardice, dots, oanquan, ludo, quiz, wave, codes, draw, estate, halma, domino, mahjong, loto, slap, spot, gold };
 
@@ -1056,7 +1062,7 @@ export function mount(root, ctx) {
     });
     if (['ice', 'tower', 'croc', 'pirate', 'ships', 'west', 'case', 'tusac', 'oanquan', 'land', 'island', 'conquest'].includes(pub.kind)) return RENDER[pub.kind](v, null); // the last picture is the fun part
     if (['jumble', 'rebus', 'songs'].includes(pub.kind)) return RENDER[pub.kind](v, null);
-    if (pub.kind === 'wall') return wall.summary(v);
+    if (LIVE[pub.kind]) return LIVE[pub.kind].summary(v, pub.kind, pub.seats);
     if (pub.kind === 'guess') return [h('p', {}, `Số bí mật: ${v.secret}`)];
     if (pub.kind === 'oldmaid' && v.reveal) return Object.entries(v.reveal).map(([u, cs]) => h('div', { class: 'row' }, h('strong', {}, name(u)), h('div', { class: 'hand small' }, cs.map((c) => cardEl(c)))));
     return [];
@@ -1064,7 +1070,7 @@ export function mount(root, ctx) {
 
   function render() {
     updateTimer();
-    if (pub?.kind !== 'wall' || pub.phase !== 'play') wall.stop();
+    for (const s of new Set(Object.values(LIVE))) if (pub?.phase !== 'play' || LIVE[pub.kind] !== s) s.stop();
     if (!pub || pub.phase === 'lobby') return renderLobby();
     const me = mine && pub.seats.includes(ctx.uid) ? mine : null;
     const v = GAMES[pub.kind].shared ? pub.view : me?.view ?? pub.view;
@@ -1075,11 +1081,11 @@ export function mount(root, ctx) {
         : r.winners.length === pub.seats.length && pub.seats.length > 1 ? 'Hòa cả nhóm!' : `${r.winners.map(you).join(', ')} thắng`;
       return show(root,
         h('div', { class: 'card ' + (won ? 'win' : lost ? 'lose' : '') }, h('h2', {}, title), title !== r.text && h('p', { class: 'muted' }, r.text)),
-        players(v), ...summary(v),
+        !['stack', 'dash', 'hop'].includes(pub.kind) && players(v), ...summary(v),
         log,
         ctx.isHost && h('div', { class: 'row' }, h('button', { class: 'primary', onclick: start }, 'Chơi ván mới'), h('button', { onclick: backToLobby }, icon('home'), 'Về sảnh')));
     }
-    if (pub.kind === 'wall') return wall.draw(root, pub, log);
+    if (LIVE[pub.kind]) return LIVE[pub.kind].draw(root, pub, log);
     const hidden = GAMES[pub.kind].hidden;
     return show(root, h('p', { class: 'game-title' }, GAMES[pub.kind].name), !['land', 'island', 'conquest'].includes(pub.kind) && players(v),
       !me && h('p', { class: 'muted' }, 'Bạn đang xem ván này.'),
@@ -1098,5 +1104,5 @@ export function mount(root, ctx) {
     unsubs.push(net.watch(`${base}/inbox`, onInbox));
   }
   render();
-  return { rerender: render, kind: () => (pub?.kind && pub.phase !== 'lobby' ? pub.kind : setup.kind), unmount: () => { wall.stop(); clearInterval(tick); bots.stop(); unsubs.forEach((f) => f()); } };
+  return { rerender: render, kind: () => (pub?.kind && pub.phase !== 'lobby' ? pub.kind : setup.kind), unmount: () => { wall.stop(); arcadeUi.stop(); clearInterval(tick); bots.stop(); unsubs.forEach((f) => f()); } };
 }

@@ -7,7 +7,7 @@ Các điểm đánh dấu (mình tự quyết) đang chờ bạn xem lại.
 - **C2:** Mỗi bên có một quỹ giờ cho cả ván: 5, 10, 15, 30 phút hoặc không giới hạn. Đồng hồ chỉ chạy khi tới lượt bên đó. Hết giờ thì thua.
 - **C3:** Lúc nào cũng được đầu hàng. Đang tới lượt mình thì được xin hòa, bên kia đồng ý thì hòa. Đi một nước thì lời xin hòa của mình hết hiệu lực. (mình tự quyết)
 - **C4:** Người xem thấy đúng những gì cả hai bên đều thấy. Quân úp và ô sương mù bị che với người xem. (mình tự quyết)
-- **C5:** Người chơi số 1 trong danh sách chủ phòng chọn đi trước (bên Đỏ, bên Trắng hoặc bên Đen tùy loại cờ). Ván sau hai bên đổi lượt đi trước. (mình tự quyết)
+- **C5:** Người chơi số 1 trong danh sách chủ phòng chọn đi trước (bên Đỏ, bên Trắng hoặc bên Đen tùy loại cờ). Ván sau, kể cả khi về sảnh rồi bắt đầu lại, hai bên đổi lượt đi trước. (mình tự quyết)
 
 ## Cờ caro (mình tự quyết)
 - **K1:** Bàn 15x15. Bên X đi trước, hai bên lần lượt đặt quân vào ô trống.

@@ -1602,6 +1602,65 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 
 # Nhanh tay, hên xui
 
+## Xây tháp
+
+**Mục tiêu**
+- Thả khối gỗ cho khớp để xây tháp cao nhất.
+
+**Một lượt**
+- Khối gỗ chạy qua lại trên đỉnh tháp. Bấm nút Thả, chạm vào hình hoặc bấm phím cách để thả.
+- Phần lệch ra ngoài bị cắt, khối sau chỉ còn rộng bằng phần khớp.
+- Lệch rất ít thì tính là khớp, không bị cắt. Khớp 3 lần liền thì khối rộng thêm một chút.
+
+**Thắng thua**
+- Đua cao: hết giờ tháp ai cao nhất thắng. Thả trượt hẳn thì mất 3 tầng trên cùng.
+- Trụ lại: thả trượt hẳn là dừng. Tháp cao nhất thắng, bằng nhau thì ai khớp nhiều lần hơn thắng.
+
+**Cần biết**
+- Khối chạy nhanh dần theo số tầng.
+- Mỗi người chơi trên máy mình, có đếm ngược 3 giây trước khi bắt đầu.
+- Rời trang quá 20 giây thì bị cho đứng ngoài.
+
+## Đua bấm
+
+**Mục tiêu**
+- Bấm thật nhanh để con vật của bạn về đích trước.
+
+**Một lượt**
+- Mỗi lần bấm chạy một bước. Bấm nút Chạy, chạm vào hình hoặc bấm phím cách. Giữ nút không được tính.
+- Kiểu Đèn xanh đèn đỏ: đèn đỏ mà bấm thì ngã và lùi 5 bước. Đèn vàng báo trước khi sắp đỏ.
+
+**Thắng thua**
+- Ai chạy hết đường nhanh nhất thắng, tính theo đồng hồ của từng máy.
+- Có người về đích thì những người khác còn thêm 5 giây.
+- Hết 60 giây mà chưa ai về đích thì ai chạy xa nhất thắng.
+
+**Các kiểu chơi**
+- Đèn xanh đèn đỏ: đường 60 bước.
+- Chạy thẳng: đường 100 bước, không có đèn.
+
+**Cần biết**
+- Tối đa 12 bước mỗi giây, bấm nhanh hơn cũng không được thêm.
+- Rời trang quá 20 giây thì bị cho đứng ngoài.
+
+## Nhảy né
+
+**Mục tiêu**
+- Nhảy qua chướng ngại để chạy xa nhất.
+
+**Một lượt**
+- Con vật tự chạy. Bấm nút Nhảy, chạm vào hình hoặc bấm phím cách để nhảy.
+- Bấm nhẹ thì nhảy thấp, giữ lâu thì nhảy cao và xa hơn. Vũng nước và đống rơm cần giữ lâu.
+
+**Thắng thua**
+- Một mạng: vấp là dừng. Ai chạy xa nhất thắng.
+- Ba mạng: vấp thì mất một mạng, nhấp nháy 1,5 giây không bị vấp tiếp.
+- Còn một người chạy thì ván dừng khi người đó đã vượt người xa nhất.
+
+**Cần biết**
+- Đường nhanh dần. Mọi người gặp cùng chướng ngại.
+- Rời trang quá 20 giây thì bị cho đứng ngoài.
+
 ## Xây tường
 
 **Mục tiêu**

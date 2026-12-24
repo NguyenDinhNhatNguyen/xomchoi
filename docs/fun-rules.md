@@ -64,7 +64,7 @@ Các chỗ ghi "(mình tự quyết)" là luật mình chọn khi luật dân gi
 ## Bắn tàu (2 người)
 - **BT1:** Mỗi bên có bàn 10x10 với 5 tàu dài 5, 4, 3, 3, 2 ô, nằm ngang hoặc dọc, không chồng nhau.
 - **BT2:** Máy xếp sẵn tàu ngẫu nhiên. Người chơi kéo tàu tới chỗ khác, chạm vào tàu để xoay, hoặc bấm "Xếp ngẫu nhiên". Xong thì bấm "Sẵn sàng". Tàu được nằm sát nhau.
-- **BT3:** Máy chọn ngẫu nhiên bên bắn trước. Hai bên lần lượt bắn một ô của đối thủ. Trúng thì được bắn tiếp (mình tự quyết).
+- **BT3:** Ván đầu máy chọn ngẫu nhiên bên bắn trước, các ván sau hai bên thay nhau. Hai bên lần lượt bắn một ô của đối thủ. Trúng thì được bắn tiếp (mình tự quyết).
 - **BT4:** Tàu bị trúng hết ô thì chìm và hiện ra cho cả hai bên. Chìm hết tàu thì thua.
 - **BT5:** Hết giờ thì máy bắn ngẫu nhiên một ô chưa bắn.
 - **BT6 (kiểu chơi Bắn loạt):** Mỗi lượt bắn số phát bằng số tàu mình còn nổi. Trúng không được bắn thêm, bắn đủ số phát thì đổi lượt.
@@ -435,3 +435,29 @@ Quần đảo tưởng tượng, tên đảo và tên vùng tự đặt.
 - **BH5 Điểm:** Đúng được 10 điểm, ba người đầu thêm 5, 3, 1. Xoay vòng: DJ được 5 điểm khi có người đoán ra nhưng không phải tất cả.
 - **BH6 Thời gian:** DJ có 90 giây ra đề, quá giờ thì mất câu đó. Mỗi câu đoán 60, 90 hoặc 120 giây.
 - **BH7 Chữ đầu:** Qua nửa thời gian thì hiện chữ đầu của mỗi tiếng.
+
+## Trò một nút: Xây tháp, Đua bấm, Nhảy né (chốt ngày 25/12)
+- **TN1:** 1-6 người, có bot. Mỗi máy tự chạy phần của mình rồi gửi kết quả khoảng 1 giây một lần. Ai cũng thấy kết quả của người khác. Chủ phòng từ chối báo cáo vô lý.
+- **TN2:** Mỗi máy đếm ngược 3 giây rồi mới chạy. Thời gian tính theo từng máy, nên mạng chậm không bị thiệt.
+- **TN3:** Chỉ có một nút: Bấm nút, chạm vào hình, hoặc phím cách.
+- **TN4:** Người thật không gửi gì trong 20 giây thì đứng ngoài. Tải lại trang thì chơi tiếp từ lần gửi cuối. Phòng tạm dừng thì trò cũng dừng.
+- **TH1 Xây tháp:** Khối chạy qua lại, bấm để thả. Phần lệch bị cắt, khối sau rộng bằng phần khớp.
+- **TH2:** Lệch dưới 4% bề rộng ban đầu là khớp, không bị cắt. Khớp 3 lần liền thì rộng thêm 8%, không quá bề rộng ban đầu.
+- **TH3:** Khối nhanh dần theo số tầng, có mức tối đa.
+- **TH4 Đua cao:** 60, 90 hoặc 120 giây, cao nhất thắng. Thả trượt hẳn thì mất 3 tầng.
+- **TH5 Trụ lại:** Thả trượt hẳn là dừng. Cao nhất thắng, hòa thì so số lần khớp. Còn một người và đã cao hơn mọi người thì ván dừng.
+- **DB1 Đua bấm:** Mỗi lần bấm một bước. Về đích nhanh nhất theo đồng hồ từng máy thì thắng.
+- **DB2 Chạy thẳng:** 100 bước. Giữ nút không tính. Tối đa 12 bước mỗi giây.
+- **DB3 Đèn xanh đèn đỏ:** 60 bước, là kiểu mặc định. Bấm lúc đỏ thì lùi 5 bước và ngã 0,7 giây. Đèn vàng báo trước 0,6 giây. Mọi người cùng thứ tự đèn.
+- **DB4:** Có người về đích thì người khác còn 5 giây. Tối đa 60 giây. Không ai về đích thì xa nhất thắng.
+- **NN1 Nhảy né:** Con vật tự chạy, nhanh dần. Bấm để nhảy, giữ lâu nhảy cao hơn. Hàng rào, vũng nước, đống rơm, mọi người như nhau.
+- **NN2:** Khoảng trống giữa hai chướng ngại dài ít nhất 1,05 giây chạy, một cú nhảy hết cỡ khoảng 0,8 giây.
+- **NN3 Một mạng:** Vấp là dừng, xa nhất thắng.
+- **NN4 Ba mạng:** Vấp mất một mạng, 1,5 giây sau đó không vấp tiếp.
+- **NN5:** Còn một người chạy thì ván dừng khi người đó vượt người xa nhất. Tối đa 3 phút, chủ phòng chọn ngắn hơn được.
+
+## Người đi trước (mọi trò đi theo lượt)
+- **DT1:** Ván đầu máy chọn ngẫu nhiên người đi trước.
+- **DT2:** Các ván sau xoay vòng: người ngồi kế được đi trước. Về sảnh rồi bắt đầu lại vẫn xoay tiếp. Đổi sang trò khác thì chọn ngẫu nhiên lại.
+- **DT3:** Cờ hai người thì chủ phòng chọn bên cho ván đầu, các ván sau tự đổi bên.
+- **DT4:** Trò có luật riêng thì theo luật đó: Tiến lên, Sâm lốc, Phỏm để người thắng đi trước, Xì dách và Poker xoay nhà cái.

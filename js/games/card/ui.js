@@ -4,7 +4,7 @@ import { wheel, blasterArt, spinWheel } from '../../piles.js';
 import { now as roomNow } from '../../clock.js';
 import * as net from '../../net.js';
 import { h, show, toast, felt, coach, seatsBar, callout, logBox, icon } from '../../ui.js';
-import { seatOrder, spinSeats } from '../../seats.js';
+import { seatOrder, seatsFor } from '../../seats.js';
 import { play } from '../../fx.js';
 import { cardCues } from '../../cues.js';
 import { feed, commonNews } from '../../news.js';
@@ -138,7 +138,7 @@ export function mount(root, ctx) {
   }, 1000);
 
   async function start(keepScores) {
-    const seats = spinSeats(seatOrder(ctx.players()));
+    const seats = seatsFor(`${ctx.code}:card`, seatOrder(ctx.players()), game?.seats);
     const old = keepScores && game?.scores && [...game.seats].sort().join() === [...seats].sort().join() ? game.scores : null;
     try {
       game = createGame({ seats, rules: setup.rules, scores: old, mode: setup.mode, ext: setup.ext && EXT_MODES.includes(setup.mode) });

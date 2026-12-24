@@ -7,3 +7,15 @@ export function spinSeats(seats, prev = null, rng = Math.random) {
   const k = Math.floor(rng() * seats.length);
   return [...seats.slice(k), ...seats.slice(0, k)];
 }
+
+// The first game picks a random opener. After that the opener moves on by one seat, so everybody gets a turn at going first.
+export function nextSeats(seats, prev, rng = Math.random) {
+  if (!prev?.some((u) => seats.includes(u))) return spinSeats(seats, null, rng);
+  return spinSeats(seats, [...prev.slice(1), prev[0]]);
+}
+
+// Remembered per room and game on the host's device, because going back to the lobby wipes the finished game.
+// saved: the seats of a game restored after a reload. next: nextSeats, or spinSeats to keep the table as it is.
+const last = {};
+export const lastSeats = (key) => last[key] ?? null;
+export function seatsFor(key, seats, saved = null, next = nextSeats) { return (last[key] = next(seats, last[key] ?? saved)); }

@@ -1,5 +1,8 @@
 // Bots for the party games. think(kind, view, pub, me, level, rng) sees only what that seat may see.
 import { botPlay } from './wall.js';
+import { botPlay as stackBot } from './stack.js';
+import { botPlay as dashBot } from './dash.js';
+import { botPlay as hopBot } from './hop.js';
 import { landBot } from './land-bot.js';
 import { islandBot } from './island-bot.js';
 import { conquestBot } from './conquest-bot.js';
@@ -507,7 +510,7 @@ function tusac(v, _p, _me, level, rng) {
 // CH6: solves now and then, so people get time to think
 const solver = (v, _p, _me, level, rng) => (v.key && rng() < (level === 'easy' ? 0.04 : level === 'hard' ? 0.12 : 0.07) ? { kind: 'try', ...v.key } : null);
 
-const BRAINS = { conquest: (v, _p, me, level, rng) => conquestBot(v, me, level, rng), island: (v, _p, me, level, rng) => islandBot(v, me, level, rng), land: (_v, p, me, level, rng) => landBot(p.view, me, level, rng), wall: (_v, p, me, level, rng) => botPlay(p.view, me, level, rng), jumble: solver, rebus: solver, west, case: caseBot, ice, tower, croc: pickFree, pirate: pickFree, greed, gunpoker, roles, bluffpoker, bluffdeck, guess, memory, oldmaid, gofish, bomb, whomost, ships, liardice, dots, oanquan, ludo, quiz, estate, halma, domino, loto, mahjong, tusac, slap, spot, gold };
+const BRAINS = { conquest: (v, _p, me, level, rng) => conquestBot(v, me, level, rng), island: (v, _p, me, level, rng) => islandBot(v, me, level, rng), land: (_v, p, me, level, rng) => landBot(p.view, me, level, rng), wall: (_v, p, me, level, rng) => botPlay(p.view, me, level, rng), stack: (_v, p, me, level, rng) => stackBot(p.view, me, level, rng), dash: (_v, p, me, level, rng) => dashBot(p.view, me, level, rng), hop: (_v, p, me, level, rng) => hopBot(p.view, me, level, rng), jumble: solver, rebus: solver, west, case: caseBot, ice, tower, croc: pickFree, pirate: pickFree, greed, gunpoker, roles, bluffpoker, bluffdeck, guess, memory, oldmaid, gofish, bomb, whomost, ships, liardice, dots, oanquan, ludo, quiz, estate, halma, domino, loto, mahjong, tusac, slap, spot, gold };
 export function think(kind, view, pub, me, level, rng = Math.random) {
   return view && BRAINS[kind] ? BRAINS[kind](view, pub, me, level, rng) : null;
 }

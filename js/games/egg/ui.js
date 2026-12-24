@@ -2,7 +2,7 @@
 import { now as roomNow } from '../../clock.js';
 import * as net from '../../net.js';
 import { h, show, toast, felt, coach, seatsBar, logBox, callout, icon } from '../../ui.js';
-import { seatOrder, spinSeats } from '../../seats.js';
+import { seatOrder, seatsFor } from '../../seats.js';
 import { pic } from '../../pics.js';
 import { play } from '../../fx.js';
 import { eggCues } from '../../cues.js';
@@ -92,7 +92,7 @@ export function mount(root, ctx) {
   }, 250);
 
   async function start() {
-    const seats = spinSeats(seatOrder(ctx.players()));
+    const seats = seatsFor(`${ctx.code}:egg`, seatOrder(ctx.players()), game?.seats);
     try { game = createGame({ seats, ...setup }); } catch (e) { return toast(e.message); }
     Object.assign(game, { round: (pub?.round || 0) + 1, turnSec: setup.turnSec, seen: {} });
     waitKey = null;

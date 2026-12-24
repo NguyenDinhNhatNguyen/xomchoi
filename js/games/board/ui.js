@@ -1,4 +1,5 @@
 // Board game screens. The host device runs engine.js; the two players send moves, everyone else watches.
+import { seatsFor, lastSeats } from '../../seats.js';
 import { triPiece, triMap, triZone } from './triarmy-art.js';
 import { now as roomNow } from '../../clock.js';
 import * as net from '../../net.js';
@@ -139,6 +140,7 @@ export function mount(root, ctx) {
     const opt = Object.fromEntries((VARIANTS[setup.kind].OPTIONS ?? []).map(([k, , vals]) => [k, setup.opt?.[k] ?? vals[0][0]]));
     try { game = createGame({ seats, kind: setup.kind, opts: { block: setup.block, mode: setup.mode, rules, opt }, clock: setup.clock }); } catch (e) { return toast(e.message); }
     Object.assign(game, { round: (pub?.round || 0) + 1, seen: {} });
+    seatsFor(`${ctx.code}:${setup.kind}`, seats, null, (s) => s); // so the lobby offers the other side next time
     sel = null;
     await net.remove(`${base}/inbox`);
     await publish();
@@ -159,13 +161,14 @@ export function mount(root, ctx) {
     await publish();
   }
 
-  const backToLobby = () => net.set(`${base}/public`, JSON.stringify({ phase: 'lobby', round: pub?.round || 0 }));
+  const backToLobby = () => { setup.a = setup.b = null; return net.set(`${base}/public`, JSON.stringify({ phase: 'lobby', round: pub?.round || 0 })); };
 
   // ---------- player ----------
   const send = (act) => { sel = null; choice = null; net.set(`${base}/inbox/${ctx.uid}`, JSON.stringify({ round: mine.round, n: Date.now(), act })); };
 
   function renderLobby() {
     const online = Object.entries(ctx.players()).filter(([, p]) => p.online).sort((a, b) => a[1].joinedAt - b[1].joinedAt).map(([u]) => u);
+    if (!setup.a) { const l = lastSeats(`${ctx.code}:${setup.kind}`); if (l) [setup.a, setup.b] = [l[1], l[0]]; }
     if (!online.includes(setup.a)) setup.a = online[0] ?? null;
     if (!online.includes(setup.b) || setup.b === setup.a) setup.b = online.find((u) => u !== setup.a) ?? null;
     const intro = h('p', { class: 'muted' }, 'Hai người chơi, những người còn lại xem trực tiếp.');

@@ -2,7 +2,7 @@
 import { now as roomNow } from '../../clock.js';
 import * as net from '../../net.js';
 import { h, show, toast, coach, confirmBox, logBox, callout, icon } from '../../ui.js';
-import { seatOrder, spinSeats } from '../../seats.js';
+import { seatOrder, seatsFor, spinSeats, nextSeats } from '../../seats.js';
 import { pic } from '../../pics.js';
 import { play } from '../../fx.js';
 import { deckCues } from '../../cues.js';
@@ -62,6 +62,8 @@ export function cardEl(c, props = {}) {
 }
 const back = () => h('span', { class: 'dcard back', role: 'img', 'aria-label': 'Lá úp' });
 
+// These move the dealer or button around a fixed table, or let the last winner lead, by their own rules.
+const OWN_OPENER = ['xidach', 'poker', 'tienlen', 'sam', 'phom'];
 export function mount(root, ctx) {
   const base = `rooms/${ctx.code}`;
   let pub = null, mine = null, game = null, sel = [];
@@ -111,7 +113,8 @@ export function mount(root, ctx) {
     for (const u of online) points[u] ??= START_POINTS;
     const v = GAMES[setup.kind];
     const mode = setup.mode ?? v.MODES?.[0]?.[0];
-    const seats = spinSeats(online.filter((u) => points[u] > 0).slice(0, v.MAX), again ? game?.seats : null); // D1
+    const able = online.filter((u) => points[u] > 0).slice(0, v.MAX); // D1
+    const seats = seatsFor(`${ctx.code}:${setup.kind}`, able, game?.kind === setup.kind ? game.seats : null, OWN_OPENER.includes(setup.kind) ? spinSeats : nextSeats);
     const rules = Object.fromEntries((v.RULES ?? []).map(([k, , on]) => [k, setup.rules?.[k] ?? on]));
     const opts = { rules, mode, prev: again ? game?.g : null, first: again ? game?.result?.winner : null, round: pub?.round || 0 };
     try { game = createGame({ seats, kind: setup.kind, opts, points }); } catch (e) { return toast(e.message); }
