@@ -1536,6 +1536,45 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Chủ phòng thêm được câu hỏi riêng của nhóm ở sảnh.
 - Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
 
+## Xếp chữ
+
+**Mục tiêu**
+- Xếp các ô bị xáo thành từ hoặc câu đúng.
+
+**Một lượt**
+- Chạm từng ô để đưa lên hàng trên. Chạm ô ở hàng trên để bỏ ra.
+- Đủ ô thì máy tự chấm. Sai thì sửa rồi xếp lại, không bị trừ điểm.
+
+**Thắng thua**
+- Đúng được 10 điểm. Ba người đúng đầu tiên thêm 5, 3, 1.
+- Hết câu thì ai nhiều điểm nhất thắng.
+
+**Các kiểu chơi**
+- Chữ tiếng Việt, câu tiếng Việt, chữ tiếng Anh, câu tiếng Anh.
+
+**Cần biết**
+- Chủ phòng thêm được câu riêng của nhóm ở sảnh.
+- Bấm Chịu nếu bí. Mọi người xong hết thì sang câu mới, không chờ bot.
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+## Nhìn hình đoán chữ
+
+**Mục tiêu**
+- Nhìn các hình, đoán ra câu tục ngữ, thành ngữ hay ca dao.
+
+**Một lượt**
+- Các hình xếp theo ý của câu. Gõ đáp án rồi bấm Trả lời.
+- Không cần gõ dấu hay viết hoa. Sai thì gõ lại, không bị trừ điểm.
+
+**Thắng thua**
+- Đúng được 10 điểm. Ba người đúng đầu tiên thêm 5, 3, 1.
+- Hết câu thì ai nhiều điểm nhất thắng.
+
+**Cần biết**
+- Mỗi gạch dưới hình là một chữ cái. Qua nửa thời gian thì hiện chữ đầu của mỗi tiếng.
+- Bấm Chịu nếu bí. Mọi người xong hết thì sang câu mới, không chờ bot.
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
 ## Sóng não
 
 **Mục tiêu**

@@ -13,7 +13,7 @@ export const GROUPS = [
   { id: 'duel', name: 'Cờ hai người', color: '#e0b040', games: ['xiangqi', 'chess', 'caro', 'go', 'draughts', 'ganh', 'jungle', 'banqi', 'army', 'shogi', 'morris', 'hex', 'quoridor', 'oanquan', 'ships'] },
   { id: 'table', name: 'Cả nhà quanh bàn', color: '#2fb37a', games: ['ludo', 'estate', 'halma', 'domino', 'mahjong', 'dots', 'loto', 'baucua'] },
   { id: 'luck', name: 'Nhanh tay, hên xui', color: '#22b8cf', games: ['ice', 'tower', 'croc', 'pirate', 'slap', 'spot', 'memory', 'bomb'] },
-  { id: 'talk', name: 'Đoán và tám chuyện', color: '#e86fa3', games: ['quiz', 'wave', 'codes', 'draw', 'twotruths', 'truthdare'] },
+  { id: 'talk', name: 'Đoán và tám chuyện', color: '#e86fa3', games: ['quiz', 'jumble', 'rebus', 'wave', 'codes', 'draw', 'twotruths', 'truthdare'] },
 ];
 // Hidden by the user's choice on 2026-12-24: code kept, move an id into a group to show it again.
 export const HIDDEN = ['guess', 'whomost', 'bluffpoker', 'cheat'];

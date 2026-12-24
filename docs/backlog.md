@@ -133,9 +133,9 @@ Cập nhật: 23/12/2026. Mỗi game sẽ được chốt luật và lập kế 
 - [ ] Thi đấu 2-6 người, mỗi người một máy hoặc chung một máy: mỗi máy tự chạy phần của mình, chỉ gửi điểm lên phòng.
 - [ ] Xếp gạch, Xây tháp (canh nhịp thả khối).
 - [ ] Đoán bài hát, ca sĩ, điền từ vào chỗ trống: chủ phòng tự mở nhạc và tự gõ đáp án. Web không chứa nhạc hay lời bài hát.
-- [ ] Nhìn hình đoán ca dao, tục ngữ, thành ngữ. Hình tự vẽ.
-- [ ] Đoán câu, đoán chữ.
-- [ ] Sắp xếp chữ, sắp xếp câu cho có nghĩa: tiếng Việt và tiếng Anh.
+- [x] Nhìn hình đoán ca dao, tục ngữ, thành ngữ. Hình tự vẽ.
+- [x] Đoán câu, đoán chữ (nằm trong Nhìn hình đoán chữ).
+- [x] Sắp xếp chữ, sắp xếp câu cho có nghĩa: tiếng Việt và tiếng Anh.
 
 ### 7. Rà soát toàn bộ (yêu cầu ngày 24/12)
 - [ ] Giao diện, hiệu ứng và cơ chế của mọi game, không để sơ sài.

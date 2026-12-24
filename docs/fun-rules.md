@@ -365,3 +365,11 @@ Trò suy luận bằng lá bác bỏ. Tên nghi phạm, hung khí và nơi chố
 - **AN6:** Tất cả đều kết án sai thì không ai thắng, máy lật đáp án. Chỉ còn một người chưa kết án sai thì người đó vẫn phải phá án tiếp.
 - **AN7 Sổ tay:** Lá trên tay và lá được cho xem tự đánh dấu. Người chơi tự ghi thêm dấu hỏi, dấu loại. Sổ chỉ nằm trên máy người đó.
 - **AN8 Hết giờ:** Máy đứng yên, bỏ qua nghi vấn, hoặc cho xem lá đầu tiên trùng.
+
+## Xếp chữ và Nhìn hình đoán chữ
+- **CH1:** 1-16 người, cùng giải một câu. Chủ phòng chọn 5, 10, 15 hoặc 20 câu.
+- **CH2:** Đúng được 10 điểm. Ba người đúng đầu tiên thêm 5, 3, 1. Sai thì làm lại, không bị trừ.
+- **CH3:** Bấm Chịu thì nghỉ câu đó. Mọi người thật xong hết hoặc hết giờ thì sang câu kế, không chờ bot.
+- **CH4 Xếp chữ:** Bốn kiểu: chữ tiếng Việt, câu tiếng Việt, chữ tiếng Anh, câu tiếng Anh. Các ô bị xáo, không bao giờ xáo ra đúng đáp án. Có gợi ý nghĩa. Hai ô giống nhau thì dùng ô nào cũng được. Chủ phòng thêm được câu riêng, mỗi dòng "đáp án | gợi ý".
+- **CH5 Nhìn hình:** Gõ đáp án, không cần dấu, không cần viết hoa, bỏ qua dấu phẩy. Luôn hiện số tiếng và số chữ của từng tiếng. Qua nửa thời gian thì mở chữ đầu của mỗi tiếng.
+- **CH6 Bot:** Khoảng 2 giây thử một lần, tỉ lệ giải được mỗi lần: dễ 4%, vừa 7%, khó 12% (mình tự quyết).

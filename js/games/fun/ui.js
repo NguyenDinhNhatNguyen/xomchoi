@@ -27,6 +27,7 @@ import { think } from './bot.js';
 import { barScreens, trapBox } from '../bar/screens.js';
 import { greedScreen } from './greed-ui.js';
 import { toyScreens } from './toys-ui.js';
+import { wordScreens } from './wordrace-ui.js';
 import { tusacScreen } from './tusac-ui.js';
 import { westScreen } from './west-ui.js';
 import { caseScreen } from './case-ui.js';
@@ -67,6 +68,8 @@ const INTRO = {
   oanquan: ['Bốc một ô dân của mình, chọn hướng rồi rải mỗi ô một viên.', 'Cách một ô trống mà ô sau có sỏi thì ăn hết ô đó.', 'Hết hai ô quan thì ai nhiều sỏi hơn thắng. Mỗi quan bằng 10 sỏi.'],
   dots: ['Mỗi lượt nối một đường giữa hai chấm.', 'Khép được ô thì ô đó là của bạn và đi tiếp.', 'Hết đường thì ai nhiều ô nhất thắng.'],
   liardice: ['Mỗi người giấu 5 xúc xắc.', 'Lần lượt cược cả bàn có ít nhất mấy con mặt mấy, hoặc bắt người trước nói dối.', 'Ai sai thì mất 1 xúc xắc. Người cuối còn xúc xắc thắng.'],
+  jumble: ['Các chữ của một từ, hoặc các tiếng của một câu, bị xáo lên.', 'Chạm từng ô để xếp lại cho đúng.', 'Đúng được 10 điểm, ba người nhanh nhất thêm 5, 3, 1.'],
+  rebus: ['Vài hình vẽ gợi ý một câu tục ngữ, thành ngữ hay ca dao.', 'Gõ đáp án, không cần dấu.', 'Đúng được 10 điểm, ba người nhanh nhất thêm 5, 3, 1.'],
   quiz: ['Mọi người cùng trả lời một câu hỏi bốn đáp án.', 'Đúng được 10 điểm, người đúng nhanh nhất thêm 5.', 'Chủ phòng thêm được câu hỏi riêng của nhóm.'],
   wave: ['Mỗi lượt một người thấy vị trí bí mật trên thang giữa hai đầu.', 'Người đó gõ một gợi ý, cả nhóm kéo thanh để đoán vị trí.', 'Đoán càng gần càng nhiều điểm. Người gợi ý được điểm trung bình của nhóm.'],
   codes: ['Hai đội Đỏ và Xanh, mỗi đội có một đội trưởng thấy màu mọi chữ.', 'Đội trưởng gợi ý một từ và một số. Đồng đội chọn chữ của đội mình.', 'Tìm đủ chữ của đội trước thì thắng. Chọn trúng ô bom thì thua ngay.'],
@@ -107,6 +110,7 @@ export function mount(root, ctx) {
   const keep = (g) => ({ ...g, round: game.round, turnSec: game.turnSec, seen: game.seen });
   const tick = setInterval(() => {
     updateTimer();
+    if (ctx.isHost && game?.phase === 'play' && GAMES[game.kind].hint && !game.g.hinted && game.endsAt - roomNow() < game.turnSec * 500) { game.g.hinted = true; publish(); } // CH5
     if (!ctx.isHost || !game || game.phase !== 'play' || !game.endsAt || roomNow() <= game.endsAt) return;
     game = keep(timeout(game));
     publish();
@@ -168,7 +172,7 @@ export function mount(root, ctx) {
     const v = GAMES[setup.kind];
     if (v.SECONDS && !v.SECONDS.includes(setup.turnSec)) setup.turnSec = v.SECONDS[0];
     if (!v.SECONDS && !TURN_SECONDS.includes(setup.turnSec)) setup.turnSec = 30;
-    if (setup.kind === 'quiz' && !QUESTIONS.includes(setup.rounds)) setup.rounds = 10;
+    if (v.QUESTIONS && !v.QUESTIONS.includes(setup.rounds)) setup.rounds = 10;
     if (setup.kind === 'whomost' && !ROUNDS.includes(setup.rounds)) setup.rounds = 8;
   }
   fitSetup();
@@ -191,7 +195,8 @@ export function mount(root, ctx) {
         setup.kind === 'truthdare' && select('Số lượt', TURNS.map((x) => [x, `${x} lượt`]), setup.turns, (x) => { setup.turns = Number(x); }),
         setup.kind === 'truthdare' && h('label', {}, 'Câu Thật riêng của nhóm (mỗi dòng một câu)', h('textarea', { rows: 3, maxlength: 2000, oninput: (e) => { setup.truths = e.target.value; } }, setup.truths)),
         setup.kind === 'truthdare' && h('label', {}, 'Câu Thách riêng của nhóm (mỗi dòng một câu)', h('textarea', { rows: 3, maxlength: 2000, oninput: (e) => { setup.dares = e.target.value; } }, setup.dares)),
-        setup.kind === 'quiz' && select('Số câu hỏi', QUESTIONS.map((x) => [x, `${x} câu`]), setup.rounds, (x) => { setup.rounds = Number(x); }),
+        v.QUESTIONS && select('Số câu hỏi', v.QUESTIONS.map((x) => [x, `${x} câu`]), setup.rounds, (x) => { setup.rounds = Number(x); }),
+        setup.kind === 'jumble' && h('label', {}, 'Câu riêng của nhóm, mỗi dòng: đáp án | gợi ý', h('textarea', { rows: 3, maxlength: 2000, oninput: (e) => { setup.questions = e.target.value; } }, setup.questions)),
         setup.kind === 'quiz' && h('label', {}, 'Câu hỏi riêng của nhóm, mỗi dòng: câu hỏi | đáp án đúng | sai | sai | sai', h('textarea', { rows: 3, maxlength: 4000, oninput: (e) => { setup.questions = e.target.value; } }, setup.questions)),
         !v.hidden && select(v.roundClock ? 'Mỗi câu hoặc mỗi lượt' : 'Mỗi lượt', (v.SECONDS ?? TURN_SECONDS).map((s) => [s, `${s} giây`]), setup.turnSec, (x) => { setup.turnSec = Number(x); }),
         !v.noBots && botControls(ctx)),
@@ -989,6 +994,8 @@ export function mount(root, ctx) {
     gold: 'Đặt một lá đường hầm, đánh lá dụng cụ, soi ô đích, hoặc bỏ một lá.',
     dots: 'Chạm một đoạn giữa hai chấm để nối. Khép được ô vuông thì đi tiếp.',
     quiz: 'Chọn đáp án đúng thật nhanh.',
+    jumble: 'Chạm các ô theo đúng thứ tự để xếp lại.',
+    rebus: 'Các hình này là câu tục ngữ, thành ngữ hay ca dao nào?',
     loto: (v) => (v.auto ? 'Máy tự dò số cho bạn. Ngồi nghe xướng và chờ kinh.' : 'Nghe số được xướng, chạm số đó trên tờ dò. Đủ một hàng ngang thì bấm Kinh!'),
     slap: (v) => `Không có lượt: gặp lá Đập!, hai lá liền nhau giống nhau${v.ten ? ', hoặc hai lá cộng lại bằng 10' : ''} thì bấm ĐẬP! thật nhanh.`,
     spot: (v) => (v.reverse ? 'Không có lượt: tìm hình chung giữa lá giữa và lá trên chồng của bạn, chạm trước thì bỏ được lá đó. Hết chồng trước thì thắng.' : 'Không có lượt: tìm hình có ở cả lá giữa và lá của bạn, chạm vào thật nhanh.'),
@@ -1002,8 +1009,9 @@ export function mount(root, ctx) {
   const casefile = caseScreen({ you, name, send: (a) => send(a), render: () => render(), uid: ctx.uid });
   const ships = shipsScreen({ you, name, send: (a) => send(a), render: () => render(), uid: ctx.uid, seats: () => pub.seats });
   const west = westScreen({ you, send: (a) => send(a), render: () => render(), uid: ctx.uid });
+  const WORDS = wordScreens({ you, send: (a) => send(a), render: () => render(), uid: ctx.uid, round: () => pub.round });
   const TOYS = toyScreens({ you, send: (a) => send(a), render: () => render() });
-  const RENDER = { ...BAR, ...TOYS, greed, tusac, west, case: casefile, guess, memory, oldmaid, gofish, bomb, whomost, twotruths, truthdare, ships, liardice, dots, oanquan, ludo, quiz, wave, codes, draw, estate, halma, domino, mahjong, loto, slap, spot, gold };
+  const RENDER = { ...BAR, ...TOYS, ...WORDS, greed, tusac, west, case: casefile, guess, memory, oldmaid, gofish, bomb, whomost, twotruths, truthdare, ships, liardice, dots, oanquan, ludo, quiz, wave, codes, draw, estate, halma, domino, mahjong, loto, slap, spot, gold };
 
   function summary(v) {
     if (pub.kind === 'whomost') return (v.results ?? []).map((r) => {
@@ -1011,6 +1019,7 @@ export function mount(root, ctx) {
       return h('div', { class: 'row' }, h('span', {}, r.q), h('strong', {}, `${name(best[0])} (${best[1]})`));
     });
     if (['ice', 'tower', 'croc', 'pirate', 'ships', 'west', 'case', 'tusac', 'oanquan'].includes(pub.kind)) return RENDER[pub.kind](v, null); // the last picture is the fun part
+    if (['jumble', 'rebus'].includes(pub.kind)) return RENDER[pub.kind](v, null);
     if (pub.kind === 'guess') return [h('p', {}, `Số bí mật: ${v.secret}`)];
     if (pub.kind === 'oldmaid' && v.reveal) return Object.entries(v.reveal).map(([u, cs]) => h('div', { class: 'row' }, h('strong', {}, name(u)), h('div', { class: 'hand small' }, cs.map((c) => cardEl(c)))));
     return [];

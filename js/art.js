@@ -71,6 +71,8 @@ const ART = {
   slap: '<rect x="7" y="9" width="10" height="12" rx="1.5"/><path class="a" d="M12 2.5v3M6.5 4l1.8 2.5M17.5 4l-1.8 2.5M3.5 9H5.5M20.5 9h-2"/>',
   spot: `<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>${dot(12, 12)}`,
   gold: '<path d="M4.5 9.5C9 5.5 15 5.5 19.5 9.5M12 6.5V21"/><path class="a" d="m15 20.5 1.2-2.2h2.6l1.2 2.2z"/>',
+  jumble: '<path d="M3 9h7v7H3zM14 5l6.500 2-2 6.500-6.500-2z"/><path class="a" d="M5 14.500l1.500-4 1.500 4M5.500 13.300h2M13 17.500h7v4h-7z"/>',
+  rebus: `<rect x="3" y="4" width="18" height="11" rx="1"/><path d="M4 19.500h3.500M10 19.500h4M16.500 19.500H20"/><path class="a" d="m5.500 13 4-5 3 3.500 2-2 4 3.500"/>${dot(16.5, 7.4)}`,
   quiz: `<rect x="5" y="3" width="14" height="18" rx="1"/><path class="a" d="M10 9.5a2 2 0 1 1 3 1.7c-.6.4-1 .8-1 1.6"/>${dot(12, 16)}`,
   wave: '<path d="M3 18a9 9 0 0 1 18 0zM7.5 18a4.5 4.5 0 0 1 9 0"/><path class="a" d="m12 18 4-7"/>',
   codes: '<path d="M4 4h16v16H4zM4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16"/><path class="f a" d="M9.3 9.3h5.4v5.4H9.3z"/>',
