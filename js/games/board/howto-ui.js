@@ -1,13 +1,15 @@
 // Pictures for the "Cách đi từng quân" section of the guides.
 import { h } from '../../ui.js';
 import { svg, pieceEl } from './ui.js';
+import { triMap } from './triarmy-art.js';
 import { HOWTO, howtoBoard } from './howto.js';
 
 const S = 40;
 function picture(kind, card) {
   const { w, h: H, view, marks } = howtoBoard(kind, card), [x0, y0, cw, ch] = card.crop, out = [];
   const px = (x) => (x - x0 + 0.5) * S, py = (y) => (y - y0 + 0.5) * S, line = (a, b, c, d) => out.push(svg('line', { x1: px(a), y1: py(b), x2: px(c), y2: py(d), class: 'bline' }));
-  if (kind === 'xiangqi') {
+  if (kind === 'triarmy') out.push(...triMap((i) => [px(i % w), py(Math.floor(i / w))], S));
+  else if (kind === 'xiangqi') {
     out.push(svg('rect', { width: cw * S, height: ch * S, class: 'bboard' }));
     for (let y = 0; y < H; y++) line(0, y, w - 1, y);
     for (let x = 0; x < w; x++) if (x === 0 || x === w - 1) line(x, 0, x, H - 1); else { line(x, 0, x, 4); line(x, 5, x, H - 1); }

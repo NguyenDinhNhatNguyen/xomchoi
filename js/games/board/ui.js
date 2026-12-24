@@ -1,4 +1,5 @@
 // Board game screens. The host device runs engine.js; the two players send moves, everyone else watches.
+import { triPiece, triMap, triZone } from './triarmy-art.js';
 import { now as roomNow } from '../../clock.js';
 import * as net from '../../net.js';
 import { h, show, toast, coach, confirmBox, logBox, callout, icon } from '../../ui.js';
@@ -14,6 +15,7 @@ import { isBot, botControls, botRunner } from '../../bots.js';
 
 const CLOCKS = [[5, '5 phút'], [10, '10 phút'], [15, '15 phút'], [30, '30 phút'], [0, 'Không giới hạn']];
 const REASON = {
+  general: 'bắt được Tư lệnh', noair: 'diệt hết Không quân', nonavy: 'diệt hết Hải quân', noland: 'diệt hết quân bộ chủ lực', warpoints: '100 lượt không ăn quân, so điểm',
   five: 'đủ 5 quân liền', full: 'bàn đã đầy', mate: 'bên kia hết nước đi', perpetual: 'chiếu mãi',
   repeat: 'lặp thế cờ', quiet: 'quá lâu không có quân nào bị ăn', time: 'hết giờ', resign: 'đầu hàng', agreed: 'hai bên đồng ý hòa',
   score: 'tính điểm', flag: 'ăn được Cờ hiệu', stalemate: 'hết nước đi mà không bị chiếu', king: 'ăn được Vua', material: 'không bên nào đủ quân chiếu hết',
@@ -67,6 +69,7 @@ export function pieceEl(kind, c, cx, cy, S) {
     return [svg('circle', { cx, cy: cy + 2, r: S * 0.4, class: 'shadow' }), svg('circle', { cx, cy, r: S * 0.4, class: `stone p${c.s}` }),
       svg('circle', { cx, cy, r: S * 0.29, class: `man-ring p${c.s}` }), c.t && txt('♛\uFE0E', `crown p${c.s}`)].filter(Boolean);
   }
+  if (kind === 'triarmy') return triPiece(c, cx, cy, S);
   if (kind === 'army') {
     const w = S * 0.9, hh = S * 0.62;
     return [svg('rect', { x: cx - w / 2, y: cy - hh / 2, width: w, height: hh, rx: 5, class: `rk-tile p${c.s}${c.hid ? ' back' : ''}` }),
@@ -82,7 +85,7 @@ export function pieceEl(kind, c, cx, cy, S) {
 
 export function mount(root, ctx) {
   const base = `rooms/${ctx.code}`;
-  let pub = null, mine = null, game = null, sel = null, choice = null;
+  let pub = null, mine = null, game = null, sel = null, choice = null, zones = false, zoom = false, scroll = [0, 0];
   const kind0 = VARIANTS[ctx.initial] ? ctx.initial : 'xiangqi';
   const setup = { kind: kind0, mode: VARIANTS[kind0].MODES?.[0]?.[0] ?? 'standard', clock: 10, block: true, a: null, b: null };
   const tell = feed(callout);
@@ -192,7 +195,7 @@ export function mount(root, ctx) {
   // Board drawing: squares (caro) or intersections (xiangqi). Black's player sees the board turned around.
   function boardEl(b, moves, flip) {
     const kind = pub?.kind ?? '';
-    const inter = ['xiangqi', 'go', 'army', 'ganh', 'morris'].includes(b.grid); // pieces sit on line crossings
+    const inter = ['xiangqi', 'go', 'army', 'ganh', 'morris', 'triarmy'].includes(b.grid); // pieces sit on line crossings
     const S = 40, pad = inter ? S / 2 + 4 : 2;
     let W = inter ? (b.w - 1) * S + pad * 2 : b.w * S + pad * 2;
     const gap = b.gap ? S : 0; // army chess: the front line between the halves
@@ -214,11 +217,12 @@ export function mount(root, ctx) {
       size = (i) => [(i % b.w) % 2 ? G : S, Math.floor(i / b.w) % 2 ? G : S];
     }
     const targets = sel == null ? new Set() : new Set(moves.filter((m) => m.from === sel).map((m) => m.to));
+    const risky = (i) => moves.every((m) => m.from !== sel || m.to !== i || m.ask); // only suicidal ways to go there
     const movable = new Set(moves.filter((m) => m.from != null).map((m) => m.from));
     const tap = (i) => {
       const hits = sel == null ? [] : moves.filter((m) => m.from === sel && m.to === i);
-      if (hits.length === 1) return send({ kind: 'move', key: hits[0].key });
-      if (hits.length > 1) { choice = hits; return render(); } // promotion: let the player pick
+      if (hits.length === 1 && !hits[0].ask) return send({ kind: 'move', key: hits[0].key });
+      if (hits.length) { choice = hits; return render(); } // promotion: let the player pick
       if (movable.has(i)) { sel = sel === i ? null : i; choice = null; return render(); }
       const put = moves.find((m) => m.from == null && m.to === i);
       if (put) return send({ kind: 'move', key: put.key });
@@ -230,6 +234,8 @@ export function mount(root, ctx) {
       for (const i of b.camps ?? []) { const [cx, cy] = pos(i); g.append(svg('circle', { cx, cy, r: S * 0.46, class: 'camp' })); }
       for (const i of b.hq ?? []) { const [cx, cy] = pos(i); g.append(svg('rect', { x: cx - S * 0.46, y: cy - S * 0.46, width: S * 0.92, height: S * 0.92, rx: 6, class: 'hq' })); }
       for (const i of b.dots ?? []) { const [cx, cy] = pos(i); g.append(svg('circle', { cx, cy, r: 5, class: 'star' })); }
+    } else if (b.grid === 'triarmy') {
+      g.append(...triMap(pos, S), ...(zones ? triZone(b, pos, S) : []));
     } else if (b.grid === 'go') {
       for (let k = 0; k < b.w; k++) {
         g.append(svg('line', { x1: pad, y1: pad + k * S, x2: pad + (b.w - 1) * S, y2: pad + k * S, class: 'bline' }));
@@ -280,7 +286,7 @@ export function mount(root, ctx) {
       const kids = [b.grid === 'hex' ? svg('polygon', { points: hexPts(), class: `${cls} hexcell` }) : svg('rect', { x: cx - sw / 2, y: cy - sh / 2, width: sw, height: sh, class: cls })];
       if (c && !c.fog) kids.push(...pieceEl(kind, c, cx, cy, S));
       const full = c && !c.fog;
-      if (targets.has(i)) kids.push(svg('circle', { cx, cy, r: full ? S * 0.46 : 6, class: full ? 'target ring' : 'target' }));
+      if (targets.has(i)) kids.push(svg('circle', { cx, cy, r: full ? S * 0.46 : 6, class: risky(i) ? 'target danger' : full ? 'target ring' : 'target' }));
       g.append(svg('g', { onclick: () => tap(i), role: 'button', 'aria-label': `Ô ${i % b.w + 1}-${Math.floor(i / b.w) + 1}` }, ...kids));
     }
     // Coordinates as players of each game write them; labels follow the model file/rank, sides follow the screen.
@@ -311,7 +317,7 @@ export function mount(root, ctx) {
       svg('radialGradient', { id: 'woodDisc', cx: '40%', cy: '35%', r: '75%' }, svg('stop', { offset: '0%', 'stop-color': '#fbe9c4' }), svg('stop', { offset: '100%', 'stop-color': '#d9b072' })),
       svg('linearGradient', { id: 'koma', x1: '0', y1: '0', x2: '0', y2: '1' }, svg('stop', { offset: '0%', 'stop-color': '#f6dca0' }), svg('stop', { offset: '100%', 'stop-color': '#d8b062' })));
     const back = svg('rect', { x: -M, y: -M, width: W + 2 * M, height: Hh + 2 * M, rx: 10, class: 'bboard' });
-    return h('div', { class: 'board' }, svg('svg', { viewBox: `${-M} ${-M} ${W + 2 * M} ${Hh + 2 * M}`, class: `bsvg g-${b.grid} v-${kind}` }, defs, back, g));
+    return h('div', { class: 'board' + (kind === 'triarmy' && zoom ? ' zoom' : ''), onscroll: (e) => { scroll = [e.target.scrollLeft, e.target.scrollTop]; } }, svg('svg', { viewBox: `${-M} ${-M} ${W + 2 * M} ${Hh + 2 * M}`, class: `bsvg g-${b.grid} v-${kind}` }, defs, back, g));
   }
 
   function players() {
@@ -343,6 +349,7 @@ export function mount(root, ctx) {
   // Say what a tap does: placing games only drop stones, others move pieces, some do both.
   function moveHint(ms) {
     const drops = ms.some((m) => m.from == null && m.to != null), walks = ms.some((m) => m.from != null);
+    if (pub.kind === 'triarmy') return pub.board.part ? 'Nhóm vừa đi còn quân đi được, đi tiếp hoặc bấm Xong lượt.' : 'Chạm quân rồi chạm chỗ muốn đi. Vòng đỏ nét đứt là chỗ máy bay sẽ bị bắn rơi.';
     if (drops && !walks) return 'Chạm một chỗ trống để đặt quân.';
     if (pub.kind === 'quoridor') return 'Chạm quân rồi chạm ô sáng để đi, hoặc chạm rãnh giữa hai ô để đặt tường.';
     if (drops) return 'Chạm quân rồi chạm ô muốn đi, hoặc chạm thẳng chỗ trống để đặt.';
@@ -350,14 +357,24 @@ export function mount(root, ctx) {
   }
 
   function render() {
+    draw();
+    const el = zoom && root.querySelector('.board.zoom');
+    if (el) [el.scrollLeft, el.scrollTop] = [...scroll];
+  }
+
+  const tools = () => pub.kind === 'triarmy' && h('div', { class: 'row board-tools' },
+    h('button', { onclick: () => { zones = !zones; render(); } }, zones ? 'Ẩn vùng phòng không' : 'Hiện vùng phòng không'),
+    h('button', { class: 'zoomer', onclick: () => { zoom = !zoom; render(); } }, zoom ? 'Thu nhỏ bàn' : 'Phóng to bàn'));
+
+  function draw() {
     updateClocks();
     if (!pub || pub.phase === 'lobby') return renderLobby();
     const me = mine && pub.seats.includes(ctx.uid) ? mine : null;
     const b = me?.board ?? pub.board;
     const log = logBox(pub.lines.slice(-6).map((l) => h('li', {}, `${name(pub.seats[l.side])}: ${l.text}${l.check ? ' (chiếu)' : ''}`)), 'Nước đi gần nhất');
     const viewSide = me?.side ?? 0;
-    const board = [handRow(b, 1 - viewSide, me?.moves ?? [], me?.side), reserveRow(b, 1 - viewSide), boardEl(b, me?.moves ?? [], me?.side === 1), reserveRow(b, viewSide), handRow(b, viewSide, me?.moves ?? [], me?.side)];
-    const choiceBox = choice && h('div', { class: 'box stack' }, h('p', {}, 'Chọn cách đi:'),
+    const board = [tools(), handRow(b, 1 - viewSide, me?.moves ?? [], me?.side), reserveRow(b, 1 - viewSide), boardEl(b, me?.moves ?? [], me?.side === 1), reserveRow(b, viewSide), handRow(b, viewSide, me?.moves ?? [], me?.side)];
+    const choiceBox = choice && h('div', { class: `box stack${pub.kind === 'triarmy' ? ' tri-pick' : ''}` }, h('p', {}, 'Chọn cách đi:'),
       h('div', { class: 'row' }, choice.map((m) => h('button', { class: 'primary', onclick: () => send({ kind: 'move', key: m.key }) }, m.label ?? m.key)),
         h('button', { onclick: () => { choice = null; render(); } }, 'Hủy')));
     if (pub.phase === 'over') {
@@ -375,7 +392,7 @@ export function mount(root, ctx) {
       me && coach(myTurn ? `Tới lượt bạn. ${moveHint(me.moves ?? [])}${b.cells.some((c) => c?.s === 'h') ? ' Chạm quân úp để lật.' : ''}` : 'Chờ bên kia đi...', myTurn),
       offerBox, b.note && h('p', { class: 'box' }, b.note), ...board, choiceBox,
       me && me.moves.some((m) => m.to == null && m.label) && h('div', { class: 'row' },
-        me.moves.filter((m) => m.to == null && m.label).map((m) => h('button', { class: m.key === 'agree' ? 'primary' : '', onclick: () => send({ kind: 'move', key: m.key }) }, m.label))),
+        me.moves.filter((m) => m.to == null && m.label).map((m) => h('button', { class: m.key === 'agree' || m.key === 'end' ? 'primary' : '', onclick: () => send({ kind: 'move', key: m.key }) }, m.label))),
       me && h('div', { class: 'row' },
         myTurn && pub.offer == null && h('button', { onclick: () => send({ kind: 'offer' }) }, 'Xin hòa'),
         pub.offer === me.side && h('span', { class: 'muted' }, 'Đã xin hòa, chờ trả lời.'),

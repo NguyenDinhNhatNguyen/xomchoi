@@ -30,6 +30,7 @@ const ART = {
   ganh: '<path d="M4 4h16v16H4zM4 12h16M12 4v16"/><path class="a" d="M4 4l16 16M20 4 4 20"/>',
   morris: '<path d="M3.5 3.5h17v17h-17zM8 8h8v8H8z"/><path class="a" d="M12 3.5V8M12 16v4.5M3.5 12H8M16 12h4.5"/>',
   hex: '<path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><path class="a" d="M12 8.5l3 1.75v3.5L12 15.5l-3-1.75v-3.5z"/>',
+  triarmy: '<path d="M2 15h20l-3 5H5z"/><path d="M8 15v-4h7v4"/><path class="a" d="M12 2l1.3 2.7 3 .3-2.2 2 .6 2.9L12 8.5 9.3 9.9l.6-2.9-2.2-2 3-.3z"/>',
   quoridor: '<path d="M4 4h16v16H4z"/><path class="a" d="M9.5 4v10M4 14h11"/><circle cx="15" cy="9" r="2"/>',
 
   // Bài lá

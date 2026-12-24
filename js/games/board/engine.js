@@ -14,8 +14,9 @@ import * as ganh from './ganh.js';
 import * as morris from './morris.js';
 import * as hex from './hex.js';
 import * as quoridor from './quoridor.js';
+import * as triarmy from './triarmy.js';
 
-export const VARIANTS = { caro, xiangqi, chess, shogi, banqi, jungle, go, army, draughts, ganh, morris, hex, quoridor };
+export const VARIANTS = { caro, xiangqi, chess, shogi, banqi, jungle, go, army, draughts, ganh, morris, hex, quoridor, triarmy };
 
 export function createGame({ seats, kind, opts = {}, clock = 0, now = roomNow(), rng = Math.random }) {
   const v = VARIANTS[kind];

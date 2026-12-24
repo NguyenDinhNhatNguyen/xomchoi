@@ -3,10 +3,12 @@ import * as xiangqi from './xiangqi.js';
 import * as chess from './chess.js';
 import * as shogi from './shogi.js';
 import * as jungle from './jungle.js';
+import * as triarmy from './triarmy.js';
 
 // { name, say, at: { 'x,y': piece }, who: the pieces explained, crop: [x, y, w, h] }. Upper case is my side, which moves up.
 const mid = (p) => ({ at: { '2,2': p }, who: ['2,2'], crop: [0, 0, 5, 5] });
 const koma = (p) => ({ at: { '4,5': p }, who: ['4,5'], crop: [2, 3, 5, 5] });
+const tri = (p, crop = [4, 6, 5, 5]) => ({ at: { [`${crop[0] + 2},${crop[1] + 2}`]: p }, who: [`${crop[0] + 2},${crop[1] + 2}`], crop });
 export const HOWTO = {
   xiangqi: [
     { name: 'Tướng', say: 'Đi 1 bước ngang hoặc dọc, không ra khỏi cung (ô vuông có gạch chéo).', at: { '4,8': 'K' }, who: ['4,8'], crop: [2, 6, 5, 4] },
@@ -40,6 +42,19 @@ export const HOWTO = {
     { name: 'Tượng phong cấp (馬)', say: 'Đi như Tượng, thêm 1 ô ngang hoặc dọc.', ...koma('+B') },
     { name: 'Ngân, Mã, Hương, Tốt phong cấp (chữ đỏ)', say: 'Đi giống hệt Kim.', ...koma('+P') },
   ],
+  triarmy: [
+    { name: 'Tư lệnh', say: 'Đi ngang hoặc dọc bao xa cũng được, nhưng chỉ ăn quân đứng sát bên. Hai Tư lệnh không được nhìn thẳng nhau. Vào Sở chỉ huy để được che chở.', at: { '6,8': 'C', '6,7': 'i', '9,8': 'i' }, who: ['6,8'], crop: [3, 6, 7, 5] },
+    { name: 'Sở chỉ huy', say: 'Đứng yên, không ăn quân. Tư lệnh ngồi trong thì Bộ binh, Dân quân, Cao xạ, Tên lửa chỉ phá được Sở chỉ huy trước.', ...tri('H') },
+    { name: 'Bộ binh, Công binh, Cao xạ', say: 'Đi và ăn 1 bước ngang hoặc dọc. Công binh cõng được Pháo, Cao xạ, Tên lửa qua sông. Cao xạ giữ vùng trời 1 bước quanh nó.', ...tri('I') },
+    { name: 'Dân quân', say: 'Đi và ăn 1 bước theo mọi hướng.', ...tri('M') },
+    { name: 'Xe tăng', say: 'Đi và ăn 1 hoặc 2 bước ngang, dọc. Chở được một quân nhẹ.', ...tri('T') },
+    { name: 'Pháo binh', say: 'Đi tới 3 bước theo mọi hướng. Bắn vượt qua đầu quân khác, nhưng đi thì không vượt được.', at: { '6,8': 'A', '7,8': 'I', '8,8': 't' }, who: ['6,8'], crop: [3, 6, 7, 6] },
+    { name: 'Tên lửa', say: 'Đi và ăn 2 bước ngang, dọc hoặc 1 bước chéo. Vùng trời nó giữ cũng rộng như vậy.', ...tri('L') },
+    { name: 'Không quân', say: 'Bay tới 4 bước theo mọi hướng, qua đầu mọi quân. Ăn xong được ở lại hoặc bay về. Bay vào vùng phòng không địch thì bị bắn rơi.', at: { '6,7': 'P', '7,7': 'M', '9,7': 't', '6,4': 'i' }, who: ['6,7'], crop: [2, 3, 9, 9] },
+    { name: 'Hải quân', say: 'Đi tới 4 bước trên biển, dọc bờ và đoạn sông trước chỗ cạn. Bắn quân trên đất trong 3 bước mà vẫn đứng yên. Giữ vùng trời 1 bước.', at: { '2,6': 'N', '5,9': 'i', '2,9': 't' }, who: ['2,6'], crop: [0, 4, 7, 7] },
+    { name: 'Quân nặng qua sông', say: 'Pháo, Cao xạ, Tên lửa chỉ qua sông ở hai chỗ cạn (cột f và h, chỗ có đá), hoặc khi bắn trúng địch bên kia, hoặc được Công binh cõng.', at: { '5,6': 'L' }, who: ['5,6'], crop: [3, 4, 5, 5] },
+    { name: 'Anh hùng (viền vàng)', say: 'Quân nào chiếu được Tư lệnh địch thì thành anh hùng tới hết ván: xa thêm 1 bước và đi được chéo. Máy bay anh hùng không bị bắn rơi. Hình là Bộ binh anh hùng.', ...tri('I'), hero: true },
+  ],
   jungle: [
     { name: 'Mọi con thú', say: 'Đi 1 ô ngang hoặc dọc, không xuống nước, không vào hang của mình.', at: { '3,6': 'D' }, who: ['3,6'], crop: [1, 5, 5, 3] },
     { name: 'Chuột, Chó', say: 'Đi như trên và được bơi xuống nước. Đang ở dưới nước thì không ăn được con trên bờ, kể cả Voi. Lên bờ rồi mới ăn được.', at: { '0,4': 'R' }, who: ['0,4'], crop: [0, 3, 4, 3] },
@@ -47,16 +62,17 @@ export const HOWTO = {
   ],
 };
 
-const SIZE = { xiangqi: [9, 10], chess: [8, 8], shogi: [9, 9], jungle: [7, 9] };
+const SIZE = { xiangqi: [9, 10], chess: [8, 8], shogi: [9, 9], jungle: [7, 9], triarmy: [11, 12] };
 // Kings the engine needs, kept outside every picture (a black pawn stops the two generals facing each other).
-const HIDDEN = { xiangqi: { K: '8,9', k: '3,0', p: '3,1' }, chess: { K: '7,7', k: '7,0' }, shogi: { K: '8,8', k: '8,0' }, jungle: {} };
+const HIDDEN = { xiangqi: { K: '8,9', k: '3,0', p: '3,1' }, chess: { K: '7,7', k: '7,0' }, shogi: { K: '8,8', k: '8,0' }, jungle: {}, triarmy: {} };
 
 export function howtoBoard(kind, card) {
   const [w, h] = SIZE[kind], at = { ...card.at };
   for (const [p, sq] of Object.entries(HIDDEN[kind])) if (p !== 'K' || !Object.values(at).includes('K')) at[sq] ??= p;
   const rows = Array.from({ length: h }, (_, y) => Array.from({ length: w }, (_, x) => at[`${x},${y}`] ?? '1').join(''));
-  const g = kind === 'xiangqi' ? xiangqi.parse(rows) : kind === 'jungle' ? jungle.parse(rows) : kind === 'shogi' ? shogi.parse(`${rows.join('/')} b - 1`) : chess.parse(`${rows.join('/')} w ${card.cas ?? '-'} ${card.ep ?? '-'}`);
-  const E = { xiangqi, chess, shogi, jungle }[kind], from = card.who.map((s) => { const [x, y] = s.split(',').map(Number); return y * w + x; });
+  const g = kind === 'xiangqi' ? xiangqi.parse(rows) : kind === 'jungle' ? jungle.parse(rows) : kind === 'triarmy' ? triarmy.parse(rows) : kind === 'shogi' ? shogi.parse(`${rows.join('/')} b - 1`) : chess.parse(`${rows.join('/')} w ${card.cas ?? '-'} ${card.ep ?? '-'}`);
+  const E = { xiangqi, chess, shogi, jungle, triarmy }[kind], from = card.who.map((s) => { const [x, y] = s.split(',').map(Number); return y * w + x; });
+  if (card.hero) g.cells[from[0]].hero = true;
   const marks = new Map();
   for (const m of E.moves(g, 0)) if (from.includes(m.from) && (!card.castle || m.castle != null)) marks.set(m.to, !!g.cells[m.to]);
   return { w, h, view: E.view(g, 0), marks }; // marks: square -> does it take a piece

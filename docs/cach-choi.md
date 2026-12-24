@@ -1088,7 +1088,58 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
 - Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
 
-## Cờ quân đội
+## Cờ Tư Lệnh
+
+**Mục tiêu**
+- Bắt Tư lệnh địch, hoặc diệt hết một binh chủng của địch.
+
+**Một lượt**
+- Đỏ đi trước. Mỗi lượt đi một quân, hoặc một nhóm quân đang chở nhau.
+- Chạm quân rồi chạm chỗ muốn đi. Có nhiều cách đi tới đó thì bảng chọn hiện ra ở dưới.
+- Quân bộ bắn tàu ngoài biển, hoặc tàu bắn quân trên đất, thì bắn xong vẫn đứng yên.
+
+**Thắng thua**
+- Bắt được Tư lệnh thì thắng.
+- Diệt cả 2 Không quân, cả 2 Hải quân, hoặc đủ 6 quân bộ chủ lực (2 Bộ binh, 2 Pháo, 2 Xe tăng) cũng thắng.
+- 100 lượt không ai ăn quân thì so điểm quân đã ăn: Hải quân 80, Không quân 40, Pháo 30, Xe tăng và Tên lửa 20, còn lại 10, anh hùng thêm 10.
+
+**Cách đi từng quân**
+- Tư lệnh: Đi ngang hoặc dọc bao xa cũng được, nhưng chỉ ăn quân đứng sát bên. Hai Tư lệnh không được nhìn thẳng nhau. Vào Sở chỉ huy để được che chở.
+- Sở chỉ huy: Đứng yên, không ăn quân. Tư lệnh ngồi trong thì Bộ binh, Dân quân, Cao xạ, Tên lửa chỉ phá được Sở chỉ huy trước.
+- Bộ binh, Công binh, Cao xạ: Đi và ăn 1 bước ngang hoặc dọc. Công binh cõng được Pháo, Cao xạ, Tên lửa qua sông. Cao xạ giữ vùng trời 1 bước quanh nó.
+- Dân quân: Đi và ăn 1 bước theo mọi hướng.
+- Xe tăng: Đi và ăn 1 hoặc 2 bước ngang, dọc. Chở được một quân nhẹ.
+- Pháo binh: Đi tới 3 bước theo mọi hướng. Bắn vượt qua đầu quân khác, nhưng đi thì không vượt được.
+- Tên lửa: Đi và ăn 2 bước ngang, dọc hoặc 1 bước chéo. Vùng trời nó giữ cũng rộng như vậy.
+- Không quân: Bay tới 4 bước theo mọi hướng, qua đầu mọi quân. Ăn xong được ở lại hoặc bay về. Bay vào vùng phòng không địch thì bị bắn rơi.
+- Hải quân: Đi tới 4 bước trên biển, dọc bờ và đoạn sông trước chỗ cạn. Bắn quân trên đất trong 3 bước mà vẫn đứng yên. Giữ vùng trời 1 bước.
+- Quân nặng qua sông: Pháo, Cao xạ, Tên lửa chỉ qua sông ở hai chỗ cạn (cột f và h, chỗ có đá), hoặc khi bắn trúng địch bên kia, hoặc được Công binh cõng.
+- Anh hùng (viền vàng): Quân nào chiếu được Tư lệnh địch thì thành anh hùng tới hết ván: xa thêm 1 bước và đi được chéo. Máy bay anh hùng không bị bắn rơi. Hình là Bộ binh anh hùng.
+
+**Phòng không**
+- Bấm "Hiện vùng phòng không" để thấy vùng trời mỗi bên đang giữ.
+- Máy bay bay qua vùng đó thì bị bắn rơi và mất lượt.
+- Máy bay được lao vào Cao xạ, Tên lửa hoặc tàu đang giữ vùng trời. Cả hai cùng mất.
+
+**Chở quân**
+- Xe tăng chở 1 Tư lệnh, Bộ binh hoặc Dân quân. Máy bay chở thêm được cả Xe tăng. Tàu chở 2 quân, kể cả máy bay, nhưng chỉ 1 Xe tăng.
+- Lên xe tốn một lượt. Lượt sau cả nhóm đi chung, hoặc tách ra từng quân, mỗi quân được đi một lần trong cùng lượt. Xong thì bấm "Xong lượt".
+- Máy bay được bay tới, thả quân rồi bay về ngay.
+- Quân chở bị ăn thì mất cả nhóm.
+- Tàu được bắn một tàu địch và một mục tiêu trên đất trong cùng một lượt.
+
+**Các kiểu chơi**
+- Đủ luật.
+- Ván dễ: không chở quân, không có anh hùng. Hợp để làm quen.
+- Tick "Không được để Tư lệnh mình bị chiếu": đang bật sẵn. Bỏ tick thì được đi, nhưng có thể mất Tư lệnh ngay.
+- Tick "Quân cuối cùng bên Tư lệnh thành anh hùng": đang tắt.
+
+**Cần biết**
+- Trò này của ông Nguyễn Quí Hải. Hình vẽ và lời hướng dẫn ở đây do Xóm Chơi tự làm. Các bản luật khác nhau vài chỗ nhỏ, chỗ nào khác nhà bạn thì báo lỗi giúp.
+- Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
+- Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
+
+## Lục quân kỳ
 
 **Mục tiêu**
 - Ăn Cờ hiệu của đối thủ.

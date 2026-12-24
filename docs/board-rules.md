@@ -114,7 +114,7 @@ Các ô tick, không áp dụng cho Cờ thú úp:
 - **G8 (chọn ở sảnh):** Chấp quân 2 tới 9: Đen đặt sẵn quân ở các điểm sao theo thứ tự góc, cạnh, giữa, rồi Trắng đi trước. Bàn 9x9 chấp tối đa 5 quân.
 - **G9 (chọn ở sảnh):** Điểm bù cho Trắng: 7,5 (mặc định), 6,5, 5,5, 0,5 hoặc không bù.
 
-## Cờ quân đội: bản Lục quân đầy đủ
+## Lục quân kỳ: bản Lục quân đầy đủ
 - **Q1:** Bàn 5 cột, mỗi bên 6 hàng. Giữa hai bên là tiền tuyến, chỉ qua được ở cột 1, 3 và 5. Cột 2 và 4 bị núi chặn.
 - **Q2:** Mỗi bên có 2 ô sở chỉ huy ở hàng cuối (cột 2 và 4), 5 trại (hàng 3 cột 2 và 4, hàng 4 cột 3, hàng 5 cột 2 và 4, đếm từ hàng cuối của mình). Đường sắt chạy ngang hàng 2 và hàng 6, dọc cột 1 và cột 5 từ hàng 2 tới hàng 6, và nối hai bên ở cột 1, 3, 5.
 - **Q3:** Mỗi bên 25 quân, cấp từ cao xuống thấp: Tư lệnh (9), Quân trưởng (8), 2 Sư trưởng (7), 2 Lữ trưởng (6), 2 Trung đoàn trưởng (5), 2 Tiểu đoàn trưởng (4), 3 Đại đội trưởng (3), 3 Trung đội trưởng (2), 3 Công binh (1). Thêm 2 Bom, 3 Mìn và 1 Cờ hiệu.
@@ -133,7 +133,7 @@ Các ô tick, không áp dụng cho Cờ thú úp:
 - **Q8 (mình tự quyết):** Mỗi người chỉ thấy cấp quân của mình. Kết quả đánh nhau chỉ báo bên tấn công thắng, bên bị đánh thắng hay cả hai cùng mất. Người xem không thấy cấp quân của bên nào.
 - **Q9 (mình tự quyết):** 100 lượt đi liền không có trận đánh nào thì hòa.
 
-## Cờ quân đội: bản bàn nhỏ dễ chơi (mình tự thiết kế)
+## Lục quân kỳ: bản bàn nhỏ dễ chơi (mình tự thiết kế)
 - **Q10:** Bàn 5 cột, mỗi bên 4 hàng. Không có đường sắt, trại hay sở chỉ huy. Qua tiền tuyến ở cột nào cũng được.
 - **Q11:** Mỗi bên 10 quân: Tư lệnh (9), Sư trưởng (7), 2 Trung đoàn trưởng (5), 2 Đại đội trưởng (3), Công binh (1), Bom, Mìn, Cờ hiệu. Cờ hiệu ở hàng cuối, Mìn ở hai hàng cuối, Bom không ở hàng đầu.
 - **Q12:** Mỗi lượt đi một quân một bước ngang hoặc dọc. Cách xếp quân, đánh nhau, thắng thua và hòa giống bản đầy đủ (Q4, Q6 đến Q9).
@@ -176,3 +176,62 @@ Các ô tick, không áp dụng cho Cờ thú úp:
 - **CD3:** Tường không được chồng lên tường khác, không được cắt chéo qua tường khác. Tường không được làm cho bất kỳ bên nào hết đường tới đích.
 - **CD4 (mình tự quyết theo luật phổ biến):** Quân đối thủ đứng kề bên thì được nhảy qua nếu ô phía sau trống và không có tường. Nếu phía sau bị tường hoặc mép bàn chặn thì được đi chéo sang một bên của quân đối thủ.
 - **CD5:** Tới hàng đích là thắng. Quá 200 nước mà chưa ai tới thì hòa (mình tự quyết).
+
+## Cờ Tư Lệnh (trò của ông Nguyễn Quí Hải)
+Nguồn chính là tờ luật AncientChess, chỗ thiếu thì theo Board Game Arena và RulesPal. Chỗ đánh dấu (*) là nguồn thiếu hoặc nói khác nhau, mình chọn tạm.
+
+**Bàn và xếp quân**
+- **BQ1 Bàn:** 11 cột a-k, 12 hàng, quân đứng ở giao điểm. Cột a, b là biển, cột c là bờ biển. Sông nằm giữa hàng 6 và 7. Hai chỗ cạn qua sông ở cột f và h (*).
+- **BQ2 Quân:** Mỗi bên 19 quân, xếp sẵn đối xứng, Đỏ đi trước (*). Hàng của Đỏ, Xanh thì lật ngược lại:
+
+| Quân | Số | Vị trí Đỏ | Đi | Ăn |
+|---|---|---|---|---|
+| Tư lệnh | 1 | g1 | Thẳng, bao xa cũng được | Chỉ 1 bước |
+| Sở chỉ huy | 2 | f2, h2 | Không đi | Không ăn |
+| Bộ binh | 2 | c5, k5 | 1 bước thẳng | Như đi |
+| Dân quân | 1 | g5 | 1 bước thẳng hoặc chéo | Như đi |
+| Công binh | 2 | d5, j5 | 1 bước thẳng | Như đi |
+| Xe tăng | 2 | f4, h4 | 1-2 bước thẳng | Như đi |
+| Pháo binh | 2 | d3, j3 | 1-3 bước thẳng, chéo | Bắn vượt qua quân khác |
+| Cao xạ | 2 | e4, i4 | 1 bước thẳng | Như đi |
+| Tên lửa | 1 | g3 | 1-2 bước thẳng, 1 bước chéo | Như đi |
+| Không quân | 2 | e2, i2 | 1-4 bước thẳng, chéo, bay qua mọi quân | Như đi |
+| Hải quân | 2 | b2, c4 | 1-4 bước thẳng, chéo trên nước | Biển 1-4, bắn đất liền 1-3 |
+
+Chỗ xếp quân lấy theo hình trong tờ luật AncientChess. RulesPal ghi ngược chỗ của Pháo và Cao xạ, mình theo tờ luật.
+
+**Địa hình**
+- **BQ3:** Hải quân đi trên biển, dọc bờ và vào đoạn sông tới trước chỗ cạn, không lên đất, không qua chỗ cạn. Quân bộ không xuống biển. Bờ thì quân nào cũng đứng được, tàu và quân bộ không cản đường nhau ở bờ.
+- **BQ4:** Tư lệnh, Bộ binh, Dân quân, Xe tăng, Công binh và Không quân qua sông ở đâu cũng được.
+- **BQ5:** Pháo, Cao xạ, Tên lửa chỉ qua sông ở chỗ cạn, hoặc được Công binh cõng, hoặc khi bắn trúng địch bên kia sông.
+
+**Ăn quân**
+- **BQ6:** Thường thì đi vào chỗ quân bị ăn. Quân bộ bắn tàu ngoài biển, và tàu bắn quân trong đất liền, thì đứng yên tại chỗ.
+- **BQ7:** Không quân ăn xong được chọn ở lại hoặc bay về chỗ cũ. Ăn máy bay địch thì phải ở lại.
+- **BQ8:** Hải quân được bắn cả tàu và mục tiêu trên đất trong cùng một lượt.
+
+**Phòng không**
+- **BQ9:** Hải quân và Cao xạ giữ vùng trời 1 bước thẳng. Tên lửa giữ 2 bước thẳng và 1 bước chéo. Máy bay địch bay qua vùng này thì bị bắn rơi và mất lượt.
+- **BQ10:** Máy bay được đánh đổi mạng: lao vào Cao xạ, Tên lửa hoặc tàu đang giữ vùng trời thì cả hai cùng mất.
+
+**Chở quân**
+- **BQ11:** Xe tăng và Không quân chở 1 quân: Tư lệnh, Bộ binh hoặc Dân quân. Máy bay chở được thêm loại Xe tăng (*). Tàu chở tối đa 2 quân (*): Tư lệnh, Bộ binh, Dân quân, Xe tăng, Không quân, và nhiều nhất 1 Xe tăng (*). Công binh cõng 1 Pháo, Cao xạ hoặc Tên lửa qua sông.
+- **BQ12:** Lên xe tốn một lượt. Quân chở và quân được chở đi chung, hoặc tách ra từng quân trong cùng một lượt, mỗi quân được đi và ăn một lần. Máy bay được thả khách rồi bay về. Quân chở bị ăn thì mất cả nhóm.
+
+**Tư lệnh, anh hùng, thắng thua**
+- **BQ13:** Hai Tư lệnh không được nhìn thẳng nhau trên một đường trống. Tư lệnh vào được Sở chỉ huy. Ở trong đó, Bộ binh, Dân quân, Cao xạ, Tên lửa chỉ phá được Sở chỉ huy, còn quân khác thì ăn được Tư lệnh.
+- **BQ14 Anh hùng:** Quân nào chiếu Tư lệnh địch thì thành anh hùng tới hết ván: đi và ăn xa thêm 1 bước, đi được chéo. Máy bay anh hùng không bị phòng không bắn.
+- **BQ15 Thắng:** Bắt Tư lệnh, hoặc diệt cả 2 Không quân, hoặc cả 2 Hải quân, hoặc đủ 6 quân bộ (2 Bộ binh, 2 Pháo, 2 Xe tăng).
+- **BQ16 Tính điểm khi ván bế tắc:** 100 lượt không ai ăn quân thì so điểm quân đã ăn theo bảng điểm gốc, bằng điểm thì hòa. Mốc 100 lượt là mình tự đặt.
+
+**Kiểu chơi và ô tick ở sảnh**
+- Kiểu chơi: **Đủ luật** (mặc định) và **Ván dễ** (không chở quân, không anh hùng).
+- Ô tick bật sẵn: Không được đi nước để Tư lệnh mình bị chiếu.
+- Ô tick tắt sẵn: Quân cuối cùng che chắn cho Tư lệnh cũng thành anh hùng (chỉ một nguồn ghi).
+
+**Chi tiết mình chọn khi làm máy**
+- **BQ17:** Quân đang được chở thì không chở quân khác. Quân chở đi một mình chỉ khi trên đó còn đúng một quân và chỗ đó là đất hoặc bờ.
+- **BQ18:** Súng của tàu bắn vượt qua quân khác (Board Game Arena). Ngư lôi và đường đi của tàu thì bị tàu khác cản.
+- **BQ19:** Tư lệnh đang ngồi trong xe tăng, máy bay hoặc tàu thì không tính là nhìn thẳng (RulesPal). Đang ở Sở chỉ huy thì vẫn tính.
+- **BQ20:** Máy bay ăn tàu ngoài biển thì luôn bay về, vì không đậu trên biển được. Máy bay chỉ đậu trên đất, bờ, hoặc trên tàu nhà.
+- **BQ21:** Công binh đang cõng chỉ được đi đúng bước qua sông.

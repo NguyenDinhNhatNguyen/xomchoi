@@ -1074,3 +1074,18 @@ dialog.pick { width: min(860px, calc(100vw - 20px)); } .pick-head { justify-cont
 @media (max-width: 420px) { .hw { grid-template-columns: 136px 1fr; gap: 10px; } }
 
 .bsvg .beast { stroke: #fff; stroke-width: .8; pointer-events: none; } .bsvg .beast.p0 { fill: #b3202c; } .bsvg .beast.p1 { fill: #1d4ed8; } .bsvg .ptext.beast-t { font-size: 9.5px; font-weight: 700; fill: #fff; }
+
+/* Cờ Tư Lệnh: coast map, discs with an emblem and a name */
+.v-triarmy .bboard { fill: #6b5a37; } .v-triarmy .coord { fill: #f5ead0; } .g-triarmy path, .g-triarmy ellipse, .tri-zone { pointer-events: none; }
+.tri-land { fill: #cdbf86; } .tri-sea { fill: #4d92b8; } .tri-bank { fill: none; stroke: #e8dfb8; stroke-width: 2.5; } .tri-stone { fill: #b9a878; stroke: #6d6142; stroke-width: 1; }
+.tri-line { fill: none; stroke: #2f3b2a; stroke-width: 1; opacity: .55; } .bsvg .ptext.tri-word { font-size: 13px; letter-spacing: 3px; fill: #dcecf4; opacity: .8; }
+.tri-disc { stroke: #fff8e4; stroke-width: 1.4; pointer-events: none; filter: drop-shadow(0 1.5px 1px #0007); } .tri-disc.p0 { fill: #b3202c; } .tri-disc.p1 { fill: #1f4fae; } .tri-disc.rider { stroke-width: 1; }
+.tri-disc.hero { stroke: #ffcf33; stroke-width: 3.2; } .tri-disc.rider.hero { stroke-width: 2.2; } .tri-emblem { fill: #fff; }
+.tri-tag { stroke: #fff8e4; stroke-width: .7; pointer-events: none; } .tri-tag.p0 { fill: #7d1019; } .tri-tag.p1 { fill: #12336f; } .bsvg .ptext.tri-t { font-size: 8.4px; font-weight: 700; fill: #fff; }
+.tri-zone { stroke: none; } .tri-zone.p0 { fill: #b3202c42; } .tri-zone.p1 { fill: #1f4fae4d; } .bsvg .target.danger { stroke: #e0262f; fill: none; stroke-width: 3; stroke-dasharray: 4 3; }
+.v-triarmy .cell.last { fill: rgba(255, 214, 64, .5); }
+.board.zoom { overflow: auto; -webkit-overflow-scrolling: touch; max-height: 78vh; } .board.zoom .bsvg { width: 780px; max-width: none; }
+.board-tools button { width: auto; } .tri-pick { position: sticky; bottom: 8px; z-index: 6; box-shadow: 0 4px 18px #000a; }
+@media (min-width: 900px) { .board-tools .zoomer { display: none; } }
+@media (max-width: 899px) { .tri-pick { padding-right: 76px; } .board-tools button { font-size: .85rem; padding: 0 10px; } }
+@media (min-width: 900px) { .board.zoom { max-height: none; } .board.zoom .bsvg { width: 100%; } }

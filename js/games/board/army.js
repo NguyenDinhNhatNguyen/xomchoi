@@ -1,9 +1,9 @@
-// Cờ quân đội, rules Q1-Q12 in docs/board-rules.md. Pure functions.
+// Lục quân kỳ, rules Q1-Q12 in docs/board-rules.md. Pure functions.
 // Cell index = y * 5 + x. y = 0 is Xanh's (side 1) back row; Đỏ (side 0) sits at the bottom and moves first.
 // Pieces: '9'..'1' ranks (1 = Công binh), 'B' bom, 'M' mìn, 'F' cờ hiệu. Move key "x,y-x,y"; setup keys "sI-J", "random", "ready".
 import { cellName } from './coords.js';
 export const id = 'army';
-export const name = 'Cờ quân đội';
+export const name = 'Lục quân kỳ';
 export const SIDES = ['Đỏ', 'Xanh'];
 export const MODES = [['full', 'Lục quân đầy đủ'], ['small', 'Bàn nhỏ dễ chơi']];
 export const NAME = { 9: 'Tư lệnh', 8: 'Quân trưởng', 7: 'Sư trưởng', 6: 'Lữ trưởng', 5: 'Trung đoàn trưởng', 4: 'Tiểu đoàn trưởng', 3: 'Đại đội trưởng', 2: 'Trung đội trưởng', 1: 'Công binh', B: 'Bom', M: 'Mìn', F: 'Cờ hiệu' };

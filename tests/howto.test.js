@@ -41,3 +41,13 @@ test('Cờ thú: đi thường, bơi, nhảy hồ', () => {
 test('Hướng dẫn chữ cũng có đủ từng quân', () => {
   for (const k of Object.keys(HOWTO)) assert.equal(guide(k).sections.find(([x]) => x === MOVES)[1].length, HOWTO[k].length, k);
 });
+
+test('Cờ Tư Lệnh: hình cách đi khớp luật', () => {
+  const near = list('5,8', '7,8', '6,7', '6,9'), diag = ['5,7', '7,7', '5,9', '7,9'];
+  assert.equal(marks('triarmy', 'Sở'), ''); assert.equal(marks('triarmy', 'Bộ binh'), near); assert.equal(marks('triarmy', 'Dân quân'), list(...near.split(' '), ...diag));
+  assert.equal(marks('triarmy', 'Xe tăng'), list(...near.split(' '), '4,8', '8,8', '6,6', '6,10'));
+  const c = marks('triarmy', 'Tư lệnh'); assert.ok(c.includes('6,7x') && !c.includes('9,8') && c.includes('2,8') && !c.includes('1,8'));
+  const a = marks('triarmy', 'Pháo'); assert.ok(a.includes('8,8x') && !a.includes('7,8') && !a.includes('9,8'));
+  const n = marks('triarmy', 'Hải quân'); assert.ok(n.includes('5,9x') && n.includes('2,9x') && n.includes('4,6') && !n.includes('5,6') && !n.includes('3,7'));
+  assert.ok(marks('triarmy', 'Quân nặng').includes('5,5')); assert.equal(marks('triarmy', 'Anh hùng').split(' ').length, 16);
+});

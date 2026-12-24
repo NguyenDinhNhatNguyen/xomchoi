@@ -23,7 +23,7 @@ export function think(s, side, level = 'medium', rng = Math.random, budgetMs = 1
   const v = VARIANTS[s.kind];
   if (s.offer === 1 - side) return { kind: 'decline' }; // bots never take a draw
   if (!v.toMove(s.g).includes(side)) return null;
-  const list = v.moves(s.g, side);
+  const list = (v.quick ?? v.moves)(s.g, side);
   if (!list.length) return null;
   const key = s.kind === 'go' ? goMove(s.g, side, list, rng)
     : s.kind === 'army' && s.g.phase === 'setup' ? 'ready'
@@ -39,6 +39,7 @@ function material(kind, g, side) {
   if (kind === 'morris') return g.hand[side] - g.hand[1 - side] + g.cells.reduce((n, x) => n + (x == null ? 0 : x === side ? 1 : -1), 0);
   if (kind === 'hex') return hexDistance(g, 1 - side) - hexDistance(g, side);
   if (kind === 'quoridor') return pathLen(g, 1 - side) - pathLen(g, side) + 0.3 * (g.walls[side] - g.walls[1 - side]);
+  if (VARIANTS[kind].material) return VARIANTS[kind].material(g, side);
   const val = VALUE[kind];
   let sum = 0;
   for (const c of g.cells) if (c?.p) sum += (val[c.p] ?? 0) * (c.s === side ? 1 : -1) + (c.pro ? (c.s === side ? 2 : -2) : 0);
@@ -60,7 +61,7 @@ function searchMove(v, s, side, list, level, rng, budgetMs) {
     const t = v.toMove(g)[0];
     if (t !== me) return -score(g, 1 - me, depth, -beta, -alpha); // the side to move did not change hands as expected
     let best = -Infinity;
-    for (const m of order(v.moves(g, me))) {
+    for (const m of order((v.quick ?? v.moves)(g, me))) {
       if (Date.now() > deadline) { timeUp = true; break; }
       const r = v.apply(g, me, m.key);
       const val = -score(r.g, 1 - me, depth - 1, -beta, -alpha, r.check);
