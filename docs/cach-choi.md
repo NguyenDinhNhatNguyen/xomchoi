@@ -631,12 +631,12 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - 1 xúc xắc, chỉ ra 6 mới được xuất ngựa.
 - 2 xúc xắc, đi theo tổng. Ra cặp 1 và 6 hoặc cặp trùng thì được xuất ngựa và được đổ tiếp.
 
-**Luật thêm**
-- Không được đi vượt qua ngựa khác.
+**Luật chọn ở sảnh**
+- Ngựa phía trước chặn đường: đổ số lớn hơn khoảng cách tới con ngựa đó thì con này không đi được. Luật này bật sẵn.
 - Lên cột về đích phải đổ đúng số của từng ô.
 
 **Cần biết**
-- Vào giữa phải đổ đúng số, không được dư.
+- Vào giữa phải đổ đúng số, không được dư. Chơi 2 xúc xắc thì ngựa sát đích được dùng một con nếu tổng không vừa.
 - Đổ tiếp tối đa 3 lần liền.
 - Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
 
@@ -992,7 +992,7 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Bắn chìm hết tàu đối thủ trước.
 
 **Một lượt**
-- Đầu ván xếp tàu rồi bấm "Sẵn sàng".
+- Đầu ván kéo tàu tới chỗ bạn muốn, chạm vào tàu để xoay, rồi bấm "Sẵn sàng".
 - Bắn một ô của đối thủ. Trúng thì được bắn tiếp.
 
 **Thắng thua**
@@ -1212,14 +1212,19 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Là người cuối cùng chưa trúng đạn.
 
 **Một lượt**
-- Mỗi vòng mỗi người 5 lá. Ai cũng đặt sẵn 1 viên đạn.
-- Vòng cược 1: theo mức đạn, tố lên (tối đa 6 viên) hoặc bỏ bài.
-- Đổi bài một lần: bỏ 0 tới 5 lá và rút lại. Rồi cược vòng 2.
+- Mỗi vòng mỗi người 2 lá úp. Ai cũng đặt sẵn 1 viên đạn.
+- Cược: theo mức đạn, tố lên (tối đa 6 viên) hoặc bỏ bài.
+- Đổi bài một lần: bỏ 0 tới 2 lá và rút lại.
+- Lật 3 lá trên bàn rồi cược, lật lá thứ tư rồi cược, lật lá thứ năm rồi cược lần cuối.
 
 **Thắng thua**
-- Ngửa bài theo thứ tự tay poker. Người cao nhất an toàn.
+- Ghép 2 lá trên tay với 5 lá trên bàn, lấy 5 lá tốt nhất. Người cao nhất an toàn.
 - Những người còn theo khác bóp cò đúng bằng mức đạn. Bỏ bài thì bóp cò 1 lần.
 - Trúng đạn thì bị loại. Người cuối cùng còn lại thắng.
+
+**Các kiểu chơi**
+- 2 lá trên tay, 5 lá trên bàn: như trên.
+- 5 lá trên tay, không có lá bàn: đổi 0 tới 5 lá, có 2 lần cược.
 
 **Cần biết**
 - Thứ tự tay: mậu thầu, đôi, hai đôi, ba, sảnh, thùng, cù lũ, tứ quý, thùng phá sảnh.
@@ -1303,6 +1308,37 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Tư Kho: Cuối lượt giữ thêm 2 lá.
 - Bảy Ghi Thù: Mất máu mà còn sống thì rút 1 lá cho mỗi máu.
 - Chín Buôn: Đầu lượt rút 3 lá, nhưng ít hơn 1 máu.
+
+**Thời gian**
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+## Vụ án ở làng
+
+**Mục tiêu**
+- Tìm ra ba lá máy đã giấu: ai là thủ phạm, dùng hung khí nào, ở nơi nào.
+
+**Một lượt**
+- Tới lượt thì nêu một bộ ba gồm một nghi phạm, một hung khí và một nơi.
+- Lần lượt từ người ngồi kế bạn, ai không có lá nào trong ba lá đó thì qua. Người đầu tiên có thì chọn một lá cho riêng bạn xem.
+- Hỏi xong thì được kết án, hoặc hết lượt.
+
+**Thắng thua**
+- Kết án đúng cả ba lá thì thắng.
+- Kết án sai thì không được hỏi và kết án nữa, nhưng vẫn phải đưa lá bác bỏ cho người khác.
+- Ai cũng kết án sai thì không ai thắng.
+
+**Cách dùng sổ tay**
+- Mỗi hàng là một lá, mỗi cột là một người.
+- Máy tự ghi lá bạn có, lá bạn được xem, và ai không có lá nào khi bị hỏi.
+- Chạm ô trống để tự ghi dấu nghi, không có, hoặc có. Chỉ mình bạn thấy sổ của bạn.
+- Hàng tô vàng là lá không ai có, tức là đáp án.
+
+**Mẹo**
+- Nêu cả lá đang có trên tay để dò đúng một lá còn lại.
+- Người khác bác bỏ nhau cũng cho manh mối: người đó có ít nhất một trong ba lá.
+
+**Luật thêm**
+- Phải đi tới nơi muốn hỏi: có bản đồ 3x3 nơi, đầu lượt đi 1-3 bước rồi chỉ được hỏi về nơi đang đứng.
 
 **Thời gian**
 - Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.

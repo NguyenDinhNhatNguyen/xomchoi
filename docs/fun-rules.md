@@ -63,7 +63,7 @@ Các chỗ ghi "(mình tự quyết)" là luật mình chọn khi luật dân gi
 
 ## Bắn tàu (2 người)
 - **BT1:** Mỗi bên có bàn 10x10 với 5 tàu dài 5, 4, 3, 3, 2 ô, nằm ngang hoặc dọc, không chồng nhau.
-- **BT2:** Máy xếp tàu ngẫu nhiên. Người chơi bấm "Xếp lại" để đổi, xong thì bấm "Sẵn sàng".
+- **BT2:** Máy xếp sẵn tàu ngẫu nhiên. Người chơi kéo tàu tới chỗ khác, chạm vào tàu để xoay, hoặc bấm "Xếp ngẫu nhiên". Xong thì bấm "Sẵn sàng". Tàu được nằm sát nhau.
 - **BT3:** Hai bên lần lượt bắn một ô của đối thủ. Trúng thì được bắn tiếp (mình tự quyết).
 - **BT4:** Tàu bị trúng hết ô thì chìm và hiện ra cho cả hai bên. Chìm hết tàu thì thua.
 - **BT5:** Hết giờ thì máy bắn ngẫu nhiên một ô chưa bắn.
@@ -95,15 +95,16 @@ Các chỗ ghi "(mình tự quyết)" là luật mình chọn khi luật dân gi
 ## Cờ cá ngựa (2-4 người)
 - **CN1:** Bàn chữ thập 15x15 như bàn cá ngựa thật. Đường đua là vòng 52 ô. Mỗi người 4 ngựa trong chuồng ở một góc. Ô xuất phát là ô sát mép bàn, ngay sau đầu cột về đích của màu mình (mình tự quyết). Ô xuất phát của người sau cách người trước 13 ô. 2 người thì ngồi hai góc đối diện.
 - **CN2:** Đổ 1 xúc xắc. Chủ phòng chọn kiểu xuất quân ở sảnh: ra 1 hoặc 6 (mặc định), hoặc chỉ ra 6. Ra số xuất quân thì được đưa một ngựa ra ô xuất phát, hoặc đi ngựa khác.
-- **CN3:** Ngựa dừng đúng ô có ngựa đối thủ thì đá ngựa đó về chuồng. Xuất quân ra ô đang có ngựa đối thủ cũng đá. Được đi qua ngựa khác (mình tự quyết). Hai ngựa của mình không đứng chung ô.
+- **CN3:** Ngựa dừng đúng ô có ngựa đối thủ thì đá ngựa đó về chuồng. Xuất quân ra ô đang có ngựa đối thủ cũng đá. Hai ngựa của mình không đứng chung ô.
 - **CN4:** Đi đủ vòng 52 ô, tới đầu cột về đích ngay trước ô xuất phát của mình, thì rẽ vào cột về đích 5 ô màu mình đánh số 1-5, rồi tới đích ở giữa bàn. Phải đổ đúng số, quá thì không đi được.
 - **CN5:** Ra 6 thì đổ tiếp, tối đa 3 lần liền. Không đi được con nào thì qua lượt.
 - **CN6:** Đưa đủ 4 ngựa về đích trước thì thắng.
 - **CN7:** Hết giờ: chưa đổ thì máy đổ, đã đổ thì máy đi con ngựa xa nhất.
 - **CN8:** Trên màn hình: chạm xúc xắc để đổ, chạm con ngựa đang sáng để đi. Ngựa đi từng ô một.
-- **CN9 (luật thêm, tick để bật):** Không được đi vượt qua ngựa khác trên vòng đua, của mình hay của người khác.
+- **CN9 (bật sẵn, bỏ tick để tắt):** Ngựa phía trước chặn đường. Số đổ ra lớn hơn khoảng cách tới con ngựa đó thì không đi được, dù là ngựa mình hay ngựa người khác. Trong cột về đích, ngựa mình cũng chặn ngựa mình.
 - **CN10 (luật thêm, tick để bật):** Lên chuồng kiểu Việt Nam. Ngựa phải dừng đúng ở đầu cột về đích. Muốn lên ô số n phải đổ ra đúng n, lên từng ô một. Đang ở ô 5 thì đổ 6 để về đích.
 - **CN11:** Kiểu 2 xúc xắc: đi theo tổng hai con. Ra cặp 1-6 hoặc cặp trùng thì được xuất ngựa và được đổ tiếp, tối đa 3 lần liền. Chủ phòng chọn 1 hay 2 xúc xắc ở ô Kiểu chơi.
+- **CN12:** Kiểu 2 xúc xắc: ngựa từ ô sát đầu cột về đích trở đi, nếu tổng không vừa thì được dùng một con xúc xắc (mình tự quyết). Không có luật này thì ngựa cần đúng 1 điểm sẽ không bao giờ về được.
 
 # Đoán chữ (ô riêng trên trang chủ, dùng chung bộ máy Góc Tiệc)
 
@@ -287,6 +288,7 @@ Chỉ lấy kiểu chơi chung của game mua bán đất. Tên, bàn, giá, lá
 - **PD3:** Đổi bài: lần lượt mỗi người còn theo bỏ 0-5 lá và rút lại đủ số lá đó.
 - **PD4:** Vòng cược 2 giống vòng 1, mức đạn giữ từ vòng 1.
 - **PD5:** Ngửa bài, xếp hạng tay như poker thường (mậu thầu tới thùng phá sảnh). Người có tay cao nhất an toàn, bằng nhau thì cùng an toàn. Mỗi người còn theo khác bóp cò đúng bằng mức đạn, trúng đạn thì dừng. Người bỏ bài bóp cò 1 lần ngay khi bỏ. Chỉ còn 1 người theo thì người đó thắng vòng, không phải ngửa bài.
+- **PD7:** Kiểu mặc định là 2 lá trên tay, 5 lá trên bàn như poker thường, thêm một lần đổi bài. Thứ tự: chia 2 lá, cược, đổi 0-2 lá, lật 3 lá bàn, cược, lật lá thứ tư, cược, lật lá thứ năm, cược, ngửa bài. Tay là 5 lá tốt nhất trong 7 lá. Kiểu 5 lá ở PD1-PD4 vẫn chọn được ở sảnh.
 - **PD6:** Trúng đạn thì bị loại (BC3). Vòng sau do người kế tiếp người mở vòng trước mở. Người cuối cùng còn lại thắng. Hết giờ thì máy theo khi đang cược, không đổi lá khi đang đổi bài.
 
 ## Tham thì thâm (3-8 người)
@@ -352,3 +354,14 @@ Kiểu chơi phe ẩn bắn nhau theo khoảng cách. Tên, nhân vật, hình, 
 - **MT9 Chết:** Hết máu thì lá Hồi máu trên tay tự dùng để cứu. Không cứu được thì lật vai, bỏ hết bài. Ai hạ Băng cướp thì rút 3 lá. Cảnh sát trưởng hạ nhầm Phó cảnh sát thì bỏ hết bài của mình.
 - **MT10 Luật thêm (tick để bật), Nhân vật:** Mỗi người có một nhân vật công khai. Tám Ống Nhòm: thấy người khác gần hơn 1. Ba Lì: thêm 1 máu. Hai Nhanh Tay: được 2 lá Bắn mỗi lượt. Út Hên: gieo xúc xắc được cộng 1. Năm Thuốc: Hồi máu được 2. Tư Kho: cuối lượt giữ thêm 2 lá. Bảy Ghi Thù: mỗi lần mất máu mà còn sống thì rút 1 lá cho mỗi máu mất. Chín Buôn: đầu lượt rút 3 lá nhưng ít hơn 1 máu.
 - **MT11 Hết giờ:** Không Né, kết thúc lượt, hoặc bỏ các lá cuối.
+
+## Vụ án ở làng (3-6 người)
+Trò suy luận bằng lá bác bỏ. Tên nghi phạm, hung khí và nơi chốn do mình tự đặt, mọi nhân vật đều là tưởng tượng.
+- **AN1:** 21 lá: 6 nghi phạm, 6 hung khí, 9 nơi. Máy giấu mỗi loại 1 lá làm đáp án, chia hết 18 lá còn lại. Số lá mỗi người có thể lệch nhau 1 lá.
+- **AN2 Luật thêm (tick để bật), Phải đi tới nơi muốn hỏi:** 9 nơi xếp thành lưới 3x3. Đầu ván mọi người đứng ở Đình làng (ô giữa). Đầu lượt được đứng yên, hoặc đi tới một nơi cách tối đa số bước gieo được bằng 1 xúc xắc chia đôi làm tròn lên (1-3 bước, đi ngang hoặc dọc).
+- **AN3 Nêu nghi vấn:** Mỗi lượt nêu một lần, gồm một nghi phạm, một hung khí, một nơi. Khi bật AN2 thì nơi phải là nơi mình đang đứng, và không được hỏi cùng một nơi hai lượt liền.
+- **AN4 Bác bỏ:** Từ người kế theo vòng, ai có ít nhất một trong ba lá thì phải chọn một lá cho riêng người hỏi xem. Những người trước đó không có lá nào thì cả bàn đều biết. Người đầu tiên bác bỏ xong là dừng.
+- **AN5 Kết án:** Trong lượt mình, trước hoặc sau khi nêu nghi vấn, được kết án một lần: nêu đủ nghi phạm, hung khí, nơi (nơi nào cũng được). Đúng cả ba thì thắng. Sai thì mất quyền chơi tiếp nhưng vẫn phải bác bỏ người khác.
+- **AN6:** Tất cả đều kết án sai thì không ai thắng, máy lật đáp án. Chỉ còn một người chưa kết án sai thì người đó vẫn phải phá án tiếp.
+- **AN7 Sổ tay:** Lá trên tay và lá được cho xem tự đánh dấu. Người chơi tự ghi thêm dấu hỏi, dấu loại. Sổ chỉ nằm trên máy người đó.
+- **AN8 Hết giờ:** Máy đứng yên, bỏ qua nghi vấn, hoặc cho xem lá đầu tiên trùng.

@@ -1,0 +1,105 @@
+// Pure: what to announce in the middle of the screen when a game's public state changes. Returns [{ text, tone }], shown by announce() in ui.js.
+import { newLines } from './cues.js';
+
+const say = (text, tone = 'info', art) => ({ text, tone, art }); // art: a drawing for big moments, see CALL_ART in ui.js
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const started = (prev, next) => prev && next && next.phase !== 'lobby' && (prev.phase === 'lobby' || prev.round !== next.round || (prev.phase === 'over' && next.phase !== 'over'));
+const same = (prev, next) => prev && next && prev.phase !== 'lobby' && next.phase !== 'lobby' && !started(prev, next);
+
+// Feeds a game's watcher into the announcer. An empty state seen earlier means we sat in the lobby, so the next state is a new game;
+// a state on the very first call means we joined or reloaded in the middle: stay silent.
+export function feed(show) {
+  let seen = false;
+  return (prev, next, make) => {
+    const from = prev ?? (seen ? { phase: 'lobby' } : null);
+    seen = true;
+    if (next) for (const n of make(from, next)) show(n.art, n.text, n.tone);
+  };
+}
+
+// Which log lines are big news, per game. null: that screen announces its own events. Small moves stay in the log only.
+export const HOT = {
+  ludo: /đá một|về đích|xuất/, oanquan: /ăn \d/, dots: /khép/, halma: /về đích|loại/, domino: /hết quân|Ván tắc/, mahjong: /^(phỗng|kháng|ăn|Ù|Tự bốc|Hết quân)/,
+  estate: /phá sản|Kẹt xe|^mua|đấu giá|hội chợ|bay tới|đồng ý đổi|trả nợ|thuê|hội|thưởng|phạt/i, tusac: /^(ăn|làm khạp)/, loto: /kinh/i, slap: /đập/, spot: /tìm ra|chạm sai/,
+  gold: /gãy|sửa|sập|vàng|soi/, bomb: /không hợp lệ|gạch từ/, oldmaid: /đôi/, gofish: /được \d+ lá|trúng lá/, memory: /trúng cặp/, liardice: /cược|bắt nói dối/,
+  quiz: /hết giờ/, wave: /gợi ý|hết giờ/, codes: /gợi ý|:|dừng/, draw: /đoán đúng|hết giờ|bỏ lượt/, truthdare: /quay trúng/, twotruths: /lật câu/, whomost: null, guess: null,
+  ships: null, ice: /rơi thêm/, tower: null, croc: null, pirate: null, greed: /nổ|bắt một người/, bluffdeck: /úp/, bluffpoker: /hô/, gunpoker: /tố|bỏ bài/, roles: /./,
+  west: /^(bắn|thách|giam|cướp|phá|thả)|nổ tung|ngồi tù/, case: /nghi |kết án/,
+  tienlen: /tứ quý|đôi thông|hết bài|tới trắng/, xidach: /xét bài/, poker: /tố|tất tay|bỏ bài/, baicao: null, baucua: null, cheat: /bắt nói dối/, hearts: /phạt/, court: /khai|bắt|chặn|dâng sớ|mất vai/, letter: /./, feast: null,
+};
+const REALTIME = ['slap', 'spot', 'loto', 'bomb', 'quiz', 'draw'];
+
+export function names(list, you) { const n = list.map(you); return n.length < 2 ? n.join('') : `${n.slice(0, -1).join(', ')} và ${n.at(-1)}`; }
+
+// Start, my turn and the winner: the same for every game. opt: { title, mine(state) -> is it my move, winners(state) -> uids }
+export function commonNews(prev, next, uid, you, opt) {
+  if (started(prev, next)) return [say(`${opt.title ? `${opt.title}: b` : 'B'}ắt đầu!`)];
+  if (!same(prev, next)) return [];
+  if (next.phase === 'over') {
+    if (prev.phase === 'over') return [];
+    const w = opt.winners(next) ?? [];
+    return [w.length ? say(`${names(w, you)} thắng!`, w.includes(uid) ? 'good' : 'bad') : say('Hết ván!')];
+  }
+  return next.seats?.length > 2 && opt.mine(next) && !opt.mine(prev) ? [say('Tới lượt bạn!', 'good')] : [];
+}
+
+// Góc Tiệc, Quán Nói Dối, Đoán chữ, board games with many players, and Bài lá: lines are { uid, text }
+export function tableNews(prev, next, uid, you, { title } = {}) {
+  const out = [];
+  if (same(prev, next)) {
+    const hot = HOT[next.kind];
+    for (const l of hot ? newLines(prev.lines, next.lines) : []) {
+      if (!l.text || !hot.test(l.text)) continue;
+      const text = l.text.split(/\. |, chờ/)[0].replace(/\{([^{}]+)\}/g, (_, u) => you(u));
+      out.push(say(l.uid ? `${you(l.uid)} ${text}` : cap(text)));
+    }
+  }
+  const mine = (p) => !REALTIME.includes(next?.kind) && !!p.waiting?.includes(uid);
+  return [...out, ...commonNews(prev, next, uid, you, { title, mine, winners: (p) => p.result?.winners ?? (p.result?.winner ? [p.result.winner] : []) })];
+}
+
+const NIGHT = ['night', 'witch'], QUIET = ['morning', 'votes', 'pass'];
+// lineText(l) is the sentence the log shows; win is the headline of the result page
+export function wolfNews(prev, next, uid, you, lineText, win) {
+  if (started(prev, next)) return [say('Ván bắt đầu. Xem vai của bạn!')];
+  if (!same(prev, next)) return [];
+  const out = [], dark = (p) => NIGHT.includes(p.phase);
+  if (dark(prev) && !dark(next) && next.phase !== 'over') out.push(say('Trời sáng', 'good', 'sun'));
+  const fresh = newLines(prev.lines, next.lines), dead = fresh.filter((l) => l.t === 'died');
+  const art = (l) => (l.by === 'lynch' || !l.by ? 'rope' : 'grave');
+  if (dead.some((l) => l.uid === uid)) out.push(say('Bạn đã chết!', 'bad', 'grave'));
+  const others = dead.filter((l) => l.uid !== uid);
+  if (others.length > 1) out.push(say(`${names(others.map((l) => l.uid), you)} đã chết`, 'bad', 'grave'));
+  else if (others.length) out.push(say(lineText(others[0]), 'bad', art(others[0])));
+  for (const l of fresh) if (l.t !== 'died' && !QUIET.includes(l.t)) { const t = lineText(l); if (t) out.push(say(t, l.t === 'boom' ? 'bad' : l.t === 'peace' ? 'good' : 'info', { peace: 'calm', noLynch: 'calm' }[l.t])); }
+  if (dark(next) && !dark(prev)) out.push(say('Đêm xuống', 'bad', 'moon')); // after the hanging that ended the day
+  if (next.phase === 'vote' && prev.phase !== 'vote') out.push(say('Bỏ phiếu: treo cổ ai?'));
+  if (next.phase === 'over' && prev.phase !== 'over') out.push(say(win ?? 'Hết ván!', next.won?.includes(uid) ? 'good' : 'bad', 'cup'));
+  return out;
+}
+
+export function liarNews(prev, next, uid, you) {
+  if (!prev || !next || next.phase === 'lobby') return [];
+  if (prev.phase === 'lobby' || (prev.phase === 'result' && next.phase !== 'result')) return [say('Xem từ của bạn rồi lần lượt tả!')];
+  const out = [], u = next.lastOut?.uid;
+  if (u && u !== prev.lastOut?.uid) out.push(say(`${you(u)} bị loại`, u === uid ? 'bad' : 'info'));
+  if (next.phase === prev.phase) return out;
+  if (next.phase === 'vote') out.push(say('Bỏ phiếu: ai là gián điệp?'));
+  if (next.phase === 'guess') out.push(say(`${you(next.pending?.accused)} bị lộ và được đoán từ một lần`));
+  if (next.phase === 'result') {
+    const r = next.result, won = (r.winner === 'liar') === (r.liar === uid);
+    out.push(say(`Gián điệp là ${you(r.liar)}. ${r.winner === 'liar' ? 'Gián điệp' : r.winner === 'white' ? 'Mũ trắng' : 'Phe thường'} thắng!`, won ? 'good' : 'bad'));
+  }
+  return out;
+}
+
+const EGG = ['nope', 'noped', 'saved', 'revive', 'timer', 'timerboom', 'arma', 'shielded', 'boom', 'stole', 'named', 'claimed', 'bell'];
+export function eggNews(prev, next, uid, you, lineText) {
+  const out = same(prev, next) ? newLines(prev.lines, next.lines).filter((l) => EGG.includes(l.t)).map((l) => say(lineText(l), /boom/.test(l.t) ? 'bad' : l.t === 'saved' || l.t === 'revive' ? 'good' : 'info')) : [];
+  return [...out, ...commonNews(prev, next, uid, you, { mine: (p) => p.phase === 'turn' && p.turn === uid, winners: (p) => (p.winner ? [p.winner] : []) })];
+}
+
+export function boardNews(prev, next, uid, you) {
+  const out = same(prev, next) ? newLines(prev.lines, next.lines).filter((l) => l.check).map(() => say('Chiếu!', 'bad')) : [];
+  return [...out, ...commonNews(prev, next, uid, you, { mine: () => false, winners: (p) => (p.result?.winner ? [p.result.winner] : []) })].map((n) => (n.text === 'Hết ván!' ? say('Hòa!') : n));
+}

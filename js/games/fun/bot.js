@@ -14,6 +14,7 @@ import { hot as slapHot } from './slap.js';
 import { isTrue as bdTrue } from './bluffdeck.js';
 import { exists as bpExists, valid as bpValid, key as bpKey } from './bluffpoker.js';
 import { west } from './west-bot.js';
+import { caseBot } from './case-bot.js';
 import { CLAIM as VA_CLAIM, BLOCK as VA_BLOCK } from './roles.js';
 import { best as pokerBest } from '../deck/poker.js';
 import { legal as iceLegal, dropsPenguin } from './ice.js';
@@ -403,8 +404,22 @@ function roles(v, _p, me, level, rng) {
 }
 
 // Poker đạn: bet on the hand's type, fold weak hands when the stake is high, keep groups when drawing.
+// Hand type from 2 to 7 known cards; pokerBest only ranks 5 or 7.
+function pokerType(cards) {
+  if (cards.length === 6) return Math.max(...cards.map((_, i) => pokerBest(cards.filter((__, k) => k !== i))[0]));
+  if (cards.length >= 5) return pokerBest(cards)[0];
+  return new Set(cards.map(pokerRank)).size < cards.length ? 1 : 0;
+}
 function gunpoker(v, _p, _me, level, rng) {
-  const type = pokerBest(v.hand)[0];
+  const type = pokerType([...v.hand, ...(v.board ?? [])]);
+  if (v.holdem) {
+    if (v.phase === 'draw') return { kind: 'draw', drop: type ? [] : v.hand.map((c, i) => [c, i]).filter(([c]) => pokerRank(c) < 10).map(([, i]) => i) };
+    const shared = v.board.length >= 3 ? pokerType(v.board) : 0; // a pair lying on the table helps everyone
+    const edge = type - shared;
+    if (edge > 0 && v.stake < 6 && rng() < (level === 'easy' ? 0.1 : 0.2) + 0.08 * type) return { kind: 'raise', to: v.stake + 1 };
+    if (edge <= 0 && v.stake >= 3 && v.phase !== 'bet1' && rng() < (level === 'easy' ? 0.3 : 0.6)) return { kind: 'fold' };
+    return { kind: 'call' };
+  }
   if (v.phase === 'draw') {
     if (type >= 4) return { kind: 'draw', drop: [] };
     const n = {};
@@ -485,7 +500,7 @@ function tusac(v, _p, _me, level, rng) {
   return { kind: 'discard', card: from.reduce((a, b) => (friends(b) < friends(a) ? b : a)) };
 }
 
-const BRAINS = { west, ice, tower, croc: pickFree, pirate: pickFree, greed, gunpoker, roles, bluffpoker, bluffdeck, guess, memory, oldmaid, gofish, bomb, whomost, ships, liardice, dots, oanquan, ludo, quiz, estate, halma, domino, loto, mahjong, tusac, slap, spot, gold };
+const BRAINS = { west, case: caseBot, ice, tower, croc: pickFree, pirate: pickFree, greed, gunpoker, roles, bluffpoker, bluffdeck, guess, memory, oldmaid, gofish, bomb, whomost, ships, liardice, dots, oanquan, ludo, quiz, estate, halma, domino, loto, mahjong, tusac, slap, spot, gold };
 export function think(kind, view, pub, me, level, rng = Math.random) {
   return view && BRAINS[kind] ? BRAINS[kind](view, pub, me, level, rng) : null;
 }

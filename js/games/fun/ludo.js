@@ -7,7 +7,7 @@ export const id = 'ludo', name = 'Cờ cá ngựa', MIN = 2, MAX = 4;
 export const LOOP = 52, TRACK = 52, HOME = 57, COLORS = ['Đỏ', 'Xanh dương', 'Xanh lá', 'Vàng'];
 export const MODES = [['16', '1 xúc xắc, ra 1 hoặc 6 được xuất ngựa'], ['6', '1 xúc xắc, chỉ ra 6 mới xuất ngựa'], ['2d', '2 xúc xắc, đi theo tổng, ra cặp 1-6 hoặc cặp trùng được xuất ngựa và đổ tiếp']];
 // CN9-CN10: house rules the host can tick.
-export const RULES = [['noPass', 'Không được đi vượt qua ngựa khác', false], ['exactLane', 'Lên chuồng: phải đổ đúng số của từng ô (1, 2, 3...)', false]];
+export const RULES = [['noPass', 'Ngựa phía trước chặn đường, không được vượt qua', true], ['exactLane', 'Lên chuồng: phải đổ đúng số của từng ô (1, 2, 3...)', false]];
 export const corners = (n) => (n === 2 ? [0, 2] : [0, 1, 2, 3].slice(0, n)); // CN1: two players sit opposite
 
 export function create(seats, opts = {}) {
@@ -20,7 +20,16 @@ const done = (g) => g.seats.some((u) => g.horses[u].every((p) => p === HOME));
 export const waitingOn = (g) => (done(g) ? [] : [g.seats[g.turn]]);
 
 // CN2-CN4: where horse h may go with the rolled die, or null.
+// CN12: with two dice, a horse at the lane may use one die alone when the total does not fit (a total of 1 is impossible).
 export function target(g, u, h, die) {
+  const near = g.two && g.pair?.length === 2 && g.horses[u][h] >= TRACK - 2 && g.horses[u][h] < HOME;
+  for (const d of near ? [die, Math.max(...g.pair), Math.min(...g.pair)] : [die]) {
+    const to = step(g, u, h, d);
+    if (to != null) return to;
+  }
+  return null;
+}
+function step(g, u, h, die) {
   const p = g.horses[u][h];
   let to;
   if (p === -1) { // CN2: the room's exit numbers bring a horse out; CN11: with two dice, either die or a double
@@ -33,8 +42,9 @@ export function target(g, u, h, die) {
   else {
     to = p + die;
     if (to > HOME || (g.rules?.exactLane && to > TRACK - 1)) return null; // CN4: an exact roll is needed to finish; CN10: stop at the lane mouth
-    if (g.rules?.noPass) for (let q = p + 1; q < Math.min(to, TRACK); q++) { // CN9: no horse may be jumped on the loop
+    if (g.rules?.noPass) for (let q = p + 1; q < to; q++) { // CN9: no horse may be jumped, on the loop or in the home lane
       const a = abs(g, u, q);
+      if (a == null) { if (g.horses[u].includes(q)) return null; continue; }
       if (g.seats.some((v) => g.horses[v].some((x) => abs(g, v, x) === a))) return null;
     }
   }

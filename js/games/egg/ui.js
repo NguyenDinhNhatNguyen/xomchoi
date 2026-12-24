@@ -1,10 +1,11 @@
 // Ổ Trứng Rồng screens. The host device runs engine.js and is the only one that holds the draw pile.
 import { now as roomNow } from '../../clock.js';
 import * as net from '../../net.js';
-import { h, show, toast, felt, coach, seatsBar, logBox } from '../../ui.js';
+import { h, show, toast, felt, coach, seatsBar, logBox, callout } from '../../ui.js';
 import { pic } from '../../pics.js';
 import { play } from '../../fx.js';
 import { eggCues } from '../../cues.js';
+import { feed, eggNews } from '../../news.js';
 import { MIN, MAX, maxPlayers, createGame, submit, resolve, timeout, privateFor, publicFor } from './engine.js';
 import { think } from './bot.js';
 import { isBot, botControls, botRunner } from '../../bots.js';
@@ -45,6 +46,7 @@ export function mount(root, ctx) {
   let pub = null, mine = null, game = null, sel = [], order = [];
   const pickState = { target: null, name: 'lull', pick: null, pos: 0 };
   const setup = { mode: 'basic', ext1: false, ext2: false, ext3: false, zombie: false, gve: false, own: false, turnSec: 60 };
+  const tell = feed(callout);
   const name = (u) => ctx.players()[u]?.name ?? '???';
   const timer = h('span', { class: 'muted' });
   const updateTimer = () => {
@@ -262,7 +264,7 @@ export function mount(root, ctx) {
       : pub.phase === 'alter' ? `${name(pub.turn)} đang sửa tương lai` : pub.turn === ctx.uid ? 'Tới lượt bạn' : `Lượt của ${name(pub.turn)}`;
     return [
       h('div', { class: 'row spread' }, h('h2', {}, waiting), timer),
-      felt({ count: pub.drawCount, onDraw: mine?.can?.draw ? () => send({ kind: 'draw' }) : null, drawText: 'Rút bài, hết lượt',
+      felt({ theme: 'egg', count: pub.drawCount, onDraw: mine?.can?.draw ? () => send({ kind: 'draw' }) : null, drawText: 'Rút bài, hết lượt',
         top: pub.discard?.length ? cardEl(pub.discard.at(-1), { small: true }) : null,
         topText: lastBy() ? `${name(lastBy())} vừa đánh` : 'Lá vừa đánh',
         info: pub.left > 1 && h('p', {}, `${name(pub.turn)} còn phải chơi ${pub.left} lượt.`) }),
@@ -300,7 +302,7 @@ export function mount(root, ctx) {
   }
 
   const unsubs = [
-    net.watch(`${base}/public`, (v) => { const old = pub; pub = parse(v); play(eggCues(old, pub, ctx.uid)); render(); }),
+    net.watch(`${base}/public`, (v) => { const old = pub; pub = parse(v); play(eggCues(old, pub, ctx.uid)); tell(old, pub, (a, b) => eggNews(a, b, ctx.uid, (u) => (u === ctx.uid ? 'Bạn' : name(u)), lineText)); render(); }),
     net.watch(`${base}/private/${ctx.uid}`, (v) => { mine = parse(v); render(); }),
   ];
   if (ctx.isHost) {

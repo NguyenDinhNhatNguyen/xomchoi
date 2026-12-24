@@ -7,6 +7,7 @@ import { h, show, toast, coach, logBox, callout } from '../../ui.js';
 import { accessMap } from '../../chat.js';
 import { play } from '../../fx.js';
 import { wolfCues } from '../../cues.js';
+import { feed, wolfNews } from '../../news.js';
 import { ROLES } from './roles.js';
 import { MIN, MAX, createGame, submit, advance, ready, privateFor, publicFor, bombTimeout, chatAccess, chatEpoch } from './engine.js';
 import { suggest, total, chaosSet, blitzSet, mafiaSet } from './balance.js';
@@ -27,6 +28,7 @@ const AUTO = ['night', 'witch', 'prompt']; // move on by itself once everyone ha
 const WIN = { village: 'Dân làng thắng!', wolf: 'Ma Sói thắng!', lovers: 'Cặp đôi thắng!', draw: 'Hòa, không ai thắng.', arsonist: 'Kẻ đốt người thắng!',
   piper: 'Người Thổi Sáo thắng!', killer: 'Sát nhân thắng!', vampire: 'Ma cà rồng thắng!', chupacabra: 'Chupacabra thắng!',
   whitewolf: 'Sói Trắng thắng!', goblin: 'Yêu tinh cướp chiến thắng!' };
+const W1 = { village: 'Dân làng thắng!', wolf: 'Ma Sói thắng!', tanner: 'Chán đời thắng!', minion: 'Tay sai thắng!', none: 'Không ai thắng.' };
 const MODES = [['classic', 'Cổ điển'], ['chaos', 'Hỗn loạn'], ['blitz', 'Chớp nhoáng'], ['mafia', 'Mafia'], ['onenight', 'Một đêm']];
 const MODE_INFO = {
   chaos: 'Máy chia vai ngẫu nhiên từ mọi vai. Không ai biết ván có những vai nào.',
@@ -95,6 +97,7 @@ export function mount(root, ctx) {
     return SECONDS[g.phase];
   };
   const timesFor = (m) => (setup.times[m] ??= { ...(TIME_DEFAULT[m] || TIME_DEFAULT.classic) });
+  const tell = feed(callout);
   const name = (u) => ctx.players()[u]?.name ?? '???';
   const onlineSeats = () => Object.entries(ctx.players()).filter(([, p]) => p.online)
     .sort((a, b) => a[1].joinedAt - b[1].joinedAt).map(([u]) => u);
@@ -363,7 +366,6 @@ export function mount(root, ctx) {
       l.t === 'revealed' ? `Kẻ tiết lộ lật bài: ${name(l.uid)} là ${card(l.role)}.` : l.t === 'died' ? `${name(l.uid)} bị treo cổ.` : l.t === 'noLynch' ? 'Không ai bị treo cổ.' : '')));
     if (pub.phase === 'over') {
       const iWon = pub.won?.includes(ctx.uid);
-      const W1 = { village: 'Dân làng thắng!', wolf: 'Ma Sói thắng!', tanner: 'Chán đời thắng!', minion: 'Tay sai thắng!', none: 'Không ai thắng.' };
       return show(root,
         h('div', { class: 'card ' + (iWon ? 'win' : 'lose') }, h('h2', {}, W1[pub.winner])),
         pub.won?.length > 0 && h('p', {}, 'Người thắng: ' + pub.won.map(name).join(', ')),
@@ -510,6 +512,18 @@ export function mount(root, ctx) {
     hunter: 'Bạn là Thợ Săn. Bắn ai?', mayorPass: 'Truyền chức Thị trưởng cho ai?', mayorTie: 'Hòa phiếu. Thị trưởng chọn người bị treo',
   };
   const SKIP = { vote: 'Bỏ phiếu trắng', hunter: 'Không bắn', mayorTie: 'Không treo ai', mayorPass: 'Không truyền', mayorVote: 'Không bầu' };
+
+  // The same sentences as the log, shown big in the middle. With Discord on, micHint already announces night and dawn.
+  function news(a, b) {
+    const plain = (l) => {
+      if (l.t === 'died' && !l.by) return `${name(l.uid)} bị treo cổ.`;
+      if (l.t === 'revealed') return `Kẻ tiết lộ lật bài: ${name(l.uid)} là ${ON.ONE_ROLES[l.role].name}.`;
+      const t = lineText(l);
+      return typeof t === 'string' ? t : t.textContent;
+    };
+    const win = (b.mode === 'mafia' && { wolf: 'Mafia thắng!', village: 'Thị dân thắng!' }[b.winner]) || W1[b.winner] || WIN[b.winner];
+    return wolfNews(a, b, ctx.uid, (u) => (u === ctx.uid ? 'Bạn' : name(u)), plain, win).filter((n) => !voice || !['Đêm xuống', 'Trời sáng'].includes(n.text));
+  }
 
   function actionBox(a) {
     if (a.kind === 'witch') {
@@ -725,7 +739,7 @@ export function mount(root, ctx) {
   }
 
   unsubs.push(
-    net.watch(`${base}/public`, (v) => { const old = pub; pub = parse(v); play(wolfCues(old, pub, ctx.uid)); micHint(old, pub); render(); }),
+    net.watch(`${base}/public`, (v) => { const old = pub; pub = parse(v); play(wolfCues(old, pub, ctx.uid)); micHint(old, pub); tell(old, pub, news); render(); }),
     net.watch(`${base}/meta/voice`, (v) => { voice = v; }),
     net.watch(`${base}/private/${ctx.uid}`, (v) => {
       const m = parse(v);

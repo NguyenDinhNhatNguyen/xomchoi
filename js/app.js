@@ -172,7 +172,7 @@ async function enter(code) {
     await Promise.all(['hostState', 'inbox', 'private', 'public'].map((k) => net.remove(`${base}/${k}`)));
     gameRoot.replaceChildren();
     game = Game.mount(gameRoot, ctx);
-  } }, icon('exit'), 'Về sảnh');
+  } }, icon('home'), 'Về sảnh');
   const exit = () => { chat.stop(); store.room = null; clock.setPause(null); game.unmount(); unsub(); stopPresence?.(); history.replaceState(null, '', location.pathname + (net.isLocal ? '?local' : '')); home(); };
   const leave = async () => {
     if (playing && !(await confirmBox(host === uid ? 'Bạn là chủ phòng. Rời giữa ván thì ván dừng cho tới khi bạn vào lại. Vẫn rời?' : 'Rời phòng giữa ván?', 'Rời phòng'))) return;

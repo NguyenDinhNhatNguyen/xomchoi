@@ -9,6 +9,7 @@ import { HAND_NAME, valid as bpValid, beats as bpBeats, bidText } from '../fun/b
 import { ROLE_NAME, CLAIM, BLOCK } from '../fun/roles.js';
 import { HAND_NAME as PK_NAME } from '../deck/poker.js';
 import { MAX_STAKE } from '../fun/gunpoker.js';
+import { pokerHelp } from '../deck/poker-help.js';
 
 // Stake shown as drawn brass rounds, one per bullet.
 const bullets = (n) => svg('bullets', `Mức đạn ${n}`, `<svg viewBox="0 0 ${n * 12} 30" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<g transform="translate(${i * 12} 0)"><path d="M2 12q4-10 8 0v15H2z" class="bl-tip"/><rect x="2" y="18" width="8" height="9" class="bl-case"/></g>`).join('')}</svg>`);
@@ -189,15 +190,18 @@ export function barScreens({ you, name, send, render, uid }) {
     if (v.phase !== 'draw' || !my) drop = [];
     raiseTo = Math.min(MAX_STAKE, Math.max(raiseTo, v.stake + 1));
     const r = v.reveal;
-    const step = { bet1: 'Vòng cược 1', draw: 'Đổi bài', bet2: 'Vòng cược 2' }[v.phase];
+    const step = { bet1: 'Vòng cược 1', draw: 'Đổi bài', bet2: v.holdem ? 'Đã lật 3 lá, cược tiếp' : 'Vòng cược 2', bet3: 'Đã lật lá thứ tư, cược tiếp', bet4: 'Đã lật lá thứ năm, cược lần cuối' }[v.phase];
+    const blank = () => h('span', { class: 'gp-slot', 'aria-hidden': 'true' });
     return [
       h('div', { class: 'box bar-table' },
         h('div', { class: 'bar-claim' }, h('small', {}, 'Mức đạn'), bullets(v.stake), h('strong', {}, `${v.stake} viên`)),
         h('div', { class: 'bar-pile' }, h('small', {}, step), h('p', {}, v.turn ? `${you(v.turn)} đang ${v.phase === 'draw' ? 'đổi bài' : 'cược'}` : ''),
           h('p', { class: 'muted' }, 'Ngửa bài: ai không có tay cao nhất thì bóp cò đúng bằng mức đạn.'))),
+      v.holdem && h('div', { class: 'box gp-table' }, h('b', {}, 'Bài trên bàn'),
+        h('div', { class: 'gp-board' }, Array.from({ length: 5 }, (_, i) => (i < v.board.length ? cardEl(v.board[i]) : blank())))),
       seatsRow({ ...v, turn: v.turn }),
       v.hand && h('div', { class: 'box' },
-        h('p', { class: 'muted' }, my && v.phase === 'draw' ? 'Chạm các lá muốn đổi, rồi bấm Đổi.' : 'Bài của bạn'),
+        h('p', { class: 'muted' }, my && v.phase === 'draw' ? 'Chạm các lá muốn đổi, rồi bấm Đổi.' : v.holdem ? 'Bài của bạn. Ghép với 5 lá trên bàn để được tay cao nhất.' : 'Bài của bạn'),
         h('div', { class: 'hand dhand' }, v.hand.map((c, i) => cardEl(c, my && v.phase === 'draw' ? { sel: drop.includes(i), onclick: () => { drop = drop.includes(i) ? drop.filter((x) => x !== i) : [...drop, i]; render(); } } : {}))),
         my && v.phase === 'draw' && h('button', { class: 'primary', onclick: () => { const d = drop; drop = []; send({ kind: 'draw', drop: d }); } }, drop.length ? `Đổi ${drop.length} lá` : 'Giữ nguyên bài'),
         my && v.phase !== 'draw' && h('div', { class: 'row wrap' },
@@ -206,8 +210,10 @@ export function barScreens({ you, name, send, render, uid }) {
             Array.from({ length: MAX_STAKE - v.stake }, (_, i) => v.stake + 1 + i).map((n) => h('option', { value: n, selected: n === raiseTo }, `${n} viên`)))),
           v.stake < MAX_STAKE && h('button', { onclick: () => send({ kind: 'raise', to: raiseTo }) }, `Tố ${raiseTo} viên`),
           h('button', { class: 'danger', onclick: () => send({ kind: 'fold' }) }, 'Bỏ bài (bóp cò 1 lần)'))),
+      v.hand && pokerHelp({ hand: v.hand, board: v.board, shared: v.holdem ? 5 : 0, foes: Object.keys(v.counts).filter((u) => u !== uid && v.counts[u] && !v.out.includes(u) && !v.folded.includes(u)).length, cardEl }),
       r && h('div', { class: 'box' },
         h('p', { class: 'muted' }, `Vòng trước, mức đạn ${r.stake}. ${r.winners.map(you).join(', ')} an toàn.`),
+        r.board?.length > 0 && h('div', { class: 'row' }, h('strong', {}, 'Trên bàn'), h('div', { class: 'hand dhand small' }, r.board.map((c) => cardEl(c)))),
         Object.entries(r.hands).map(([u, cs]) => h('div', { class: 'row' }, h('strong', {}, you(u)), h('small', {}, PK_NAME[r.type[u]]), h('div', { class: 'hand dhand small' }, cs.map((c) => cardEl(c))))),
         Object.entries(r.opened).map(([u, o]) => h('p', {}, `${you(u)} bóp cò ${o.opens} lần: ${o.caught ? 'trúng đạn, bị loại.' : `thoát, còn ${o.left} ổ.`}`))),
     ];

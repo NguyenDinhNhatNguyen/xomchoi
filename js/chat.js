@@ -1,7 +1,7 @@
 // Room chat by channel (CH1-CH8 in docs/wolf-rules.md). The host writes who may use each channel to
 // rooms/{code}/chatAccess; each player may read only their own line there (CH13), so we watch one path per channel.
 import * as net from './net.js';
-import { h } from './ui.js';
+import { h, icon } from './ui.js';
 import { CHANNELS, MAX_TEXT, YES_NO, validVoice } from './chatrules.js';
 
 // { all: [uids], ... } -> { all: { uid: true }, ... } for Firebase; empty channels are left out.
@@ -51,7 +51,7 @@ export function mountChat({ base, uid, isHost, names, onVoice }) {
     const closed = meta.chatOff ? 'Chủ phòng đã tắt chat.' : !chans.length ? 'Chat đang đóng. Ban đêm thì làng im lặng.' : null;
     const list = h('ol', { class: 'chat-list' }, (msgs[cur] ?? []).slice(-50).map((m) => h('li', { class: m.u === uid ? 'me' : '' }, h('b', {}, name(m.u) + ': '), m.t)));
     panel.replaceChildren(...[
-      h('summary', {}, chans.length === 1 && !closed ? `Chat: ${CHANNELS.find(([c]) => c === chans[0])[1]}` : 'Chat', total > 0 && !open ? h('span', { class: 'chat-badge' }, String(total)) : null),
+      h('summary', { 'aria-label': open ? 'Đóng tin nhắn' : total ? `Tin nhắn, ${total} tin mới` : 'Tin nhắn', title: 'Tin nhắn' }, icon('chat'), open && h('span', { class: 'chat-title' }, chans.length === 1 && !closed ? CHANNELS.find(([c]) => c === chans[0])[1] : 'Tin nhắn'), open && icon('close'), total > 0 && !open ? h('span', { class: 'chat-badge' }, String(total)) : null),
       chans.length > 1 && h('div', { class: 'chat-tabs', role: 'tablist' }, chans.map((ch) => h('button', {
         role: 'tab', 'aria-selected': String(ch === cur), class: ch === cur ? 'on' : '', onclick: () => { cur = ch; unread[ch] = 0; paint(); },
       }, CHANNELS.find(([c]) => c === ch)[1], unread[ch] ? ` (${unread[ch]})` : ''))),

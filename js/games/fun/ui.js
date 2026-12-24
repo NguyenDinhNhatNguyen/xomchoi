@@ -1,17 +1,18 @@
 // Góc Tiệc screens. The host device runs engine.js; players send actions; each sees only what is theirs.
 import { now as roomNow } from '../../clock.js';
 import * as net from '../../net.js';
-import { h, show, toast, tiles, coach, logBox } from '../../ui.js';
+import { h, show, toast, tiles, coach, logBox, callout } from '../../ui.js';
 import { art } from '../../art.js';
 import { pic } from '../../pics.js';
 import { play, isMuted } from '../../fx.js';
 import { funCues } from '../../cues.js';
+import { feed, tableNews } from '../../news.js';
 import { GAMES, createGame, submit, timeout, privateFor, publicFor } from './engine.js';
 import { RANGES } from './guess.js';
 import { ROUNDS } from './whomost.js';
 import { TURNS } from './truthdare.js';
-import { N } from './ships.js';
 import { target as ludoTarget } from './ludo.js';
+import { replay as oaqReplay } from './oanquan.js';
 import { QUESTIONS } from './quiz.js';
 import { TEAMS } from './codes.js';
 import { COLORS, MAX_POINTS } from './draw.js';
@@ -29,6 +30,8 @@ import { greedScreen } from './greed-ui.js';
 import { toyScreens } from './toys-ui.js';
 import { tusacScreen } from './tusac-ui.js';
 import { westScreen } from './west-ui.js';
+import { caseScreen } from './case-ui.js';
+import { shipsScreen } from './ships-ui.js';
 import { isBot, botControls, botRunner } from '../../bots.js';
 
 export const info = { id: 'fun', name: 'Góc Tiệc', min: 1, max: 16, color: '#22b8cf' };
@@ -39,7 +42,7 @@ const INTRO = {
   croc: ['Cá sấu có 13 răng, 1 răng đau.', 'Lần lượt ấn 1 răng. Ấn trúng răng đau thì hàm sập.', 'Kiểu loại dần: chơi tới khi còn 1 người.'],
   pirate: ['Thùng có 24 lỗ, 1 lỗ làm hải tặc bật ra.', 'Lần lượt cắm 1 thanh kiếm vào lỗ trống.', 'Chủ phòng chọn bật trúng là thua hay là thắng.'],
   greed: ['Rút từng lá số, càng nhiều càng nhiều điểm.', 'Rút trùng số đang có thì nổ, mất điểm vòng đó. Biết dừng đúng lúc.', 'Đủ 7 số khác nhau thì được thưởng 15 điểm. Ai đạt 200 điểm thì hết ván.'],
-  gunpoker: ['Poker 5 lá, có một lần đổi bài.', 'Cược bằng viên đạn: theo, tố hoặc bỏ bài. Mức đạn tối đa 6.', 'Ngửa bài: ai không có tay cao nhất thì bóp cò bằng số đạn. Trúng đạn thì bị loại.'],
+  gunpoker: ['Poker thường: 2 lá trên tay, 5 lá trên bàn, thêm một lần đổi bài.', 'Cược bằng viên đạn: theo, tố hoặc bỏ bài. Mức đạn tối đa 6.', 'Ngửa bài: ai không có tay cao nhất thì bóp cò bằng số đạn. Trúng đạn thì bị loại.'],
   roles: ['Mỗi người 2 lá vai úp và 2 xu.', 'Tới lượt thì làm một việc, được nói mình là vai bất kỳ. Người khác được bắt hoặc chặn.', 'Ai thua lần bắt thì mất lá (hoặc bóp cò khẩu súng). Mất cả 2 lá thì bị loại.'],
   bluffpoker: ['Mỗi người 5 lá úp.', 'Lần lượt hô một tay poker mà bạn nghĩ có trong bài cả bàn gộp lại, tay sau phải cao hơn.', 'Nghi thì bắt. Ai sai phải bóp cò một lần, trúng đạn thì bị loại.'],
   bluffdeck: ['Mỗi vòng máy chọn một lá bàn: K, Q hoặc A.', 'Tới lượt thì úp 1-3 lá và nói đó là lá bàn. Người kế tin thì đánh tiếp, nghi thì bắt.', 'Ai thua lượt bắt phải bóp cò một lần. Trúng đạn thì bị loại.'],
@@ -53,6 +56,7 @@ const INTRO = {
   truthdare: ['Quay để chọn người. Người đó chọn Thật hoặc Thách.', 'Làm xong thì tới lượt người đó quay.', 'Chủ phòng thêm được câu riêng cho nhóm.'],
   domino: ['Mỗi người 5 hoặc 7 quân domino. Nối quân vào hai đầu dãy, đầu chạm nhau phải cùng số chấm.', 'Không nối được thì bốc thêm. Hết quân trước thì được cộng chấm trên tay người khác.', 'Ai đạt 100 điểm trước thì thắng.'],
   mahjong: ['4 người, thiếu thì thêm bot. Mỗi lượt bốc một quân rồi đánh một quân.', 'Ghép đủ 4 bộ (3 số liên tiếp cùng hoa, hoặc 3 quân giống nhau) và 1 đôi là Ù.', 'Người khác đánh ra quân bạn cần thì được Phỗng, Kháng, Ăn hoặc Ù.'],
+  case: ['Máy giấu một nghi phạm, một hung khí và một nơi. Các lá còn lại chia cho mọi người.', 'Tới lượt thì nêu một bộ ba. Người kế có lá trùng phải cho riêng bạn xem một lá.', 'Ghi sổ, loại trừ dần, rồi kết án. Sai thì hết quyền phá án.'],
   west: ['Mỗi người có vai bí mật. Chỉ Cảnh sát trưởng lộ mặt.', 'Mỗi lượt rút 2 lá, đánh bài và bắn tối đa một phát vào người trong tầm súng.', 'Băng cướp phải hạ Cảnh sát trưởng. Phe cảnh sát phải hạ hết cướp và kẻ phản bội.'],
   tusac: ['Bộ bài 4 màu, mỗi người 20 lá. Ăn lá người trước đánh hoặc khui một lá, ghép thành bộ rồi đánh ra một lá.', 'Bộ gồm: đôi, khạp, quằn, Tướng Sĩ Tượng, Xe Pháo Mã, 3-4 Chốt khác màu. Tướng đứng lẻ cũng được.', 'Không còn lá lẻ nào là tới. Điểm là điểm ảo.'],
   slap: ['Máy lật lá ra giữa bàn liên tục.', 'Gặp lá bàn tay hoặc hai lá giống nhau liền nhau thì bấm ĐẬP thật nhanh để lấy cả chồng.', 'Đập sai mất 2 lá. Ai nhiều lá nhất thì thắng.'],
@@ -73,7 +77,6 @@ const INTRO = {
 };
 const parse = (v) => { try { return typeof v === 'string' ? JSON.parse(v) : null; } catch { return null; } };
 const lines = (s) => String(s ?? '').split('\n').map((x) => x.trim()).filter(Boolean);
-const at = (i) => `${'ABCDEFGHIJ'[i % N]}${Math.floor(i / N) + 1}`;
 
 // One screen module for several home tiles: each tile passes the games it shows.
 export const makeMount = (kinds) => (root, ctx) => mountWith(kinds, root, ctx);
@@ -86,6 +89,9 @@ function mountWith(kinds, root, ctx) {
   let pub = null, mine = null, game = null;
   let askTo = null, askRank = null; // Câu cá: what the player is about to ask
   const setup = { kind: kinds.includes(ctx.initial) ? ctx.initial : kinds[0], questions: '', mode: null, turnSec: 60, max: 100, rounds: 8, turns: 10, truths: '', dares: '' };
+  const tell = feed((...n) => (pub?.kind === 'oanquan' ? oaqNews.push(n) : callout(...n)));
+  const oaqNews = []; // Ô ăn quan announces after the stones have been sown, not before
+  const oaqTell = () => { if (!oaqNow) for (const n of oaqNews.splice(0)) callout(...n); };
   const name = (u) => ctx.players()[u]?.name ?? '???';
   const you = (u) => (u === ctx.uid ? 'Bạn' : name(u));
   const timer = h('span', { class: 'muted' });
@@ -328,28 +334,6 @@ function mountWith(kinds, root, ctx) {
       myTurn && h('button', { class: 'primary', onclick: () => send({ kind: 'done' }) }, 'Xong'))];
   }
 
-  function sea(owner, v, { fleet, onFire }) {
-    const b = v.boards[owner], hit = new Map(b.shots), sunk = new Set(b.sunk.flat()), ship = new Set((fleet ?? []).flat());
-    return h('div', { class: 'sea' }, Array.from({ length: N * N }, (_, i) => {
-      const state = sunk.has(i) ? 'sunk' : hit.get(i) === true ? 'hit' : hit.has(i) ? 'miss' : ship.has(i) ? 'ship' : '';
-      const free = onFire && !hit.has(i);
-      return h(free ? 'button' : 'span', { class: `sc ${state}`, 'aria-label': `${at(i)}${state === 'hit' || state === 'sunk' ? ' trúng' : state === 'miss' ? ' trượt' : state === 'ship' ? ' có tàu' : ''}`, onclick: free ? () => onFire(i) : null },
-        state === 'hit' || state === 'sunk' ? '✹' : state === 'miss' ? '·' : '');
-    }));
-  }
-  function ships(v, me) {
-    const foe = pub.seats.find((u) => u !== ctx.uid);
-    if (!me) return pub.seats.map((u) => h('div', { class: 'box' }, h('p', { class: 'muted' }, `Biển của ${name(u)}`), sea(u, v, {})));
-    if (v.phase === 'place') {
-      const ready = v.ready.includes(ctx.uid);
-      return [h('div', { class: 'box' }, h('p', { class: 'muted' }, 'Tàu của bạn. Bấm Xếp lại để đổi chỗ.'), sea(ctx.uid, v, { fleet: v.fleet }),
-        ready ? h('p', { class: 'muted' }, 'Đã sẵn sàng, chờ đối thủ.') : h('div', { class: 'row' }, h('button', { onclick: () => send({ kind: 'shuffle' }) }, 'Xếp lại'), h('button', { class: 'primary', onclick: () => send({ kind: 'ready' }) }, 'Sẵn sàng')))];
-    }
-    return [
-      h('div', { class: 'box' }, h('p', { class: 'muted' }, me.waiting ? 'Chạm một ô trên biển đối thủ để bắn:' : `Biển của ${name(foe)}`), sea(foe, v, { onFire: me.waiting ? (i) => send({ kind: 'fire', i }) : null })),
-      h('div', { class: 'box' }, h('p', { class: 'muted' }, 'Biển của bạn'), sea(ctx.uid, v, { fleet: v.fleet })),
-    ];
-  }
   // ---------- đợt 2 ----------
   let pickHole = null, ldCount = null, ldFace = null;
   const movableLudo = (v, u, x) => ludoTarget({ ...v, seats: v.order }, u, x, v.die) != null;
@@ -394,23 +378,58 @@ function mountWith(kinds, root, ctx) {
 
   // Up to 15 pebbles drawn loose in a cell; the number beside them gives the exact count.
   const pebbles = (n) => h('span', { class: 'pebbles', 'aria-hidden': 'true' }, Array.from({ length: Math.min(n, 15) }, (_, k) => h('i', { style: `--a:${(k * 137) % 360}deg;--r:${k ? 6 + (k % 3) * 6 : 0}px` })));
+  // Plays the last move back stone by stone: a hand carries the stones and drops one per cell. Moves queue up if they come faster.
+  let oaqSeen, oaqQueue = [], oaqNow = null;
+  const oaqBusy = (v) => {
+    const no = v.last?.no ?? 0;
+    if (oaqSeen !== undefined && no > oaqSeen && !matchMedia('(prefers-reduced-motion: reduce)').matches) oaqQueue.push(oaqReplay(v.last));
+    oaqSeen = no;
+    if (!oaqNow && oaqQueue.length) oaqStep(oaqQueue.shift(), 0);
+    return !!oaqNow;
+  };
+  function oaqStep(frames, k) {
+    const ms = Math.max(110, Math.min(330, 6500 / frames.length)); // long chains go faster, a whole move stays under about 7 seconds
+    if (k >= frames.length) {
+      oaqNow = null;
+      if (oaqQueue.length) return oaqStep(oaqQueue.shift(), 0);
+      oaqTell();
+      return void (root.isConnected && render());
+    }
+    const f = frames[k], hold = f.kind === 'drop' ? ms : ms * 2;
+    oaqNow = { ...f, prev: frames[k - 1]?.cell ?? f.cell, ms: hold, at: performance.now() };
+    play([f.kind === 'take' ? 'save' : 'tick']);
+    setTimeout(() => { if (root.isConnected) oaqStep(frames, k + 1); else oaqNow = null; }, hold);
+    if (k) render();
+  }
+  const HAND = '<svg viewBox="0 0 48 44"><path d="M6 22q1-6 7-7l3-9q1-3 4-2t2 4l-1 6 3-10q1-3 4-2t2 4l-2 9 4-8q2-3 4-1.5t1 4l-3 8 4-4q3-2 4 .5t-1 4l-7 11q-4 8-13 8-13 0-15-14z" fill="#e8b98c" stroke="#5a3416" stroke-width="2" stroke-linejoin="round"/></svg>';
   function oanquan(v, me) {
     const QUAN_VALUE = 10; // OQ1
+    const busy = oaqBusy(v), fr = oaqNow;
+    if (busy) { v = { ...v, stones: fr.stones, big: fr.big, totals: fr.score }; me = me && { ...me, waiting: false }; }
     const side = v.order.indexOf(ctx.uid), flip = side === 1;
     const top = flip ? [1, 2, 3, 4, 5].reverse() : [11, 10, 9, 8, 7], bottom = flip ? [7, 8, 9, 10, 11] : [1, 2, 3, 4, 5];
-    const mine = me?.waiting ? new Set(side === 0 ? [1, 2, 3, 4, 5] : [7, 8, 9, 10, 11]) : new Set();
-    const hole = (i) => h(mine.has(i) && v.stones[i] ? 'button' : 'div', {
-      class: 'hole' + (pickHole === i ? ' on' : '') + (v.last?.i === i ? ' last' : ''), 'aria-label': `Ô dân có ${v.stones[i]} sỏi`,
-      onclick: mine.has(i) && v.stones[i] ? () => { pickHole = pickHole === i ? null : i; render(); } : null,
-    }, pebbles(v.stones[i]), h('b', { class: 'cnt' }, String(v.stones[i])));
-    // A quan cell: half-moon end of the board with its big stone (worth 10) while not yet taken.
-    const quan = (i) => h('div', { class: 'quan', 'aria-label': `Ô quan: ${v.big[i === 0 ? 0 : 1] ? 'còn viên quan, ' : ''}${v.stones[i]} sỏi` },
-      v.big[i === 0 ? 0 : 1] && h('span', { class: 'mandarin', 'aria-hidden': 'true' }), pebbles(v.stones[i]), h('b', { class: 'cnt' }, String(v.stones[i] + (v.big[i === 0 ? 0 : 1] ? QUAN_VALUE : 0))));
     const [L, R] = flip ? [6, 0] : [0, 6];
+    const mine = me?.waiting ? new Set(side === 0 ? [1, 2, 3, 4, 5] : [7, 8, 9, 10, 11]) : new Set();
+    const at = (i) => (i === L ? [-1, 0.5] : i === R ? [5, 0.5] : top.includes(i) ? [top.indexOf(i), 0] : [bottom.indexOf(i), 1]);
+    const carried = (i) => { // the hand glides in from the cell before; the delay keeps it in step when the screen redraws
+      if (!busy || fr.cell !== i) return null;
+      const [x0, y0] = at(fr.prev), [x, y] = at(i);
+      const el = h('span', { class: `oaq-hand ${fr.kind}`, 'aria-hidden': 'true', style: `--dx:${(x0 - x) * 100}%;--dy:${(y0 - y) * 100}%;animation-duration:${Math.min(220, fr.ms * 0.8)}ms;animation-delay:-${Math.round(performance.now() - fr.at)}ms` });
+      el.innerHTML = HAND; // fixed markup above
+      if (fr.hand) el.append(h('b', {}, String(fr.hand)));
+      return el;
+    };
+    const hole = (i) => h(mine.has(i) && v.stones[i] ? 'button' : 'div', {
+      class: 'hole' + (busy && fr.cell === i ? ' now' : '') + (pickHole === i ? ' on' : '') + (v.last?.i === i ? ' last' : ''), 'aria-label': `Ô dân có ${v.stones[i]} sỏi`,
+      onclick: mine.has(i) && v.stones[i] ? () => { pickHole = pickHole === i ? null : i; render(); } : null,
+    }, pebbles(v.stones[i]), h('b', { class: 'cnt' }, String(v.stones[i])), carried(i));
+    // A quan cell: half-moon end of the board with its big stone (worth 10) while not yet taken.
+    const quan = (i) => h('div', { class: 'quan' + (busy && fr.cell === i ? ' now' : ''), 'aria-label': `Ô quan: ${v.big[i === 0 ? 0 : 1] ? 'còn viên quan, ' : ''}${v.stones[i]} sỏi` },
+      v.big[i === 0 ? 0 : 1] && h('span', { class: 'mandarin', 'aria-hidden': 'true' }), pebbles(v.stones[i]), h('b', { class: 'cnt' }, String(v.stones[i] + (v.big[i === 0 ? 0 : 1] ? QUAN_VALUE : 0))), carried(i));
     return [
       h('div', { class: 'oaq' }, quan(L), h('div', { class: 'holes' }, top.map(hole), bottom.map(hole)), quan(R)),
       h('p', { class: 'muted' }, `Điểm: ${v.order.map((u, k) => `${name(u)} ${v.totals[k]}`).join(' · ')}`),
-      coach(me?.waiting ? (pickHole == null ? 'Tới lượt bạn: chạm một ô dân bên mình (hàng dưới) để bốc sỏi.' : 'Chọn hướng rải sỏi.') : 'Chờ bên kia rải sỏi...', !!me?.waiting),
+      coach(me?.waiting ? (pickHole == null ? 'Tới lượt bạn: chạm một ô dân bên mình (hàng dưới) để bốc sỏi.' : 'Chọn hướng rải sỏi.') : busy ? (fr.kind === 'take' ? 'Ăn!' : 'Đang rải sỏi...') : 'Chờ bên kia rải sỏi...', !!me?.waiting),
       me?.waiting && (pickHole == null ? null
         : h('div', { class: 'row' }, h('button', { class: 'primary', onclick: () => { const i = pickHole; pickHole = null; send({ kind: 'sow', i, dir: -1 }); } }, flip ? 'Rải sang phải ▶' : '◀ Rải sang trái'),
           h('button', { class: 'primary', onclick: () => { const i = pickHole; pickHole = null; send({ kind: 'sow', i, dir: 1 }); } }, flip ? '◀ Rải sang trái' : 'Rải sang phải ▶'))),
@@ -965,7 +984,7 @@ function mountWith(kinds, root, ctx) {
     whomost: 'Chạm người hợp với câu hỏi nhất.',
     twotruths: (v) => (v.phase === 'write' ? 'Viết hai câu thật và một câu giả về bạn.' : 'Chạm câu bạn nghĩ là câu giả.'),
     truthdare: 'Làm theo khung bên dưới.',
-    ships: (v) => (v.phase === 'place' ? 'Xem chỗ tàu của bạn. Bấm Xếp lại để đổi, ưng rồi bấm Sẵn sàng.' : v.salvo ? `Bắn loạt: chạm ${v.shotsLeft} ô trên biển đối thủ, mỗi ô một phát.` : 'Chạm một ô trên biển đối thủ để bắn.'),
+    ships: (v) => (v.phase === 'place' ? 'Kéo tàu tới chỗ bạn muốn. Chạm vào tàu để xoay. Ưng rồi thì bấm Sẵn sàng.' : v.salvo ? `Bắn loạt: chạm ${v.shotsLeft} ô trên biển đối thủ, mỗi ô một phát.` : 'Chạm một ô trên biển đối thủ để bắn.'),
     liardice: 'Cược cao hơn người trước, hoặc bắt người trước nói dối.',
     bluffpoker: 'Hô một tay poker cao hơn tay trước, hoặc bắt người vừa hô.',
     ice: 'Chạm một ô băng để gõ vỡ. Tránh để chim cánh cụt rơi.',
@@ -989,17 +1008,19 @@ function mountWith(kinds, root, ctx) {
   const BAR = barScreens({ you, name, send: (a) => send(a), render: () => render(), uid: ctx.uid });
   const greed = greedScreen({ you, send: (a) => send(a), uid: ctx.uid });
   const tusac = tusacScreen({ you, send: (a) => send(a), render: () => render(), uid: ctx.uid });
+  const casefile = caseScreen({ you, name, send: (a) => send(a), render: () => render(), uid: ctx.uid });
+  const ships = shipsScreen({ you, name, send: (a) => send(a), render: () => render(), uid: ctx.uid, seats: () => pub.seats });
   const west = westScreen({ you, send: (a) => send(a), render: () => render(), uid: ctx.uid });
-  const TOYS = toyScreens({ you, send: (a) => send(a) });
-  const RENDER = { ...BAR, ...TOYS, greed, tusac, west, guess, memory, oldmaid, gofish, bomb, whomost, twotruths, truthdare, ships, liardice, dots, oanquan, ludo, quiz, wave, codes, draw, estate, halma, domino, mahjong, loto, slap, spot, gold };
+  const TOYS = toyScreens({ you, send: (a) => send(a), render: () => render() });
+  const RENDER = { ...BAR, ...TOYS, greed, tusac, west, case: casefile, guess, memory, oldmaid, gofish, bomb, whomost, twotruths, truthdare, ships, liardice, dots, oanquan, ludo, quiz, wave, codes, draw, estate, halma, domino, mahjong, loto, slap, spot, gold };
 
   function summary(v) {
     if (pub.kind === 'whomost') return (v.results ?? []).map((r) => {
       const best = Object.entries(r.counts).sort((a, b) => b[1] - a[1])[0];
       return h('div', { class: 'row' }, h('span', {}, r.q), h('strong', {}, `${name(best[0])} (${best[1]})`));
     });
+    if (['ice', 'tower', 'croc', 'pirate', 'ships', 'west', 'case', 'tusac', 'oanquan'].includes(pub.kind)) return RENDER[pub.kind](v, null); // the last picture is the fun part
     if (pub.kind === 'guess') return [h('p', {}, `Số bí mật: ${v.secret}`)];
-    if (pub.kind === 'oanquan') return v.order.map((u, k) => h('div', { class: 'row' }, h('strong', {}, name(u)), h('span', {}, `${v.totals[k]} điểm`)));
     if (pub.kind === 'oldmaid' && v.reveal) return Object.entries(v.reveal).map(([u, cs]) => h('div', { class: 'row' }, h('strong', {}, name(u)), h('div', { class: 'hand small' }, cs.map((c) => cardEl(c)))));
     return [];
   }
@@ -1010,7 +1031,7 @@ function mountWith(kinds, root, ctx) {
     const me = mine && pub.seats.includes(ctx.uid) ? mine : null;
     const v = me?.view ?? pub.view;
     const log = logBox(pub.lines.slice(-20).map((l) => h('li', {}, `${l.uid ? `${name(l.uid)}: ` : ''}${l.text.replace(/\{([^{}]+)\}/g, (m, u) => (pub.seats.includes(u) ? you(u) : m))}`)));
-    if (pub.phase === 'over') {
+    if (pub.phase === 'over' && !(pub.kind === 'oanquan' && oaqBusy(v))) { // let the last sowing finish first
       const r = pub.result, won = r.winners.includes(ctx.uid), lost = r.losers.includes(ctx.uid);
       const title = v.boom ? `Bom nổ trong tay ${you(r.losers[0])}!` : !r.winners.length ? r.text
         : r.winners.length === pub.seats.length && pub.seats.length > 1 ? 'Hòa cả nhóm!' : `${r.winners.map(you).join(', ')} thắng`;
@@ -1030,7 +1051,7 @@ function mountWith(kinds, root, ctx) {
   }
 
   const unsubs = [
-    net.watch(`${base}/public`, (v) => { const old = pub; pub = parse(v); play(funCues(old, pub, ctx.uid)); render(); }),
+    net.watch(`${base}/public`, (v) => { const old = pub; pub = parse(v); play(funCues(old, pub, ctx.uid)); tell(old, pub, (a, b) => tableNews(a, b, ctx.uid, you, { title: GAMES[b.kind]?.name })); render(); oaqTell(); }),
     net.watch(`${base}/private/${ctx.uid}`, (v) => { mine = parse(v); render(); }),
   ];
   if (ctx.isHost) {

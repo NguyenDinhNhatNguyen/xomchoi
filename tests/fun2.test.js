@@ -164,3 +164,59 @@ test('CN11: kiểu 2 xúc xắc đi theo tổng, đổ đôi được xuất và
   cn.apply(g, 'a', { kind: 'move', h: 0 });
   assert.equal(g.seats[g.turn], 'a', 'cặp 1-6 cũng được đổ tiếp');
 });
+
+test('CN9: chặn đường bật sẵn, chặn cả trên vòng đua lẫn trong cột về đích', () => {
+  assert.equal(cn.RULES.find(([k]) => k === 'noPass')[2], true);
+  const g = cn.create(['a', 'b'], { rules: { noPass: true } });
+  g.horses.a = [10, 13, -1, -1];
+  assert.equal(cn.target(g, 'a', 0, 2), 12, 'chưa tới ngựa phía trước thì đi được');
+  assert.equal(cn.target(g, 'a', 0, 3), null, 'ngựa mình đứng đó');
+  assert.equal(cn.target(g, 'a', 0, 5), null, 'không vượt ngựa mình');
+  g.horses.a = [10, -1, -1, -1]; g.horses.b[0] = (13 + 26) % 52;
+  assert.equal(cn.target(g, 'a', 0, 5), null, 'không vượt ngựa đối thủ');
+  assert.equal(cn.target(g, 'a', 0, 3), 13, 'đúng ô thì đá');
+  g.horses.b[0] = -1; g.horses.a = [50, 53, -1, -1];
+  assert.equal(cn.target(g, 'a', 0, 5), null, 'không vượt ngựa mình trong cột về đích');
+  assert.equal(cn.target(g, 'a', 0, 2), 52);
+});
+
+test('CN9: bật chặn đường thì bot đấu bot ván nào cũng xong', () => {
+  for (const mode of ['16', '6', '2d']) for (const n of [2, 4]) {
+    const rng = seeded(7 + n);
+    let s = createGame({ seats: ['a', 'b', 'c', 'd'].slice(0, n), kind: 'ludo', opts: { mode, rules: { noPass: true } }, rng });
+    for (let i = 0; i < 20000 && s.phase === 'play'; i++) {
+      const u = publicFor(s).waiting[0];
+      s = submit(s, u, think('ludo', privateFor(s, u).view, publicFor(s), u, 'medium', rng), rng);
+    }
+    assert.equal(s.phase, 'over', `${mode} ${n} người`);
+  }
+});
+
+test('CN12: 2 xúc xắc, ngựa đứng sát đích được dùng một con xúc xắc nếu tổng không vừa', () => {
+  const g = cn.create(['a', 'b'], { mode: '2d' });
+  g.horses.a = [56, -1, -1, -1]; g.pair = [1, 4]; g.die = 5;
+  assert.equal(cn.target(g, 'a', 0, 5), cn.HOME, 'cần 1, có con 1');
+  g.pair = [3, 4]; g.die = 7;
+  assert.equal(cn.target(g, 'a', 0, 7), null);
+  g.horses.a[0] = 52; g.pair = [2, 3]; g.die = 5;
+  assert.equal(cn.target(g, 'a', 0, 5), cn.HOME, 'tổng vừa thì ưu tiên tổng');
+  g.horses.a[0] = 20; g.pair = [6, 6]; g.die = 12; g.rules.noPass = true; g.horses.b[0] = -1; g.horses.a[1] = 28;
+  assert.equal(cn.target(g, 'a', 0, 12), null, 'ngoài vòng đua thì chỉ đi theo tổng');
+});
+
+test('Ô ăn quan: chiếu lại nước đi từng viên khớp với kết quả, không mất sỏi giữa chừng', () => {
+  const rng = seeded(4);
+  let g = oq.create(['a', 'b']);
+  for (let k = 0; k < 60 && !oq.end(g); k++) {
+    const before = g, r = oq.timeout(g, rng); g = r.g;
+    const f = oq.replay(g.last);
+    assert.equal(f[0].kind, 'lift');
+    const count = (x) => x.stones.reduce((a, b) => a + b, 0) + x.hand + x.score[0] + x.score[1] + x.big.filter(Boolean).length * oq.QUAN;
+    const want = count({ ...before, hand: 0 });
+    for (const x of f) assert.equal(count(x), want, `nước ${k}`);
+    const { s } = oq.sow(before, g.last.i, g.last.dir);
+    assert.deepEqual([f.at(-1).stones, f.at(-1).big, f.at(-1).score], [s.stones, s.big, s.score]);
+    assert.equal(f.filter((x) => x.kind === 'drop').length >= 1, true);
+    assert.equal(g.last.no, k + 1);
+  }
+});

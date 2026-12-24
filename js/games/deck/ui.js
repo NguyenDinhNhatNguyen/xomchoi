@@ -1,10 +1,11 @@
 // Bài lá screens. The host device runs engine.js; players send actions; everyone sees only their own cards.
 import { now as roomNow } from '../../clock.js';
 import * as net from '../../net.js';
-import { h, show, toast, tiles, coach, confirmBox, logBox } from '../../ui.js';
+import { h, show, toast, tiles, coach, confirmBox, logBox, callout } from '../../ui.js';
 import { pic } from '../../pics.js';
 import { play } from '../../fx.js';
 import { deckCues } from '../../cues.js';
+import { feed, tableNews } from '../../news.js';
 import { GAMES, createGame, submit, timeout, privateFor, publicFor } from './engine.js';
 import { label, red, RANKS, SUITS, rank, suit, JOKER } from './cards.js';
 import { think } from './bot.js';
@@ -15,6 +16,7 @@ import { TILE_KINDS } from '../fun/tiles.js';
 import { ROLES, ACTS } from './court.js';
 import { CARDS } from './letter.js';
 import { DISHES } from './feast.js';
+import { pokerHelp } from './poker-help.js';
 import { isBot, botControls, botRunner } from '../../bots.js';
 
 export const info = { id: 'deck', name: 'Bài lá', min: 2, max: 10, color: '#2fb37a' };
@@ -57,6 +59,7 @@ export function mount(root, ctx) {
   const base = `rooms/${ctx.code}`;
   let pub = null, mine = null, game = null, sel = [];
   const setup = { kind: 'tienlen', mode: null, turnSec: 60 };
+  const tell = feed(callout);
   const name = (u) => ctx.players()[u]?.name ?? '???';
   const timer = h('span', { class: 'muted' });
   const updateTimer = () => {
@@ -239,6 +242,7 @@ export function mount(root, ctx) {
       h('div', { class: 'box' }, h('p', { class: 'muted' }, `Lá chung (${v.street}). Tổng cược: ${v.pot}`),
         h('div', { class: 'hand' }, v.board.length ? v.board.map((c) => cardEl(c)) : [back(), back(), back()])),
       me && h('div', { class: 'box' }, h('p', {}, `Bài của bạn${v.best ? `: ${v.best}` : ''}`), h('div', { class: 'hand' }, v.hand.map((c) => cardEl(c)))),
+      v.hand && !folded && !v.reveal && pokerHelp({ hand: v.hand, board: v.board, foes: pub.seats.filter((u) => u !== ctx.uid && !v.folded.includes(u)).length, cardEl }),
       o && h('div', { class: 'row' },
         h('button', { onclick: () => send({ kind: 'fold' }) }, 'Bỏ bài'),
         o.canCheck ? h('button', { class: 'primary', onclick: () => send({ kind: 'check' }) }, 'Xem') : h('button', { class: 'primary', onclick: () => send({ kind: 'call' }) }, `Theo ${o.toCall}`)),
@@ -416,7 +420,7 @@ export function mount(root, ctx) {
   }
 
   const unsubs = [
-    net.watch(`${base}/public`, (v) => { const old = pub; pub = parse(v); play(deckCues(old, pub, ctx.uid)); render(); }),
+    net.watch(`${base}/public`, (v) => { const old = pub; pub = parse(v); play(deckCues(old, pub, ctx.uid)); tell(old, pub, (a, b) => tableNews(a, b, ctx.uid, (u) => (u === ctx.uid ? 'Bạn' : name(u)), { title: GAMES[b.kind]?.name })); render(); }),
     net.watch(`${base}/private/${ctx.uid}`, (v) => { mine = parse(v); sel = sel.filter((c) => mine?.view?.hand?.includes(c)); render(); }),
   ];
   if (ctx.isHost) {

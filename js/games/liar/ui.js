@@ -1,9 +1,10 @@
 // Ai là gián điệp screens (was Kẻ nói dối). The host device also runs the rules (liar.js) and is
 // the only one that knows every word.
 import * as net from '../../net.js';
-import { h, show, toast, coach } from '../../ui.js';
+import { h, show, toast, coach, callout } from '../../ui.js';
 import { play } from '../../fx.js';
 import { liarCues } from '../../cues.js';
+import { feed, liarNews } from '../../news.js';
 import { createGame, castVote, allVoted, tally, privateFor, guessWord, parsePairs, eliminate, MODES, MIN_PLAYERS, MAX_PLAYERS } from './liar.js';
 import { PAIRS } from './words.js';
 import { ADULT_PAIRS } from '../adultwords.js';
@@ -20,9 +21,10 @@ export function mount(root, ctx) {
   const parse = (v) => { try { return typeof v === 'string' ? JSON.parse(v) : v; } catch { return null; } };
   let pub = null, mine = null, revealed = false, game = null, guessText = '';
   const setup = { mode: 'odd', words: '', adult: false, white: false }; // GD1-GD4, GD10; white = the Mũ trắng checkbox (engine mode 'white')
+  const tell = feed(callout);
   const name = (u) => ctx.players()[u]?.name ?? '???';
   const unsubs = [
-    net.watch(`${base}/public`, (raw) => { const v = parse(raw); play(liarCues(pub, v, ctx.uid)); pub = v; if (v?.phase !== 'describe') revealed = false; render(); }),
+    net.watch(`${base}/public`, (raw) => { const v = parse(raw); const old = pub; play(liarCues(old, v, ctx.uid)); pub = v; tell(old, v, (a, b) => liarNews(a, b, ctx.uid, (u) => (u === ctx.uid ? 'Bạn' : name(u)))); if (v?.phase !== 'describe') revealed = false; render(); }),
     net.watch(`${base}/private/${ctx.uid}`, (v) => { mine = parse(v); render(); }),
   ];
 

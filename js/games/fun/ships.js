@@ -21,6 +21,15 @@ export function place(rng) {
   return ships;
 }
 
+// BT2: the cells a ship would cover from its top-left cell, or null when it leaves the board or touches another ship.
+export function berth(fleet, ship, i, across) {
+  const len = fleet[ship]?.length;
+  if (!len || !Number.isInteger(i) || i < 0 || i >= N * N) return null;
+  if ((across ? i % N : Math.floor(i / N)) + len > N) return null;
+  const cells = Array.from({ length: len }, (_, k) => i + k * (across ? 1 : N));
+  return fleet.some((s, k) => k !== ship && s.some((x) => cells.includes(x))) ? null : cells;
+}
+
 export function create(seats, opts, rng) {
   return { salvo: opts?.mode === 'salvo', left: null, seats: [...seats], phase: 'place', fleets: Object.fromEntries(seats.map((u) => [u, place(rng)])), shots: Object.fromEntries(seats.map((u) => [u, []])), ready: [], turn: 0 };
 }
@@ -37,6 +46,12 @@ export function apply(g, u, act, rng) {
   if (g.phase === 'place') { // BT2
     if (g.ready.includes(u)) fail('Bạn đã sẵn sàng');
     if (act?.kind === 'shuffle') { g.fleets[u] = place(rng); return { g, text: null }; }
+    if (act?.kind === 'move') {
+      const cells = berth(g.fleets[u], act.ship, act.i, !!act.across);
+      if (!cells) fail('Chỗ này không đặt tàu được');
+      g.fleets[u][act.ship] = cells;
+      return { g, text: null };
+    }
     if (act?.kind !== 'ready') fail('Xếp tàu rồi bấm sẵn sàng');
     g.ready.push(u);
     if (g.ready.length === g.seats.length) g.phase = 'fire';

@@ -30,6 +30,7 @@ import * as bluffdeck from './bluffdeck.js';
 import * as bluffpoker from './bluffpoker.js';
 import * as roles from './roles.js';
 import * as west from './west.js';
+import * as casefile from './case.js';
 import * as gunpoker from './gunpoker.js';
 import * as greed from './greed.js';
 import * as ice from './ice.js';
@@ -37,7 +38,7 @@ import * as tower from './tower.js';
 import * as croc from './croc.js';
 import * as pirate from './pirate.js';
 
-export const GAMES = { guess, memory, oldmaid, gofish, bomb, whomost, twotruths, truthdare, ships, ludo, oanquan, dots, liardice, quiz, wave, codes, draw, estate, halma, domino, mahjong, tusac, loto, slap, spot, gold, bluffdeck, bluffpoker, roles, west, gunpoker, greed, ice, tower, croc, pirate };
+export const GAMES = { guess, memory, oldmaid, gofish, bomb, whomost, twotruths, truthdare, ships, ludo, oanquan, dots, liardice, quiz, wave, codes, draw, estate, halma, domino, mahjong, tusac, loto, slap, spot, gold, bluffdeck, bluffpoker, roles, west, case: casefile, gunpoker, greed, ice, tower, croc, pirate };
 
 export function createGame({ seats, kind, opts = {}, rng = Math.random }) {
   const v = GAMES[kind];

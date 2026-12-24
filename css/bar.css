@@ -55,39 +55,15 @@ button.rolecard { cursor: pointer; }
 .gcard.small small { display: none; }
 .g-art svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; }
 /* Phá băng */
-.ice-frame { background: #6b4a2b; padding: 10px; border: 2px solid #3b2614; max-width: 420px; margin: 8px auto; }
-.ice-grid { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 3px; background: #1d4f7a; padding: 3px; }
-.ice-cell { aspect-ratio: 1; background: linear-gradient(135deg, #e9f6ff, #aed8f5); border: 1px solid #7fb6dd; padding: 0; min-height: 0; border-radius: 0; }
-.ice-cell:not(:disabled):hover { background: #ffffff; }
-.ice-cell.gone { background: #1d4f7a; border-color: transparent; }
-.ice-cell.just { background: #2f6d9e; }
-.ice-cell.center { display: grid; place-items: center; }
-.ice-peng svg { width: 100%; height: 100%; }
-.ice-cell.center.gone .ice-peng { opacity: .35; transform: translateY(30%); }
-/* Rút gỗ tháp */
-.tower { display: grid; gap: 2px; max-width: 260px; margin: 8px auto; }
-.tower.fallen { transform: rotate(-8deg); opacity: .6; transition: transform .5s; }
-.t-level { display: grid; grid-template-columns: 20px repeat(3, 1fr); gap: 2px; align-items: center; }
-.t-level small { color: var(--muted); font-size: .7rem; text-align: right; }
-.t-block { height: 16px; min-height: 0; padding: 0; border-radius: 0; background: #d7a868; border: 1px solid #8a5a2b; }
-.t-level.odd .t-block { background: #c99555; }
-.t-block:disabled { opacity: 1; cursor: default; }
-.t-block:not(:disabled):hover { background: #f0c487; }
-.t-block.empty { background: transparent; border-color: transparent; }
-.tower-warn { color: #e0a040; }
-/* Cá sấu răng, Hải tặc đâm thùng */
-.pick-stage { max-width: 460px; margin: 8px auto; text-align: center; }
-.pick-art svg { width: 100%; max-height: 120px; }
-.croc .pick-spots { display: flex; justify-content: center; gap: 4px; background: #c2414b; padding: 8px; border: 2px solid #1f4d26; }
-.croc .pick-spot { width: 26px; height: 32px; min-height: 0; padding: 0; background: #fbf8f1; border: 1px solid #999; border-radius: 0; clip-path: polygon(0 0, 100% 0, 50% 100%); }
-.croc .pick-spot.used { background: #cfc6b4; }
-.croc .pick-spot.bad { background: #c0182b; }
-.croc.sprung .pick-spots { transform: scaleY(.4); transition: transform .2s; }
-.pirate .pick-spots { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; background: repeating-linear-gradient(90deg, #8a5a2b 0 22px, #7a4e24 22px 24px); padding: 12px; border: 3px solid #4a2e14; }
-.pirate .pick-spot { aspect-ratio: 1; min-height: 0; padding: 0; border-radius: 50%; background: #2a1a0c; border: 2px solid #c8a24a; }
-.pirate .pick-spot.used { background: #2a1a0c; }
-.pirate .pick-spot.bad { border-color: #c0182b; }
-.pick-sword svg { width: 100%; height: 100%; }
-.pirate.sprung .pick-art { animation: pop .4s ease-out; }
-@keyframes pop { from { transform: translateY(40px); } to { transform: none; } }
-@media (prefers-reduced-motion: reduce) { .tower.fallen, .croc.sprung .pick-spots, .pirate.sprung .pick-art { transition: none; animation: none; } }
+.scene { max-width: 420px; margin: 8px auto; } .scene svg { display: block; width: 100%; height: auto; overflow: visible; }
+.scene .tap { cursor: pointer; outline: none; } .scene .tap:focus-visible { filter: drop-shadow(0 0 3px var(--accent)) brightness(1.15); }
+@media (hover: hover) { .scene .tap:hover { filter: brightness(1.14); } }
+.towerview { max-width: 320px; } .towerview .lean { transform: rotate(var(--lean)); transition: transform .5s; }
+.tower-warn { color: #e0a040; } .tower-act { position: sticky; top: 8px; z-index: 2; }
+.towerview .fly { transform-box: fill-box; transform-origin: center; transform: translate(var(--dx), var(--dy)) rotate(var(--r)); animation: t-fall 1s cubic-bezier(.5, 0, .8, .6); }
+.towerview .drop { animation: t-drop .45s ease-in; }
+@keyframes t-fall { from { transform: none; } } @keyframes t-drop { from { transform: translateY(-60px); opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) { .crocview.shut .jaw { animation: snap .18s ease-in both; } } @keyframes snap { from { transform: translateY(-70px); } }
+.pirateview .pop { transition: transform .35s cubic-bezier(.2, 1.6, .5, 1); } .pirateview.sprung .pop { transform: translateY(-84px) rotate(5deg); transform-origin: 180px 260px; }
+.iceview .ripple { animation: t-ripple .8s ease-out; } @keyframes t-ripple { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .scene * { transition: none !important; animation: none !important; } }

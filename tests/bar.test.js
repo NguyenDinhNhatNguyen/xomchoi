@@ -333,3 +333,35 @@ test('PD6: bot đấu bot và hết giờ kết thúc ván', () => {
     assert.equal(s.phase, 'over', `${n} người ${level} seed ${seed}`);
   }
 });
+
+test('PD7: kiểu 2 lá trên tay, 5 lá trên bàn: cược, đổi bài, lật 3 lá, 1 lá, 1 lá rồi ngửa bài', () => {
+  assert.equal(gp.MODES[0][0], 'holdem');
+  const g = gp.create(['a', 'b', 'c'], { mode: 'holdem' }, seeded(7));
+  const calls = (p) => { while (g.phase === p && !g.reveal) gp.apply(g, gp.waitingOn(g)[0], { kind: 'call' }, R); };
+  for (const u of ['a', 'b', 'c']) assert.equal(g.hands[u].length, 2);
+  assert.deepEqual(gp.view(g, 'a').board, []);
+  calls('bet1');
+  assert.equal(g.phase, 'draw');
+  assert.throws(() => gp.apply(g, gp.waitingOn(g)[0], { kind: 'draw', drop: [2] }, R), /0-2/);
+  while (g.phase === 'draw') gp.apply(g, gp.waitingOn(g)[0], { kind: 'draw', drop: [0] }, R);
+  assert.equal(g.phase, 'bet2'); assert.equal(g.board.length, 3);
+  calls('bet2'); assert.equal(g.phase, 'bet3'); assert.equal(g.board.length, 4);
+  calls('bet3'); assert.equal(g.phase, 'bet4'); assert.equal(g.board.length, 5);
+  assert.equal(new Set([...g.board, ...Object.values(g.hands).flat(), ...g.deck, ...g.discard]).size, 52, 'không trùng, không mất lá');
+  g.board = [C(5, 2), C(9, 0), C(2, 1), C(13, 3), C(7, 2)];
+  g.hands = { a: [C(5, 0), C(5, 1)], b: [C(13, 0), C(3, 1)], c: [C(4, 0), C(12, 1)] };
+  g.traps = { a: { left: 6, at: 5 }, b: { left: 6, at: 5 }, c: { left: 6, at: 5 } };
+  calls('bet4');
+  assert.deepEqual(g.reveal.winners, ['a'], 'ba 5 nhờ lá trên bàn');
+  assert.equal(g.reveal.board.length, 5);
+  assert.equal(g.traps.b.left, 5);
+});
+
+test('PD7: bot đấu bot kiểu 2 lá với 5 lá bàn ván nào cũng xong, không lộ bài úp', () => {
+  for (const n of [2, 4, 6]) for (const level of ['easy', 'medium', 'hard']) for (let seed = 1; seed <= 4; seed++) {
+    assert.equal(botGame('gunpoker', n, { mode: 'holdem' }, seed, level).phase, 'over', `${n} ${level} ${seed}`);
+  }
+  const g = gp.create(['a', 'b'], { mode: 'holdem' }, seeded(3));
+  assert.equal(gp.view(g, null).hand, null);
+  assert.ok(!('hands' in gp.view(g, 'a')) && !('deck' in gp.view(g, 'a')));
+});

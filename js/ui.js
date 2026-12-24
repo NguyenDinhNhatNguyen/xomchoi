@@ -1,4 +1,5 @@
 import { art } from './art.js';
+import { pileArt } from './piles.js';
 
 // DOM helper. Text always goes through text nodes, never innerHTML, so
 // player names cannot inject markup.
@@ -18,7 +19,7 @@ export const show = (root, ...nodes) => { root.replaceChildren(...nodes.filter((
 
 // Card rows: a card that was not in the same row last render flies in (dealing, drawing, a card played to the table).
 // Rows are matched by class and order, cards by their label, so only new cards move.
-const ROWS = '.hand, .lhand, .dishes, .mjhand, .tshand, .whand, .dm-hand, .dm-line, .ghand';
+const ROWS = '.hand:not(.static), .gp-board, .lhand, .dishes, .mjhand, .tshand, .whand, .dm-hand, .dm-line, .ghand';
 function dealIn(root) {
   const prev = root.dealt, next = new Map(), ord = {};
   for (const row of root.querySelectorAll(ROWS)) {
@@ -68,6 +69,9 @@ const ICONS = {
   play: '<path d="M7 4l13 8-13 8z"/>',
   help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5v.01"/>',
   bug: '<path d="M7.5 10.5a4.5 4.5 0 0 1 9 0V15a4.5 4.5 0 0 1-9 0z"/><path d="M9 7a3 3 0 0 1 6 0"/><path d="M12 10.5v9"/><path d="M7.5 11 4 9M7.5 14H3M8 17l-3.5 2.5M16.5 11 20 9M16.5 14H21M16 17l3.5 2.5M9.5 4.5 8 2.5M14.5 4.5 16 2.5"/>',
+  chat: '<path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M7.5 9.5h9M7.5 13h6"/>',
+  home: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-6h4v6"/>',
+  close: '<path d="M6 6l12 12M18 6 6 18"/>',
   coffee: '<path d="M4 10h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M17 11.5h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 7c-1.2-1.5 1.2-2.5 0-4M12.5 7c-1.2-1.5 1.2-2.5 0-4"/>',
   exit: '<path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/>',
 };
@@ -141,15 +145,13 @@ export function helpBox(getGuide, kinds, current) {
 }
 
 // ---------- Card table pieces shared by the card games ----------
-// The felt: draw pile on the left (a button when you may draw), the last card played on the right.
-export function felt({ count, onDraw, drawText = 'Rút bài', top, topText = 'Lá vừa đánh', info }) {
+// The table: draw pile on the left (a button when you may draw), the last card played on the right. theme picks the look in piles.js.
+export function felt({ theme, count, onDraw, drawText = 'Rút bài', top, topText = 'Lá vừa đánh', ring, info }) {
   const pile = h(onDraw ? 'button' : 'div', { class: 'pile' + (onDraw ? ' can' : ''), onclick: onDraw || null,
     'aria-label': onDraw ? `${drawText}. Chồng bài còn ${count} lá` : `Chồng bài còn ${count} lá` },
-    h('span', { class: 'back b3', 'aria-hidden': 'true' }), h('span', { class: 'back b2', 'aria-hidden': 'true' }),
-    h('span', { class: 'back b1', 'aria-hidden': 'true' }, h('b', {}, String(count))),
-    h('small', {}, onDraw ? drawText : 'Chồng rút'));
-  const slot = h('div', { class: 'discard' }, h('div', { class: 'slot' }, top || h('span', { class: 'empty' }, 'Chưa có lá nào')), h('small', {}, topText));
-  return h('div', { class: 'felt' }, pile, slot, info && h('div', { class: 'felt-info' }, info));
+    pileArt(theme, count), h('b', {}, onDraw ? drawText : 'Chồng rút'), h('small', {}, `còn ${count} lá`));
+  const slot = h('div', { class: 'discard' }, h('div', { class: 'slot' }, ring, top || h('span', { class: 'empty' }, 'Chưa có lá nào')), h('b', {}, topText));
+  return h('div', { class: `felt t-${theme}` }, pile, slot, info && h('div', { class: 'felt-info' }, info));
 }
 // One line that says what to do now. mine = it is your move.
 export const coach = (text, mine) => text && h('p', { class: 'coach' + (mine ? ' mine' : ''), role: 'status', 'aria-live': 'polite' }, text);
@@ -159,22 +161,31 @@ export const seatsBar = (list) => h('div', { class: 'seats-bar' }, list.map((p) 
   h('strong', {}, p.name + (p.me ? ' (bạn)' : '')), h('small', {}, p.note ?? `${p.count} lá`), p.extra)));
 
 // Big announcement over the game for a moment ("Cấm lượt!", "Đảo chiều!"). Several in a row are queued.
-// The icon argument is kept for old callers but not drawn: words and the tone colour carry it.
+// art names a drawing below for the big moments; anything else shows words and the tone colour only.
+const CALL_ART = {
+  grave: '<path d="M18 84V40a32 32 0 0 1 64 0v44z" fill="#9aa1ab" stroke="#2b2f36" stroke-width="3"/><path d="M50 26v34M38 38h24" stroke="#3f454e" stroke-width="7"/><path d="M4 88q10-10 16-4 6-12 14-2 8-10 16 0 10-10 17 1 8-9 13 0 8-6 16 5z" fill="#3f7a45" stroke="#1d3d22" stroke-width="2"/>',
+  rope: '<path d="M14 92V10h58" fill="none" stroke="#6b4522" stroke-width="9"/><path d="M14 34 38 10" stroke="#6b4522" stroke-width="6"/><path d="M4 92h40" stroke="#4b2f14" stroke-width="8"/><path d="M66 12v26" stroke="#d9b678" stroke-width="5"/><ellipse cx="66" cy="54" rx="13" ry="16" fill="none" stroke="#d9b678" stroke-width="5"/>',
+  sun: '<circle cx="50" cy="58" r="22" fill="#f4b13c"/><g stroke="#f4b13c" stroke-width="6"><path d="M50 26V10M27 35 16 24M73 35l11-11M18 58H4M96 58H82"/></g><path d="M0 74h100v20H0z" fill="#3f7a45"/>',
+  moon: '<path d="M64 14a38 38 0 1 0 22 56A34 34 0 0 1 64 14z" fill="#d9ddf5"/><path d="M82 22l3 7 7 3-7 3-3 7-3-7-7-3 7-3zM20 12l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#f4e3a0"/>',
+  calm: '<path d="M10 50 50 16l40 34v40H10z" fill="#c98d52" stroke="#4b2f14" stroke-width="3"/><path d="M4 54 50 12l46 42" fill="none" stroke="#8d3b2b" stroke-width="9"/><path d="M40 90V62h20v28z" fill="#5b3717"/><path d="M20 58h12v12H20zM68 58h12v12H68z" fill="#ffdf80"/>',
+  cup: '<path d="M28 12h44v24a22 22 0 0 1-44 0z" fill="#f0b429" stroke="#6b4a08" stroke-width="3"/><path d="M28 18H12q0 24 20 26M72 18h16q0 24-20 26" fill="none" stroke="#f0b429" stroke-width="6"/><path d="M46 58h8v16h-8zM30 74h40v12H30z" fill="#c98d14"/>',
+};
 // Also read out to screen readers through a polite live region.
 const calloutQueue = [];
 let calloutBusy = false;
-export function callout(icon, text, tone = '') {
-  calloutQueue.push({ text, tone });
-  if (calloutQueue.length > 4) calloutQueue.splice(0, calloutQueue.length - 4); // never fall far behind the game
+export function callout(art, text, tone = '') {
+  calloutQueue.push({ art: CALL_ART[art], text, tone });
+  if (calloutQueue.length > 6) calloutQueue.splice(0, calloutQueue.length - 6); // never fall far behind the game
   if (!calloutBusy) nextCallout();
 }
 function nextCallout() {
   const c = calloutQueue.shift();
   if (!c) { calloutBusy = false; return; }
   calloutBusy = true;
-  const el = h('div', { class: `callout ${c.tone}`, role: 'status', 'aria-live': 'polite' }, h('span', {}, c.text));
+  const el = h('div', { class: `callout ${c.tone}${c.art ? ' big' : ''}`, role: 'status', 'aria-live': 'polite' }, c.art && h('span', { class: 'callout-art', 'aria-hidden': 'true' }), h('span', {}, c.text));
+  if (c.art) el.querySelector('.callout-art').innerHTML = `<svg viewBox="0 0 100 100">${c.art}</svg>`; // fixed markup above
   document.body.append(el);
-  setTimeout(() => { el.classList.add('out'); setTimeout(() => { el.remove(); nextCallout(); }, 250); }, 1500);
+  setTimeout(() => { el.classList.add('out'); setTimeout(() => { el.remove(); nextCallout(); }, 250); }, Math.min(4000, Math.max(c.art ? 2200 : 1400, c.text.length * 55))); // longer text stays longer
 }
 
 // Event log ("Diễn biến"): the 3 newest lines stay visible, older ones fold into "Xem hết". items = <li> nodes, oldest first.

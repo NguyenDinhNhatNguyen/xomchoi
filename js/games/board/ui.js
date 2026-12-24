@@ -1,10 +1,11 @@
 // Board game screens. The host device runs engine.js; the two players send moves, everyone else watches.
 import { now as roomNow } from '../../clock.js';
 import * as net from '../../net.js';
-import { h, show, toast, tiles, coach, confirmBox, logBox } from '../../ui.js';
+import { h, show, toast, tiles, coach, confirmBox, logBox, callout } from '../../ui.js';
 import { picSvg } from '../../pics.js';
 import { play } from '../../fx.js';
 import { boardCues } from '../../cues.js';
+import { feed, boardNews } from '../../news.js';
 import { VARIANTS, createGame, submit, tick, privateFor, publicFor } from './engine.js';
 import { think } from './bot.js';
 import { isBot, botControls, botRunner } from '../../bots.js';
@@ -122,6 +123,7 @@ function mountBoard(root, ctx) {
   const base = `rooms/${ctx.code}`;
   let pub = null, mine = null, game = null, sel = null, choice = null;
   const setup = { kind: VARIANTS[ctx.initial] ? ctx.initial : 'xiangqi', mode: 'standard', clock: 10, block: true, a: null, b: null };
+  const tell = feed(callout);
   const name = (u) => ctx.players()[u]?.name ?? '???';
   const clocks = [h('span'), h('span')];
 
@@ -422,7 +424,7 @@ function mountBoard(root, ctx) {
   }
 
   const unsubs = [
-    net.watch(`${base}/public`, (v) => { const old = pub; pub = parse(v); play(boardCues(old, pub, ctx.uid)); render(); }),
+    net.watch(`${base}/public`, (v) => { const old = pub; pub = parse(v); play(boardCues(old, pub, ctx.uid)); tell(old, pub, (a, b) => boardNews(a, b, ctx.uid, (u) => (u === ctx.uid ? 'Bạn' : name(u)))); render(); }),
     net.watch(`${base}/private/${ctx.uid}`, (v) => { mine = parse(v); render(); }),
   ];
   if (ctx.isHost) {

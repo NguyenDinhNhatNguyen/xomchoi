@@ -36,13 +36,15 @@ export function legal(g, side) {
 export const waitingOn = (g) => (legal(g, g.turn).length ? [g.seats[g.turn]] : []);
 
 // OQ2-OQ4: sow, keep sowing from a full cell, capture past one empty cell, chain captures.
-export function sow(g, start, dir) {
+// log(kind, cell, hand, state) is called for each stone lifted, dropped or taken, so the screen can play the move back.
+export function sow(g, start, dir, log = () => {}) {
   const s = { ...g, stones: [...g.stones], big: [...g.big], score: [...g.score] };
   let pos = start, took = 0;
   for (let guard = 0; guard < 200; guard++) {
     let hand = s.stones[pos];
     s.stones[pos] = 0;
-    while (hand--) { pos = ring(pos + dir); s.stones[pos]++; }
+    log('lift', pos, hand, s);
+    while (hand--) { pos = ring(pos + dir); s.stones[pos]++; log('drop', pos, hand, s); }
     const q = ring(pos + dir);
     if (!empty(s, q)) {
       if (isQuan(q)) break; // never pick up a quan cell to sow
@@ -59,6 +61,7 @@ export function sow(g, start, dir) {
       s.score[s.turn] += s.stones[r] + (k != null && s.big[k] ? QUAN : 0);
       s.stones[r] = 0;
       if (k != null) s.big[k] = false;
+      log('take', r, 0, s);
       gap = ring(r + dir);
       if (!empty(s, gap)) break;
     }
@@ -72,9 +75,16 @@ export function apply(g, u, act) {
   if (act?.kind !== 'sow' || !legal(g, side).some((m) => m.i === i && m.dir === dir)) fail('Chọn một ô dân của bạn còn sỏi và một hướng');
   const { s, took } = sow(g, i, dir);
   s.turn = 1 - side;
-  s.last = { i, dir };
+  s.last = { i, dir, no: (g.last?.no ?? 0) + 1, from: { stones: g.stones, big: g.big, score: g.score, turn: g.turn, quanNon: g.quanNon } };
   refill(s);
   return { g: s, text: `rải ô ${own(side).indexOf(i) + 1} ${dir === 1 ? 'sang phải' : 'sang trái'}${took ? `, ăn ${took}` : ''}` };
+}
+
+// The last move as frames { kind, cell, hand, stones, big, score }, one per stone.
+export function replay(last) {
+  const out = [];
+  sow(last.from, last.i, last.dir, (kind, cell, hand, s) => out.push({ kind, cell, hand, stones: [...s.stones], big: [...s.big], score: [...s.score] }));
+  return out;
 }
 
 export const timeout = (g, rng) => { const m = pick(legal(g, g.turn), rng); return apply(g, g.seats[g.turn], { kind: 'sow', ...m }); };

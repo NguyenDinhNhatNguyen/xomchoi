@@ -1,5 +1,5 @@
 // Tứ sắc screen, plugged into fun/ui.js RENDER. Cards are long strips in four colours with the piece's Chinese character, like the real deck.
-import { h, callout, coach, felt } from '../../ui.js';
+import { h, callout, coach } from '../../ui.js';
 import { play } from '../../fx.js';
 import { arrange, cardName, colorOf, typeOf, locked, meldPoints, TYPES } from './tusac.js';
 
@@ -11,6 +11,14 @@ export function tsCard(k, { cls = '', onclick } = {}) {
     h('b', { 'aria-hidden': 'true' }, GLYPH[typeOf(k)]), h('small', { 'aria-hidden': 'true' }, TYPES[typeOf(k)]));
 }
 const meldEl = (m) => h('span', { class: 'tsmeld' + (m.kind === 'quan' ? ' big' : ''), title: `${KIND[m.kind]}: ${meldPoints(m)} điểm` }, m.cards.map((k) => tsCard(k, { cls: 'sm' })));
+
+// A blue-and-white dish; n > 0 lays that many face-down strips on it (a thicker bundle while many are left).
+function plate(n) {
+  const strips = Array.from({ length: Math.min(9, Math.ceil(n / 5)) }, (_, i) => `<g transform="translate(${70 + (i % 3) - 1} ${56 - i * 2.2}) rotate(${((i * 37) % 13) - 6})"><rect x="-13" y="-38" width="26" height="76" rx="2" fill="${i % 2 ? '#f3e6c8' : '#efdfba'}" stroke="#8a6a3a"/><rect x="-9.5" y="-34" width="19" height="68" fill="none" stroke="#b3303d" stroke-width="1.2"/><path d="M0-14l6 14-6 14-6-14z" fill="#b3303d"/></g>`).join('');
+  const s = h('span', { class: 'tsdish', 'aria-hidden': 'true' });
+  s.innerHTML = `<svg viewBox="0 0 140 112"><ellipse cx="70" cy="66" rx="67" ry="42" fill="#0004"/><ellipse cx="70" cy="60" rx="67" ry="42" fill="#f5f7fa" stroke="#7f93ab" stroke-width="1.5"/><ellipse cx="70" cy="60" rx="60" ry="36" fill="none" stroke="#2f5f9e" stroke-width="3" stroke-dasharray="9 5"/><ellipse cx="70" cy="61" rx="48" ry="27" fill="#e4eaf1" stroke="#2f5f9e" stroke-width="1.2"/>${strips}</svg>`;
+  return s;
+}
 
 export function tusacScreen({ you, send, render, uid }) {
   let sel = null, seen, quads = 0;
@@ -38,6 +46,7 @@ export function tusacScreen({ you, send, render, uid }) {
       v.discards[u].length > 0 && h('div', { class: 'tsrow pond', 'aria-label': 'Lá đã bỏ' }, v.discards[u].map((k) => tsCard(k, { cls: 'xs' }))));
     // a card nobody took stays visible in the middle until the next one is turned up
     const prev = v.seats[(v.seats.indexOf(v.turn) + v.seats.length - 1) % v.seats.length], left = !v.open && v.phase === 'draw' ? v.discards[prev].at(-1) : null;
+    const canDraw = my && v.phase === 'draw', shown = v.open ? v.open.card : left;
     const { groups, loose } = mine ? arrange(v.hand) : { groups: [], loose: [] };
     if (!discard) sel = null;
     let i = 0;
@@ -57,8 +66,10 @@ export function tusacScreen({ you, send, render, uid }) {
       h('p', { class: 'muted center' }, `Ván ${Math.min(v.handNo + 1, v.hands)}/${v.hands}`),
       lastHand(v.last),
       h('div', { class: 'tsseats' }, v.seats.filter((u) => u !== uid).map(seat)),
-      felt({ count: v.stockLeft, onDraw: my && v.phase === 'draw' ? () => send({ kind: 'draw' }) : null, drawText: 'Khui',
-        top: v.open ? tsCard(v.open.card, { cls: 'big' }) : left != null && tsCard(left, { cls: 'big' }), topText: v.open ? `${you(v.open.from)} vừa ${v.open.drawn ? 'khui' : 'đánh'}` : left != null ? `${you(prev)} bỏ, không ai lấy` : 'Lá đang lật' }),
+      h('div', { class: 'tsmat' },
+        h(canDraw ? 'button' : 'div', { class: 'tsnoc' + (canDraw ? ' can' : ''), onclick: canDraw ? () => send({ kind: 'draw' }) : null, 'aria-label': `${canDraw ? 'Khui một lá. ' : ''}Nọc còn ${v.stockLeft} lá` }, plate(v.stockLeft), h('b', {}, canDraw ? 'Chạm để khui' : 'Nọc'), h('small', {}, `còn ${v.stockLeft} lá`)),
+        h('div', { class: 'tsnoc' }, h('div', { class: 'tsplate' }, plate(0), shown != null && tsCard(shown, { cls: 'big' })),
+          h('b', {}, v.open ? `${you(v.open.from)} vừa ${v.open.drawn ? 'khui' : 'đánh'}` : left != null ? `${you(prev)} bỏ` : 'Lá lật ra'), h('small', {}, v.open ? cardName(v.open.card) : left != null ? 'không ai lấy' : 'chưa có'))),
       coach(tip, my),
       c && h('div', { class: 'row center wrap act-row' },
         c.win && h('button', { class: 'primary', onclick: () => send({ kind: 'win' }) }, 'Tới!'),

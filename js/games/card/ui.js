@@ -1,10 +1,12 @@
 // Một Lá screens. The host device runs engine.js and is the only one that holds the draw pile.
 // Payloads are JSON strings so Firebase keeps nulls and empty arrays as they are.
+import { wheel } from '../../piles.js';
 import { now as roomNow } from '../../clock.js';
 import * as net from '../../net.js';
 import { h, show, toast, felt, coach, seatsBar, callout, logBox } from '../../ui.js';
 import { play } from '../../fx.js';
 import { cardCues } from '../../cues.js';
+import { feed, commonNews } from '../../news.js';
 import { MIN, MAX, RULES, createGame, submit, timeout, privateFor, publicFor } from './engine.js';
 import { think } from './bot.js';
 import { isBot, botControls, botRunner } from '../../bots.js';
@@ -81,6 +83,7 @@ export function mount(root, ctx) {
   const base = `rooms/${ctx.code}`;
   let pub = null, mine = null, game = null, sel = [], ruleText = '';
   const setup = { rules: { ...RULES }, turnSec: 60, mode: 'classic', ext: false };
+  const tell = feed(callout);
   const name = (u) => ctx.players()[u]?.name ?? '???';
   const timer = h('span', { class: 'muted' });
   const updateTimer = () => {
@@ -316,6 +319,7 @@ export function mount(root, ctx) {
     return me.playable.length ? `Chạm một lá đang sáng để đánh (có ${me.playable.length} lá đánh được), hoặc chạm chồng bài để rút.` : 'Không có lá nào đánh được. Chạm chồng bài để rút.';
   }
 
+  const WHEEL = { r: '#e0434f', y: '#f2c94c', g: '#2fa863', b: '#3f7fe8', p: '#e667a5', t: '#25b3ad', o: '#ee8434', v: '#9166dd' };
   function table() {
     const waiting = pub.phase === 'over' ? 'Bàn bài cuối ván' : pub.phase === 'color' ? `${name(pub.picking)} đang chọn màu`
       : pub.phase === 'target' ? `${name(pub.picking)} đang chọn người phải rút` : pub.phase === 'rule' ? `${name(pub.rule.uid)} đang viết luật`
@@ -325,12 +329,12 @@ export function mount(root, ctx) {
     const state = (u) => ((pub.done ?? []).includes(u) ? 'đã hết bài' : pub.active.includes(u) ? `${pub.counts[u]} lá` : 'bị loại');
     return [
       h('div', { class: 'row spread' }, h('h2', {}, waiting), timer),
-      felt({ count: pub.left, onDraw: mine?.can?.draw ? () => send({ kind: 'draw' }) : null, drawText: pub.pending ? `Rút ${pub.pending.n} lá` : 'Rút bài',
+      felt({ theme: 'card', count: pub.left, ring: wheel(WHEEL[pub.color], pub.dir), onDraw: mine?.can?.draw ? () => send({ kind: 'draw' }) : null, drawText: pub.pending ? `Rút ${pub.pending.n} lá` : 'Rút bài',
         top: cardEl(pub.top), topText: lastBy() ? `${name(lastBy())} vừa đánh` : 'Lá mở đầu',
-        info: h('div', {}, pub.mode !== 'allwild' && h('p', {}, `Màu đang chơi: ${SHAPE[pub.color] ?? ''} ${COLOR_NAME[pub.color] ?? 'chưa chọn'}`),
+        info: h('div', {}, pub.mode !== 'allwild' && h('p', {}, 'Màu đang chơi: ', h('b', { class: 'now-color', style: `background:${WHEEL[pub.color] ?? '#555b66'};color:${pub.color === 'y' ? '#1b1408' : '#fff'}` }, `${SHAPE[pub.color] ?? ''} ${COLOR_NAME[pub.color] ?? 'chưa chọn'}`)),
           pub.mode === 'flip' && h('p', {}, pub.side === 'dark' ? 'Đang chơi mặt tối' : 'Đang chơi mặt sáng'),
           pub.drawBack && h('p', { class: 'muted' }, `Mặt sau lá đầu chồng rút: ${pub.drawBack.color ? COLOR_NAME[pub.drawBack.color] + ' ' : ''}${face(pub.drawBack)}`),
-          h('p', { class: 'muted' }, `Chiều chơi: ${pub.dir === 1 ? 'xuôi ↓' : 'ngược ↑'}. Chồng rút còn ${pub.left} lá.`),
+          h('p', { class: 'muted' }, `Chiều chơi: ${pub.dir === 1 ? 'xuôi, theo mũi tên' : 'ngược, theo mũi tên'}.`),
           pub.pending && h('p', { class: 'warn' }, `Đang dồn +${pub.pending.n}`)) }),
       pub.extraRules.length > 0 && h('div', { class: 'box' }, h('h2', {}, 'Luật thêm'), h('ul', {}, pub.extraRules.map((r) => h('li', {}, r)))),
       seatsBar(pub.seats.map((u) => ({ name: name(u) + team(u), count: pub.counts[u] ?? 0, turn: u === pub.turn && pub.phase !== 'over', me: u === ctx.uid, out: !pub.active.includes(u),
@@ -364,7 +368,7 @@ export function mount(root, ctx) {
   }
 
   const unsubs = [
-    net.watch(`${base}/public`, (v) => { const old = pub; pub = parse(v); play(cardCues(old, pub, ctx.uid)); if (pub) announce(old, pub); render(); }),
+    net.watch(`${base}/public`, (v) => { const old = pub; pub = parse(v); play(cardCues(old, pub, ctx.uid)); if (pub) announce(old, pub); tell(old, pub, (a, b) => (b.phase === 'over' ? [] : commonNews(a, b, ctx.uid, (u) => (u === ctx.uid ? 'Bạn' : name(u)), { mine: (p) => p.turn === ctx.uid, winners: () => [] }))); render(); }),
     net.watch(`${base}/private/${ctx.uid}`, (v) => { mine = parse(v); render(); }),
   ];
   if (ctx.isHost) {

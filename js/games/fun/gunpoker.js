@@ -1,10 +1,11 @@
-// Poker đạn, PD1-PD6 in docs/fun-rules.md: five-card draw poker where the stake is trap openings, not points.
+// Poker đạn, PD1-PD7 in docs/fun-rules.md: poker with one card swap (two hole cards and five shared, or five-card draw) where the stake is trap openings, not points.
 import { shuffle, fail } from './util.js';
 import { newTraps, spring, trapView } from './trap.js';
 import { best, cmp } from '../deck/poker.js';
 
 export const id = 'gunpoker', name = 'Poker đạn', MIN = 2, MAX = 6;
 export const MAX_STAKE = 6;
+export const MODES = [['holdem', '2 lá trên tay, 5 lá trên bàn'], ['draw5', '5 lá trên tay, không có lá bàn']];
 const DECK = Array.from({ length: 52 }, (_, i) => i);
 
 const alive = (g) => g.seats.filter((u) => !g.out.includes(u));
@@ -20,14 +21,15 @@ function orderFrom(g, i, from) {
 function deal(g, rng) { // PD1
   g.deck = shuffle(DECK, rng);
   g.discard = [];
+  g.board = [];
   for (const u of g.seats) g.hands[u] = [];
-  for (const u of alive(g)) g.hands[u] = g.deck.splice(0, 5);
+  for (const u of alive(g)) g.hands[u] = g.deck.splice(0, g.holdem ? 2 : 5);
   Object.assign(g, { stake: 1, folded: [], phase: 'bet1' });
   g.toAct = orderFrom(g, g.starter, true);
 }
 
-export function create(seats, _opts, rng) {
-  const g = { seats: [...seats], hands: {}, out: [], traps: newTraps(seats, rng), starter: 0, reveal: null };
+export function create(seats, opts, rng) {
+  const g = { holdem: opts?.mode === 'holdem', seats: [...seats], hands: {}, out: [], traps: newTraps(seats, rng), starter: 0, reveal: null };
   deal(g, rng);
   return g;
 }
@@ -48,23 +50,30 @@ function nextRound(g, rng) { // PD6
 
 function showdown(g, rng) { // PD5
   const live = inHand(g);
-  const score = Object.fromEntries(live.map((u) => [u, best(g.hands[u])]));
+  const score = Object.fromEntries(live.map((u) => [u, best([...g.hands[u], ...g.board])]));
   const top = live.reduce((t, u) => (!t || cmp(score[u], t) > 0 ? score[u] : t), null);
   const winners = live.filter((u) => cmp(score[u], top) === 0);
   const opened = {};
   for (const u of live) if (!winners.includes(u)) opened[u] = open(g, u, g.stake);
-  g.reveal = { hands: Object.fromEntries(live.map((u) => [u, g.hands[u]])), type: Object.fromEntries(live.map((u) => [u, score[u][0]])), winners, opened, stake: g.stake };
+  g.reveal = { board: g.board, hands: Object.fromEntries(live.map((u) => [u, g.hands[u]])), type: Object.fromEntries(live.map((u) => [u, score[u][0]])), winners, opened, stake: g.stake };
   nextRound(g, rng);
 }
 
+function take(g, rng) {
+  if (!g.deck.length) { g.deck = shuffle(g.discard, rng); g.discard = []; }
+  return g.deck.pop();
+}
+function flip(g, rng, n) { for (let i = 0; i < n; i++) g.board.push(take(g, rng)); }
+
 function advance(g, rng) {
   if (inHand(g).length === 1) { // everyone else folded
-    g.reveal = { hands: {}, type: {}, winners: inHand(g), opened: {}, stake: g.stake };
+    g.reveal = { board: [], hands: {}, type: {}, winners: inHand(g), opened: {}, stake: g.stake };
     return nextRound(g, rng);
   }
   if (g.toAct.length) return;
   if (g.phase === 'bet1') { g.phase = 'draw'; g.toAct = orderFrom(g, g.starter, true); return; }
-  if (g.phase === 'draw') { g.phase = 'bet2'; g.toAct = orderFrom(g, g.starter, true); return; }
+  if (g.phase === 'draw') { g.phase = 'bet2'; if (g.holdem) flip(g, rng, 3); g.toAct = orderFrom(g, g.starter, true); return; }
+  if (g.holdem && g.phase !== 'bet4') { g.phase = g.phase === 'bet2' ? 'bet3' : 'bet4'; flip(g, rng, 1); g.toAct = orderFrom(g, g.starter, true); return; } // PD7
   showdown(g, rng);
 }
 
@@ -73,11 +82,11 @@ export function apply(g, u, act, rng) {
   const k = act?.kind;
   if (g.phase === 'draw') {
     const drop = act?.drop;
-    if (k !== 'draw' || !Array.isArray(drop) || new Set(drop).size !== drop.length || !drop.every((i) => Number.isInteger(i) && i >= 0 && i < 5)) fail('Chọn 0-5 lá để đổi'); // PD3
+    if (k !== 'draw' || !Array.isArray(drop) || new Set(drop).size !== drop.length || !drop.every((i) => Number.isInteger(i) && i >= 0 && i < g.hands[u].length)) fail(`Chọn 0-${g.hands[u].length} lá để đổi`); // PD3
     for (const i of drop) {
-      if (!g.deck.length) { g.deck = shuffle(g.discard, rng); g.discard = []; }
-      g.discard.push(g.hands[u][i]);
-      g.hands[u][i] = g.deck.pop();
+      const old = g.hands[u][i];
+      g.hands[u][i] = take(g, rng);
+      g.discard.push(old);
     }
     g.toAct.shift();
     advance(g, rng);
@@ -113,7 +122,7 @@ export function end(g) {
 
 export function view(g, u) {
   return {
-    phase: g.phase, turn: waitingOn(g)[0] ?? null, stake: g.stake, hand: u && inHand(g).includes(u) ? g.hands[u] : null,
+    holdem: g.holdem, board: g.board, phase: g.phase, turn: waitingOn(g)[0] ?? null, stake: g.stake, hand: u && inHand(g).includes(u) ? g.hands[u] : null,
     counts: Object.fromEntries(g.seats.map((x) => [x, g.hands[x].length])),
     folded: g.folded, traps: trapView(g.traps), out: g.out, reveal: g.reveal,
   };
