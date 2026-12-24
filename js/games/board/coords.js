@@ -15,7 +15,7 @@ export function coordsFor(kind, b) {
     case 'shogi': return [['x', 'top', (k) => String(b.w - k)], ['y', 'right', (k) => JP_NUM[k]]];
     case 'go': case 'caro': return [['x', 'bottom', (k) => LETTERS[k]], ['x', 'top', (k) => LETTERS[k]], ['y', 'left', fromBottom], ['y', 'right', fromBottom]];
     case 'hex': return [['x', 'top', abc], ['y', 'left', (k) => String(k + 1)]];
-    case 'quoridor': return [['x', 'bottom', (k) => (k % 2 ? '' : abc(k / 2))], ['y', 'left', (k) => (k % 2 ? '' : String((b.h + 1) / 2 - k / 2))]];
+    case 'walls': return [['x', 'bottom', (k) => (k % 2 ? '' : abc(k / 2))], ['y', 'left', (k) => (k % 2 ? '' : String((b.h + 1) / 2 - k / 2))]];
     default: return [['x', 'bottom', abc], ['y', 'left', fromBottom]];
   }
 }

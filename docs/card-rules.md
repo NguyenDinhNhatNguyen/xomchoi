@@ -98,3 +98,13 @@ Chưa đối chiếu với sách luật của bản bài thật.
 - **F5 Lật:** Cả bàn đổi sang mặt kia: bài trên tay, chồng bỏ và chồng rút. Chồng rút bị lật nên thứ tự đảo ngược. Màu đang chơi là màu mặt mới của lá trên cùng. Lá đó không có màu thì người vừa lật chọn màu của mặt mới.
 - **F6:** Ai cũng thấy mặt sau bài trên tay người khác và mặt sau lá trên cùng của chồng rút.
 - **F7:** +1, +5 và Đổi màu +2 cộng dồn theo luật nhà L1. Cấm hết và Quay màu như Sát phạt.
+
+## Nhóm 4: bảy kiểu đợt 2 (đã chốt ngày 25/12)
+Dùng luật Cổ điển, chỉ khác những điểm dưới đây.
+- **E1 Chồng phạt:** +2, +4 bỏ chừng ấy lá từ chồng rút vào chồng phạt, không ai phải rút ngay. Người kế vẫn đánh như thường. Ai rút bài hoặc hết giờ khi chồng phạt có lá thì ôm cả chồng và hết lượt. Tắt cộng dồn và thách.
+- **E2 Hai chồng bài:** Hai chồng bỏ, mỗi chồng có lá trên cùng và màu riêng. Lá hợp chồng nào thì đánh lên chồng đó, hợp cả hai thì được chọn. Đang bị dồn phạt thì phải đỡ ở chồng vừa đánh.
+- **E3 Máy bắn bài:** Bấm máy thay cho rút. Mỗi lần bấm: một nửa số lần không ra lá nào, còn lại ra 1-6 lá, càng nhiều càng hiếm (15%, 13%, 10%, 6%, 4%, 2%). Bị +2 thì bấm 2 lần, +4 thì 4 lần, cộng dồn thì cộng số lần. Bấm xong là hết lượt. Tắt thách và rút đến khi đánh được.
+- **E4 Vòng quay:** Thêm 8 lá Vòng quay, mỗi màu 2 lá. Đánh ra thì người kế quay, 8 ô đều nhau: rút 1, rút 3, bỏ lá nhiều điểm nhất, bỏ hết màu đang có nhiều nhất, đổi bài với người vừa đánh, lộ bài tới hết lượt mình, mất lượt, may mắn không sao. Bỏ hết bài thì thắng.
+- **E5 Tiệc đông người:** 6-16 người, hai bộ Cổ điển, mỗi người 5 lá, luôn bật đánh chen.
+- **E6 Điểm thấp thắng:** Hết ván thì mỗi người cộng điểm lá còn trên tay. Có người tới 200 điểm thì dừng, ai ít điểm nhất thắng chung cuộc.
+- **E7 Bẻ màu:** Đánh lá cùng số hoặc cùng ký hiệu nhưng khác màu đang chơi thì được chọn giữ màu cũ hoặc theo màu lá mới. Hết giờ thì máy chọn màu trong hai màu đó mà bạn có nhiều hơn.

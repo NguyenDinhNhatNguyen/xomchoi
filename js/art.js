@@ -31,7 +31,7 @@ const ART = {
   morris: '<path d="M3.5 3.5h17v17h-17zM8 8h8v8H8z"/><path class="a" d="M12 3.5V8M12 16v4.5M3.5 12H8M16 12h4.5"/>',
   hex: '<path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><path class="a" d="M12 8.5l3 1.75v3.5L12 15.5l-3-1.75v-3.5z"/>',
   triarmy: '<path d="M2 15h20l-3 5H5z"/><path d="M8 15v-4h7v4"/><path class="a" d="M12 2l1.3 2.7 3 .3-2.2 2 .6 2.9L12 8.5 9.3 9.9l.6-2.9-2.2-2 3-.3z"/>',
-  quoridor: '<path d="M4 4h16v16H4z"/><path class="a" d="M9.5 4v10M4 14h11"/><circle cx="15" cy="9" r="2"/>',
+  walls: '<path d="M4 4h16v16H4z"/><path class="a" d="M9.5 4v10M4 14h11"/><circle cx="15" cy="9" r="2"/>',
 
   // Bài lá
   tienlen: `${backCard}${front}<path class="a" d="M11 11.5a1.75 1.75 0 1 1 3 1.2L11 16.5h3.5"/>`,
@@ -77,6 +77,7 @@ const ART = {
   land: '<path d="M3 3h9v9H3zM12 3h9v9h-9zM3 12h9v9H3z"/><path class="a" d="M3 7.500h4.500a4.500 4.500 0 0 1 0 0h9V12M7.500 21v-4.500H12M15 21v-3.500l3-2.500 3 2.500V21z"/>',
   wall: '<path d="M3 21V12h12v4.500h6V21zM3 16.500h12M9 12v4.500M6 16.500V21M12 16.500V21"/><path class="a" d="M12 2.500h9v4h-4.500V9H12z"/>',
   jumble: '<path d="M3 9h7v7H3zM14 5l6.500 2-2 6.500-6.500-2z"/><path class="a" d="M5 14.500l1.500-4 1.500 4M5.500 13.300h2M13 17.500h7v4h-7z"/>',
+  songs: '<circle cx="11" cy="13" r="8.500"/><circle cx="11" cy="13" r="5.500"/><circle class="a" cx="11" cy="13" r="2.500"/><path class="a" d="M20.500 3.500v8l-5 4.500"/>',
   rebus: `<rect x="3" y="4" width="18" height="11" rx="1"/><path d="M4 19.500h3.500M10 19.500h4M16.500 19.500H20"/><path class="a" d="m5.500 13 4-5 3 3.500 2-2 4 3.500"/>${dot(16.5, 7.4)}`,
   quiz: `<rect x="5" y="3" width="14" height="18" rx="1"/><path class="a" d="M10 9.5a2 2 0 1 1 3 1.7c-.6.4-1 .8-1 1.6"/>${dot(12, 16)}`,
   wave: '<path d="M3 18a9 9 0 0 1 18 0zM7.5 18a4.5 4.5 0 0 1 9 0"/><path class="a" d="m12 18 4-7"/>',

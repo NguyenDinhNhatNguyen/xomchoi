@@ -351,7 +351,7 @@ export function mount(root, ctx) {
     const drops = ms.some((m) => m.from == null && m.to != null), walks = ms.some((m) => m.from != null);
     if (pub.kind === 'triarmy') return pub.board.part ? 'Nhóm vừa đi còn quân đi được, đi tiếp hoặc bấm Xong lượt.' : 'Chạm quân rồi chạm chỗ muốn đi. Vòng đỏ nét đứt là chỗ máy bay sẽ bị bắn rơi.';
     if (drops && !walks) return 'Chạm một chỗ trống để đặt quân.';
-    if (pub.kind === 'quoridor') return 'Chạm quân rồi chạm ô sáng để đi, hoặc chạm rãnh giữa hai ô để đặt tường.';
+    if (pub.kind === 'walls') return 'Chạm quân rồi chạm ô sáng để đi, hoặc chạm rãnh giữa hai ô để đặt tường.';
     if (drops) return 'Chạm quân rồi chạm ô muốn đi, hoặc chạm thẳng chỗ trống để đặt.';
     return 'Chạm quân rồi chạm ô muốn đi.';
   }

@@ -6,7 +6,7 @@ export const SHAPE = { r: '▲', y: '●', g: '■', b: '◆', p: '♥', t: '✚
 export const LABEL = {
   skip: 'Cấm', rev: 'Đảo', d2: '+2', wild: 'Đổi màu', wd4: '+4', blank: 'Lá trắng',
   shield: 'Khiên', tgt4: 'Chỉ định +4', storm: 'Lốc xoáy', purge: 'Xả màu', trade: 'Đổi bài', skip2: 'Cấm 2', tgt2: 'Chỉ định +2',
-  d1: '+1', flip: 'Lật', wd2: 'Đổi màu +2', d5: '+5', skipall: 'Cấm hết', roulette: 'Quay màu', cd4: '+4', rd4: 'Đảo +4', d6: '+6', d10: '+10',
+  d1: '+1', flip: 'Lật', wd2: 'Đổi màu +2', spin: 'Vòng quay', d5: '+5', skipall: 'Cấm hết', roulette: 'Quay màu', cd4: '+4', rd4: 'Đảo +4', d6: '+6', d10: '+10',
 };
 
 function builder() {
@@ -31,6 +31,11 @@ export function classicDeck({ blanks = 0, ext = false } = {}) {
   if (ext) addExt(add);
   return d;
 }
+
+// E4: the classic deck and two spin cards of each colour.
+export const spinDeck = () => [...classicDeck(), ...COLORS.flatMap((color) => [1, 2].map((k) => ({ id: `s${color}${k}`, color, v: 'spin' })))];
+// E5: two classic decks.
+export const crowdDeck = () => [...classicDeck(), ...classicDeck().map((c) => ({ ...c, id: 'x' + c.id }))];
 
 // B2: 56 cards.
 export function blitzDeck({ ext = false } = {}) {

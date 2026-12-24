@@ -1,13 +1,13 @@
 // Một Lá screens. The host device runs engine.js and is the only one that holds the draw pile.
 // Payloads are JSON strings so Firebase keeps nulls and empty arrays as they are.
-import { wheel } from '../../piles.js';
+import { wheel, blasterArt, spinWheel } from '../../piles.js';
 import { now as roomNow } from '../../clock.js';
 import * as net from '../../net.js';
 import { h, show, toast, felt, coach, seatsBar, callout, logBox, icon } from '../../ui.js';
 import { play } from '../../fx.js';
 import { cardCues } from '../../cues.js';
 import { feed, commonNews } from '../../news.js';
-import { MIN, MAX, RULES, createGame, submit, timeout, privateFor, publicFor } from './engine.js';
+import { MIN, MAX, MOST, RULES, SPINS, LOW_END, champions, createGame, submit, timeout, privateFor, publicFor } from './engine.js';
 import { think } from './bot.js';
 import { isBot, botControls, botRunner } from '../../bots.js';
 import { COLORS, COLOR_NAME, SHAPE, LABEL } from './deck.js';
@@ -21,21 +21,30 @@ const RULE_TEXT = {
   L12: 'Cầm từ 25 lá thì bị loại', L13: 'Lá trắng tự viết luật',
 };
 const TURN_SECONDS = [30, 45, 60, 90, 120, 180];
-const MODES = [['classic', 'Cổ điển'], ['blitz', 'Chớp nhoáng'], ['allwild', 'Toàn đổi màu'], ['teams', 'Đồng đội 2 đấu 2'], ['mercy', 'Sát phạt'], ['flip', 'Hai mặt']];
+const MODES = [['classic', 'Cổ điển'], ['blitz', 'Chớp nhoáng'], ['allwild', 'Toàn đổi màu'], ['teams', 'Đồng đội 2 đấu 2'], ['mercy', 'Sát phạt'], ['flip', 'Hai mặt'],
+  ['pile', 'Chồng phạt'], ['two', 'Hai chồng bài'], ['blaster', 'Máy bắn bài'], ['spin', 'Vòng quay'], ['crowd', 'Tiệc đông người'], ['low', 'Điểm thấp thắng'], ['bend', 'Bẻ màu']];
 const EXT_MODES = ['classic', 'blitz', 'teams'];
-const RANGE = { classic: [MIN, MAX], blitz: [2, 6], allwild: [MIN, MAX], teams: [4, 4], mercy: [MIN, MAX], flip: [MIN, MAX] };
+const RANGE = { blitz: [2, 6], teams: [4, 4], crowd: [6, MOST] };
+const rangeOf = (m) => RANGE[m] ?? [MIN, MAX];
 const MODE_TEXT = {
   classic: 'Bộ 108 lá, mỗi người 7 lá.', blitz: 'Bộ 56 lá, mỗi người 5 lá, ván nhanh.',
   allwild: 'Mọi lá đều không màu, lá nào cũng đánh được.',
   teams: 'Đúng 4 người. Người thứ 1 và 3 chung đội, thứ 2 và 4 chung đội. Bạn thấy bài của đồng đội.',
   mercy: 'Bộ 144 lá có +6, +10, Cấm hết, Quay màu. Luôn cộng dồn, cầm từ 25 lá thì bị loại.',
   flip: 'Mỗi lá có hai mặt. Lá Lật đổi cả bàn sang mặt tối, phạt nặng hơn. Bạn thấy mặt sau bài người khác.',
+  pile: '+2, +4 không bắt ai rút ngay mà dồn lá vào chồng phạt. Ai không đánh được thì ôm cả chồng.',
+  two: 'Có hai chồng bỏ, mỗi chồng một màu. Đánh lên chồng nào cũng được.',
+  blaster: 'Không rút bài mà bấm máy. Mỗi lần bấm máy bắn ra 0-6 lá. Bị +2 thì bấm 2 lần, +4 thì bấm 4 lần.',
+  spin: 'Thêm 8 lá Vòng quay. Người kế phải quay: rút thêm, bỏ bớt, đổi bài, lộ bài, mất lượt hoặc may mắn.',
+  crowd: '6-16 người, hai bộ bài, mỗi người 5 lá. Luôn được đánh chen bằng lá giống hệt.',
+  low: `Hết mỗi ván thì cộng điểm lá còn trên tay. Có người tới ${LOW_END} điểm thì dừng, ai ít điểm nhất thắng.`,
+  bend: 'Đánh lá cùng số khác màu thì được chọn: giữ màu cũ hoặc theo màu lá mới.',
 };
 const parse = (v) => { try { return typeof v === 'string' ? JSON.parse(v) : null; } catch { return null; } };
 const face = (c) => (/^\d$/.test(c.v) ? c.v : LABEL[c.v]);
 
 // Card art: corner index, and a drawing in the oval for action cards (static SVG strings, no user text).
-const CORNER = { skip: '⊘', rev: '⇄', wild: '★', blank: '✎', shield: '◈', storm: '∿', purge: '✕', trade: '⇆', skip2: '⊘²', skipall: '⊘⊘', flip: '↻', roulette: '◉' };
+const CORNER = { skip: '⊘', rev: '⇄', wild: '★', blank: '✎', shield: '◈', storm: '∿', purge: '✕', trade: '⇆', skip2: '⊘²', skipall: '⊘⊘', flip: '↻', roulette: '◉', spin: '✺' };
 const QUAD = '<clipPath id="ov"><ellipse cx="20" cy="20" rx="13" ry="17"/></clipPath><g clip-path="url(#ov)"><rect x="0" y="0" width="20" height="20" fill="#c62f3b"/><rect x="20" y="0" width="20" height="20" fill="#2563c9"/><rect x="0" y="20" width="20" height="20" fill="#f2c94c"/><rect x="20" y="20" width="20" height="20" fill="#1f8a4c"/></g><ellipse cx="20" cy="20" rx="13" ry="17" fill="none" stroke="#1b1b1f" stroke-width="1.5"/>';
 const stack = (n, colors) => {
   const k = Math.min(n, 4), w = 13, hgt = 19;
@@ -55,6 +64,7 @@ const ART = {
   skip2: '<circle cx="20" cy="20" r="12" fill="none" stroke="currentColor" stroke-width="5"/><line x1="11.5" y1="28.5" x2="28.5" y2="11.5" stroke="currentColor" stroke-width="5"/>',
   flip: '<g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M29 14a11 11 0 1 0 1 9"/></g><path d="M24 8l8 2-3 8z" fill="currentColor"/>',
 };
+ART.spin = '<circle cx="20" cy="20" r="14" fill="#fff" stroke="currentColor" stroke-width="3"/><path d="M20 20V6a14 14 0 0 1 14 14zM20 20v14A14 14 0 0 1 6 20z" fill="currentColor"/><circle cx="20" cy="20" r="3.500" fill="#fff" stroke="currentColor" stroke-width="2"/><path d="M16 1h8l-4 7z" fill="currentColor"/>';
 for (const n of [1, 2, 5, 6, 10]) ART['d' + n] = stack(n);
 ART.tgt2 = stack(2) + '<circle cx="31" cy="9" r="5" fill="#fff" stroke="currentColor" stroke-width="2"/><circle cx="31" cy="9" r="1.8" fill="currentColor"/>';
 const EMOJI = { shield: '🛡️', storm: '🌀', purge: '🗑️', trade: '🔄', roulette: '🎡', blank: '✍️' };
@@ -80,7 +90,7 @@ export function cardEl(c, props = {}) {
 
 export function mount(root, ctx) {
   const base = `rooms/${ctx.code}`;
-  let pub = null, mine = null, game = null, sel = [], ruleText = '';
+  let pub = null, mine = null, game = null, sel = [], ruleText = '', aimFor = null, wheelAt = null; // aimFor: a card waiting for its pile (E2)
   const setup = { rules: { ...RULES }, turnSec: 60, mode: 'classic', ext: false };
   const tell = feed(callout);
   const name = (u) => ctx.players()[u]?.name ?? '???';
@@ -163,7 +173,7 @@ export function mount(root, ctx) {
     const n = Object.values(ctx.players()).filter((p) => p.online).length;
     const intro = h('ul', { class: 'muted intro' }, h('li', {}, 'Đánh lá cùng màu hoặc cùng số với lá trên bàn.'), h('li', {}, 'Ai hết bài trước thì thắng.'), h('li', {}, 'Còn một lá thì nhớ bấm "Một lá!".'));
     if (!ctx.isHost) return show(root, intro, h('p', {}, `Đang có ${n} người.`), h('p', { class: 'muted' }, 'Chờ chủ phòng bắt đầu...'));
-    const [lo, hi] = RANGE[setup.mode];
+    const [lo, hi] = rangeOf(setup.mode);
     return show(root, intro,
       h('div', { class: 'box' }, h('h2', {}, 'Chế độ'),
         h('select', { 'aria-label': 'Chế độ', onchange: (e) => { setup.mode = e.target.value; render(); } },
@@ -204,12 +214,17 @@ export function mount(root, ctx) {
       case 'hit': return `${name(l.uid)} bắt ${name(l.target)} rút ${l.n} lá.`;
       case 'flip': return `${name(l.uid)} lật cả bàn sang mặt ${l.side === 'dark' ? 'tối' : 'sáng'}!`;
       case 'roulette': return `${name(l.uid)} phải lật ${l.n} lá mới ra màu đã chọn.`;
+      case 'pot': return `Chồng phạt có ${l.n} lá.`;
+      case 'potTaken': return `${name(l.uid)} ôm cả chồng phạt ${l.n} lá.`;
+      case 'blast': return `${name(l.uid)} bấm máy ${l.shots.length} lần, máy bắn ${l.shots.reduce((a, b) => a + b, 0)} lá.`;
+      case 'spin': return `${name(l.uid)} quay trúng: ${spinText(l, name)}.`;
       case 'done': return `${name(l.uid)} đã hết bài, chờ đồng đội.`;
       case 'win': return `${name(l.uid)} hết bài!`;
       default: return '';
     }
   }
 
+  const spinText = (l, who) => ({ draw1: 'rút 1 lá', draw3: 'rút 3 lá', drop: 'được bỏ 1 lá', dropcolor: `được bỏ hết một màu, ${l.n} lá`, swap: `đổi bài với ${who(l.by)}`, show: 'lộ bài cho cả bàn', skip: 'mất lượt', lucky: 'may mắn, không sao cả' })[l.r];
   // Lines added since the last public update (the log keeps only its last 30 entries).
   function freshLines(old, cur) {
     if (!old || old.round !== cur.round) return [];
@@ -230,7 +245,7 @@ export function mount(root, ctx) {
         if (v === 'skip' || v === 'skip2') callout('🚫', `${you(nextOf(l.uid))} bị cấm lượt!`, 'bad');
         else if (v === 'skipall') callout('🚫', `Cấm hết! ${you(l.uid)} đi tiếp`, 'bad');
         else if (v === 'rev') callout('🔄', cur.active?.length === 2 ? `Đảo chiều! ${you(l.uid)} đi tiếp` : 'Đảo chiều!', 'info');
-        else if (/^(d|wd|cd|rd)\d+$/.test(v)) callout('➕', `+${Number(v.match(/\d+/)[0]) * n} cho ${you(nextOf(l.uid))}!`, 'bad');
+        else if (cur.mode !== 'pile' && /^(d|wd|cd|rd)\d+$/.test(v)) callout('➕', `+${Number(v.match(/\d+/)[0]) * n} cho ${you(nextOf(l.uid))}!`, 'bad');
         else if (v === 'wild') callout('🎨', `${you(l.uid)} đổi màu`, 'info');
       } else if (l.t === 'color') callout('🎨', `${you(l.uid)} chọn màu ${COLOR_NAME[l.color]}`, 'info');
       else if (l.t === 'draw' && l.n >= 2) callout('📥', `${you(l.uid)} rút ${l.n} lá`, 'bad');
@@ -245,6 +260,10 @@ export function mount(root, ctx) {
       else if (l.t === 'flip') callout('↻', `Lật sang mặt ${l.side === 'dark' ? 'tối' : 'sáng'}!`, 'info');
       else if (l.t === 'hit') callout('🎯', `${you(l.target)} bị bắt rút ${l.n} lá`, 'bad');
       else if (l.t === 'out') callout('💥', `${you(l.uid)} bị loại`, 'bad');
+      else if (l.t === 'pot') callout('', `Chồng phạt: ${l.n} lá`, 'bad');
+      else if (l.t === 'potTaken') callout('', `${you(l.uid)} ôm chồng phạt ${l.n} lá!`, 'bad');
+      else if (l.t === 'blast') { const n = l.shots.reduce((x, y) => x + y, 0); callout('', n ? `Máy bắn ${n} lá cho ${you(l.uid)}!` : `Máy không bắn lá nào, ${you(l.uid)} thoát`, n ? 'bad' : 'good'); }
+      else if (l.t === 'spin') callout('', `${you(l.uid)} quay trúng: ${spinText(l, you)}`, ['drop', 'dropcolor', 'lucky'].includes(l.r) ? 'good' : 'bad');
       else if (l.t === 'win') callout('🏆', `${you(l.uid)} hết bài!`, 'good');
     }
   }
@@ -253,12 +272,13 @@ export function mount(root, ctx) {
     const multi = pub.rules.L9;
     const tap = (c) => {
       if (!me.playable.includes(c.id) && !(multi && sel.length && c.v === me.hand.find((x) => x.id === sel[0])?.v)) return;
+      if (!multi && me.piles?.[c.id]?.length > 1) { aimFor = aimFor === c.id ? null : c.id; return render(); }
       if (!multi) return send({ kind: 'play', ids: [c.id] });
       sel = sel.includes(c.id) ? sel.filter((x) => x !== c.id) : [...sel, c.id];
       render();
     };
     return h('div', { class: 'box' }, h('h2', {}, `Bài của bạn (${me.hand.length})`),
-      h('div', { class: 'hand' + (me.playable.length && pub.turn === ctx.uid ? ' myturn' : '') }, me.hand.map((c) => cardEl(c, { onclick: () => tap(c), on: sel.includes(c.id), dim: !me.playable.includes(c.id) && !sel.includes(c.id) }))),
+      h('div', { class: 'hand' + (me.playable.length && pub.turn === ctx.uid ? ' myturn' : '') }, me.hand.map((c) => cardEl(c, { onclick: () => tap(c), on: sel.includes(c.id) || aimFor === c.id, dim: !me.playable.includes(c.id) && !sel.includes(c.id) }))),
       multi && sel.length > 0 && h('button', { class: 'primary', onclick: () => { send({ kind: 'play', ids: sel }); sel = []; } }, `Đánh ${sel.length} lá`));
   }
 
@@ -274,7 +294,9 @@ export function mount(root, ctx) {
   function actions(me) {
     const c = me.can;
     const out = [];
-    if (c.color) out.push(h('div', { class: 'box' }, h('h2', {}, 'Chọn màu'), h('div', { class: 'choices' }, (me.colors ?? COLORS).map((k) =>
+    if (aimFor && me.piles?.[aimFor]) out.push(h('div', { class: 'box' }, h('h2', {}, 'Đánh lên chồng nào?'), h('div', { class: 'choices' }, pub.piles.map((p, k) =>
+      h('button', { class: `choice c-${p.color}`, onclick: () => { send({ kind: 'play', ids: [aimFor], pile: k }); aimFor = null; } }, `Chồng ${k + 1}: ${SHAPE[p.color] ?? ''} ${COLOR_NAME[p.color] ?? ''}`)))));
+    if (c.color) out.push(h('div', { class: 'box' }, h('h2', {}, pub.mode === 'bend' && me.colors.length === 2 ? 'Giữ màu cũ hay theo màu mới?' : 'Chọn màu'), h('div', { class: 'choices' }, (me.colors ?? COLORS).map((k) =>
       h('button', { class: `choice c-${k}`, onclick: () => send({ kind: 'color', color: k }) }, `${SHAPE[k]} ${COLOR_NAME[k]}`)))));
     if (c.swap) out.push(pickPlayer('Đổi bài với ai?', 'swap'));
     if (c.target) out.push(pickPlayer(`Ai phải rút ${pub.target === 'tgt4' ? 4 : 2} lá?`, 'target'));
@@ -287,7 +309,7 @@ export function mount(root, ctx) {
       h('div', { class: 'choices' }, h('button', { class: 'choice', onclick: () => send({ kind: 'ruleVote', yes: true }) }, 'Đồng ý'),
         h('button', { class: 'choice', onclick: () => send({ kind: 'ruleVote', yes: false }) }, 'Không'))));
     const row = [];
-    if (c.draw) row.push(h('button', { onclick: () => send({ kind: 'draw' }) }, pub.pending ? `Rút ${pub.pending.n} lá` : 'Rút bài'));
+    if (c.draw) row.push(h('button', { onclick: () => send({ kind: 'draw' }) }, drawWord()));
     if (c.pass) row.push(h('button', { onclick: () => send({ kind: 'pass' }) }, 'Giữ lá, qua lượt'));
     if (c.challenge) row.push(h('button', { onclick: () => send({ kind: 'challenge' }) }, 'Thách +4'));
     // K16: the call has 5 seconds after the play; others may catch from the 3rd second
@@ -302,6 +324,7 @@ export function mount(root, ctx) {
     return out;
   }
 
+  const drawWord = () => (pub.mode === 'blaster' ? (pub.pending ? `Bấm máy ${pub.pending.n} lần` : 'Bấm máy') : pub.pot ? `Ôm ${pub.pot} lá phạt` : pub.pending ? `Rút ${pub.pending.n} lá` : 'Rút bài');
   // Who put the top card down: the newest play line.
   const lastBy = () => [...pub.lines].reverse().find((l) => l.t === 'play' || l.t === 'jump')?.uid;
   // One plain sentence about what you can do now.
@@ -313,11 +336,24 @@ export function mount(root, ctx) {
     if (c.rule) return 'Viết một luật mới cho cả bàn.';
     if (c.ruleVote) return 'Bỏ phiếu cho luật mới.';
     if (pub.turn !== ctx.uid) return pub.phase === 'over' ? '' : `Chờ ${name(pub.turn)} đánh...`;
+    if (aimFor) return 'Chọn chồng để đánh lá này.';
+    if (pub.mode === 'blaster' && c.draw) return me.playable.length ? `Chạm một lá đang sáng để đánh${pub.pending ? ' đỡ' : ''}, hoặc bấm máy.` : pub.pending ? `Không đỡ được, bấm máy ${pub.pending.n} lần.` : 'Không có lá nào đánh được. Bấm máy.';
+    if (pub.pot && c.draw) return me.playable.length ? `Đánh một lá đang sáng để thoát, không thì phải ôm ${pub.pot} lá phạt.` : `Không có lá nào đánh được. Bạn phải ôm ${pub.pot} lá phạt.`;
     if (pub.pending && c.draw) return me.playable.length ? `Đánh một lá cộng dồn tiếp, hoặc chạm chồng bài để rút ${pub.pending.n} lá.` : `Không đỡ được, chạm chồng bài để rút ${pub.pending.n} lá.`;
     if (c.pass && !me.playable.length) return 'Lá vừa rút không đánh được, bấm "Giữ lá, qua lượt".';
     return me.playable.length ? `Chạm một lá đang sáng để đánh (có ${me.playable.length} lá đánh được), hoặc chạm chồng bài để rút.` : 'Không có lá nào đánh được. Chạm chồng bài để rút.';
   }
 
+  const colorName = (k) => h('b', { class: 'now-color', style: `background:${WHEEL[k] ?? '#555b66'};color:${k === 'y' ? '#1b1408' : '#fff'}` }, `${SHAPE[k] ?? ''} ${COLOR_NAME[k] ?? 'chưa chọn'}`);
+  // E4: the wheel turns once for each spin; later redraws show it already stopped.
+  function spinBox() {
+    if (!pub.spin) return null;
+    const key = `${pub.round}:${pub.spin.step}`, fresh = key !== wheelAt?.key;
+    if (fresh) wheelAt = { key, at: Date.now() };
+    const el = spinWheel(SPINS.indexOf(pub.spin.r));
+    if (fresh || Date.now() - wheelAt.at < 2200) { el.classList.add('go'); el.style.setProperty('--ago', `${wheelAt.at - Date.now()}ms`); }
+    return h('div', { class: 'box spin-box' }, el, h('p', {}, h('strong', {}, name(pub.spin.uid)), ' vừa quay.'));
+  }
   const WHEEL = { r: '#e0434f', y: '#f2c94c', g: '#2fa863', b: '#3f7fe8', p: '#e667a5', t: '#25b3ad', o: '#ee8434', v: '#9166dd' };
   function table() {
     const waiting = pub.phase === 'over' ? 'Bàn bài cuối ván' : pub.phase === 'color' ? `${name(pub.picking)} đang chọn màu`
@@ -328,16 +364,19 @@ export function mount(root, ctx) {
     const state = (u) => ((pub.done ?? []).includes(u) ? 'đã hết bài' : pub.active.includes(u) ? `${pub.counts[u]} lá` : 'bị loại');
     return [
       h('div', { class: 'row spread' }, h('h2', {}, waiting), timer),
-      felt({ theme: 'card', count: pub.left, ring: wheel(WHEEL[pub.color], pub.dir), onDraw: mine?.can?.draw ? () => send({ kind: 'draw' }) : null, drawText: pub.pending ? `Rút ${pub.pending.n} lá` : 'Rút bài',
-        top: cardEl(pub.top), topText: lastBy() ? `${name(lastBy())} vừa đánh` : 'Lá mở đầu',
-        info: h('div', {}, pub.mode !== 'allwild' && h('p', {}, 'Màu đang chơi: ', h('b', { class: 'now-color', style: `background:${WHEEL[pub.color] ?? '#555b66'};color:${pub.color === 'y' ? '#1b1408' : '#fff'}` }, `${SHAPE[pub.color] ?? ''} ${COLOR_NAME[pub.color] ?? 'chưa chọn'}`)),
+      felt({ theme: 'card', count: pub.left, art: pub.mode === 'blaster' ? blasterArt(pub.left) : null, ring: wheel(WHEEL[pub.color], pub.dir), onDraw: mine?.can?.draw ? () => send({ kind: 'draw' }) : null, drawText: drawWord(),
+        top: pub.piles ? h('div', { class: 'two-piles' }, pub.piles.map((p, k) => h('span', { class: k === pub.cur ? 'now' : '' }, cardEl(p.top), colorName(p.color)))) : cardEl(pub.top), topText: lastBy() ? `${name(lastBy())} vừa đánh` : 'Lá mở đầu',
+        info: h('div', {}, pub.pot > 0 && h('div', { class: 'pot-pile' }, h('span', { 'aria-hidden': 'true' }, Array.from({ length: Math.min(8, pub.pot) }, () => h('i'))), h('b', {}, `Chồng phạt ${pub.pot} lá`)),
+          !pub.piles && pub.mode !== 'allwild' && h('p', {}, 'Màu đang chơi: ', colorName(pub.color)),
           pub.mode === 'flip' && h('p', {}, pub.side === 'dark' ? 'Đang chơi mặt tối' : 'Đang chơi mặt sáng'),
           pub.drawBack && h('p', { class: 'muted' }, `Mặt sau lá đầu chồng rút: ${pub.drawBack.color ? COLOR_NAME[pub.drawBack.color] + ' ' : ''}${face(pub.drawBack)}`),
           h('p', { class: 'muted' }, `Chiều chơi: ${pub.dir === 1 ? 'xuôi, theo mũi tên' : 'ngược, theo mũi tên'}.`),
           pub.pending && h('p', { class: 'warn' }, `Đang dồn +${pub.pending.n}`)) }),
+      spinBox(),
+      pub.shown && h('div', { class: 'box' }, h('h2', {}, `Bài bị lộ của ${name(pub.shown.uid)}`), h('div', { class: 'hand small' }, pub.shown.cards.map((c) => cardEl(c)))),
       pub.extraRules.length > 0 && h('div', { class: 'box' }, h('h2', {}, 'Luật thêm'), h('ul', {}, pub.extraRules.map((r) => h('li', {}, r)))),
       seatsBar(pub.seats.map((u) => ({ name: name(u) + team(u), count: pub.counts[u] ?? 0, turn: u === pub.turn && pub.phase !== 'over', me: u === ctx.uid, out: !pub.active.includes(u),
-        note: state(u) + (pub.rules.L11 ? ` · ${pub.scores[u]} điểm` : ''),
+        note: state(u) + (pub.rules.L11 || pub.mode === 'low' ? ` · ${pub.scores[u]} điểm` : ''),
         // F6: the back of everyone else's hand
         extra: pub.backs && u !== ctx.uid && pub.backs[u].length > 0 && h('div', { class: 'hand small' }, pub.backs[u].map((c, i) => cardEl({ ...c, id: 'b' + i }))) }))),
     ];
@@ -348,20 +387,22 @@ export function mount(root, ctx) {
     if (!pub || pub.phase === 'lobby') return renderLobby();
     const log = logBox(pub.lines.slice(-8).map((l) => h('li', {}, lineText(l))));
     if (pub.phase === 'over') {
-      const champ = pub.rules.L11 ? Object.entries(pub.scores).find(([, v]) => v >= 500)?.[0] : null;
-      const won = pub.team ? pub.team.includes(ctx.uid) : pub.winner === ctx.uid;
+      const series = pub.rules.L11 || pub.mode === 'low', champ = champions(pub);
+      const won = pub.mode === 'low' && champ.length ? champ.includes(ctx.uid) : pub.team ? pub.team.includes(ctx.uid) : pub.winner === ctx.uid;
       const title = pub.team ? `${name(pub.team[0])} và ${name(pub.team[1])} thắng!` : `${name(pub.winner)} thắng ván này!`;
       return show(root,
         h('div', { class: 'card ' + (won ? 'win' : 'lose') }, h('h2', {}, title)),
-        champ && h('p', { class: 'warn' }, `${name(champ)} đã đủ 500 điểm và thắng chung cuộc!`),
+        champ.length > 0 && h('p', { class: 'warn' }, pub.mode === 'low' ? `Có người tới ${LOW_END} điểm. ${champ.map(name).join(', ')} ít điểm nhất và thắng chung cuộc!` : `${champ.map(name).join(', ')} đã đủ 500 điểm và thắng chung cuộc!`),
+        pub.mode === 'low' && h('div', { class: 'box' }, h('h2', {}, 'Điểm phạt'), [...pub.seats].sort((a, b) => pub.scores[a] - pub.scores[b]).map((u) => h('div', { class: 'row spread' }, h('strong', {}, name(u)), h('span', {}, `${pub.scores[u]} điểm`)))),
         ...table(),
         log,
         ctx.isHost && h('div', { class: 'row' },
-          pub.rules.L11 && !champ && h('button', { class: 'primary', onclick: () => start(true) }, 'Ván tiếp, giữ điểm'),
+          series && !champ.length && h('button', { class: 'primary', onclick: () => start(true) }, 'Ván tiếp, giữ điểm'),
           h('button', { onclick: backToLobby }, icon('home'), 'Về sảnh')));
     }
     if (!mine) return show(root, h('p', {}, 'Ván đang chạy, chờ ván sau nhé.'), ...table(), log);
     if (!mine.can.color) sel = sel.filter((id) => mine.hand.some((c) => c.id === id));
+    if (!mine.piles?.[aimFor]) aimFor = null;
     const acts = actions(mine), row = acts.find((e) => e?.classList?.contains('act-row'));
     return show(root, ...table(), coach(hint(mine), pub.turn === ctx.uid || Object.values(mine.can).some(Boolean)), ...acts.filter((e) => e !== row), handBox(mine), row, partnerBox(mine), log);
   }

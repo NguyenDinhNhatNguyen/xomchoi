@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as mo from '../js/games/board/morris.js';
 import * as hx from '../js/games/board/hex.js';
-import * as qd from '../js/games/board/quoridor.js';
+import * as qd from '../js/games/board/walls.js';
 import { createGame, submit } from '../js/games/board/engine.js';
 import { think } from '../js/games/board/bot.js';
 
@@ -181,7 +181,7 @@ test('CD5: tới hàng đích là thắng', () => {
 });
 
 test('Bot đánh với bot ba loại cờ, ván nào cũng kết thúc, không có nước trái luật', () => {
-  for (const [kind, opts] of [['morris', {}], ['hex', { mode: 'small' }], ['quoridor', {}]]) {
+  for (const [kind, opts] of [['morris', {}], ['hex', { mode: 'small' }], ['walls', {}]]) {
     for (const level of ['easy', 'medium']) {
       for (let seed = 1; seed <= 2; seed++) {
         const rng = seeded(seed);
@@ -190,7 +190,7 @@ test('Bot đánh với bot ba loại cờ, ván nào cũng kết thúc, không c
           const side = s.g.turn;
           const a = think(s, side, level, rng, 40);
           s = submit(s, s.seats[side], a, Date.now(), rng);
-          if (kind === 'quoridor') assert.ok(qd.pathLen(s.g, 0) >= 0 && qd.pathLen(s.g, 1) >= 0);
+          if (kind === 'walls') assert.ok(qd.pathLen(s.g, 0) >= 0 && qd.pathLen(s.g, 1) >= 0);
         }
         assert.equal(s.phase, 'over', `${kind} ${level} ${seed}`);
       }

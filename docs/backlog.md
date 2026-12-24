@@ -46,10 +46,10 @@ Cập nhật: 23/12/2026. Mỗi game sẽ được chốt luật và lập kế 
 
 **Game bài và lừa nhau**
 - [x] Ăn gian nói dối: úp bài, khai số, người khác bắt nói dối. Theo luật dân gian.
-- [x] Triều đình: mỗi người có 2 vai úp, khai vai để dùng quyền, ai nghi thì bắt (kiểu Coup).
-- [x] Thư tay: cầm 1 lá, đoán và loại bài người khác (kiểu Love Letter).
+- [x] Triều đình: mỗi người có 2 vai úp, khai vai để dùng quyền, ai nghi thì bắt.
+- [x] Thư tay: cầm 1 lá, đoán và loại bài người khác.
 - [x] Xúc xắc nói dối: giấu xúc xắc, hô cược tổng số mặt, bắt người nói dối.
-- [x] Mâm cỗ Tết: mỗi vòng giữ 1 lá rồi chuyền phần còn lại, gom món ăn để tính điểm (kiểu Sushi Go).
+- [x] Mâm cỗ Tết: mỗi vòng giữ 1 lá rồi chuyền phần còn lại, gom món ăn để tính điểm.
 - [x] Tránh cơ: đánh theo nước, cố không ăn lá Cơ.
 
 **Game phản xạ**
@@ -58,8 +58,8 @@ Cập nhật: 23/12/2026. Mỗi game sẽ được chốt luật và lập kế 
 
 **Game đoán từ và vẽ**
 - [x] Vẽ đoán: một người vẽ, cả phòng đoán từ. Có chế độ vẽ rồi đoán chuyền tay (gộp Vẽ chuyền).
-- [x] Mật lệnh: hai đội, đội trưởng gợi ý một từ để đồng đội đoán đúng các ô (kiểu Codenames).
-- [x] Sóng não: đoán vị trí trên thang giữa hai đầu (kiểu Wavelength).
+- [x] Mật lệnh: hai đội, đội trưởng gợi ý một từ để đồng đội đoán đúng các ô.
+- [x] Sóng não: đoán vị trí trên thang giữa hai đầu.
 - [x] Đố vui: câu hỏi nhiều lựa chọn, có thể tự thêm câu.
 
 **Game có kẻ phá ngầm**
@@ -99,7 +99,7 @@ Cập nhật: 23/12/2026. Mỗi game sẽ được chốt luật và lập kế 
 - [x] Đưa trang lên mạng.
 - [ ] Chơi thử trên điện thoại thật, nhiều người cùng lúc.
 - [ ] Rà giao diện các game bằng bước đánh giá thiết kế.
-- [ ] Một Lá đợt 2: các chế độ Chồng phạt, Hai chồng bài, Máy bắn bài, Vòng quay, Tiệc đông người, Điểm thấp thắng, Bẻ màu.
+- [x] Một Lá đợt 2: các chế độ Chồng phạt, Hai chồng bài, Máy bắn bài, Vòng quay, Tiệc đông người, Điểm thấp thắng, Bẻ màu.
 - [ ] Bạn xem lại các luật mình tự quyết trong `docs/wolf-rules.md`, `docs/card-rules.md`, `docs/egg-rules.md`, `docs/board-rules.md`.
 
 ## Đã bỏ vì trùng kiểu chơi (23/12/2026)
@@ -135,7 +135,7 @@ Cập nhật: 23/12/2026. Mỗi game sẽ được chốt luật và lập kế 
 - [x] Xếp gạch nhiều máy (Xây tường), 1-6 người.
 - [ ] Chung một máy: 2 người, hai bên bàn phím.
 - [ ] Xây tháp (canh nhịp thả khối).
-- [ ] Đoán bài hát, ca sĩ, điền từ vào chỗ trống: chủ phòng tự mở nhạc và tự gõ đáp án. Web không chứa nhạc hay lời bài hát.
+- [x] Đoán bài hát, ca sĩ, điền từ vào chỗ trống: chủ phòng tự mở nhạc và tự gõ đáp án. Web không chứa nhạc hay lời bài hát.
 - [x] Nhìn hình đoán ca dao, tục ngữ, thành ngữ. Hình tự vẽ.
 - [x] Đoán câu, đoán chữ (nằm trong Nhìn hình đoán chữ).
 - [x] Sắp xếp chữ, sắp xếp câu cho có nghĩa: tiếng Việt và tiếng Anh.

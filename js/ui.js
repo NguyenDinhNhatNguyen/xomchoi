@@ -72,6 +72,7 @@ const ICONS = {
   chat: '<path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M7.5 9.5h9M7.5 13h6"/>',
   home: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-6h4v6"/>',
   close: '<path d="M6 6l12 12M18 6 6 18"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.5v.01"/>',
   coffee: '<path d="M4 10h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M17 11.5h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 7c-1.2-1.5 1.2-2.5 0-4M12.5 7c-1.2-1.5 1.2-2.5 0-4"/>',
   exit: '<path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/>',
 };
@@ -119,6 +120,24 @@ export function reportBox(send) {
   d.showModal();
 }
 
+// What the site keeps, who can read it, and credits. Keep it true when stored data changes (database.rules.json).
+const ABOUT = [
+  ['Trang này là gì', ['Trang chơi chung cho gia đình và bạn bè, miễn phí.', 'Điểm trong game là điểm ảo, không đổi ra tiền hay quà. Đừng dùng trang để cá cược tiền thật.']],
+  ['Trang lưu gì', ['Biệt danh bạn tự đặt. Bạn không cần dùng tên thật.', 'Một mã ngẫu nhiên để máy nhận ra bạn trong phòng. Không cần email, số điện thoại hay mật khẩu.', 'Tin nhắn, hình vẽ, câu trả lời và diễn biến ván trong phòng.', 'Số người chơi, bộ vai và phe thắng của ván Ma sói, không kèm tên, để chỉnh cho cân bằng.', 'Báo lỗi bạn gửi, kèm tên game và loại trình duyệt.', 'Trên máy bạn: Biệt danh, mã phòng gần nhất và vài lựa chọn.']],
+  ['Ai đọc được', ['Người trong phòng thấy biệt danh và những gì trò chơi hiện ra.', 'Máy của chủ phòng giữ luật nên có dữ liệu của ván.', 'Người làm trang xem được dữ liệu và báo lỗi khi cần sửa lỗi hoặc xóa.', 'Dữ liệu nằm trên Firebase của Google. Trang không bán dữ liệu và không có quảng cáo.']],
+  ['Khi nào xóa', ['Chủ phòng bấm Rời khi không còn ai khác trong phòng thì tin nhắn, tên người chơi và ván chơi được xóa.', 'Nếu chủ phòng tắt ngang trình duyệt thì dữ liệu ở lại tới khi được dọn tay.', 'Muốn xóa sớm thì gửi mã phòng qua nút Báo lỗi.']],
+  ['Bạn nhỏ chơi', ['Hỏi ba mẹ trước khi chơi. Đừng gửi tên thật, địa chỉ, trường học hay số điện thoại trong tin nhắn.']],
+  ['Ghi công', ['Cờ Tư Lệnh: Luật của ông Nguyễn Quí Hải.', 'Mã QR: Thư viện qrcode-generator của Kazuhiko Arase, giấy phép MIT.', 'Hình và âm thanh do trang tự làm.', 'Bạn là chủ của một nội dung và thấy chưa ổn thì gửi qua nút Báo lỗi.']],
+];
+export function aboutBox() {
+  const d = h('dialog', { class: 'help', 'aria-label': 'Thông tin và quyền riêng tư' }, h('h2', {}, 'Thông tin và quyền riêng tư'),
+    ABOUT.map(([head, lines]) => [h('h3', {}, head), h('ul', {}, lines.map((l) => h('li', {}, l)))]).flat(),
+    h('div', { class: 'row' }, h('button', { class: 'primary', onclick: () => d.close() }, 'Đóng')));
+  d.addEventListener('close', () => d.remove()); // Esc
+  document.body.append(d);
+  d.showModal();
+}
+
 // How-to-play dialog: guide = { title, sections: [[heading, [lines]]] }. Other games of the same tile are chips on top.
 export function helpBox(getGuide, kinds, current, figure = () => null) { // figure(kind, heading): a drawing that replaces a section's lines
   const d = h('dialog', { class: 'help', 'aria-label': 'Cách chơi' });
@@ -148,10 +167,10 @@ export function helpBox(getGuide, kinds, current, figure = () => null) { // figu
 
 // ---------- Card table pieces shared by the card games ----------
 // The table: draw pile on the left (a button when you may draw), the last card played on the right. theme picks the look in piles.js.
-export function felt({ theme, count, onDraw, drawText = 'Rút bài', top, topText = 'Lá vừa đánh', ring, info }) {
+export function felt({ art, theme, count, onDraw, drawText = 'Rút bài', top, topText = 'Lá vừa đánh', ring, info }) {
   const pile = h(onDraw ? 'button' : 'div', { class: 'pile' + (onDraw ? ' can' : ''), onclick: onDraw || null,
     'aria-label': onDraw ? `${drawText}. Chồng bài còn ${count} lá` : `Chồng bài còn ${count} lá` },
-    pileArt(theme, count), h('b', {}, onDraw ? drawText : 'Chồng rút'), h('small', {}, `còn ${count} lá`));
+    art ?? pileArt(theme, count), h('b', {}, onDraw ? drawText : 'Chồng rút'), h('small', {}, `còn ${count} lá`));
   const slot = h('div', { class: 'discard' }, h('div', { class: 'slot' }, ring, top || h('span', { class: 'empty' }, 'Chưa có lá nào')), h('b', {}, topText));
   return h('div', { class: `felt t-${theme}` }, pile, slot, info && h('div', { class: 'felt-info' }, info));
 }

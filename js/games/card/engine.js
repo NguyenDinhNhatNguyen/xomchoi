@@ -1,15 +1,18 @@
 // Một Lá rules engine (docs/card-rules.md). Pure functions: the host device runs them,
 // every call takes a state and returns a new one, and throws on a move that is not allowed.
-import { classicDeck, blitzDeck, allWildDeck, mercyDeck, flipDeck, points, COLORS, DARK } from './deck.js';
+import { spinDeck, crowdDeck, classicDeck, blitzDeck, allWildDeck, mercyDeck, flipDeck, points, COLORS, DARK } from './deck.js';
 
-export const MIN = 2, MAX = 10;
+export const MIN = 2, MAX = 10, MOST = 16; // MOST: only Tiệc đông người (E5)
 export const RULES = { L1: true, L2: false, L3: false, L4: false, L5: false, L6: true, L7: true, L8: false, L9: false, L10: true, L11: false, L12: false, L13: false };
 const DRAWS = { d1: 1, d2: 2, wd2: 2, wd4: 4, cd4: 4, rd4: 4, d5: 5, d6: 6, d10: 10 };
 const colorsOf = (s) => (s.side === 'dark' ? DARK : COLORS); // F3
 const isWild = (c) => c.color === null;
 const isNum = (c) => /^\d$/.test(c.v);
 const plain = (s, c) => isNum(c) || (s.mode === 'allwild' && c.v === 'wild'); // W4
-const LIMIT = { blitz: [2, 6], teams: [4, 4] }; // B1, D1
+const LIMIT = { blitz: [2, 6], teams: [4, 4], crowd: [6, MOST] }; // B1, D1, E5
+export const SPINS = ['draw1', 'draw3', 'drop', 'dropcolor', 'swap', 'show', 'skip', 'lucky']; // E4
+export const LOW_END = 200; // E6
+const DECKS = { blitz: blitzDeck, allwild: allWildDeck, mercy: mercyDeck, spin: spinDeck, crowd: crowdDeck };
 const partner = (s, p) => s.seats[(s.seats.indexOf(p) + 2) % 4];
 const no = (msg) => { throw new Error(msg); };
 
@@ -24,20 +27,24 @@ export function createGame({ seats, rules = {}, rng = Math.random, scores = null
   const r = { ...RULES, ...rules };
   if (mode === 'teams') r.L11 = r.L12 = false; // D4
   if (mode === 'mercy') { r.L1 = r.L3 = r.L5 = r.L12 = true; r.L6 = false; } // S3, S4
-  const fresh = mode === 'blitz' ? blitzDeck({ ext }) : mode === 'allwild' ? allWildDeck() : mode === 'mercy' ? mercyDeck() : mode === 'flip' ? flipDeck(rng)
-    : classicDeck({ blanks: r.L13 ? 4 : 0, ext });
+  if (mode === 'pile') r.L1 = r.L2 = r.L6 = false; // E1
+  if (mode === 'blaster') r.L3 = r.L6 = r.L10 = false; // E3
+  if (mode === 'crowd') r.L4 = true; // E5
+  if (mode === 'low') r.L11 = false; // E6
+  const fresh = mode === 'flip' ? flipDeck(rng) : DECKS[mode] ? DECKS[mode]({ ext }) : classicDeck({ blanks: r.L13 ? 4 : 0, ext });
   const draw = shuffle(deck ? structuredClone(deck) : fresh, rng);
-  const hands = Object.fromEntries(seats.map((u) => [u, draw.splice(0, mode === 'blitz' ? 5 : 7)]));
+  const hands = Object.fromEntries(seats.map((u) => [u, draw.splice(0, mode === 'blitz' || mode === 'crowd' ? 5 : 7)]));
   const back = [];
   const opener = mode === 'allwild' ? (c) => c.v === 'wild' : isNum; // K2, W4
   while (draw.length > 1 && !opener(draw[0])) back.push(draw.shift());
   const top = draw.shift();
+  const second = mode === 'two' ? draw.splice(Math.max(0, draw.findIndex(isNum)), 1)[0] : null; // E2
   draw.push(...back);
   shuffle(draw, rng);
   return {
     mode, side: 'light', seats, active: [...seats], done: [], team: null, rules: r, hands, draw, discard: [top], color: top.color, dir: 1, turn: seats[0],
     phase: 'turn', pending: null, drawn: null, after: null, unsafe: null, called: [], rule: null, extraRules: [],
-    winner: null, scores: scores ?? Object.fromEntries(seats.map((u) => [u, 0])), lines: [], step: 0,
+    winner: null, pot: [], other: second && { discard: [second], color: second.color }, cur: 0, spin: null, shown: null, scores: scores ?? Object.fromEntries(seats.map((u) => [u, 0])), lines: [], step: 0,
   };
 }
 
@@ -52,17 +59,36 @@ const canStack = (s, c) => (s.mode === 'mercy' ? DRAWS[c.v] >= DRAWS[s.pending.v
   : s.rules.L1 && (c.v === s.pending.v || (s.rules.L2 && c.v in DRAWS)));
 const matches = (s, c) => (s.pending ? c.v === 'shield' || canStack(s, c) : s.mode === 'allwild' || isWild(c) || c.color === s.color || c.v === top(s).v);
 
-function drawCards(s, u, n, rng) {
+// E2: the main slot (discard, color) is always the pile played on last; cur says which of the two it is.
+const fits = (s, c) => s.mode === 'allwild' || isWild(c) || c.color === s.color || c.v === top(s).v;
+const pilesFor = (s, c) => [0, 1].filter((k) => (k === s.cur ? matches(s, c) : !s.pending && fits({ ...s, ...s.other }, c)));
+const playableNow = (s, c) => (s.other ? pilesFor(s, c).length > 0 : matches(s, c));
+function aim(s, cards, want) {
+  if (!s.other || !cards.every(Boolean)) return;
+  const k = want ?? pilesFor(s, cards[0])[0] ?? s.cur;
+  if (k !== 0 && k !== 1) no('Không có chồng này');
+  if (k === s.cur) return;
+  if (s.pending) no('Phải đỡ lá phạt ở chồng vừa đánh');
+  const main = { discard: s.discard, color: s.color };
+  Object.assign(s, s.other, { other: main, cur: k });
+}
+
+function pull(s, n, rng) {
   const got = [];
   for (let i = 0; i < n; i++) {
     if (!s.draw.length) { // K3
       const rest = s.discard.slice(0, -1);
       s.discard = [top(s)];
+      if (s.other) rest.push(...s.other.discard.splice(0, s.other.discard.length - 1));
       s.draw = shuffle(rest, rng);
       if (!s.draw.length) break;
     }
     got.push(s.draw.shift());
   }
+  return got;
+}
+function drawCards(s, u, n, rng) {
+  const got = pull(s, n, rng);
   s.hands[u].push(...got);
   if (s.hands[u].length > 2) s.called = s.called.filter((x) => x !== u);
   return got;
@@ -85,6 +111,7 @@ function finish(s, w) {
   s.winner = w;
   s.pending = null;
   if (s.rules.L11) s.scores[w] += s.seats.reduce((n, u) => n + s.hands[u].reduce((m, c) => m + points(c), 0), 0);
+  if (s.mode === 'low') for (const u of s.seats) s.scores[u] += s.hands[u].reduce((m, c) => m + points(c), 0); // E6
   if (s.mode === 'teams') s.team = s.seats.filter((p) => p === w || p === partner(s, w));
   s.lines.push({ t: 'win', uid: w });
 }
@@ -114,6 +141,31 @@ function storm(s, u, rng) {
   s.unsafe = null;
   s.called = [];
   s.lines.push({ t: 'storm', uid: u });
+}
+
+// Cards that leave a hand without being played go under the top of the discard pile.
+function shed(s, u, out) {
+  const gone = s.hands[u].filter(out);
+  s.hands[u] = s.hands[u].filter((c) => !gone.includes(c));
+  s.discard.splice(s.discard.length - 1, 0, ...gone);
+  return gone.length;
+}
+
+// E4: the next player spins; returns how far the turn moves.
+function spin(s, u, rng) {
+  const w = nextOf(s, u), hand = s.hands[w], r = SPINS[Math.floor(rng() * SPINS.length)];
+  let n = 0;
+  if (r === 'draw1' || r === 'draw3') n = drawCards(s, w, r === 'draw1' ? 1 : 3, rng).length;
+  if (r === 'drop') { const big = hand.reduce((a, c) => (points(c) > points(a) ? c : a), hand[0]); n = shed(s, w, (c) => c === big); }
+  if (r === 'dropcolor') {
+    const count = (k) => hand.filter((c) => c.color === k).length, best = COLORS.reduce((a, k) => (count(k) > count(a) ? k : a), COLORS[0]);
+    n = shed(s, w, (c) => c.color === best);
+  }
+  if (r === 'swap') { [s.hands[u], s.hands[w]] = [s.hands[w], s.hands[u]]; s.unsafe = null; s.called = []; }
+  if (r === 'show') s.shown = { uid: w, cards: hand.map((c) => ({ id: c.id, color: c.color, v: c.v })) };
+  s.spin = { uid: w, r, step: s.step };
+  s.lines.push({ t: 'spin', uid: w, by: u, r, n });
+  return checkOut(s, w) || r !== 'skip' ? 1 : 2;
 }
 
 // After a card's colour is settled: move the turn on, or stop for a swap, a target or a blank card's rule.
@@ -149,6 +201,7 @@ function proceed(s, u, v, k, rng) {
     if (!s.color) { s.phase = 'color'; s.after = { u, v: 'flipped', k: 1 }; return; }
   }
   let step = 1;
+  if (v === 'spin') { step = spin(s, u, rng); if (s.phase === 'over') return; }
   if (v === 'roulette') { // S7
     const victim = nextOf(s, u);
     let n = 0;
@@ -169,14 +222,16 @@ function proceed(s, u, v, k, rng) {
   advance(s, u, step);
 }
 
-function play(s, u, ids, jump, rng, t = null) {
+function play(s, u, ids, jump, rng, t = null, want = null) {
   const hand = s.hands[u];
   const cards = ids.map((id) => hand.find((c) => c.id === id));
   if (!ids.length || cards.some((c) => !c) || new Set(ids).size !== ids.length) no('Không có lá này');
   if (cards.length > 1 && (!s.rules.L9 || cards.some(isWild) || cards.some((c) => c.v !== cards[0].v))) no('Không đánh nhiều lá như vậy được');
+  aim(s, cards, want);
   if (s.pending ? !cards.every((c) => matches(s, c)) : !matches(s, cards[0])) no('Lá này không hợp');
   if (s.rules.L8 && hand.length === cards.length && cards.some((c) => !plain(s, c))) no('Không được về bằng lá chức năng');
-  const before = s.color;
+  if (s.shown?.uid === u) s.shown = null;
+  const before = s.color, under = top(s).v;
   const guilty = hand.some((c) => !ids.includes(c.id) && c.color === before);
   const prior = s.pending;
   s.hands[u] = hand.filter((c) => !ids.includes(c.id));
@@ -186,7 +241,10 @@ function play(s, u, ids, jump, rng, t = null) {
   // Copy the faces: a later Lật (F5) turns the card objects over.
   s.lines.push({ t: jump ? 'jump' : 'play', uid: u, cards: cards.map((c) => ({ color: c.color, v: c.v })) });
   if (s.hands[u].length === 1 && s.rules.L7 && !s.called.includes(u)) { s.unsafe = u; s.unsafeAt = t; } // K5, K16: a.t is the host's clock
-  if (last.v in DRAWS) {
+  if (last.v in DRAWS && s.mode === 'pile') { // E1
+    s.pot.push(...pull(s, DRAWS[last.v] * cards.length, rng));
+    s.lines.push({ t: 'pot', uid: u, n: s.pot.length });
+  } else if (last.v in DRAWS) {
     s.pending = { n: (prior?.n ?? 0) + DRAWS[last.v] * cards.length, v: last.v, by: u,
       challenge: !prior && last.v === 'wd4' && cards.length === 1 && s.mode !== 'allwild' ? { guilty } : null };
   }
@@ -196,10 +254,31 @@ function play(s, u, ids, jump, rng, t = null) {
     return finish(s, u);
   }
   if (isWild(last) && s.mode !== 'allwild') { s.phase = 'color'; s.after = { u, v: last.v, k: cards.length }; return; }
+  if (s.mode === 'bend' && last.v === under && last.color !== before) { s.phase = 'color'; s.after = { u, v: last.v, k: cards.length, choices: [before, last.color] }; return; } // E7
   proceed(s, u, last.v, cards.length, rng);
 }
 
+// E3: how many cards one press of the machine fires.
+const SHOTS = [0.5, 0.65, 0.78, 0.88, 0.94, 0.98, 1]; // chance of at most 0, 1, ... 6 cards; heavier shots made games endless
+const shot = (rng) => { const x = rng(); return SHOTS.findIndex((p) => x < p); };
+
 function doDraw(s, u, rng, auto) {
+  if (s.shown?.uid === u) s.shown = null;
+  if (s.mode === 'blaster') {
+    const shots = Array.from({ length: s.pending?.n ?? 1 }, () => shot(rng));
+    s.pending = null;
+    drawCards(s, u, shots.reduce((a, b) => a + b, 0), rng);
+    s.lines.push({ t: 'blast', uid: u, shots });
+    if (!checkOut(s, u)) s.turn = nextOf(s, u);
+    return;
+  }
+  if (s.pot?.length) { // E1
+    s.lines.push({ t: 'potTaken', uid: u, n: s.pot.length });
+    s.hands[u].push(...s.pot.splice(0));
+    s.called = s.called.filter((x) => x !== u);
+    if (!checkOut(s, u)) s.turn = nextOf(s, u);
+    return;
+  }
   if (s.pending) {
     const { n } = s.pending;
     s.pending = null;
@@ -211,10 +290,10 @@ function doDraw(s, u, rng, auto) {
     return;
   }
   let got = drawCards(s, u, 1, rng);
-  while (s.rules.L3 && !auto && got.length && !matches(s, got[0])) got = drawCards(s, u, 1, rng); // L3
+  while (s.rules.L3 && !auto && got.length && !playableNow(s, got[0])) got = drawCards(s, u, 1, rng); // L3
   s.lines.push({ t: 'draw', uid: u, n: 1 });
   if (checkOut(s, u)) return;
-  if (!auto && got.length && s.rules.L10 && matches(s, got[0])) { s.phase = 'drawn'; s.drawn = got[0].id; return; }
+  if (!auto && got.length && s.rules.L10 && playableNow(s, got[0])) { s.phase = 'drawn'; s.drawn = got[0].id; return; }
   s.turn = nextOf(s, u);
 }
 
@@ -242,14 +321,14 @@ export function submit(s0, u, a, rng = Math.random) {
       if (s.phase === 'drawn' && mine) {
         if (ids.length !== 1 || ids[0] !== s.drawn) no('Chỉ đánh được lá vừa rút');
         s.drawn = null;
-        play(s, u, ids, false, rng, a.t);
-      } else if (s.phase === 'turn' && mine) play(s, u, ids, false, rng, a.t);
+        play(s, u, ids, false, rng, a.t, a.pile);
+      } else if (s.phase === 'turn' && mine) play(s, u, ids, false, rng, a.t, a.pile);
       else if (s.phase === 'turn' && s.rules.L4 && !s.pending) { // L4, K15
         const t = top(s);
         const cards = ids.map((id) => s.hands[u].find((c) => c.id === id));
         if (isWild(t) || cards.some((c) => !c || c.color !== t.color || c.v !== t.v)) no('Chỉ chen bằng lá giống hệt');
         s.turn = u;
-        play(s, u, ids, true, rng, a.t);
+        play(s, u, ids, true, rng, a.t, s.cur);
       } else no('Chưa tới lượt bạn');
       break;
     }
@@ -265,7 +344,7 @@ export function submit(s0, u, a, rng = Math.random) {
       break;
     case 'color': {
       if (s.phase !== 'color' || s.after?.u !== u) no('Không chọn màu lúc này');
-      if (!colorsOf(s).includes(a.color)) no('Màu không hợp lệ');
+      if (!(s.after.choices ?? colorsOf(s)).includes(a.color)) no('Màu không hợp lệ');
       s.color = a.color;
       s.lines.push({ t: 'color', uid: u, color: a.color });
       const { v, k } = s.after;
@@ -351,7 +430,7 @@ export function timeout(s0, rng = Math.random) {
   else if (s.phase === 'drawn') { s.phase = 'turn'; s.drawn = null; s.turn = nextOf(s, u); }
   else if (s.phase === 'color') {
     const count = (c) => s.hands[s.after.u].filter((x) => x.color === c).length;
-    const c = colorsOf(s).reduce((b, x) => (count(x) > count(b) ? x : b), colorsOf(s)[0]);
+    const list = s.after.choices ?? colorsOf(s), c = list.reduce((b, x) => (count(x) > count(b) ? x : b), list[0]);
     s.color = c;
     s.lines.push({ t: 'color', uid: s.after.u, color: c });
     const { u: w, v, k } = s.after;
@@ -386,7 +465,7 @@ export function privateFor(s, u) {
     const mine = s.turn === u;
     const finalOk = (c) => !(s.rules.L8 && hand.length === 1 && !isNum(c));
     if (s.phase === 'turn' && mine) {
-      playable = hand.filter((c) => matches(s, c) && finalOk(c)).map((c) => c.id);
+      playable = hand.filter((c) => playableNow(s, c) && finalOk(c)).map((c) => c.id);
       can.draw = true;
       can.challenge = !!(s.rules.L6 && s.pending?.challenge && s.pending.n === 4);
     } else if (s.phase === 'turn' && s.rules.L4 && !s.pending && !isWild(top(s))) {
@@ -401,11 +480,23 @@ export function privateFor(s, u) {
     can.one = s.rules.L7 && !s.called.includes(u) && ((s.turn === u && hand.length === 2) || s.unsafe === u); // K16
   }
   const mate = s.mode === 'teams' ? partner(s, u) : null; // D2
-  return { hand, playable, can, colors: colorsOf(s), mine: s.turn === u, partner: mate && { uid: mate, hand: s.hands[mate] } };
+  return { hand, playable, can, colors: s.after?.u === u && s.after.choices ? s.after.choices : colorsOf(s), mine: s.turn === u,
+    piles: s.other && s.turn === u ? Object.fromEntries(playable.map((x) => [x, pilesFor(s, hand.find((c) => c.id === x))])) : null, // E2
+    partner: mate && { uid: mate, hand: s.hands[mate] } };
+}
+
+// Who has won the whole series: L11 at 500 points, or the fewest points once someone reaches 200 (E6).
+export function champions({ mode, rules, scores }) {
+  const all = Object.entries(scores);
+  if (mode === 'low') return all.some(([, v]) => v >= LOW_END) ? all.filter(([, v]) => v === Math.min(...Object.values(scores))).map(([u]) => u) : [];
+  return rules.L11 ? all.filter(([, v]) => v >= 500).map(([u]) => u) : [];
 }
 
 export function publicFor(s) {
+  const main = { top: top(s), color: s.color };
   return {
+    pot: s.pot?.length ?? 0, spin: s.spin ?? null, shown: s.shown ?? null, cur: s.cur ?? 0,
+    piles: s.other ? (s.cur ? [{ top: s.other.discard.at(-1), color: s.other.color }, main] : [main, { top: s.other.discard.at(-1), color: s.other.color }]) : null,
     phase: s.phase, mode: s.mode, side: s.side,
     backs: s.mode === 'flip' ? Object.fromEntries(s.seats.map((u) => [u, s.hands[u].map((c) => c.alt)])) : null, // F6
     drawBack: s.mode === 'flip' ? s.draw[0]?.alt ?? null : null, done: s.done, team: s.team, seats: s.seats, active: s.active, counts: Object.fromEntries(s.seats.map((u) => [u, s.hands[u].length])),

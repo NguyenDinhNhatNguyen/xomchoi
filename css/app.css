@@ -648,7 +648,7 @@ fieldset.rules label.check { min-height: 32px; }
 .bsvg .rk-tile.p0 { fill: #fbe3df; stroke: #b3202c; } .bsvg .rk-tile.p1 { fill: #dfe8fb; stroke: #1d4ed8; } .bsvg .rk-tile.back { fill: #6c7a4d; }
 .bsvg .rank { font-size: 16px; font-weight: 800; pointer-events: none; } .bsvg .rank.p0 { fill: #b3202c; } .bsvg .rank.p1 { fill: #1d4ed8; }
 /* chặn đường */
-.v-quoridor .bboard { fill: #5a3b22; } .v-quoridor .coord { fill: #f0d9b5; }
+.v-walls .bboard { fill: #5a3b22; } .v-walls .coord { fill: #f0d9b5; }
 /* Nối ô vuông: dots on squared notebook paper. Own class names, so Domino and Cờ nhảy styles cannot leak in. */
 .dd-board { display: grid; width: 100%; max-width: 440px; margin: 0 auto 12px; padding: 14px; border-radius: 12px; aspect-ratio: 1;
   background: #fbfaf3 repeating-linear-gradient(0deg, transparent 0 15px, #d6e4f2 15px 16px), #fbfaf3 repeating-linear-gradient(90deg, transparent 0 15px, #d6e4f2 15px 16px);
@@ -1101,3 +1101,16 @@ dialog.pick { width: min(860px, calc(100vw - 20px)); } .pick-head { justify-cont
 @media (max-width: 599px) { .cq-map .cq-name { font-size: 18px; } }
 .cq-turn { position: sticky; bottom: 0; z-index: 6; background: var(--bg); padding: 6px 0 8px; } .cq-turn .row { margin: 6px 0 0; } .cq-turn .row button { width: auto; }
 @media (max-width: 899px) { .cq-turn { padding-right: 72px; } }
+
+/* Đoán bài hát: a turntable; the record turns while a question is open */
+.sg-deck { width: min(200px, 46%); margin: 4px auto 12px; } .sg-deck svg { display: block; width: 100%; } .sg-base { fill: #7a4b2a; stroke: #4d2d17; stroke-width: 3; } .sg-mat { fill: #2a2a30; } .sg-vinyl { fill: #121215; } .sg-groove { fill: none; stroke: #34343c; stroke-width: 1; }
+.sg-shine { fill: #fff; opacity: .1; } .sg-label { fill: #e5484d; } .sg-mark { stroke: #fff; stroke-width: 2; opacity: .8; } .sg-hole { fill: #d9d9de; } .sg-arm { fill: none; stroke: #d9d9de; stroke-width: 4; stroke-linejoin: round; transform-origin: 134px 26px; transform: rotate(-24deg); transition: transform .5s; } .sg-arm circle { fill: #8b8b95; stroke: none; } .sg-head { fill: #d9d9de; stroke: none; } .sg-knob { fill: #c9a26b; }
+.sg-deck.on .sg-arm { transform: none; } .sg-disc { transform-origin: 60px 60px; } .sg-deck.on .sg-disc { animation: sg-turn 3s linear infinite; } @keyframes sg-turn { to { transform: rotate(360deg); } } @media (prefers-reduced-motion: reduce) { .sg-deck.on .sg-disc { animation: none; } .sg-arm { transition: none; } }
+.sg-ask label { display: grid; gap: 4px; margin-top: 10px; } .sg-miss { list-style: none; margin: 0; padding: 0; } .sg-miss li { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; border-top: 1px solid var(--line); } .sg-miss span { overflow-wrap: anywhere; } .sg-miss button { width: auto; margin: 0; flex: none; }
+
+/* Một Lá, đợt 2 */
+.two-piles { display: flex; gap: 10px; } .two-piles > span { display: grid; justify-items: center; gap: 6px; } .felt .two-piles b.now-color { font-size: .72rem; padding: 3px 5px; white-space: nowrap; }
+.felt:has(.two-piles) .wheel-art { display: none; }
+.pot-pile { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; } .pot-pile span { display: flex; padding-left: 16px; } .pot-pile i { width: 24px; height: 34px; margin-left: -16px; border-radius: 3px; background: #c62f3b; border: 2px solid #fff; box-shadow: 0 1px 2px #0008; }
+.spin-box { display: flex; align-items: center; gap: 14px; } .spin-wheel { width: 124px; flex: none; } .spin-wheel svg { display: block; width: 100%; } .spin-wheel text { font: 800 15px system-ui, sans-serif; } .sw-turn { transform-origin: 80px 88px; transform: rotate(var(--to)); }
+.spin-wheel.go .sw-turn { animation: sw-spin 2.2s cubic-bezier(.15,.75,.2,1) both; animation-delay: var(--ago, 0ms); } @keyframes sw-spin { from { transform: rotate(0); } } @media (prefers-reduced-motion: reduce) { .spin-wheel.go .sw-turn { animation: none; } }

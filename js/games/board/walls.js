@@ -1,7 +1,7 @@
 // Chặn đường, rules CD1-CD5 in docs/board-rules.md. Pawns stand on a 9x9 grid, cell = r * 9 + c.
 // A wall 'h:r,c' lies under row r across columns c and c+1; 'v:r,c' lies right of column c across rows r and r+1.
 // The screen uses a 17x17 grid: even rows and columns are cells, odd ones the grooves between them.
-export const id = 'quoridor';
+export const id = 'walls';
 export const name = 'Chặn đường';
 export const SIDES = ['Trắng', 'Đen'];
 const N = 9, W = 17, MAX_PLIES = 200; // CD5 (mình tự quyết)

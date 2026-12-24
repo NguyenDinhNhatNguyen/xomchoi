@@ -1,6 +1,6 @@
 // Lobby: create or join a room, list players, mount the chosen game.
 import * as net from './net.js';
-import { reportBox, h, show, toast, tiles, icon, confirmBox, helpBox } from './ui.js';
+import { aboutBox, reportBox, h, show, toast, tiles, icon, confirmBox, helpBox } from './ui.js';
 import { guide, familyOf, MOVES } from './help.js';
 import { moveCards } from './games/board/howto-ui.js';
 import { supportUrl } from './config.js';
@@ -105,6 +105,7 @@ function home(prefill = '') {
     h('footer', { class: 'site' },
       h('span', {}, 'Làm cho gia đình và bạn bè chơi vui. Điểm trong game là điểm ảo.'),
       h('button', { class: 'icon-btn', onclick: () => report('home') }, icon('bug'), 'Báo lỗi'),
+      h('button', { class: 'icon-btn', onclick: aboutBox }, icon('info'), 'Thông tin'),
       supportUrl && h('a', { class: 'icon-btn', href: supportUrl, target: '_blank', rel: 'noopener' }, icon('coffee'), 'Mời mình ly cà phê'),
       net.isLocal && h('span', {}, 'Chế độ thử: mở nhiều tab để giả làm nhiều người.')));
 }
@@ -123,7 +124,7 @@ async function enter(code) {
   store.room = code;
   history.replaceState(null, '', joinUrl(code));
 
-  let players = {}, people = {}, bots = {};
+  let players = {}, people = {}, bots = {}, kicked = false;
   const list = h('ul', { class: 'players' });
   const gameRoot = h('div', { class: 'game' });
   // Invite panel: the link, a copy or share button, and the QR code in one place.
@@ -189,7 +190,11 @@ async function enter(code) {
   const leave = async () => {
     if (playing && !(await confirmBox(host === uid ? 'Bạn là chủ phòng. Rời giữa ván thì ván dừng cho tới khi bạn vào lại. Vẫn rời?' : 'Rời phòng giữa ván?', 'Rời phòng'))) return;
     await net.set(`${base}/players/${uid}/online`, false).catch(() => {}); // so the others see "đã rời phòng"
+    const last = host === uid && !Object.entries(people).some(([u, p]) => u !== uid && p.name && p.online !== false);
     exit();
+    // The host was the last one here: nothing said or played in the room stays online.
+    if (last) await Promise.all(['hostState', 'inbox', 'extra', 'private', 'public', 'chat', 'chatAccess', 'chatRole', 'bots', 'pause'].map((k) => net.remove(`${base}/${k}`))
+      .concat(Object.keys(people).map((u) => net.remove(`${base}/players/${u}`)))).catch(() => {});
   };
   const kick = async (u) => {
     if (!(await confirmBox(`Mời ${players[u]?.name || 'người này'} ra khỏi phòng? Người đó sẽ không vào lại được phòng này.`, 'Mời ra'))) return;
@@ -296,9 +301,11 @@ async function enter(code) {
       game = mountGame();
       if (host !== uid) toast(`Chủ phòng đổi sang ${current.name}`);
     }),
-    net.watch(`${base}/players`, (v) => { people = v || {}; diff(seenPeople, people, (n) => `${n} vào phòng`, (n) => `${n} đã bị mời ra khỏi phòng`, true); seenPeople = people; redraw(); }),
+    net.watch(`${base}/players`, (v) => { people = v || {}; diff(seenPeople, people, (n) => `${n} vào phòng`, (n) => `${n} đã bị mời ra khỏi phòng`, true); seenPeople = people; redraw();
+      // A host who left while we were offline cleared the list: put our name back.
+      if (v && !v[uid]?.name && !kicked) net.set(`${base}/players/${uid}`, { name: store.name, joinedAt: Date.now(), online: true }).catch(() => {}); }),
     net.watch(`${base}/bots`, (v) => { bots = v || {}; diff(seenBots, bots, (n) => `Đã thêm ${n}`, (n) => `Đã bỏ ${n}`, false); seenBots = bots; redraw(); }),
-    net.watch(`${base}/kicked/${uid}`, (v) => { if (v) { toast('Chủ phòng đã mời bạn ra khỏi phòng'); exit(); } }),
+    net.watch(`${base}/kicked/${uid}`, (v) => { if (v) { kicked = true; toast('Chủ phòng đã mời bạn ra khỏi phòng'); exit(); } }),
     net.watch(`${base}/pause`, (v) => { pause = v || {}; paintPause(); game.rerender(); }),
     net.watch(`${base}/public`, (v) => { const p = parsePub(v); playing = !!p && !['lobby', 'over', 'result'].includes(p.phase); lobbyBtn.hidden = pauseBtn.hidden = !playing; gameBar.hidden = !!p && p.phase !== 'lobby'; pubKnown = true; if (!playing) lastAccess = ''; syncAccess(); if (playing !== wasPlaying) playersBox.open = !playing; if (host === uid && wasPlaying === false && playing) net.remove(`${base}/chat`); wasPlaying = playing; })]; // liar ends on 'result'
   const unsub = () => offs.forEach((f) => f());

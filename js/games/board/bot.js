@@ -2,7 +2,7 @@
 // Open-board games search the real position (nothing is hidden there). Hidden-piece games use only the bot's own move list.
 import { VARIANTS } from './engine.js';
 import { distance as hexDistance } from './hex.js';
-import { pathLen } from './quoridor.js';
+import { pathLen } from './walls.js';
 
 const VALUE = {
   chess: { P: 1, N: 3, B: 3.2, R: 5, Q: 9, K: 0 },
@@ -38,7 +38,7 @@ function material(kind, g, side) {
   if (kind === 'ganh') return g.cells.reduce((n, x) => n + (x == null ? 0 : x === side ? 1 : -1), 0);
   if (kind === 'morris') return g.hand[side] - g.hand[1 - side] + g.cells.reduce((n, x) => n + (x == null ? 0 : x === side ? 1 : -1), 0);
   if (kind === 'hex') return hexDistance(g, 1 - side) - hexDistance(g, side);
-  if (kind === 'quoridor') return pathLen(g, 1 - side) - pathLen(g, side) + 0.3 * (g.walls[side] - g.walls[1 - side]);
+  if (kind === 'walls') return pathLen(g, 1 - side) - pathLen(g, side) + 0.3 * (g.walls[side] - g.walls[1 - side]);
   if (VARIANTS[kind].material) return VARIANTS[kind].material(g, side);
   const val = VALUE[kind];
   let sum = 0;

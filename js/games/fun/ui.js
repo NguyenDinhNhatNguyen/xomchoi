@@ -14,6 +14,7 @@ import { TURNS } from './truthdare.js';
 import { target as ludoTarget } from './ludo.js';
 import { replay as oaqReplay } from './oanquan.js';
 import { QUESTIONS } from './quiz.js';
+import { songScreen } from './songs-ui.js';
 import { TEAMS } from './codes.js';
 import { COLORS, MAX_POINTS } from './draw.js';
 import { SYMBOLS as SPOT } from './spot.js';
@@ -77,6 +78,7 @@ const INTRO = {
   land: ['Rút một ô đất, xoay cho khớp rồi ghép vào bản đồ chung.', 'Đặt người lên đường, thành, miếu để nhận điểm khi phần đó xong.', 'Hết ô đất thì ai nhiều điểm nhất thắng.'],
   wall: ['Gạch rơi xuống tường của bạn. Xoay, đẩy cho khớp.', 'Kín một hàng thì hàng đó mất và bạn có điểm. Xóa nhiều hàng một lúc thì điểm cao hơn.', 'Trụ lại cuối cùng: Xóa 2 hàng trở lên thì đẩy gạch vụn sang tường người khác.', 'Máy tính: mũi tên trái phải để đẩy, mũi tên lên để xoay, mũi tên xuống để rơi nhanh, phím cách để thả thẳng.', 'Điện thoại: 5 nút dưới tường, giữ nút để đẩy liên tục.'],
   jumble: ['Các chữ của một từ, hoặc các tiếng của một câu, bị xáo lên.', 'Chạm từng ô để xếp lại cho đúng.', 'Đúng được 10 điểm, ba người nhanh nhất thêm 5, 3, 1.'],
+  songs: ['DJ mở nhạc từ máy mình hoặc ngân nga, rồi ra đề. Trang không phát nhạc.', 'Mọi người nghe tại chỗ hoặc qua Discord, rồi gõ tên bài, tên ca sĩ hoặc từ còn thiếu.', 'Đúng được 10 điểm, ba người nhanh nhất thêm 5, 3, 1.'],
   rebus: ['Vài hình vẽ gợi ý một câu tục ngữ, thành ngữ hay ca dao.', 'Gõ đáp án, không cần dấu.', 'Đúng được 10 điểm, ba người nhanh nhất thêm 5, 3, 1.'],
   quiz: ['Mọi người cùng trả lời một câu hỏi bốn đáp án.', 'Đúng được 10 điểm, người đúng nhanh nhất thêm 5.', 'Chủ phòng thêm được câu hỏi riêng của nhóm.'],
   wave: ['Mỗi lượt một người thấy vị trí bí mật trên thang giữa hai đầu.', 'Người đó gõ một gợi ý, cả nhóm kéo thanh để đoán vị trí.', 'Đoán càng gần càng nhiều điểm. Người gợi ý được điểm trung bình của nhóm.'],
@@ -107,7 +109,7 @@ export function mount(root, ctx) {
   // ---------- host ----------
   async function publish() {
     const v = GAMES[game.kind], hidden = v.hidden;
-    if (v.roundClock && game.clockFor !== String(v.clockKey(game.g))) { game.clockFor = String(v.clockKey(game.g)); game.roundEnds = roomNow() + game.turnSec * 1000; }
+    if (v.roundClock && game.clockFor !== String(v.clockKey(game.g))) { game.clockFor = String(v.clockKey(game.g)); game.roundEnds = roomNow() + (v.clockSec?.(game.g) ?? game.turnSec) * 1000; }
     // the bomb keeps its own fuse; word games time a whole question or drawing, not each message
     game.endsAt = game.phase !== 'play' ? null : hidden ? game.g.boomAt : v.roundClock ? game.roundEnds : roomNow() + game.turnSec * 1000;
     await net.set(`${base}/hostState`, JSON.stringify(game));
@@ -161,7 +163,7 @@ export function mount(root, ctx) {
     const seats = Object.entries(ctx.players()).filter(([u, p]) => p.online && !(v.noBots && isBot(u)))
       .sort((a, b) => a[1].joinedAt - b[1].joinedAt).map(([u]) => u).slice(0, v.MAX);
     const rules = Object.fromEntries((v.RULES ?? []).map(([k, , on]) => [k, setup.rules?.[k] ?? on]));
-    const opts = { rules, mode: setup.mode ?? v.MODES?.[0]?.[0], max: setup.max, rounds: setup.rounds, turns: setup.turns, truths: lines(setup.truths), dares: lines(setup.dares), questions: lines(setup.questions) };
+    const opts = { rules, host: ctx.uid, mode: setup.mode ?? v.MODES?.[0]?.[0], max: setup.max, rounds: setup.rounds, turns: setup.turns, truths: lines(setup.truths), dares: lines(setup.dares), questions: lines(setup.questions) };
     try { game = createGame({ seats, kind: setup.kind, opts }); } catch (e) { return toast(e.message); }
     Object.assign(game, { round: (pub?.round || 0) + 1, turnSec: setup.turnSec, seen: {}, clockFor: null });
     askTo = askRank = null;
@@ -238,7 +240,7 @@ export function mount(root, ctx) {
     const score = v.scores ?? (v.books && Object.fromEntries(Object.entries(v.books).map(([u, b]) => [u, b.length])));
     return h('div', { class: 'box seats' }, pub.seats.map((u) => {
       const turn = pub.waiting.includes(u) && !GAMES[pub.kind].hidden;
-      const extra = [v.broken?.[u] && 'gãy cuốc', v.counts && `${v.counts[u]} ${pub.kind === 'liardice' ? 'xúc xắc' : ['domino', 'mahjong'].includes(pub.kind) ? 'quân' : 'lá'}`, score && `${score[u]} ${v.books ? 'bộ' : 'điểm'}`, v.holder === u && 'cầm bom', v.cash && (v.out.includes(u) ? 'phá sản' : `${v.cash[u]} tiền${v.jailed[u] != null ? ' · kẹt xe' : ''}`), v.team && `đội ${TEAMS[v.team[u]]}${v.captain.includes(u) ? ', đội trưởng' : ''}`].filter(Boolean).join(' · ');
+      const extra = [v.broken?.[u] && 'gãy cuốc', v.counts && `${v.counts[u]} ${pub.kind === 'liardice' ? 'xúc xắc' : ['domino', 'mahjong'].includes(pub.kind) ? 'quân' : 'lá'}`, score?.[u] != null && `${score[u]} ${v.books ? 'bộ' : 'điểm'}`, v.holder === u && 'cầm bom', v.cash && (v.out.includes(u) ? 'phá sản' : `${v.cash[u]} tiền${v.jailed[u] != null ? ' · kẹt xe' : ''}`), v.team && `đội ${TEAMS[v.team[u]]}${v.captain.includes(u) ? ', đội trưởng' : ''}`].filter(Boolean).join(' · ');
       return h('div', { class: 'row' + (turn ? ' turn' : '') }, h('strong', {}, `${turn ? '▶ ' : ''}${name(u)}${u === ctx.uid ? ' (bạn)' : ''}`), h('span', { class: 'muted' }, extra));
     }));
   }
@@ -1023,6 +1025,7 @@ export function mount(root, ctx) {
     dots: 'Chạm một đoạn giữa hai chấm để nối. Khép được ô vuông thì đi tiếp.',
     quiz: 'Chọn đáp án đúng thật nhanh.',
     jumble: 'Chạm các ô theo đúng thứ tự để xếp lại.',
+    songs: (v) => (v.q ? 'Nghe nhạc rồi gõ câu bạn đoán.' : 'Bạn làm DJ: chọn bài, gõ đáp án rồi bấm Ra đề.'),
     rebus: 'Các hình này là câu tục ngữ, thành ngữ hay ca dao nào?',
     loto: (v) => (v.auto ? 'Máy tự dò số cho bạn. Ngồi nghe xướng và chờ kinh.' : 'Nghe số được xướng, chạm số đó trên tờ dò. Đủ một hàng ngang thì bấm Kinh!'),
     slap: (v) => `Không có lượt: gặp lá Đập!, hai lá liền nhau giống nhau${v.ten ? ', hoặc hai lá cộng lại bằng 10' : ''} thì bấm ĐẬP! thật nhanh.`,
@@ -1038,12 +1041,13 @@ export function mount(root, ctx) {
   const ships = shipsScreen({ you, name, send: (a) => send(a), render: () => render(), uid: ctx.uid, seats: () => pub.seats });
   const west = westScreen({ you, send: (a) => send(a), render: () => render(), uid: ctx.uid });
   const WORDS = wordScreens({ you, send: (a) => send(a), render: () => render(), uid: ctx.uid, round: () => pub.round });
+  const songs = songScreen({ you, send: (a) => send(a), render: () => render(), uid: ctx.uid, round: () => pub.round });
   const island = islandScreen({ you, name, send: (a) => send(a), render: () => render(), uid: ctx.uid });
   const conquest = conquestScreen({ you, name, send: (a) => send(a), render: () => render(), uid: ctx.uid });
   const land = landScreen({ you, send: (a) => send(a), render: () => render(), uid: ctx.uid });
   const wall = wallScreen({ you, name, uid: ctx.uid, timer, send: (a) => { if (mine?.round === pub.round) send(a); }, rerender: () => render() });
   const TOYS = toyScreens({ you, send: (a) => send(a), render: () => render() });
-  const RENDER = { conquest, island, land, ...BAR, ...TOYS, ...WORDS, greed, tusac, west, case: casefile, guess, memory, oldmaid, gofish, bomb, whomost, twotruths, truthdare, ships, liardice, dots, oanquan, ludo, quiz, wave, codes, draw, estate, halma, domino, mahjong, loto, slap, spot, gold };
+  const RENDER = { songs, conquest, island, land, ...BAR, ...TOYS, ...WORDS, greed, tusac, west, case: casefile, guess, memory, oldmaid, gofish, bomb, whomost, twotruths, truthdare, ships, liardice, dots, oanquan, ludo, quiz, wave, codes, draw, estate, halma, domino, mahjong, loto, slap, spot, gold };
 
   function summary(v) {
     if (pub.kind === 'whomost') return (v.results ?? []).map((r) => {
@@ -1051,7 +1055,7 @@ export function mount(root, ctx) {
       return h('div', { class: 'row' }, h('span', {}, r.q), h('strong', {}, `${name(best[0])} (${best[1]})`));
     });
     if (['ice', 'tower', 'croc', 'pirate', 'ships', 'west', 'case', 'tusac', 'oanquan', 'land', 'island', 'conquest'].includes(pub.kind)) return RENDER[pub.kind](v, null); // the last picture is the fun part
-    if (['jumble', 'rebus'].includes(pub.kind)) return RENDER[pub.kind](v, null);
+    if (['jumble', 'rebus', 'songs'].includes(pub.kind)) return RENDER[pub.kind](v, null);
     if (pub.kind === 'wall') return wall.summary(v);
     if (pub.kind === 'guess') return [h('p', {}, `Số bí mật: ${v.secret}`)];
     if (pub.kind === 'oldmaid' && v.reveal) return Object.entries(v.reveal).map(([u, cs]) => h('div', { class: 'row' }, h('strong', {}, name(u)), h('div', { class: 'hand small' }, cs.map((c) => cardEl(c)))));

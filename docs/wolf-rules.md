@@ -306,7 +306,7 @@ Tests in `tests/wolf.test.js` are derived from this file. Change the rule here f
 - M4-10 Sói sương mù chọn phủ sương trong cùng lượt cắn. Sương phủ đêm đầu thì bỏ qua cả bầu Thị trưởng.
 # Chế độ Một đêm (đã chốt)
 
-Dựa trên cơ chế của One Night Ultimate Werewolf, theo trí nhớ, chưa đối chiếu sách luật [Likely].
+Dựa trên kiểu Ma sói chơi gọn trong một đêm, theo trí nhớ, chưa đối chiếu sách luật [Likely].
 
 ### Vai
 - **Ma Sói:** Thức dậy nhìn mặt nhau. Nếu chỉ có một Sói thì được xem một lá giữa bàn.

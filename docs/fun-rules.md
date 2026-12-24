@@ -426,3 +426,12 @@ Quần đảo tưởng tượng, tên đảo và tên vùng tự đặt.
 - **CP10 Đấu 12 vòng:** Hết 12 vòng thì tính điểm: mỗi vùng 1 điểm, cộng điểm thưởng của đảo giữ trọn. Bằng điểm thì ai nhiều quân hơn thắng.
 - **CP11 Chiếm hết bản đồ:** Người cuối cùng còn vùng thì thắng. Kiểu này và kiểu nhiệm vụ dừng ở vòng 40, rồi tính điểm như CP10.
 - **CP12 Hết giờ:** Máy đặt quân giúp vào vùng biên giới đông quân nhất, đưa quân sang ít nhất, hoặc kết thúc lượt.
+
+## Đoán bài hát (đã chốt ngày 25/12)
+- **BH1 Kiểu DJ:** 2-16 người, không có bot. Xoay vòng: mỗi câu một người làm DJ, cần từ 3 người. Chủ phòng làm DJ: cả ván, chủ phòng không tính điểm. Ván 5, 10, 15 hoặc 20 câu.
+- **BH2 Ra đề:** DJ chọn tên bài, ca sĩ hoặc từ còn thiếu, gõ đáp án và gợi ý, mỗi ô tối đa 60 chữ cái. Gợi ý không được chứa đáp án. DJ tự mở nhạc ngoài trang. Trang không phát nhạc, không lưu sẵn lời bài hát.
+- **BH3 Đoán:** Không cần dấu, không cần viết hoa. Sai thì đoán lại. Bấm Chịu thì nghỉ câu đó.
+- **BH4 Gần đúng:** Chỉ DJ thấy các câu đoán sai và bấm Tính đúng được.
+- **BH5 Điểm:** Đúng được 10 điểm, ba người đầu thêm 5, 3, 1. Xoay vòng: DJ được 5 điểm khi có người đoán ra nhưng không phải tất cả.
+- **BH6 Thời gian:** DJ có 90 giây ra đề, quá giờ thì mất câu đó. Mỗi câu đoán 60, 90 hoặc 120 giây.
+- **BH7 Chữ đầu:** Qua nửa thời gian thì hiện chữ đầu của mỗi tiếng.

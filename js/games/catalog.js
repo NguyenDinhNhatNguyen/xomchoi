@@ -4,16 +4,16 @@ import { GAMES as DECK } from './deck/engine.js';
 import { VARIANTS } from './board/engine.js';
 import { MIN as WMIN, MAX as WMAX } from './wolf/engine.js';
 import { MIN_PLAYERS, MAX_PLAYERS } from './liar/liar.js';
-import { MIN as CMIN, MAX as CMAX } from './card/engine.js';
+import { MIN as CMIN, MOST as CMAX } from './card/engine.js';
 import { MIN as EMIN, MAX as EMAX } from './egg/engine.js';
 
 export const GROUPS = [
   { id: 'hidden-side', name: 'Phe ẩn, lừa nhau', color: '#8b6cff', games: ['wolf', 'liar', 'west', 'case', 'gold', 'bluffdeck', 'liardice', 'gunpoker', 'roles', 'court'] },
   { id: 'cards', name: 'Đánh bài', color: '#e5484d', games: ['card', 'egg', 'tienlen', 'sam', 'phom', 'maubinh', 'tusac', 'xidach', 'poker', 'baicao', 'hearts', 'letter', 'feast', 'oldmaid', 'gofish', 'greed'] },
-  { id: 'duel', name: 'Cờ hai người', color: '#e0b040', games: ['xiangqi', 'chess', 'caro', 'go', 'draughts', 'ganh', 'jungle', 'banqi', 'triarmy', 'army', 'shogi', 'morris', 'hex', 'quoridor', 'oanquan', 'ships'] },
+  { id: 'duel', name: 'Cờ hai người', color: '#e0b040', games: ['xiangqi', 'chess', 'caro', 'go', 'draughts', 'ganh', 'jungle', 'banqi', 'triarmy', 'army', 'shogi', 'morris', 'hex', 'walls', 'oanquan', 'ships'] },
   { id: 'table', name: 'Cả nhà quanh bàn', color: '#2fb37a', games: ['conquest', 'island', 'land', 'ludo', 'estate', 'halma', 'domino', 'mahjong', 'dots', 'loto', 'baucua'] },
   { id: 'luck', name: 'Nhanh tay, hên xui', color: '#22b8cf', games: ['wall', 'ice', 'tower', 'croc', 'pirate', 'slap', 'spot', 'memory', 'bomb'] },
-  { id: 'talk', name: 'Đoán và tám chuyện', color: '#e86fa3', games: ['quiz', 'jumble', 'rebus', 'wave', 'codes', 'draw', 'twotruths', 'truthdare'] },
+  { id: 'talk', name: 'Đoán và tám chuyện', color: '#e86fa3', games: ['quiz', 'jumble', 'rebus', 'songs', 'wave', 'codes', 'draw', 'twotruths', 'truthdare'] },
 ];
 // Hidden by the user's choice on 2026-12-24: code kept, move an id into a group to show it again.
 export const HIDDEN = ['guess', 'whomost', 'bluffpoker', 'cheat'];

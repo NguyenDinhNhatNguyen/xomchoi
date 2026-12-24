@@ -24,6 +24,27 @@ export function pileArt(theme, count) {
   return el;
 }
 
+// Một Lá, Máy bắn bài: a card launcher in place of the draw pile.
+export function blasterArt(count) {
+  const el = document.createElement('span');
+  el.className = 'pile-art';
+  el.setAttribute('aria-hidden', 'true');
+  el.innerHTML = `<svg viewBox="0 0 124 156"><ellipse cx="62" cy="146" rx="54" ry="8" fill="#0006"/>${count ? `<g transform="translate(36 2) scale(.66)">${BACK.card}</g>` : ''}
+    <path d="M14 62h96l6 78H8z" fill="#3a4150" stroke="#14171d" stroke-width="3"/><path d="M14 62h96l1.500 18h-99z" fill="#596377"/><path d="M26 92h72v13H26z" fill="#0c0e12"/><path d="M30 99h64l5 20H25z" fill="#f5f0e2" stroke="#6b6250"/><path d="M36 103h52" stroke="#c62f3b" stroke-width="3"/>
+    <circle cx="62" cy="128" r="9" fill="#c62f3b" stroke="#5c1219" stroke-width="3"/><path d="M22 70h20M84 70h18" stroke="#c9d0dc" stroke-width="3"/></svg>`;
+  return el;
+}
+
+// Một Lá, Vòng quay: eight wedges with a pointer on top. slot = the wedge under the pointer once it stops.
+const WEDGE = ['+1', '+3', '-1', '-màu', 'đổi', 'lộ', 'nghỉ', 'may'];
+export function spinWheel(slot) {
+  const el = document.createElement('div');
+  el.className = 'spin-wheel';
+  el.setAttribute('aria-hidden', 'true');
+  el.innerHTML = `<svg viewBox="0 0 160 168"><g class="sw-turn" style="--to:${1440 - slot * 45}deg">${WEDGE.map((w, k) => `<g transform="rotate(${k * 45} 80 88)"><path d="M80 88 53 22a71 71 0 0 1 54 0z" fill="${C[k % 4]}" stroke="#14171d" stroke-width="2"/><text x="80" y="42" text-anchor="middle" fill="${k % 4 === 1 ? '#1b1408' : '#fff'}">${w}</text></g>`).join('')}<circle cx="80" cy="88" r="13" fill="#e9e2cf" stroke="#14171d" stroke-width="3"/></g><path d="M68 2h24L80 24z" fill="#fff" stroke="#14171d" stroke-width="2"/></svg>`;
+  return el;
+}
+
 // Một Lá: arrows around the played card show the direction of play, painted in the colour being played.
 export function wheel(color, dir) {
   const el = document.createElement('span');

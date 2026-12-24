@@ -461,6 +461,13 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Đồng đội 2 đấu 2: thấy bài đồng đội, đội hết bài cả hai người trước thì thắng.
 - Sát phạt: lá +6, +10, luôn cộng dồn, cầm từ 25 lá thì bị loại.
 - Hai mặt: lá Lật đổi cả bàn sang mặt tối với lá phạt nặng hơn.
+- Chồng phạt: +2, +4 dồn lá vào chồng phạt giữa bàn. Ai rút bài thì ôm cả chồng.
+- Hai chồng bài: hai chồng bỏ, mỗi chồng một màu, đánh lên chồng nào cũng được.
+- Máy bắn bài: bấm máy thay cho rút, mỗi lần bấm ra 0-6 lá. +2 bấm 2 lần, +4 bấm 4 lần.
+- Vòng quay: đánh lá Vòng quay thì người kế quay, có thể rút, bỏ lá, đổi bài, lộ bài, mất lượt hoặc không sao.
+- Tiệc đông người: 6-16 người, hai bộ bài, mỗi người 5 lá, luôn được đánh chen.
+- Điểm thấp thắng: cộng điểm lá còn trên tay qua nhiều ván. Có người tới 200 điểm thì ai ít điểm nhất thắng.
+- Bẻ màu: đánh lá cùng số khác màu thì chọn giữ màu cũ hoặc theo màu mới.
 
 **Cần biết**
 - Mỗi màu có ký hiệu riêng cho người khó phân biệt màu: Đỏ ▲, Vàng ●, Xanh lá ■, Xanh dương ◆.
@@ -1785,6 +1792,32 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 **Cần biết**
 - Mỗi gạch dưới hình là một chữ cái. Qua nửa thời gian thì hiện chữ đầu của mỗi tiếng.
 - Bấm Chịu nếu bí. Mọi người xong hết thì sang câu mới, không chờ bot.
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+## Đoán bài hát
+
+**Mục tiêu**
+- Nghe nhạc, đoán ra tên bài, tên ca sĩ hoặc từ còn thiếu.
+
+**Một lượt**
+- DJ mở sẵn bài hát trên máy mình hoặc ngân nga, gõ đáp án và gợi ý ngắn, rồi bấm Ra đề.
+- Mọi người nghe tại chỗ hoặc qua Discord. Trang không phát nhạc.
+- Gõ câu đoán, không cần dấu. Sai thì đoán lại, không bị trừ điểm.
+- DJ thấy các câu đoán sai và bấm Tính đúng khi ai đó chỉ gõ sai chính tả.
+
+**Thắng thua**
+- Đúng được 10 điểm. Ba người đúng đầu tiên thêm 5, 3, 1.
+- Xoay vòng: DJ được 5 điểm khi có người đoán ra nhưng không phải tất cả.
+- Hết câu thì ai nhiều điểm nhất thắng.
+
+**Các kiểu chơi**
+- Xoay vòng làm DJ: mỗi câu một người, cần từ 3 người.
+- Chủ phòng làm DJ cả ván: chủ phòng không tính điểm.
+
+**Cần biết**
+- DJ có 90 giây để ra đề. Quá giờ thì qua câu kế.
+- Qua nửa thời gian thì hiện chữ đầu của mỗi tiếng.
+- Trò này không có bot.
 - Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
 
 ## Sóng não

@@ -17,12 +17,12 @@ test('Mọi loại cờ đều in tọa độ, và dòng nước đi dùng đún
     for (let k = 0; k < 80 && !v.end(g); k++) {
       const s = v.toMove(g)[0], ms = v.moves(g, s).filter((m) => m.to != null); if (!ms.length) break;
       const m = ms[Math.floor(rng() * ms.length)], r = v.apply(g, s, m.key, rng); g = r.g;
-      if (/^lật ra|nhập thành/i.test(r.text) || kind === 'quoridor') continue;
+      if (/^lật ra|nhập thành/i.test(r.text) || kind === 'walls') continue;
       assert.ok(r.text.includes(label(m.to)), `${kind} ${mode}: "${r.text}" thiếu ${label(m.to)}`); assert.doesNotMatch(r.text, /\d,\d/, kind);
       if (typeof m.from === 'number' && !/^đánh ở/.test(r.text)) assert.ok(r.text.includes(label(m.from)), `${kind}: "${r.text}" thiếu ${label(m.from)}`);
       seen++;
     }
-    assert.ok(seen > 3 || ['banqi', 'quoridor', 'jungle'].includes(kind), `${kind} ${mode} ${seen}`);
+    assert.ok(seen > 3 || ['banqi', 'walls', 'jungle'].includes(kind), `${kind} ${mode} ${seen}`);
   }
 });
 
