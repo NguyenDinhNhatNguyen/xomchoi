@@ -1039,3 +1039,4 @@ dialog.pick { width: min(860px, calc(100vw - 20px)); } .pick-head { justify-cont
 @media (min-width: 800px) { .wl { grid-template-columns: minmax(0, 1fr) 220px; } .wl > * { grid-column: 1; } .wl > .wl-foes { grid-column: 2; grid-row: 1 / span 2; align-self: start; } .wl > .wl-foes:empty { display: none; } }
 .wl-pad kbd { margin-top: 3px; padding: 0 6px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 3px; font: 700 .75rem/1.5 inherit; font-family: inherit; color: var(--accent); white-space: nowrap; }
 /* a fast game: news sits over the rivals row, not over the falling bricks */ body:has(.wl:not(.done)) .callout { top: 64px; }
+.row > button:has(> .ico) { white-space: nowrap; flex-shrink: 0; }
