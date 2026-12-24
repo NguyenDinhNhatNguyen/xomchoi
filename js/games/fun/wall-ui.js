@@ -86,10 +86,11 @@ export function wallScreen({ you, name, send, uid, timer, rerender }) {
   // buttons act on press and repeat while held; released anywhere stops them
   let hold = null;
   const release = () => { clearTimeout(hold); hold = null; };
+  const CAP = { left: '←', right: '→', down: '↓', turn: '↑', drop: 'Phím cách' };
   const pad = (k, label, d, repeat) => {
     const b = h('button', { type: 'button', class: `wl-pad wl-${k}`, 'aria-label': label });
     b.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true">${d}</svg>`;
-    b.append(h('span', {}, label));
+    b.append(h('span', {}, label), h('kbd', { class: 'wl-keys', 'aria-hidden': 'true' }, CAP[k]));
     const go = (wait) => { did(ACT[k]); if (repeat) hold = setTimeout(() => go(60), wait); };
     b.addEventListener('pointerdown', (e) => { e.preventDefault(); release(); go(190); });
     b.addEventListener('click', (e) => { if (e.detail === 0) did(ACT[k]); }); // keyboard or screen reader
@@ -138,7 +139,6 @@ export function wallScreen({ you, name, send, uid, timer, rerender }) {
           ui.warn, ui.note,
           h('div', { class: 'wl-pads' }, pad('left', 'Trái', '<path d="M15 5l-7 7 7 7"/>', true), pad('right', 'Phải', '<path d="M9 5l7 7-7 7"/>', true), pad('down', 'Xuống', '<path d="M5 9l7 7 7-7"/>', true),
             pad('turn', 'Xoay', '<path d="M19 12a7 7 0 1 1-2.500-5.400M17 2.500v4.500h-4.500"/>'), pad('drop', 'Thả', '<path d="M12 3v12M6 10l6 6 6-6M5 21h14"/>')),
-          h('p', { class: 'muted wl-keys' }, 'Bàn phím: mũi tên trái, phải để đẩy, lên để xoay, xuống để rơi nhanh, phím cách để thả.'),
           ui.foes, ui.log);
       } else ui.root = h('div', { class: 'wl' }, h('p', { class: 'muted' }, 'Bạn đang xem ván này. ', timer), ui.note, ui.foes, ui.log);
       show(root, ui.root);
