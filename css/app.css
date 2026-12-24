@@ -896,12 +896,13 @@ main.home .hero h1 { color: var(--accent); }
 dialog.report .row button { margin: 0; }
 @media (max-width: 480px) { .room-head .row { gap: 4px; } .room-head .icon-btn { padding: 0 8px; gap: 5px; font-size: .85rem; } .room-head .icon-btn.icon-only { padding: 0; width: 40px; } }
 /* Tứ sắc: long narrow cards in the four colours of the real deck */
-.tscard { display: inline-flex; flex-direction: column; align-items: center; justify-content: space-between; width: 38px; height: 92px; min-height: 0; padding: 8px 0 6px; border: 1px solid #0006; border-radius: 4px; background: #d9483b; color: #fff8ec; box-shadow: 0 1px 2px #0006; font-weight: 400; }
-.tscard b { font: 700 1.7rem/1 "KaiTi", "STKaiti", "Noto Serif CJK TC", "PMingLiU", serif; } .tscard small { font-size: .62rem; font-weight: 700; line-height: 1; }
+.tscard { display: inline-flex; flex-direction: column; align-items: center; justify-content: space-between; width: 30px; height: 108px; min-height: 0; padding: 6px 0; border: 1px solid #0006; border-radius: 4px; background: #d9483b; color: #fff8ec; box-shadow: 0 1px 2px #0006; font-weight: 400; }
+.tscard b.end { transform: rotate(180deg); }
+.tscard b { font: 700 1.45rem/1 "KaiTi", "STKaiti", "Noto Serif CJK TC", "PMingLiU", serif; } .tscard small { font-size: .58rem; font-weight: 700; line-height: 1; }
 .tscard.c1 { background: #efc53f; color: #3a2a05; } .tscard.c2 { background: #3d9a62; } .tscard.c3 { background: #f4efe2; color: #22202b; }
-.tscard.sm { width: 26px; height: 50px; padding: 5px 0 4px; } .tscard.sm b { font-size: 1.15rem; } .tscard.sm small { font-size: .46rem; }
-.tscard.xs { width: 20px; height: 30px; padding: 0; justify-content: center; } .tscard.xs b { font-size: .95rem; } .tscard.xs small { display: none; }
-.tscard.big { width: 48px; height: 112px; } .tscard.big b { font-size: 2.1rem; } .tscard.big small { font-size: .75rem; }
+.tscard.sm { width: 20px; height: 66px; padding: 4px 0; } .tscard.sm b { font-size: 1rem; } .tscard.sm small { display: none; }
+.tscard.xs { width: 16px; height: 44px; padding: 3px 0; } .tscard.xs b { font-size: .82rem; } .tscard.xs small { display: none; }
+.tscard.big { width: 36px; height: 128px; } .tscard.big b { font-size: 1.8rem; } .tscard.big small { font-size: .7rem; }
 .tshand { display: flex; flex-wrap: wrap; gap: 8px 3px; margin-top: 12px; padding-top: 8px; }
 .tshand .tscard.ge { margin-right: 9px; } .tshand .tscard.loose { outline: 2px solid var(--accent); outline-offset: 1px; margin-right: 3px; }
 .tshand .tscard.stuck { cursor: default; box-shadow: inset 0 -4px 0 #0006; } .tshand .tscard.sel { transform: translateY(-12px); box-shadow: 0 8px 14px #000a; }
@@ -953,7 +954,7 @@ dialog.report .row button { margin: 0; }
 .tsmat { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 16px 10px 12px; margin: 10px 0; border: 6px solid #8f2f33; color: #3a2a10; user-select: none; -webkit-user-select: none;
   background: repeating-linear-gradient(0deg, #0000 0 5px, #8a6a2a38 5px 6px), repeating-linear-gradient(90deg, #dcc083 0 14px, #d2b473 14px 28px); }
 .tsnoc { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; padding: 0; border: 0; background: none; color: inherit; font-weight: 400; text-align: center; } .tsnoc b { font-size: .88rem; } .tsnoc > small { font-size: .78rem; color: #5b4418; }
-.tsdish { display: block; width: 140px; max-width: 100%; line-height: 0; } .tsplate { position: relative; display: grid; place-items: center; } .tsplate > * { grid-area: 1 / 1; } .tsplate .tscard { margin-bottom: 8px; }
+.tsdish { display: block; width: 140px; max-width: 100%; line-height: 0; } .tsplate { position: relative; display: grid; place-items: center; } .tsplate > * { grid-area: 1 / 1; } .tsplate .tscard { margin-bottom: 0; }
 .tsnoc.can .tsdish { filter: drop-shadow(0 0 7px #fff3a8) drop-shadow(0 0 3px var(--accent)); } .tsnoc.can b { color: #8f1f25; text-decoration: underline; }
 .t-card ~ .seats-bar .mini-backs i { background: #17161f; } .t-egg ~ .seats-bar .mini-backs i { background: #4fa38a; border-color: #e7c67a; }
 
@@ -986,3 +987,4 @@ dialog.report .row button { margin: 0; }
 .pk-ranks .hand { padding: 0; margin: 0; min-height: 0; } .pk-ranks .dcard:disabled { opacity: 1; filter: none; }
 .pk-ranks li { flex-wrap: nowrap; } .pk-ranks .hand.small { gap: 2px; flex: none; }
 .felt b.now-color { display: inline-block; padding: 3px 12px; font-size: 1rem; border: 2px solid #fff; }
+.tsdish svg { overflow: visible; }

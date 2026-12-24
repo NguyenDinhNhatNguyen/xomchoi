@@ -8,13 +8,14 @@ const KIND = { tuong: 'Tướng lẻ', pair: 'Đôi', khap: 'Khạp', quan: 'Qu�
 
 export function tsCard(k, { cls = '', onclick } = {}) {
   return h(onclick ? 'button' : 'span', { class: `tscard c${colorOf(k)} ${cls}`, onclick: onclick || null, role: onclick ? null : 'img', 'aria-label': cardName(k) },
-    h('b', { 'aria-hidden': 'true' }, GLYPH[typeOf(k)]), h('small', { 'aria-hidden': 'true' }, TYPES[typeOf(k)]));
+    h('b', { 'aria-hidden': 'true' }, GLYPH[typeOf(k)]), h('small', { 'aria-hidden': 'true' }, TYPES[typeOf(k)]), h('b', { class: 'end', 'aria-hidden': 'true' }, GLYPH[typeOf(k)]));
 }
 const meldEl = (m) => h('span', { class: 'tsmeld' + (m.kind === 'quan' ? ' big' : ''), title: `${KIND[m.kind]}: ${meldPoints(m)} điểm` }, m.cards.map((k) => tsCard(k, { cls: 'sm' })));
 
-// A blue-and-white dish; n > 0 lays that many face-down strips on it (a thicker bundle while many are left).
+// A blue-and-white dish; n > 0 fans that many face-down cards over it. Real cards are narrow slips, so they spread like a fan and never sit in a square deck.
 function plate(n) {
-  const strips = Array.from({ length: Math.min(9, Math.ceil(n / 5)) }, (_, i) => `<g transform="translate(${70 + (i % 3) - 1} ${56 - i * 2.2}) rotate(${((i * 37) % 13) - 6})"><rect x="-13" y="-38" width="26" height="76" rx="2" fill="${i % 2 ? '#f3e6c8' : '#efdfba'}" stroke="#8a6a3a"/><rect x="-9.5" y="-34" width="19" height="68" fill="none" stroke="#b3303d" stroke-width="1.2"/><path d="M0-14l6 14-6 14-6-14z" fill="#b3303d"/></g>`).join('');
+  const k = n ? Math.max(2, Math.min(24, Math.ceil(n / 2))) : 0, step = Math.min(6, 84 / k);
+  const strips = Array.from({ length: k }, (_, i) => `<g transform="translate(70 122) rotate(${((i - (k - 1) / 2) * step).toFixed(1)})"><rect x="-7" y="-${110 + ((i * 5) % 4)}" width="14" height="82" rx="2.5" fill="#a92f36" stroke="#4e1014" stroke-width="1"/><path d="M0-104v70" stroke="#e9c46a" stroke-width="1.3" stroke-dasharray="1.5 5" stroke-linecap="round"/><path d="M-4-101h8M-4-37h8" stroke="#e9c46a" stroke-width="1.2"/></g>`).join('');
   const s = h('span', { class: 'tsdish', 'aria-hidden': 'true' });
   s.innerHTML = `<svg viewBox="0 0 140 112"><ellipse cx="70" cy="66" rx="67" ry="42" fill="#0004"/><ellipse cx="70" cy="60" rx="67" ry="42" fill="#f5f7fa" stroke="#7f93ab" stroke-width="1.5"/><ellipse cx="70" cy="60" rx="60" ry="36" fill="none" stroke="#2f5f9e" stroke-width="3" stroke-dasharray="9 5"/><ellipse cx="70" cy="61" rx="48" ry="27" fill="#e4eaf1" stroke="#2f5f9e" stroke-width="1.2"/>${strips}</svg>`;
   return s;
