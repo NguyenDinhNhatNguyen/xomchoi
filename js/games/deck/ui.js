@@ -529,7 +529,7 @@ export function mount(root, ctx) {
     net.watch(`${base}/private/${ctx.uid}`, (v) => { mine = parse(v); sel = sel.filter((c) => mine?.view?.hand?.includes(c)); render(); }),
   ];
   if (ctx.isHost) {
-    net.get(`${base}/hostState`).then((v) => { game = parse(v); });
+    net.get(`${base}/hostState`).then((v) => { game ??= parse(v); });
     unsubs.push(net.watch(`${base}/inbox`, onInbox));
   }
   render();

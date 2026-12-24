@@ -28,7 +28,7 @@ export function mount(root, ctx) {
   ];
 
   if (ctx.isHost) {
-    net.get(`${base}/hostState`).then((s) => { game = parse(s); });
+    net.get(`${base}/hostState`).then((s) => { game ??= parse(s); });
     unsubs.push(net.watch(`${base}/inbox`, onInbox));
   }
 

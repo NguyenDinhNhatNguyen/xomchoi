@@ -748,7 +748,7 @@ export function mount(root, ctx) {
     }),
   );
   if (ctx.isHost) {
-    net.get(`${base}/hostState`).then((v) => { game = parse(v); });
+    net.get(`${base}/hostState`).then((v) => { game ??= parse(v); });
     unsubs.push(net.watch(`${base}/inbox`, onInbox),
       net.watch(`${base}/extra`, (v) => { extraVotes = v || {}; if (game && game.phase !== 'over') publish(); }));
   }
