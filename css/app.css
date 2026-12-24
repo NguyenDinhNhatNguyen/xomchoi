@@ -1040,3 +1040,15 @@ dialog.pick { width: min(860px, calc(100vw - 20px)); } .pick-head { justify-cont
 .wl-pad kbd { margin-top: 3px; padding: 0 6px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 3px; font: 700 .75rem/1.5 inherit; font-family: inherit; color: var(--accent); white-space: nowrap; }
 /* a fast game: news sits over the rivals row, not over the falling bricks */ body:has(.wl:not(.done)) .callout { top: 64px; }
 .row > button:has(> .ico) { white-space: nowrap; flex-shrink: 0; }
+
+/* Ghép đất */
+.ld-view { overflow: auto; height: min(62vh, 620px); background: #2f3a24; outline: 1px solid var(--line); cursor: grab; overscroll-behavior: contain; scrollbar-width: thin; } .ld-view:active { cursor: grabbing; } .ld-view svg { display: block; margin: auto; }
+.ld-spot { cursor: pointer; outline: none; } .ld-spot > rect { fill: rgb(255 224 138 / .12); stroke: #ffe08a; stroke-width: 3; stroke-dasharray: 9 7; } .ld-spot > path { stroke: #ffe08a; stroke-width: 6; } .ld-spot:hover > rect, .ld-spot:focus-visible > rect { fill: rgb(255 224 138 / .35); } .ld-spot.on > rect { fill: none; stroke: #fff; stroke-width: 6; stroke-dasharray: none; }
+.ld-act { display: flex; gap: 14px; align-items: center; } .ld-act > div { flex: 1; min-width: 0; } .ld-act p { margin: 0 0 8px; } .ld-tile { width: 92px; height: 92px; flex: none; } .ld-tile.big { width: 132px; height: 132px; }
+.ld-men { display: flex; flex-wrap: wrap; gap: 8px; } .ld-men button { display: inline-flex; align-items: center; gap: 8px; margin: 0; width: auto; } .ld-men b { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #fff; color: #1d1a14; }
+.ld-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin: 10px 0 6px; } .ld-zoom { display: flex; gap: 6px; } .ld-zoom button { margin: 0; width: auto; min-width: 44px; min-height: 44px; padding: 0 12px; }
+.ld-people { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0; } .ld-people span { display: inline-flex; align-items: center; gap: 6px; } .ld-people i { width: 14px; height: 14px; border-radius: 50%; background: var(--hc); border: 2px solid #fff; } .ld-people .on { font-weight: 800; }
+.ld-table { width: 100%; border-collapse: collapse; margin: 10px 0; } .ld-table th, .ld-table td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; } .ld-table th:first-child { text-align: left; }
+
+/* Xì dách kiểu Sòng bài */
+.cz-house { display: grid; justify-items: center; gap: 4px; margin: 8px 0 14px; } .cz-hands, .cz-others { display: flex; flex-wrap: wrap; gap: 10px 22px; } .cz-others { margin-top: 12px; } .cz-hand { padding: 6px 8px; border: 2px solid transparent; border-radius: var(--r); } .cz-hand.on { border-color: var(--accent); } .cz-hand small, .cz-house small { color: var(--muted); }

@@ -37,10 +37,11 @@ const INTRO = {
   court: ['Mỗi người 2 vai úp và 2 lượng. Khai vai để thu thuế, ám sát, ra trận, đi sứ, bắt mạch.', 'Được khai gian. Ai nghi thì bắt, sai bên nào bên đó mất một vai.', 'Mất cả 2 vai thì bị loại. Người cuối cùng còn lại thắng.'],
   letter: ['Mỗi lượt rút 1 lá, đánh 1 lá và làm theo lá đó.', 'Lá số càng lớn càng mạnh. Bị loại thì ngồi xem.', 'Còn một người, hoặc hết chồng thì ai cầm lá lớn nhất thắng.'],
   feast: ['Mọi người cùng chọn giữ 1 món, rồi chuyền phần còn lại cho người kế tiếp.', 'Mỗi món có cách tính điểm riêng, xem mục Cách tính điểm khi chơi.', 'Chơi 3 vòng. Mứt Tết tính cuối ván. Nhiều điểm nhất thắng.'],
-  xidach: ['Nhà cái đổi người mỗi ván.', 'Rút bài cho gần 21 điểm nhất, quá 21 là quắc.', 'Tay con dưới 16, nhà cái dưới 15 thì phải rút thêm.', 'Quắc trên 24 điểm thì phải đền, dù bên kia cũng quắc.'],
+  xidach: ['Nhà cái đổi người mỗi ván.', 'Rút bài cho gần 21 điểm nhất, quá 21 là quắc.', 'Tay con dưới 16, nhà cái dưới 15 thì phải rút thêm.', 'Luật thêm, bật sẵn: Quắc trên 24 điểm thì phải đền, dù bên kia cũng quắc.'],
 };
 const FEAST_HELP = ['Bánh chưng: mỗi bộ 3 cái 10 điểm.', 'Giò lụa: 1 cái 2, 2 cái 4, 3 cái 7, từ 4 cái chỉ còn 3.', 'Nem rán: cái đầu 1, mỗi cái sau 3.',
   'Thịt kho 2 điểm. Mỗi Dưa hành đi cặp với một Thịt kho thêm 3.', 'Xôi gấc: chỉ mình bạn có thì mỗi đĩa 3, không thì 1.', 'Lì xì: đúng số ghi trên bao.', 'Mứt Tết tính cuối ván: 1, 3, 6, 10, 15 điểm.'];
+const CASINO_INTRO = ['Mỗi người đấu riêng với máy, chơi một mình cũng được.', 'Gần 21 điểm hơn máy là thắng, quá 21 là quắc và thua ngay.', 'Có 21 điểm ngay hai lá đầu là xì dách, thắng 1,5 lần cược.', 'Hai lá đầu được gấp đôi cược. Hai lá bằng điểm nhau thì được tách thành hai tay.', 'Máy dưới 17 phải rút, từ 17 thì dừng.'];
 const parse = (v) => { try { return typeof v === 'string' ? JSON.parse(v) : null; } catch { return null; } };
 
 // The Joker is drawn: a two-colour jester cap with three bells, JOKER written down the corners.
@@ -108,9 +109,10 @@ export function mount(root, ctx) {
     const online = Object.entries(ctx.players()).filter(([, p]) => p.online).sort((a, b) => a[1].joinedAt - b[1].joinedAt).map(([u]) => u);
     for (const u of online) points[u] ??= START_POINTS;
     const v = GAMES[setup.kind];
+    const mode = setup.mode ?? v.MODES?.[0]?.[0];
     const seats = online.filter((u) => points[u] > 0).slice(0, v.MAX); // D1
     const rules = Object.fromEntries((v.RULES ?? []).map(([k, , on]) => [k, setup.rules?.[k] ?? on]));
-    const opts = { rules, mode: setup.mode ?? v.MODES?.[0]?.[0], first: again ? game?.result?.winner : null, round: pub?.round || 0 };
+    const opts = { rules, mode, prev: again ? game?.g : null, first: again ? game?.result?.winner : null, round: pub?.round || 0 };
     try { game = createGame({ seats, kind: setup.kind, opts, points }); } catch (e) { return toast(e.message); }
     Object.assign(game, { round: (pub?.round || 0) + 1, turnSec: setup.turnSec, seen: {} });
     sel = [];
@@ -140,22 +142,22 @@ export function mount(root, ctx) {
 
   function renderLobby() {
     const n = Object.values(ctx.players()).filter((p) => p.online).length;
-    const v = GAMES[setup.kind];
-    const intro = h('ul', { class: 'muted intro' }, (INTRO[setup.kind] ?? []).map((t) => h('li', {}, t)), h('li', {}, `Mỗi người có ${START_POINTS} điểm ảo, chỉ để tính thắng thua trong phòng.`));
+    const v = GAMES[setup.kind], mode = setup.mode ?? v.MODES?.[0]?.[0], min = v.minFor?.(mode) ?? v.MIN, extra = v.rulesFor?.(mode) ?? v.RULES;
+    const intro = h('ul', { class: 'muted intro' }, ((mode === 'may' ? CASINO_INTRO : INTRO[setup.kind]) ?? []).map((t) => h('li', {}, t)), h('li', {}, `Mỗi người có ${START_POINTS} điểm ảo, chỉ để tính thắng thua trong phòng.`));
     if (!ctx.isHost) return show(root, intro, h('p', {}, `Đang có ${n} người.`), h('p', { class: 'muted' }, 'Chờ chủ phòng bắt đầu...'));
     return show(root,
       h('div', { class: 'box' },
-        v.MODES && h('label', {}, 'Luật', h('select', { onchange: (e) => { setup.mode = e.target.value; } },
+        v.MODES && h('label', {}, 'Luật', h('select', { onchange: (e) => { setup.mode = e.target.value; renderLobby(); } },
           v.MODES.map(([k, t]) => h('option', { value: k, selected: (setup.mode ?? v.MODES[0][0]) === k }, t)))),
-        v.RULES && h('fieldset', { class: 'rules' }, h('legend', {}, 'Luật thêm (tick để bật)'),
-          v.RULES.map(([k, label, on]) => h('label', { class: 'check' },
+        extra?.length > 0 && h('fieldset', { class: 'rules' }, h('legend', {}, 'Luật thêm (tick để bật)'),
+          extra.map(([k, label, on]) => h('label', { class: 'check' },
             h('input', { type: 'checkbox', checked: setup.rules?.[k] ?? on, onchange: (e) => { (setup.rules ??= {})[k] = e.target.checked; } }), label))),
         h('label', {}, 'Mỗi lượt', h('select', { onchange: (e) => { setup.turnSec = Number(e.target.value); } },
           TURN_SECONDS.map((s) => h('option', { value: s, selected: s === setup.turnSec }, `${s} giây`)))),
         botControls(ctx)),
       intro,
-      h('p', { class: n < v.MIN || n > v.MAX ? 'warn' : '' }, `Đang có ${n} người, ${v.name} cần ${v.MIN}-${v.MAX}.${n > v.MAX ? ' Người vào sau sẽ xem.' : ''}`),
-      h('button', { class: 'primary', onclick: () => start(false), disabled: n < v.MIN }, 'Bắt đầu'));
+      h('p', { class: n < min || n > v.MAX ? 'warn' : '' }, `Đang có ${n} người, ${v.name} cần ${min}-${v.MAX}.${n > v.MAX ? ' Người vào sau sẽ xem.' : ''}`),
+      h('button', { class: 'primary', onclick: () => start(false), disabled: n < min }, 'Bắt đầu'));
   }
 
   function players() {
@@ -273,15 +275,29 @@ export function mount(root, ctx) {
     ];
   }
   // ---------- xì dách ----------
+  const chips = (v, u) => h('div', { class: 'cz-hands' }, (v.hands[u] ?? []).map((x, i, all) => h('div', { class: 'cz-hand' + (u === ctx.uid && v.options?.hand === i ? ' on' : '') },
+    h('div', { class: 'hand small static' }, x.cards.map((c) => cardEl(c))), h('small', {}, `${all.length > 1 ? `Tay ${i + 1}: ` : ''}${x.text} điểm, cược ${x.bet}`))));
+  const machine = (v) => v.house.length > 0 && h('div', { class: 'cz-house' }, h('strong', {}, 'Máy'), h('div', { class: 'hand static' }, v.house.map((c) => cardEl(c)), !v.houseText && back()), h('small', {}, v.houseText ? `${v.houseText} điểm` : 'Còn một lá úp'));
+  function casino(v, me) {
+    const o = me?.waiting ? v.options : null, act = (kind, label, cls) => h('button', { class: cls, onclick: () => send({ kind }) }, label);
+    if (v.phase === 'bet') return [me && coach(me.waiting ? 'Chọn mức cược để máy chia bài.' : 'Đã cược, chờ người khác.', me.waiting),
+      me?.waiting && h('div', { class: 'row' }, BETS.map((b, i) => h('button', { class: 'primary', disabled: i > 0 && b > pub.points[ctx.uid], onclick: () => send({ kind: 'bet', amount: b }) }, `Cược ${b}`)))];
+    return [machine(v),
+      me && coach(o ? `Tay của bạn ${v.hands[ctx.uid][o.hand].text} điểm. Máy rút tới 17 thì dừng.` : 'Bạn xong rồi, chờ mọi người.', !!o),
+      me && h('div', { class: 'box' }, h('p', {}, 'Bài của bạn'), chips(v, ctx.uid)),
+      o && h('div', { class: 'row wrap' }, act('hit', 'Rút thêm', 'primary'), act('stand', 'Dằn'), o.double && act('double', 'Gấp đôi'), o.split && act('split', 'Tách đôi')),
+      h('div', { class: 'cz-others' }, pub.seats.filter((u) => u !== ctx.uid).map((u) => h('div', {}, h('strong', {}, name(u)), chips(v, u))))];
+  }
   function xidach(v, me) {
+    if (v.casino) return casino(v, me);
     const myTurn = me?.waiting;
     if (v.phase === 'bet') {
-      return [h('p', {}, `Nhà cái ván này: ${name(v.dealer)}.`),
+      return [h('p', {}, `Nhà cái ván này: ${name(v.dealer)}${v.held ? `, ván ${v.held}/5` : ''}.`),
         me && myTurn && h('div', { class: 'row' }, h('span', {}, 'Chọn mức cược:'), BETS.map((b) => h('button', { class: 'primary', onclick: () => send({ kind: 'bet', amount: b }) }, String(b)))),
         me && !myTurn && h('p', { class: 'muted' }, ctx.uid === v.dealer ? 'Bạn làm nhà cái, chờ mọi người cược.' : 'Đã cược, chờ người khác.')];
     }
     return [
-      me && coach(myTurn ? (v.total < v.min ? `Bạn có ${v.total} điểm, dưới ${v.min} nên phải rút thêm.` : v.total > 21 ? `Bạn ${v.total} điểm, ${v.house && v.total > 24 ? 'trên 24 nên phải đền' : 'quá 21 rồi'}. Dằn để chờ kết quả.` : `Bạn có ${v.total} điểm: rút thêm hay dằn?`) : `Chờ ${name(v.turn)}...`, myTurn),
+      me && coach(myTurn ? (v.total < v.min ? `Bạn có ${v.total} điểm, dưới ${v.min} nên phải rút thêm.` : v.total > 21 ? `Bạn ${v.total} điểm, ${v.over24 && v.total > 24 ? 'trên 24 nên phải đền' : 'quá 21 rồi'}. Dằn để chờ kết quả.` : `Bạn có ${v.total} điểm: rút thêm hay dằn?`) : `Chờ ${name(v.turn)}...`, myTurn),
       me && h('div', { class: 'box' }, h('p', {}, `Bài của bạn: ${v.total} điểm${ctx.uid === v.dealer ? ' (nhà cái)' : ''}`), h('div', { class: 'hand' }, v.hand.map((c) => cardEl(c)))),
       me && myTurn && h('div', { class: 'row' },
         h('button', { class: 'primary', disabled: v.hand.length >= 5, onclick: () => send({ kind: 'hit' }) }, 'Rút thêm'),
@@ -494,11 +510,14 @@ export function mount(root, ctx) {
       const r = pub.result, mineChange = r.change[ctx.uid];
       return show(root,
         h('div', { class: 'card ' + (mineChange > 0 ? 'win' : mineChange < 0 ? 'lose' : '') }, h('h2', {}, r.winner ? `${name(r.winner)} thắng (${r.text})` : r.text),
+          v.casino && mineChange != null && h('p', {}, mineChange > 0 ? `Bạn thắng ${mineChange} điểm` : mineChange < 0 ? `Bạn thua ${-mineChange} điểm` : 'Bạn hòa'),
           v.dice && h('div', { class: 'bc-dice', 'aria-hidden': 'true' }, v.dice.map((d) => h('span', {}, pic(ANIMALS.find(([k]) => k === d)[2]))))),
         v.dice && h('div', { class: 'deck-table' }, ...bcBoard(v, { bets: v.placed })),
+        v.casino && machine(v),
         h('div', { class: 'box' }, pub.seats.map((u) => h('div', { class: 'row' }, h('strong', {}, name(u)),
           h('span', {}, `${r.change[u] > 0 ? '+' : ''}${r.change[u]}`), h('span', { class: 'muted' }, `${pub.points[u]} điểm`),
           v.totals?.[u] && h('span', { class: 'muted' }, v.totals[u]),
+          v.casino && chips(v, u),
           v.reveal?.[u] && h('div', { class: 'hand small' }, v.reveal[u].map((c) => cardEl(c))),
           v.rows?.[u] && h('div', { class: 'end-rows' }, v.rows[u].filter((x) => x.length).map((x) => h('div', { class: 'hand small static' }, x.map((c) => cardEl(c)))))))),
         log,

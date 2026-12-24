@@ -49,7 +49,7 @@ Bộ 52 lá. Chỉ dùng điểm ảo: mỗi người bắt đầu 1000 điểm,
 - **XD8 (mình tự quyết):** Thắng bằng xì bàn được gấp 3 tiền cược, xì dách và ngũ linh gấp 2, còn lại gấp 1.
 - **XD9:** Hết giờ: dưới 16 thì máy rút, từ 16 trở lên thì máy dằn.
 - **XD10 (kiểu chơi Non 15):** Chủ phòng chọn mức non 15 hoặc 16 (mặc định 16). Dưới mức đó thì phải rút, không được dằn. Hết giờ thì máy rút khi dưới mức đó.
-- **XD12 (kiểu mặc định, theo nhà bạn):** Nhà cái non 15, tay con non 16. Quắc trên 24 điểm thì đền: phải trả tiền cược dù bên kia cũng quắc. Cả hai cùng trên 24, hoặc cùng quắc mà không quá 24, thì hòa (mình tự hiểu chữ đền như vậy).
+- **XD12 (theo nhà bạn):** Kiểu mặc định: nhà cái non 15, tay con non 16. Ô tick "Trên 24 điểm phải đền" bật sẵn, dùng được với mọi mức non: quắc trên 24 thì phải trả tiền cược dù bên kia cũng quắc. Cả hai cùng trên 24, hoặc cùng quắc mà không quá 24, thì hòa (mình tự hiểu chữ đền như vậy). Bỏ tick thì theo XD7.
 - **XD11 (luật thêm Nhà cái xét bài):** Tới lượt nhà cái, khi đã đủ điểm dằn, nhà cái được chọn xét từng tay con: lật bài so ngay với bài nhà cái lúc đó và trả tiền xong cho người đó. Sau đó nhà cái vẫn được rút thêm rồi xét hoặc dằn với những người còn lại.
 
 ## Poker Texas Hold'em
@@ -162,3 +162,15 @@ Bộ 52 lá. Chỉ dùng điểm ảo: mỗi người bắt đầu 1000 điểm,
 - **MB5:** Binh lủng trả 6 phần cho mỗi người không lủng.
 - **MB6 (tới trắng):** Sảnh rồng (đủ 13 số) 13 phần, 6 đôi, ba thùng, ba sảnh 6 phần mỗi người. Hai người cùng tới trắng thì so số phần.
 - **MB7:** Hết giờ thì máy xếp giúp. Nút Xếp giúp cũng dùng cách xếp đó.
+
+## Xì dách: hai kiểu thêm (24/12)
+- **XD13 (ô tick, mặc định tắt):** Mỗi người làm cái 5 ván liền rồi mới tới người kế. Người đang làm cái hết điểm hoặc rời phòng thì đổi cái ngay.
+### Kiểu Sòng bài: đấu với máy
+Điểm ảo, không đổi ra gì được. Máy không có giới hạn điểm, nên tổng điểm trong phòng thay đổi.
+- **SB1:** 1-8 người. Mỗi người đấu riêng với máy, bài ngửa hết. Dùng 6 bộ bài trộn chung, trộn lại mỗi ván.
+- **SB2:** Cược 10, 50 hoặc 100, không quá số điểm đang có. Còn dưới 10 thì cược hết.
+- **SB3:** Rút thêm hoặc dằn, không có mức non. Hai lá đầu được gấp đôi cược (rút đúng một lá rồi dừng). Hai lá đầu bằng điểm nhau thì được tách đôi một lần, mỗi tay một mức cược. Tách hai lá A thì mỗi tay chỉ nhận thêm một lá.
+- **SB4:** Xì dách (A với lá 10 điểm) thắng 1,5 lần cược, lẻ thì bỏ phần lẻ. Bằng điểm thì hòa. Máy có xì dách thì lật ngay, ai không có xì dách thì thua. 21 điểm sau khi tách không tính là xì dách.
+- **SB5:** Máy ngửa một lá, úp một lá. Mọi người xong thì máy lật, dưới 17 phải rút, từ 17 phải dừng.
+- **SB6:** Hết giờ: máy cược giúp 10, hoặc dằn giúp.
+- **SB7:** Không có ngũ linh, xì bàn, đền hay xét bài ở kiểu này.

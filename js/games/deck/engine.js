@@ -19,9 +19,10 @@ export const GAMES = { tienlen, xidach, poker, baicao, baucua, cheat, hearts, co
 export function createGame({ seats, kind, opts = {}, points, rng = Math.random }) {
   const v = GAMES[kind];
   if (!v) throw new Error('Không có trò này');
-  if (seats.length < v.MIN || seats.length > v.MAX) throw new Error(`${v.name} cần ${v.MIN}-${v.MAX} người`);
+  if (seats.length < (v.minFor?.(opts.mode) ?? v.MIN) || seats.length > v.MAX) throw new Error(`${v.name} cần ${v.minFor?.(opts.mode) ?? v.MIN}-${v.MAX} người`);
   if (seats.some((u) => !(points[u] > 0))) throw new Error('Có người đã hết điểm'); // D1
-  const s = { kind, opts, seats: [...seats], points: { ...points }, g: v.create(seats, { ...opts, points }, rng), phase: 'play', result: null, lines: [], step: 0 };
+  const { prev, ...open } = opts; // the last game is only needed to pick the next dealer
+  const s = { kind, opts: open, seats: [...seats], points: { ...points }, g: v.create(seats, { ...opts, points }, rng), phase: 'play', result: null, lines: [], step: 0 };
   const e = v.end(s.g); // TL8: some hands win on the deal
   if (e) settle(s, e);
   return s;

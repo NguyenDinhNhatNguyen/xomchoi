@@ -385,3 +385,14 @@ Tên, bộ khối, kích thước tường và hình vẽ là của riêng mình
 - **XT7 Gạch vụn (chỉ Trụ lại):** Xóa 2 hàng thì đẩy 1 hàng gạch vụn, xóa 3 hàng thì đẩy 2 hàng, sang người còn đứng đang nhận ít nhất. Hàng gạch vụn đội từ dưới lên, có một lỗ, vào lúc khối đang rơi dính xuống.
 - **XT8 Gửi lên phòng:** Mỗi máy gửi điểm và tường khoảng 1 giây một lần. Người thật không gửi gì trong 20 giây thì bị cho đứng ngoài. Tải lại trang thì chơi tiếp từ lần gửi cuối.
 - **XT9 Bot:** Đặt một khối mỗi 2,6 giây (dễ), 1,7 giây (vừa), 1 giây (khó). Bot dễ hay đặt sai chỗ.
+
+## Ghép đất
+Tên, bộ ô đất và hình vẽ là của riêng mình.
+- **GD1:** 2-5 người. Bộ 60 ô, một ô khởi đầu đặt sẵn. Ván nhanh chỉ dùng 36 ô, lấy ngẫu nhiên (mình tự quyết).
+- **GD2 Tới lượt:** Rút một ô, xoay tùy ý, đặt cạnh ô đã có. Mọi cạnh chạm nhau phải khớp: đường với đường, thành với thành, đồng với đồng. Ô không đặt được ở đâu thì bỏ ra, rút ô khác.
+- **GD3 Đặt người:** Sau khi đặt ô, được đặt một người lên một phần của chính ô đó: đường, thành hoặc miếu. Phần đó nối tới đâu cũng chưa được có người của ai. Mỗi người có 6 quân (mình tự quyết).
+- **GD4 Xong thì tính ngay:** Đường có đủ hai đầu được 1 điểm mỗi ô. Thành khép kín được 2 điểm mỗi ô. Miếu đủ 8 ô xung quanh được 9 điểm. Người trên đó về tay.
+- **GD5 Ai được điểm:** Ai có nhiều người nhất trên phần đó thì được. Bằng nhau thì cùng được đủ điểm.
+- **GD6 Hết ô:** Đường và thành chưa xong được 1 điểm mỗi ô. Miếu được 1 điểm cho chính nó và mỗi ô xung quanh. Nhiều điểm nhất thắng.
+- **GD7 Nông dân (ô tick, mặc định tắt):** Được đặt người lên đồng. Nông dân ở lại tới hết ván. Cuối ván, mỗi thành đã khép kín giáp cánh đồng cho 3 điểm. Người có nhiều nông dân nhất trên cánh đồng được điểm.
+- **GD8 Hết giờ:** Máy đặt ô vào chỗ hợp lệ đầu tiên, hoặc bỏ qua việc đặt người.

@@ -676,7 +676,6 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 
 **Một lượt**
 - Đặt cược rồi nhận 2 lá. Rút thêm hoặc dằn. Tay con dưới 16, nhà cái dưới 15 thì phải rút. Tối đa 5 lá.
-- Quắc trên 24 điểm thì đền: phải trả tiền dù bên kia cũng quắc.
 - Nhà cái xoay vòng mỗi ván, chơi sau cùng.
 
 **Thắng thua**
@@ -694,8 +693,11 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Hết giờ thì máy làm thay theo luật của trò.
 
 **Kiểu chơi thêm**
-- Hai kiểu khác: mọi người cùng non 16, hoặc cùng non 15. Ở hai kiểu này chỉ nhà cái trên 28 mới phải đền.
+- Mức non chọn được: nhà cái 15 và tay con 16, mọi người cùng 16, hoặc cùng 15.
+- Trên 24 điểm phải đền (ô tick, bật sẵn): Quắc trên 24 thì phải trả tiền dù bên kia cũng quắc. Bỏ tick thì chỉ nhà cái trên 28 mới phải đền.
 - Nhà cái được xét bài từng người khi đã đủ điểm.
+- Mỗi người làm cái 5 ván (ô tick): người làm cái giữ 5 ván liền rồi mới tới người kế.
+- Sòng bài: mỗi người đấu riêng với máy, 1 người cũng chơi được. Máy dưới 17 phải rút, từ 17 dừng. Xì dách thắng 1,5 lần cược. Hai lá đầu được gấp đôi cược, hai lá bằng điểm nhau được tách đôi. Bằng điểm là hòa.
 
 ## Poker
 
@@ -1203,6 +1205,31 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Bắn loạt: mỗi lượt bắn số phát bằng số tàu mình còn nổi. Bắn trúng không được bắn thêm.
 
 # Cả nhà quanh bàn
+
+## Ghép đất
+
+**Mục tiêu**
+- Ghép ô đất thành đường, thành và miếu của mình để có nhiều điểm nhất.
+
+**Một lượt**
+- Tới lượt thì có một ô đất. Chạm chỗ có dấu cộng, bấm Xoay cho khớp rồi bấm Đặt. Đường phải nối đường, thành nối thành, đồng nối đồng.
+- Sau đó được đặt một người lên đường, thành hoặc miếu của ô vừa đặt, nếu phần đó chưa có ai. Mỗi người có 6 quân.
+- Xong thì tính điểm ngay và người về tay: đường 1 điểm mỗi ô, thành khép kín 2 điểm mỗi ô, miếu đủ 8 ô xung quanh 9 điểm.
+- Một phần có nhiều người thì ai đông hơn được điểm, bằng nhau thì cùng được.
+
+**Thắng thua**
+- Hết ô thì tính nốt phần dở: đường và thành 1 điểm mỗi ô, miếu 1 điểm mỗi ô quanh nó. Nhiều điểm nhất thắng.
+
+**Các kiểu chơi**
+- Ván đủ 60 ô, hoặc ván nhanh 36 ô.
+
+**Luật chọn ở sảnh**
+- Nông dân: đặt được người lên đồng, họ ở đó tới hết ván. Mỗi thành đã khép kín giáp cánh đồng cho 3 điểm.
+
+**Cần biết**
+- Kéo để xem bản đồ, bấm dấu trừ và cộng để thu phóng.
+- Đừng dùng hết quân sớm, vì hết quân thì không nhận thêm được phần mới.
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
 
 ## Cờ cá ngựa
 

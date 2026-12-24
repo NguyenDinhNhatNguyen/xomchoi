@@ -121,3 +121,13 @@ test('XD12: kiểu nhà cái non 15, con non 16, trên 24 đền', () => {
   assert.deepEqual(pay('10d 5c Kc', '10s 6h 7d'), [['d', 'p', 10]], 'nhà cái 25 điểm đền cả người quắc');
   assert.deepEqual(pay('10d 5c Kc', '10s 6h Kh'), [], 'cả hai trên 24: hòa');
 });
+
+test('XD12: "trên 24 đền" là ô tick, dùng được với cả ba mức non', () => {
+  const tick = xd.RULES.find((r) => r[0] === 'over24');
+  assert.ok(tick && tick[2] === true && !xd.MODES.some(([, t]) => /24/.test(t)));
+  for (const mode of ['nha', 'n16', 'n15']) for (const on of [true, false]) {
+    const g = Object.assign(xd.create(['d', 'p'], { mode, rules: { over24: on } }), { phase: 'play', bets: { p: 10 }, over: true, hands: { d: cs('Kh 7h 5h'), p: cs('Ks 9s 6s') } }); // 22 and 25: both bust
+    assert.deepEqual(xd.end(g).transfers, on ? [['p', 'd', 10]] : [], `${mode} ${on}`);
+  }
+  assert.equal(xd.view(xd.create(['d', 'p'], { mode: 'nha', rules: { over24: false } }), 'd').min, 15, 'bỏ tick thì mức non vẫn giữ');
+});

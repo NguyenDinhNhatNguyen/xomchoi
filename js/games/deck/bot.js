@@ -1,8 +1,8 @@
 // Card-game bots. think(kind, view, pubView, me, level, rng) gets this player's view and the public view of a game that waits on it.
 import { identify, beats } from './tienlen.js';
-import { BETS } from './xidach.js';
+import { BETS, total } from './xidach.js';
 import { best } from './poker.js';
-import { rank, pokerRank, suit } from './cards.js';
+import { rank, pokerRank, points10, suit } from './cards.js';
 import { CLAIM } from './cheat.js';
 import { identify as samSet, beats as samBeats } from './sam.js';
 import { arrange as phomArrange, value as phomValue } from './phom.js';
@@ -41,7 +41,18 @@ function tienlen(v, pub, me, level, rng) {
 }
 
 // ---------- xì dách: bet by level, draw to 17 like a casino dealer ----------
+function casino(v, me, level, rng) { // short version of the usual table strategy
+  if (v.phase === 'bet') { const can = BETS.filter((b) => b <= v.points[me]); return { kind: 'bet', amount: level === 'easy' && can.length ? can[Math.floor(rng() * can.length)] : level === 'hard' && can.includes(50) ? 50 : 10 }; }
+  if (!v.options) return null;
+  const { cards } = v.hands[me][v.options.hand], t = total(cards), up = points10(v.house[0]), soft = cards.some((c) => points10(c) === 1) && cards.reduce((s, c) => s + points10(c), 0) + 10 === t;
+  if (level === 'easy') return { kind: t < 15 + Math.floor(rng() * 3) ? 'hit' : 'stand' };
+  if (v.options.split && [1, 8].includes(points10(cards[0]))) return { kind: 'split' };
+  if (v.options.double && !soft && (t === 11 || (t === 10 && up > 1 && up < 10))) return { kind: 'double' };
+  if (soft) return { kind: t < 18 ? 'hit' : 'stand' };
+  return { kind: t < (up > 1 && up < 7 ? 12 : 17) ? 'hit' : 'stand' };
+}
 function xidach(v, pub, me, level, rng) {
+  if (v.casino) return casino(v, me, level, rng);
   if (v.phase === 'bet') return { kind: 'bet', amount: level === 'easy' ? BETS[Math.floor(rng() * BETS.length)] : level === 'hard' ? BETS[1] : BETS[0] };
   const stop = level === 'easy' ? 15 + Math.floor(rng() * 4) : 17;
   const min = v.min ?? 16;

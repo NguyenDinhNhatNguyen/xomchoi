@@ -1,5 +1,6 @@
 // Bots for the party games. think(kind, view, pub, me, level, rng) sees only what that seat may see.
 import { botPlay } from './wall.js';
+import { landBot } from './land-bot.js';
 import { rank } from '../deck/cards.js';
 import { TOPICS, CHAIN } from './content.js';
 import { norm, syllables } from './bomb.js';
@@ -504,7 +505,7 @@ function tusac(v, _p, _me, level, rng) {
 // CH6: solves now and then, so people get time to think
 const solver = (v, _p, _me, level, rng) => (v.key && rng() < (level === 'easy' ? 0.04 : level === 'hard' ? 0.12 : 0.07) ? { kind: 'try', ...v.key } : null);
 
-const BRAINS = { wall: (_v, p, me, level, rng) => botPlay(p.view, me, level, rng), jumble: solver, rebus: solver, west, case: caseBot, ice, tower, croc: pickFree, pirate: pickFree, greed, gunpoker, roles, bluffpoker, bluffdeck, guess, memory, oldmaid, gofish, bomb, whomost, ships, liardice, dots, oanquan, ludo, quiz, estate, halma, domino, loto, mahjong, tusac, slap, spot, gold };
+const BRAINS = { land: (_v, p, me, level, rng) => landBot(p.view, me, level, rng), wall: (_v, p, me, level, rng) => botPlay(p.view, me, level, rng), jumble: solver, rebus: solver, west, case: caseBot, ice, tower, croc: pickFree, pirate: pickFree, greed, gunpoker, roles, bluffpoker, bluffdeck, guess, memory, oldmaid, gofish, bomb, whomost, ships, liardice, dots, oanquan, ludo, quiz, estate, halma, domino, loto, mahjong, tusac, slap, spot, gold };
 export function think(kind, view, pub, me, level, rng = Math.random) {
   return view && BRAINS[kind] ? BRAINS[kind](view, pub, me, level, rng) : null;
 }
