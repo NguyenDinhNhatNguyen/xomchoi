@@ -130,8 +130,9 @@ Cập nhật: 23/12/2026. Mỗi game sẽ được chốt luật và lập kế 
 - [x] Bài tú lơ khơ thêm: Sâm lốc, Phỏm, Mậu binh.
 
 ### 6b. Ý tưởng ngày 24/12 (chưa chốt luật)
-- [ ] Thi đấu 2-6 người, mỗi người một máy hoặc chung một máy: mỗi máy tự chạy phần của mình, chỉ gửi điểm lên phòng.
-- [ ] Xếp gạch, Xây tháp (canh nhịp thả khối).
+- [x] Xếp gạch nhiều máy (Xây tường), 1-6 người.
+- [ ] Chung một máy: 2 người, hai bên bàn phím.
+- [ ] Xây tháp (canh nhịp thả khối).
 - [ ] Đoán bài hát, ca sĩ, điền từ vào chỗ trống: chủ phòng tự mở nhạc và tự gõ đáp án. Web không chứa nhạc hay lời bài hát.
 - [x] Nhìn hình đoán ca dao, tục ngữ, thành ngữ. Hình tự vẽ.
 - [x] Đoán câu, đoán chữ (nằm trong Nhìn hình đoán chữ).

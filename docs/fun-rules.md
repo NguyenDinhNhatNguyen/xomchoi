@@ -373,3 +373,15 @@ Trò suy luận bằng lá bác bỏ. Tên nghi phạm, hung khí và nơi chố
 - **CH4 Xếp chữ:** Bốn kiểu: chữ tiếng Việt, câu tiếng Việt, chữ tiếng Anh, câu tiếng Anh. Các ô bị xáo, không bao giờ xáo ra đúng đáp án. Có gợi ý nghĩa. Hai ô giống nhau thì dùng ô nào cũng được. Chủ phòng thêm được câu riêng, mỗi dòng "đáp án | gợi ý".
 - **CH5 Nhìn hình:** Gõ đáp án, không cần dấu, không cần viết hoa, bỏ qua dấu phẩy. Luôn hiện số tiếng và số chữ của từng tiếng. Qua nửa thời gian thì mở chữ đầu của mỗi tiếng.
 - **CH6 Bot:** Khoảng 2 giây thử một lần, tỉ lệ giải được mỗi lần: dễ 4%, vừa 7%, khó 12% (mình tự quyết).
+
+## Xây tường (thi xếp gạch)
+Tên, bộ khối, kích thước tường và hình vẽ là của riêng mình. Các con số bên dưới là mình tự quyết.
+- **XT1:** 1-6 người, mỗi người một tường 9 cột 16 hàng trên máy mình. Mọi người nhận cùng thứ tự khối.
+- **XT2 Khối:** 8 loại, từ 3 tới 5 viên. Mỗi vòng 10 khối gồm đủ 8 loại, hai loại 3 viên ra hai lần.
+- **XT3 Đi khối:** Đẩy trái phải, xoay, rơi nhanh, thả thẳng. Sát tường hay sát gạch mà xoay không vừa thì máy thử nhích 1-2 ô. Khối chạm đáy còn đẩy được một chút rồi mới dính, tối đa 8 lần gia hạn.
+- **XT4 Điểm:** Kín hàng nào thì hàng đó mất. Xóa 1, 2, 3 hàng một lúc được 100, 250, 450 điểm. Thả thẳng được 1 điểm mỗi ô rơi.
+- **XT5 Đua điểm:** Hết giờ ai nhiều điểm nhất thắng. Tường đầy thì đứng ngoài nhưng vẫn giữ điểm. Gạch nhanh dần theo số hàng đã xóa.
+- **XT6 Trụ lại:** Tường đầy là bị loại, còn một người thì người đó thắng. Hết giờ thì trong những người còn đứng, ai nhiều điểm nhất thắng. Gạch nhanh dần theo số khối đã đặt.
+- **XT7 Gạch vụn (chỉ Trụ lại):** Xóa 2 hàng thì đẩy 1 hàng gạch vụn, xóa 3 hàng thì đẩy 2 hàng, sang người còn đứng đang nhận ít nhất. Hàng gạch vụn đội từ dưới lên, có một lỗ, vào lúc khối đang rơi dính xuống.
+- **XT8 Gửi lên phòng:** Mỗi máy gửi điểm và tường khoảng 1 giây một lần. Người thật không gửi gì trong 20 giây thì bị cho đứng ngoài. Tải lại trang thì chơi tiếp từ lần gửi cuối.
+- **XT9 Bot:** Đặt một khối mỗi 2,6 giây (dễ), 1,7 giây (vừa), 1 giây (khó). Bot dễ hay đặt sai chỗ.

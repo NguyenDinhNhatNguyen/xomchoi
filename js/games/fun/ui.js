@@ -1,5 +1,5 @@
 // Góc Tiệc screens. The host device runs engine.js; players send actions; each sees only what is theirs.
-import { now as roomNow } from '../../clock.js';
+import { now as roomNow, paused } from '../../clock.js';
 import * as net from '../../net.js';
 import { h, show, toast, coach, logBox, callout, icon } from '../../ui.js';
 import { art } from '../../art.js';
@@ -28,6 +28,7 @@ import { barScreens, trapBox } from '../bar/screens.js';
 import { greedScreen } from './greed-ui.js';
 import { toyScreens } from './toys-ui.js';
 import { wordScreens } from './wordrace-ui.js';
+import { wallScreen } from './wall-ui.js';
 import { tusacScreen } from './tusac-ui.js';
 import { westScreen } from './west-ui.js';
 import { caseScreen } from './case-ui.js';
@@ -68,6 +69,7 @@ const INTRO = {
   oanquan: ['Bốc một ô dân của mình, chọn hướng rồi rải mỗi ô một viên.', 'Cách một ô trống mà ô sau có sỏi thì ăn hết ô đó.', 'Hết hai ô quan thì ai nhiều sỏi hơn thắng. Mỗi quan bằng 10 sỏi.'],
   dots: ['Mỗi lượt nối một đường giữa hai chấm.', 'Khép được ô thì ô đó là của bạn và đi tiếp.', 'Hết đường thì ai nhiều ô nhất thắng.'],
   liardice: ['Mỗi người giấu 5 xúc xắc.', 'Lần lượt cược cả bàn có ít nhất mấy con mặt mấy, hoặc bắt người trước nói dối.', 'Ai sai thì mất 1 xúc xắc. Người cuối còn xúc xắc thắng.'],
+  wall: ['Gạch rơi xuống tường của bạn. Xoay, đẩy cho khớp.', 'Kín một hàng thì hàng đó mất và bạn có điểm. Xóa nhiều hàng một lúc thì điểm cao hơn.', 'Trụ lại cuối cùng: Xóa 2 hàng trở lên thì đẩy gạch vụn sang tường người khác.'],
   jumble: ['Các chữ của một từ, hoặc các tiếng của một câu, bị xáo lên.', 'Chạm từng ô để xếp lại cho đúng.', 'Đúng được 10 điểm, ba người nhanh nhất thêm 5, 3, 1.'],
   rebus: ['Vài hình vẽ gợi ý một câu tục ngữ, thành ngữ hay ca dao.', 'Gõ đáp án, không cần dấu.', 'Đúng được 10 điểm, ba người nhanh nhất thêm 5, 3, 1.'],
   quiz: ['Mọi người cùng trả lời một câu hỏi bốn đáp án.', 'Đúng được 10 điểm, người đúng nhanh nhất thêm 5.', 'Chủ phòng thêm được câu hỏi riêng của nhóm.'],
@@ -108,8 +110,25 @@ export function mount(root, ctx) {
     bots.poke();
   }
   const keep = (g) => ({ ...g, round: game.round, turnSec: game.turnSec, seen: game.seen });
+  // Games where every device plays by itself: bots move on a timer, silent players drop out, and reports go out together once a second.
+  let due = false, sentAt = 0;
+  const botAt = {}, heard = {};
+  function paceTick() {
+    const v = game && GAMES[game.kind], now = roomNow();
+    if (!ctx.isHost || !v?.pace || game.phase !== 'play' || paused()) return;
+    const p = publicFor(game);
+    for (const u of p.waiting) {
+      const act = isBot(u) ? (now >= (botAt[u] ?? 0) ? think(game.kind, {}, p, u, ctx.players()[u]?.level) : null) : now - (heard[u] ??= now) > v.AWAY ? { kind: 'gone' } : null;
+      if (!act) continue;
+      botAt[u] = now + (v.pace[ctx.players()[u]?.level] ?? v.pace.medium);
+      try { game = keep(submit(game, u, act)); due = true; } catch { /* already out */ }
+      if (game.phase === 'over') break;
+    }
+    if (due && (game.phase === 'over' || now - sentAt >= 900)) { due = false; sentAt = now; publish(); }
+  }
   const tick = setInterval(() => {
     updateTimer();
+    paceTick();
     if (ctx.isHost && game?.phase === 'play' && GAMES[game.kind].hint && !game.g.hinted && game.endsAt - roomNow() < game.turnSec * 500) { game.g.hinted = true; publish(); } // CH5
     if (!ctx.isHost || !game || game.phase !== 'play' || !game.endsAt || roomNow() <= game.endsAt) return;
     game = keep(timeout(game));
@@ -117,7 +136,7 @@ export function mount(root, ctx) {
   }, 500);
 
   const bots = botRunner(() => {
-    if (!ctx.isHost || !game || game.phase !== 'play') return;
+    if (!ctx.isHost || !game || game.phase !== 'play' || GAMES[game.kind].pace) return;
     const p = publicFor(game);
     for (const u of p.waiting) {
       const me = ctx.players()[u];
@@ -140,6 +159,7 @@ export function mount(root, ctx) {
     try { game = createGame({ seats, kind: setup.kind, opts }); } catch (e) { return toast(e.message); }
     Object.assign(game, { round: (pub?.round || 0) + 1, turnSec: setup.turnSec, seen: {}, clockFor: null });
     askTo = askRank = null;
+    for (const o of [heard, botAt]) for (const u in o) delete o[u];
     await net.remove(`${base}/inbox`);
     await publish();
   }
@@ -151,11 +171,13 @@ export function mount(root, ctx) {
       const m = parse(raw);
       if (!m || m.round !== g.round || m.n <= (g.seen[u] ?? 0)) continue;
       g.seen[u] = m.n;
+      heard[u] = roomNow();
       changed = true;
       try { g = keep(submit(g, u, m.act)); } catch { /* not allowed now */ }
     }
     if (!changed) return;
     game = g;
+    if (GAMES[g.kind].pace && g.phase === 'play') { due = true; return; }
     await publish();
   }
   const backToLobby = () => net.set(`${base}/public`, JSON.stringify({ phase: 'lobby', round: pub?.round || 0 }));
@@ -198,7 +220,7 @@ export function mount(root, ctx) {
         v.QUESTIONS && select('Số câu hỏi', v.QUESTIONS.map((x) => [x, `${x} câu`]), setup.rounds, (x) => { setup.rounds = Number(x); }),
         setup.kind === 'jumble' && h('label', {}, 'Câu riêng của nhóm, mỗi dòng: đáp án | gợi ý', h('textarea', { rows: 3, maxlength: 2000, oninput: (e) => { setup.questions = e.target.value; } }, setup.questions)),
         setup.kind === 'quiz' && h('label', {}, 'Câu hỏi riêng của nhóm, mỗi dòng: câu hỏi | đáp án đúng | sai | sai | sai', h('textarea', { rows: 3, maxlength: 4000, oninput: (e) => { setup.questions = e.target.value; } }, setup.questions)),
-        !v.hidden && select(v.roundClock ? 'Mỗi câu hoặc mỗi lượt' : 'Mỗi lượt', (v.SECONDS ?? TURN_SECONDS).map((s) => [s, `${s} giây`]), setup.turnSec, (x) => { setup.turnSec = Number(x); }),
+        !v.hidden && select(v.pace ? 'Thời gian cả ván' : v.roundClock ? 'Mỗi câu hoặc mỗi lượt' : 'Mỗi lượt', (v.SECONDS ?? TURN_SECONDS).map((s) => [s, `${s} giây`]), setup.turnSec, (x) => { setup.turnSec = Number(x); }),
         !v.noBots && botControls(ctx)),
       intro,
       v.noBots && h('p', { class: 'muted' }, 'Trò này không có bot. Bot trong phòng sẽ ngồi xem.'),
@@ -1010,6 +1032,7 @@ export function mount(root, ctx) {
   const ships = shipsScreen({ you, name, send: (a) => send(a), render: () => render(), uid: ctx.uid, seats: () => pub.seats });
   const west = westScreen({ you, send: (a) => send(a), render: () => render(), uid: ctx.uid });
   const WORDS = wordScreens({ you, send: (a) => send(a), render: () => render(), uid: ctx.uid, round: () => pub.round });
+  const wall = wallScreen({ you, name, uid: ctx.uid, timer, send: (a) => { if (mine?.round === pub.round) send(a); }, rerender: () => render() });
   const TOYS = toyScreens({ you, send: (a) => send(a), render: () => render() });
   const RENDER = { ...BAR, ...TOYS, ...WORDS, greed, tusac, west, case: casefile, guess, memory, oldmaid, gofish, bomb, whomost, twotruths, truthdare, ships, liardice, dots, oanquan, ludo, quiz, wave, codes, draw, estate, halma, domino, mahjong, loto, slap, spot, gold };
 
@@ -1020,6 +1043,7 @@ export function mount(root, ctx) {
     });
     if (['ice', 'tower', 'croc', 'pirate', 'ships', 'west', 'case', 'tusac', 'oanquan'].includes(pub.kind)) return RENDER[pub.kind](v, null); // the last picture is the fun part
     if (['jumble', 'rebus'].includes(pub.kind)) return RENDER[pub.kind](v, null);
+    if (pub.kind === 'wall') return wall.summary(v);
     if (pub.kind === 'guess') return [h('p', {}, `Số bí mật: ${v.secret}`)];
     if (pub.kind === 'oldmaid' && v.reveal) return Object.entries(v.reveal).map(([u, cs]) => h('div', { class: 'row' }, h('strong', {}, name(u)), h('div', { class: 'hand small' }, cs.map((c) => cardEl(c)))));
     return [];
@@ -1027,9 +1051,10 @@ export function mount(root, ctx) {
 
   function render() {
     updateTimer();
+    if (pub?.kind !== 'wall' || pub.phase !== 'play') wall.stop();
     if (!pub || pub.phase === 'lobby') return renderLobby();
     const me = mine && pub.seats.includes(ctx.uid) ? mine : null;
-    const v = me?.view ?? pub.view;
+    const v = GAMES[pub.kind].shared ? pub.view : me?.view ?? pub.view;
     const log = logBox(pub.lines.slice(-20).map((l) => h('li', {}, `${l.uid ? `${name(l.uid)}: ` : ''}${l.text.replace(/\{([^{}]+)\}/g, (m, u) => (pub.seats.includes(u) ? you(u) : m))}`)));
     if (pub.phase === 'over' && !(pub.kind === 'oanquan' && oaqBusy(v))) { // let the last sowing finish first
       const r = pub.result, won = r.winners.includes(ctx.uid), lost = r.losers.includes(ctx.uid);
@@ -1041,6 +1066,7 @@ export function mount(root, ctx) {
         log,
         ctx.isHost && h('div', { class: 'row' }, h('button', { class: 'primary', onclick: start }, 'Chơi ván mới'), h('button', { onclick: backToLobby }, icon('home'), 'Về sảnh')));
     }
+    if (pub.kind === 'wall') return wall.draw(root, pub, log);
     const hidden = GAMES[pub.kind].hidden;
     return show(root, h('p', { class: 'game-title' }, GAMES[pub.kind].name), players(v),
       !me && h('p', { class: 'muted' }, 'Bạn đang xem ván này.'),
@@ -1059,5 +1085,5 @@ export function mount(root, ctx) {
     unsubs.push(net.watch(`${base}/inbox`, onInbox));
   }
   render();
-  return { rerender: render, kind: () => (pub?.kind && pub.phase !== 'lobby' ? pub.kind : setup.kind), unmount: () => { clearInterval(tick); bots.stop(); unsubs.forEach((f) => f()); } };
+  return { rerender: render, kind: () => (pub?.kind && pub.phase !== 'lobby' ? pub.kind : setup.kind), unmount: () => { wall.stop(); clearInterval(tick); bots.stop(); unsubs.forEach((f) => f()); } };
 }

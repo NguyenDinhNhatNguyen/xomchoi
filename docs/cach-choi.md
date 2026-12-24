@@ -1380,6 +1380,27 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 
 # Nhanh tay, hên xui
 
+## Xây tường
+
+**Mục tiêu**
+- Xếp gạch cho kín hàng để ghi điểm, đừng để tường đầy tới đỉnh.
+
+**Một lượt**
+- Mỗi người xếp trên máy mình, ai cũng nhận cùng thứ tự khối.
+- Điện thoại: bấm Trái, Phải, Xoay, Xuống, Thả. Giữ nút để đẩy liên tục.
+- Máy tính: mũi tên trái phải để đẩy, lên để xoay, xuống để rơi nhanh, phím cách để thả.
+- Kín hàng nào thì hàng đó mất. Xóa 1, 2, 3 hàng một lúc được 100, 250, 450 điểm.
+
+**Thắng thua**
+- Đua điểm theo giờ: hết giờ ai nhiều điểm nhất thắng. Tường đầy thì đứng ngoài nhưng vẫn giữ điểm.
+- Trụ lại cuối cùng: tường đầy là bị loại. Hết giờ mà còn nhiều người thì ai nhiều điểm hơn thắng.
+
+**Cần biết**
+- Kiểu Trụ lại: xóa 2 hàng thì đẩy 1 hàng gạch vụn, xóa 3 hàng thì đẩy 2 hàng sang người khác.
+- Viền nét đứt cho biết khối sẽ rơi xuống đâu.
+- Gạch rơi nhanh dần.
+- Rời trang quá 20 giây thì bị cho đứng ngoài.
+
 ## Phá băng
 
 **Mục tiêu**
