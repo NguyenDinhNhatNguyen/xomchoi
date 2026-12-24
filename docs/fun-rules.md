@@ -396,3 +396,18 @@ Tên, bộ ô đất và hình vẽ là của riêng mình.
 - **GD6 Hết ô:** Đường và thành chưa xong được 1 điểm mỗi ô. Miếu được 1 điểm cho chính nó và mỗi ô xung quanh. Nhiều điểm nhất thắng.
 - **GD7 Nông dân (ô tick, mặc định tắt):** Được đặt người lên đồng. Nông dân ở lại tới hết ván. Cuối ván, mỗi thành đã khép kín giáp cánh đồng cho 3 điểm. Người có nhiều nông dân nhất trên cánh đồng được điểm.
 - **GD8 Hết giờ:** Máy đặt ô vào chỗ hợp lệ đầu tiên, hoặc bỏ qua việc đặt người.
+
+## Khai hoang đảo
+Tên, hình và tên lá là của riêng mình.
+- **KH1 Bàn:** 3-4 người. 19 ô lục giác xếp ngẫu nhiên: 4 rừng (gỗ), 3 đồi đất (gạch), 4 ruộng (lúa), 4 đồng cỏ (cừu), 3 núi (đá), 1 bãi hoang. Mỗi ô có một số từ 2 tới 12, trừ 7. Ô số 6 và 8 không nằm cạnh nhau. Quanh đảo có 9 bến cảng.
+- **KH2 Mở đầu:** Lần lượt mỗi người đặt một làng và một đường cạnh làng đó, xong đặt lượt hai theo thứ tự ngược lại. Làng thứ hai cho ngay mỗi ô quanh nó một món.
+- **KH3 Đổ xúc xắc:** Đầu lượt đổ 2 xúc xắc. Ô trúng số cho mỗi làng cạnh nó 1 món, mỗi phố 2 món. Kho không giới hạn hàng (mình tự quyết).
+- **KH4 Ra 7:** Ai có trên 7 món phải bỏ một nửa, làm tròn xuống. Người đổ dời bọn cướp sang ô khác, rồi lấy ngẫu nhiên 1 món của một người có nhà cạnh ô đó. Ô có cướp không ra hàng.
+- **KH5 Giá xây:** Đường: 1 gỗ, 1 gạch. Làng: 1 gỗ, 1 gạch, 1 lúa, 1 cừu. Phố (nâng từ làng): 2 lúa, 3 đá. Lá phát triển: 1 lúa, 1 cừu, 1 đá.
+- **KH6 Chỗ xây:** Đường nối với đường hoặc nhà của mình, không đi xuyên qua nhà người khác. Làng phải chạm đường của mình và cách mọi nhà khác ít nhất 2 cạnh. Mỗi người tối đa 15 đường, 5 làng, 4 phố.
+- **KH7 Đổi hàng:** Đổi với kho 4 món giống nhau lấy 1. Có nhà ở bến thường thì 3 lấy 1, ở bến riêng của món nào thì 2 món đó lấy 1. Người tới lượt được rao đổi với mọi người, tối đa 5 lần mỗi lượt, rồi chọn một người đã nhận lời.
+- **KH8 Lá phát triển:** 25 lá: 14 Dân quân (dời cướp), 5 Công trạng (1 điểm, giữ kín), 2 Mở đường (2 đường miễn phí), 2 Được mùa (lấy 2 món tùy ý), 2 Thu mua (lấy hết một món của mọi người). Mỗi lượt dùng một lá, không dùng lá vừa mua. Trước khi đổ xúc xắc chỉ dùng được Dân quân.
+- **KH9 Danh hiệu:** Đường dài nhất, từ 5 đoạn liền: 2 điểm. Đông dân quân nhất, từ 3 lá đã dùng: 2 điểm. Phải hơn hẳn người đang giữ mới lấy được.
+- **KH10 Thắng:** Làng 1 điểm, phố 2 điểm. Đủ 10 điểm trong lượt của mình thì thắng. Kiểu ván nhanh: 8 điểm. Quá 80 vòng thì ai nhiều điểm nhất thắng (mình tự quyết).
+- **KH11 Cướp nương tay (ô tick, mặc định tắt):** Không được đặt cướp cạnh nhà của người mới có 2 điểm trở xuống, trừ khi không còn ô nào khác.
+- **KH12 Hết giờ:** Máy đặt giúp, đổ xúc xắc giúp, bỏ hàng giúp, dời cướp giúp, hoặc kết thúc lượt.

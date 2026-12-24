@@ -1206,6 +1206,39 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 
 # Cả nhà quanh bàn
 
+## Khai hoang đảo
+
+**Mục tiêu**
+- Xây đường, làng và phố trên đảo, đủ 10 điểm trước thì thắng.
+
+**Một lượt**
+- Mở đầu: lần lượt đặt 2 làng và 2 đường. Nên chọn góc giáp các số có nhiều chấm, vì số đó hay ra.
+- Đầu lượt đổ 2 xúc xắc. Ô trúng số cho hàng: mỗi làng cạnh ô được 1 món, mỗi phố được 2 món.
+- Có hàng thì xây: đường cần gỗ và gạch, làng cần gỗ, gạch, lúa, cừu, phố cần 2 lúa và 3 đá. Giá hiện ngay trên nút.
+- Thiếu món nào thì đổi: 4 món giống nhau lấy 1 với kho, có bến cảng thì rẻ hơn. Hoặc rao đổi với người khác.
+- Xong thì bấm Hết lượt.
+
+**Thắng thua**
+- Làng 1 điểm, phố 2 điểm. Đường dài nhất (từ 5 đoạn) 2 điểm, đông dân quân nhất (từ 3 lá) 2 điểm, lá Công trạng 1 điểm.
+- Đủ điểm trong lượt của mình thì thắng ngay.
+
+**Đổ ra 7**
+- Ai có trên 7 món phải bỏ một nửa.
+- Người đổ dời bọn cướp sang ô khác và lấy 1 món của một người có nhà cạnh đó. Ô có cướp không ra hàng.
+
+**Lá phát triển**
+- Giá 1 lúa, 1 cừu, 1 đá. Mỗi lượt dùng một lá, lá vừa mua thì lượt sau mới dùng được.
+- Dân quân: dời cướp. Mở đường: 2 đường miễn phí. Được mùa: lấy 2 món. Thu mua: lấy hết một món của mọi người.
+
+**Các kiểu chơi**
+- Đủ 10 điểm, hoặc ván nhanh 8 điểm.
+- Cướp nương tay (ô tick): không đặt cướp cạnh nhà của người mới có 2 điểm trở xuống.
+
+**Cần biết**
+- Làng phải cách nhà khác ít nhất 2 cạnh. Đường không đi xuyên qua nhà người khác.
+- Chạm một chỗ trên bản đồ để xem thử, chạm lần nữa hoặc bấm nút để xây.
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
 ## Ghép đất
 
 **Mục tiêu**
