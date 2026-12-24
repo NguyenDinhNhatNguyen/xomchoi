@@ -7,7 +7,7 @@ export const id = 'jungle';
 export const name = 'Cờ thú';
 export const SIDES = ['Đỏ', 'Xanh'];
 export const MODES = [['standard', 'Cổ điển'], ['dark', 'Cờ thú úp']];
-export const RULES = [['tie', 'Cùng cấp ăn được nhau, cả hai cùng mất', false], ['trapDie', 'Phá bẫy: con lớn hơn ăn được con đang trú trong bẫy, cả hai cùng mất', false], ['dogSwim', 'Chó cũng bơi được', true]]; // J10-J12, classic board only
+export const RULES = [['tie', 'Cùng cấp ăn được nhau, cả hai cùng mất', false], ['trapDie', 'Phá bẫy: con lớn hơn ăn được con đang trú trong bẫy, cả hai cùng mất', false], ['weak', 'Bẫy làm yếu: con địch đứng trong bẫy của bạn thì con nào của bạn cũng ăn được', false], ['dogSwim', 'Chó cũng bơi được', true]]; // J10-J13, classic board only
 const W = 7, H = 9;
 const RANK = { E: 8, L: 7, T: 6, P: 5, W: 4, D: 3, C: 2, R: 1 };
 const GLYPH = { E: '🐘', L: '🦁', T: '🐯', P: '🐆', W: '🐺', D: '🐶', C: '🐱', R: '🐭' };
@@ -65,7 +65,7 @@ function boardMoves(g, side) {
       if (t.s === side) continue;
       if (water(x, y) !== water(nx, ny)) continue; // J5: no taking between water and land
       const bigger = c.p !== t.p && beats(c.p, t.p); // J4
-      if (TRAP[1 - side].includes(to) ? bigger && g.trapDie : bigger || (c.p === t.p && g.tie)) out.push({ from: i, to, cap: true }); // J6, J10, J11
+      if (TRAP[1 - side].includes(to) ? bigger && g.trapDie : bigger || (g.weak && TRAP[side].includes(to)) || (c.p === t.p && g.tie)) out.push({ from: i, to, cap: true }); // J6, J10, J11, J13
     }
   });
   return out;
@@ -84,7 +84,7 @@ export function apply(g, side, key, rng) {
   const m = moves(g, side).find((x) => x.key === key);
   if (!m) throw new Error('Nước đi không hợp lệ');
   const cells = [...g.cells], c = cells[m.from], t = cells[m.to];
-  const both = !!t && (TRAP[1 - side].includes(m.to) || c.p === t.p); // J10, J11
+  const both = !!t && (TRAP[1 - side].includes(m.to) || (c.p === t.p && !(g.weak && TRAP[side].includes(m.to)))); // J10, J11
   cells[m.to] = both ? null : c; cells[m.from] = null;
   const s = { ...g, cells, turn: 1 - side, quiet: m.cap ? 0 : g.quiet + 1, last: { from: m.from, to: m.to } };
   return { g: s, cap: !!m.cap, check: false, text: `${NAME[c.p]} ${cellName(m.from, W, H)} → ${cellName(m.to, W, H)}${t ? `, ăn ${NAME[t.p]}${both ? ', cả hai cùng mất' : ''}` : ''}` };

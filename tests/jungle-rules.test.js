@@ -34,6 +34,12 @@ test('J11: tick phá bẫy thì con lớn hơn ăn được con đang trú, cả
   assert.ok(keys(on({ '3,2': 'R', '3,1': 'e' })).includes('3,2-3,1'), 'Chuột vẫn trị được Voi');
 });
 
+test('J13: tick bẫy làm yếu thì con nào cũng ăn được con địch đứng trong bẫy của mình, con ăn còn sống', () => {
+  const g = at({ '3,6': 'R', '3,7': 'l', '0,0': 'e' }, { weak: true }); assert.ok(keys(g).includes('3,6-3,7')); assert.equal(cell(J.apply(g, 0, '3,6-3,7').g, 3, 7).p, 'R');
+  const same = at({ '3,6': 'L', '3,7': 'l', '0,0': 'e' }, { weak: true, tie: true }); assert.equal(cell(J.apply(same, 0, '3,6-3,7').g, 3, 7).p, 'L', 'trong bẫy thì cùng cấp cũng chỉ con địch mất');
+  assert.ok(!keys(at({ '3,2': 'E', '3,1': 'c', '0,0': 'l' }, { weak: true })).includes('3,2-3,1'), 'con trú trong bẫy nhà nó vẫn an toàn');
+});
+
 test('J12: chó bơi được: xuống nước, đánh nhau với Chuột dưới nước, không ăn lên bờ', () => {
   const o = { '0,4': 'D', '0,0': 'e' }; assert.ok(!keys(at(o)).includes('0,4-1,4')); assert.ok(keys(at(o, { dogSwim: true })).includes('0,4-1,4'));
   const w = at({ '1,4': 'D', '2,4': 'r', '0,4': 'c', '0,0': 'e' }, { dogSwim: true }); assert.ok(keys(w).includes('1,4-2,4')); assert.ok(!keys(w).includes('1,4-0,4'));
@@ -45,7 +51,7 @@ test('Hai con cuối cùng mất cùng lúc thì hòa', () => {
 });
 
 test('Tick ở sảnh vào tới ván, mặc định chỉ bật Chó bơi, bot vẫn đi được', () => {
-  assert.deepEqual(J.RULES.map(([k, , on]) => [k, on]), [['tie', false], ['trapDie', false], ['dogSwim', true]]); assert.deepEqual([J.create().tie, J.create().trapDie, J.create().dogSwim], [false, false, true]); assert.equal(J.create({ rules: { dogSwim: false } }).dogSwim, false);
+  assert.deepEqual(J.RULES.map(([k, , on]) => [k, on]), [['tie', false], ['trapDie', false], ['weak', false], ['dogSwim', true]]); assert.deepEqual([J.create().tie, J.create().trapDie, J.create().dogSwim], [false, false, true]); assert.equal(J.create({ rules: { dogSwim: false } }).dogSwim, false);
   const g = createGame({ seats: ['a', 'b'], kind: 'jungle', opts: { mode: 'standard', rules: { tie: true, trapDie: true, dogSwim: true } } });
   assert.ok(g.g.tie && g.g.trapDie && g.g.dogSwim); assert.equal(think(g, 0, 'medium').kind, 'move');
 });

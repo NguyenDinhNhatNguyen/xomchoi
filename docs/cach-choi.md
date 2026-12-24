@@ -1023,10 +1023,11 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 ## Cờ thú
 
 **Mục tiêu**
-- Đưa một con vào hang đối thủ.
+- Đưa một con vào hang đối thủ, hoặc ăn hết quân đối thủ.
 
 **Một lượt**
 - Đi một con một ô ngang hay dọc. Bên dưới đi trước.
+- Không được đi vào hang của mình.
 
 **Thắng thua**
 - Vào được hang đối thủ thì thắng.
@@ -1039,19 +1040,26 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Sư tử, Hổ: Được nhảy thẳng qua hồ sang bờ bên kia. Có con đang bơi trên đường nhảy thì không nhảy được.
 
 **Cách ăn**
-- Cấp từ cao xuống thấp: Voi, Sư tử, Hổ, Báo, Sói, Chó, Mèo, Chuột. Ăn được con thấp hơn. Cùng cấp thì không ăn được nhau.
-- Chuột ăn được Voi, Voi không ăn được Chuột.
+- Cấp từ cao xuống thấp: Voi 8, Sư tử 7, Hổ 6, Báo 5, Sói 4, Chó 3, Mèo 2, Chuột 1. Số in ngay trên quân.
+- Ăn được con cấp thấp hơn. Cùng cấp thì không ăn được nhau.
+- Riêng Chuột ăn được Voi, còn Voi không ăn được Chuột.
 - Con dưới nước và con trên bờ không ăn được nhau.
-- Chỉ Chuột và Chó được xuống nước. Sư tử và Hổ được nhảy qua hồ nếu không có con nào đang bơi cản đường.
-- Bẫy là chỗ trú: con đứng trong bẫy quanh hang nhà mình thì địch không ăn được. Đứng trong bẫy của địch thì vẫn bị ăn theo cấp.
 
-**Luật thêm (tick ở sảnh, không áp dụng cho Cờ thú úp)**
+**Bẫy**
+- Quanh mỗi hang có 3 ô bẫy, là chỗ trú của bên giữ hang đó.
+- Con đứng trong bẫy nhà mình thì địch không ăn được.
+- Con đứng trong bẫy của địch thì vẫn bị ăn theo cấp như thường.
+
+**Luật thêm (tick ở sảnh)**
 - Cùng cấp ăn được nhau, cả hai cùng mất.
 - Phá bẫy: con lớn hơn ăn được con đang trú trong bẫy, cả hai cùng mất.
+- Bẫy làm yếu: con địch đứng trong bẫy của bạn thì con nào của bạn cũng ăn được.
 - Chó cũng bơi được: đang bật sẵn, bỏ tick thì chỉ Chuột bơi được.
 
 **Cờ thú úp**
-- Bàn 4x4, 16 con úp kín. Lật, đi và ăn giống cờ úp lật bài, cấp theo cờ thú, cùng cấp vẫn ăn được.
+- Bàn 4x4, 16 con úp kín, không có nước, bẫy hay hang.
+- Mỗi lượt lật một con úp, hoặc đi một con của mình một ô.
+- Ăn theo cấp như trên, riêng kiểu này cùng cấp vẫn ăn được. Các ô tick không áp dụng.
 
 **Cần biết**
 - Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
