@@ -15,6 +15,8 @@ import { claimLabel } from './cheat.js';
 import { ROLES, ACTS } from './court.js';
 import { CARDS } from './letter.js';
 import { DISHES } from './feast.js';
+import { arrange as mbArrange, split as mbSplit, score as mbScore, isFoul, instant as mbInstant } from './maubinh.js';
+import { HAND_NAME } from './poker.js';
 import { pokerHelp } from './poker-help.js';
 import { isBot, botControls, botRunner } from '../../bots.js';
 
@@ -24,6 +26,9 @@ const CHIP_COLORS = ['#ffd23f', '#4dabf7', '#ff6b6b', '#51cf66', '#cc8bff', '#ff
 const TURN_SECONDS = [30, 45, 60, 90, 120, 180];
 const INTRO = {
   tienlen: ['Đánh bộ lớn hơn bộ trên bàn, không đè được thì bỏ lượt.', 'Ai hết bài trước thì thắng.', 'Heo (lá 2) lớn nhất, chặt được bằng đôi thông và tứ quý.'],
+  sam: ['Mỗi người 10 lá, không xét chất. Hết bài trước thì thắng.', 'Tự tin thì Báo sâm: đánh hết bài mà không ai đè được.', 'Lá 2 lớn nhất, chỉ tứ quý chặt được.'],
+  phom: ['Ghép 3 lá cùng số, hoặc 3 lá liền nhau cùng chất, thành phỏm.', 'Mỗi lượt ăn hoặc bốc một lá, rồi đánh một lá. Mỗi người đánh 4 lá.', 'Còn ít điểm lẻ nhất thì thắng. Đủ 9 lá trong phỏm là ù.'],
+  maubinh: ['Xếp 13 lá thành chi đầu 3 lá, chi giữa 5 lá, chi cuối 5 lá.', 'Chi sau phải mạnh hơn chi trước, sai là binh lủng.', 'So từng chi với từng người. Có nút Xếp giúp.'],
   baicao: ['Mỗi người 3 lá, chia xong là lật.', 'Điểm là hàng đơn vị của tổng 3 lá, J Q K tính 10.', 'Ba tây (3 lá J Q K) lớn nhất. Người thắng ăn 20 điểm của mỗi người thua.'],
   poker: ['Mỗi người 2 lá úp, 5 lá chung lật dần.', 'Ghép 5 lá tốt nhất trong 7 lá để so.', 'Mỗi vòng được xem, theo, tố hoặc bỏ bài.'],
   baucua: ['Mọi người đặt điểm vào 6 linh vật cùng lúc.', 'Máy lắc 3 xúc xắc. Linh vật ra mấy lần thì ăn mấy lần tiền đặt.', 'Linh vật không ra thì mất tiền đặt.'],
@@ -208,6 +213,63 @@ export function mount(root, ctx) {
         h('button', { class: 'primary', disabled: !myTurn || !sel.length, onclick: () => send({ kind: 'play', cards: sel }) }, 'Đánh'),
         h('button', { disabled: !myTurn || !lead || lead.by === ctx.uid, onclick: () => send({ kind: 'pass' }) }, 'Bỏ lượt'),
         sel.length > 0 && h('button', { class: 'link', onclick: () => { sel = []; render(); } }, 'Bỏ chọn')),
+    ];
+  }
+  // ---------- sâm lốc ----------
+  function sam(v, me) {
+    const myTurn = me?.waiting, lead = v.lead;
+    if (v.phase === 'call') return [
+      me && coach(myTurn ? 'Xem bài rồi chọn: Báo sâm nếu tin là không ai đè được bạn tới hết bài.' : 'Đã chọn. Chờ người khác chọn.', myTurn),
+      me && h('div', { class: 'hand dhand' }, v.hand.map((c) => cardEl(c))),
+      myTurn && h('div', { class: 'row act-row' }, h('button', { class: 'primary', onclick: () => send({ kind: 'call', sam: false }) }, 'Không báo'), h('button', { onclick: () => send({ kind: 'call', sam: true }) }, 'Báo sâm')),
+    ];
+    const toggle = (c) => { sel = sel.includes(c) ? sel.filter((x) => x !== c) : [...sel, c]; render(); };
+    const open = !lead || lead.by === ctx.uid;
+    return [
+      v.sam && h('p', { class: 'box center' }, `${v.sam === ctx.uid ? 'Bạn' : name(v.sam)} đang báo sâm. Đè được một lần là chặn được sâm.`),
+      h('div', { class: 'box' }, h('p', { class: 'muted' }, lead ? `Trên bàn (${name(lead.by)}):` : 'Bàn trống, người tới lượt mở vòng mới.'), lead && h('div', { class: 'hand' }, lead.cards.map((c) => cardEl(c)))),
+      me && coach(!myTurn ? `Chờ ${name(v.turn)} đánh...` : v.high ? 'Người kế còn 1 lá: đánh lẻ thì phải đánh lá lớn nhất.' : open ? 'Bạn mở vòng mới: chạm các lá muốn đánh rồi bấm Đánh.' : `Chạm các lá đè được bộ của ${name(lead.by)} rồi bấm Đánh, hoặc Bỏ lượt.`, myTurn),
+      me && h('div', { class: 'hand dhand' }, v.hand.map((c) => cardEl(c, { sel: sel.includes(c), onclick: () => toggle(c) }))),
+      me && h('div', { class: 'row act-row' },
+        h('button', { class: 'primary', disabled: !myTurn || !sel.length, onclick: () => send({ kind: 'play', cards: sel }) }, 'Đánh'),
+        h('button', { disabled: !myTurn || open, onclick: () => send({ kind: 'pass' }) }, 'Bỏ lượt'),
+        sel.length > 0 && h('button', { class: 'link', onclick: () => { sel = []; render(); } }, 'Bỏ chọn')),
+    ];
+  }
+  // ---------- phỏm ----------
+  function phom(v, me) {
+    const myTurn = me?.waiting, drop = myTurn && v.phase === 'drop', pick = sel.find((c) => v.canDrop.includes(c));
+    const seat = (u) => h('div', { class: 'ph-seat' + (v.turn === u ? ' turn' : '') }, h('strong', {}, u === ctx.uid ? 'Bạn' : name(u)), h('small', { class: 'muted' }, `đã đánh ${v.drops[u]}/4`),
+      v.eaten[u].length > 0 && !v.laid[u] && h('div', {}, h('small', {}, 'Đã ăn'), h('div', { class: 'hand small static' }, v.eaten[u].map((c) => cardEl(c)))),
+      v.laid[u] ? h('div', {}, h('small', {}, v.laid[u].mom ? 'Móm' : `Đã hạ, còn ${v.laid[u].pts} điểm lẻ`), v.laid[u].melds.map((m) => h('div', { class: 'hand small static ph-meld' }, m.map((c) => cardEl(c)))))
+        : null,
+      h('div', { class: 'hand small ph-trash' }, v.discards[u].map((c) => cardEl(c))));
+    return [
+      h('div', { class: 'ph-table' }, pub.seats.map(seat)),
+      h('div', { class: 'ph-mid' }, h('div', { class: 'ph-stock' }, v.deck ? back() : null, h('small', {}, `Nọc còn ${v.deck} lá`)),
+        v.last && v.phase === 'take' && h('div', { class: 'ph-last' }, cardEl(v.last.c), h('small', {}, `${v.last.by === ctx.uid ? 'Bạn' : name(v.last.by)} vừa đánh`))),
+      me && coach(!myTurn ? `Chờ ${name(v.turn)}...` : drop ? 'Chạm một lá rồi bấm Đánh lá này.' : v.canEat ? 'Lá vừa đánh ghép được phỏm: Ăn, hoặc bốc một lá từ nọc.' : 'Bấm Bốc một lá từ nọc.', myTurn),
+      me && !v.laid[ctx.uid] && h('div', { class: 'ph-mine' }, v.groups.map((g, i, a) => g.length > 0 && h('div', { class: 'ph-group' + (i < a.length - 1 ? ' done' : '') },
+        h('small', {}, i < a.length - 1 ? 'Phỏm' : `Lẻ: ${v.left} điểm`), h('div', { class: 'hand static' }, g.map((c) => cardEl(c, { sel: sel.includes(c), onclick: drop && v.canDrop.includes(c) ? () => { sel = [c]; render(); } : null })))))),
+      myTurn && h('div', { class: 'row act-row' }, drop ? h('button', { class: 'primary', disabled: pick == null, onclick: () => send({ kind: 'drop', c: pick }) }, 'Đánh lá này')
+        : [v.canEat && h('button', { class: 'primary', onclick: () => send({ kind: 'eat' }) }, 'Ăn'), h('button', { class: v.canEat ? '' : 'primary', onclick: () => send({ kind: 'draw' }) }, 'Bốc')]),
+    ];
+  }
+  // ---------- mậu binh ----------
+  let mb = null, mbRound = null, mbSel = null; // my arrangement in progress
+  const ROW_NAME = ['Chi đầu', 'Chi giữa', 'Chi cuối'];
+  function maubinh(v, me) {
+    if (!me) return [h('p', { class: 'muted center' }, `Đã xếp xong: ${v.ready.length}/${pub.seats.length}`)];
+    if (mbRound !== mine.round) { mb = [...v.hand]; mbRound = mine.round; mbSel = null; }
+    const cards = v.mine ?? mb, done = !!v.mine, foul = !mbInstant(cards) && isFoul(cards);
+    const tap = (c) => { if (mbSel == null || mbSel === c) mbSel = mbSel === c ? null : c; else { const i = mb.indexOf(mbSel), j = mb.indexOf(c); [mb[i], mb[j]] = [mb[j], mb[i]]; mbSel = null; } render(); };
+    return [
+      coach(done ? `Đã xếp xong. Chờ ${pub.waiting.length} người nữa.` : mbSel != null ? 'Chạm lá thứ hai để đổi chỗ.' : 'Chạm hai lá để đổi chỗ. Chi cuối phải mạnh nhất, chi đầu yếu nhất.', !done),
+      h('div', { class: 'mb-rows' }, mbSplit(cards).map((r, i) => h('div', { class: 'mb-row' }, h('div', { class: 'mb-name' }, h('strong', {}, ROW_NAME[i]), h('small', {}, HAND_NAME[mbScore(r)[0]])),
+        h('div', { class: 'hand static' }, r.map((c) => cardEl(c, { sel: mbSel === c, onclick: done ? null : () => tap(c) })))))),
+      !done && h('p', { class: foul ? 'mb-foul' : 'mb-ok', role: 'status' }, mbInstant(cards) ? `Tới trắng: ${mbInstant(cards)[1]}!` : foul ? 'Đang binh lủng: chi trước mạnh hơn chi sau.' : 'Xếp đúng luật.'),
+      !done && h('div', { class: 'row act-row' }, h('button', { class: 'primary', onclick: async () => { if (foul && !(await confirmBox('Bài đang binh lủng, chắc chắn bị phạt. Vẫn xếp xong?', 'Vẫn xong'))) return; send({ kind: 'set', cards: mb }); } }, 'Xếp xong'),
+        h('button', { onclick: () => { mb = mbArrange(v.hand); mbSel = null; render(); } }, 'Xếp giúp')),
     ];
   }
   // ---------- xì dách ----------
@@ -419,7 +481,7 @@ export function mount(root, ctx) {
       h('details', { class: 'box' }, h('summary', {}, 'Cách tính điểm'), h('ul', { class: 'muted intro' }, FEAST_HELP.map((t) => h('li', {}, t)))),
     ];
   }
-  const RENDER = { tienlen, xidach, poker, baucua, cheat, hearts, court, letter, feast };
+  const RENDER = { tienlen, xidach, poker, baucua, cheat, hearts, court, letter, feast, sam, phom, maubinh };
 
   function render() {
     updateTimer();
@@ -437,7 +499,8 @@ export function mount(root, ctx) {
         h('div', { class: 'box' }, pub.seats.map((u) => h('div', { class: 'row' }, h('strong', {}, name(u)),
           h('span', {}, `${r.change[u] > 0 ? '+' : ''}${r.change[u]}`), h('span', { class: 'muted' }, `${pub.points[u]} điểm`),
           v.totals?.[u] && h('span', { class: 'muted' }, v.totals[u]),
-          v.reveal?.[u] && h('div', { class: 'hand small' }, v.reveal[u].map((c) => cardEl(c)))))),
+          v.reveal?.[u] && h('div', { class: 'hand small' }, v.reveal[u].map((c) => cardEl(c))),
+          v.rows?.[u] && h('div', { class: 'end-rows' }, v.rows[u].filter((x) => x.length).map((x) => h('div', { class: 'hand small static' }, x.map((c) => cardEl(c)))))))),
         log,
         ctx.isHost && h('div', { class: 'row' }, h('button', { class: 'primary', onclick: () => start(true) }, 'Ván mới, giữ điểm'), h('button', { onclick: backToLobby }, icon('home'), 'Về sảnh')));
     }

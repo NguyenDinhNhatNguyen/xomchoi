@@ -1,7 +1,9 @@
 // Tham thì thâm screen, plugged into the Góc Tiệc screen (fun/ui.js RENDER). Cards are drawn with CSS and SVG, no emoji.
 import { h, callout } from '../../ui.js';
 import { play } from '../../fx.js';
-import { GOAL, roundScore } from './greed.js';
+import { GOAL, DECK, roundScore } from './greed.js';
+
+const REAL = new Set(DECK); // the state comes from the host's device: draw only cards that exist, never its raw text
 
 const ACTION = { freeze: 'Ngồi im', three: 'Bốc thêm 3', charm: 'Bùa hộ mệnh', x2: 'Nhân đôi' };
 // One colour per number, from cool (rare, safe) to hot (common, risky).
@@ -16,6 +18,7 @@ let uid0 = 0;
 
 // Cards are drawn whole in one 64x90 SVG, so they keep their proportions at any size.
 function gcard(c, dup) {
+  if (!REAL.has(c)) return h('span', { class: 'greed-card' });
   const num = typeof c === 'number', kind = num ? 'num' : c[0] === '+' || c === 'x2' ? 'mod' : 'act';
   const id = `gc${uid0++}`;
   let body;

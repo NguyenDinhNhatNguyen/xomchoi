@@ -127,7 +127,15 @@ Cập nhật: 23/12/2026. Mỗi game sẽ được chốt luật và lập kế 
 - [ ] Ghép đất: đặt ô đất nối đường và thành để ghi điểm (đã chốt).
 - [x] Gom menu theo chủ đề mới, mọi trò hiện ngay trên menu.
 - [x] Tứ sắc: 112 lá 4 màu (tướng, sĩ, tượng, xe, pháo, mã, chốt), ăn, khui, tới.
-- [ ] Các trò bài khác bạn muốn thêm: chờ bạn chọn danh sách.
+- [x] Bài tú lơ khơ thêm: Sâm lốc, Phỏm, Mậu binh.
+
+### 6b. Ý tưởng ngày 24/12 (chưa chốt luật)
+- [ ] Thi đấu 2-6 người, mỗi người một máy hoặc chung một máy: mỗi máy tự chạy phần của mình, chỉ gửi điểm lên phòng.
+- [ ] Xếp gạch, Xây tháp (canh nhịp thả khối).
+- [ ] Đoán bài hát, ca sĩ, điền từ vào chỗ trống: chủ phòng tự mở nhạc và tự gõ đáp án. Web không chứa nhạc hay lời bài hát.
+- [ ] Nhìn hình đoán ca dao, tục ngữ, thành ngữ. Hình tự vẽ.
+- [ ] Đoán câu, đoán chữ.
+- [ ] Sắp xếp chữ, sắp xếp câu cho có nghĩa: tiếng Việt và tiếng Anh.
 
 ### 7. Rà soát toàn bộ (yêu cầu ngày 24/12)
 - [ ] Giao diện, hiệu ứng và cơ chế của mọi game, không để sơ sài.

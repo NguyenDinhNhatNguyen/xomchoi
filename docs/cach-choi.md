@@ -562,6 +562,82 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Thối heo, thối hàng: hết ván còn heo hay hàng trên tay thì bị phạt điểm.
 - Chặt chồng: chặt lại người vừa chặt thì người bị chặt sau cùng chịu hết.
 
+## Sâm lốc
+
+**Mục tiêu**
+- Hết 10 lá bài trước mọi người.
+
+**Một lượt**
+- Chia xong thì chọn Báo sâm hoặc Không. Báo sâm là hứa đánh hết bài mà không ai đè được.
+- Tới lượt thì đánh bộ cùng loại, cùng số lá, lớn hơn. Không đè được thì bỏ lượt và nghỉ hết vòng đó.
+- Mọi người bỏ hết thì người đánh cuối mở vòng mới.
+
+**Thắng thua**
+- Người thua trả 10 mỗi lá còn lại, mỗi lá 2 còn trên tay thêm 50. Chưa đánh lá nào thì trả 150.
+- Sâm thành công thì mỗi người trả 200. Bị chặn thì phải trả mỗi người 200.
+
+**Bộ bài**
+- Lẻ, đôi, ba, tứ quý, sảnh từ 3 lá. Không xét chất.
+- Lá 2 lớn nhất. Trong sảnh, A và 2 được đứng đầu: A 2 3.
+- Tứ quý chặt được một lá 2, người bị chặt trả 100.
+
+**Luật riêng**
+- Người kế còn 1 lá mà bạn đánh lẻ thì phải đánh lá lớn nhất.
+- Sảnh 10 lá, tứ quý 2, 5 đôi, 10 lá cùng màu thì thắng ngay khi chia.
+
+**Cần biết**
+- Chỉ dùng điểm ảo, mỗi người bắt đầu 1000 điểm. Không nạp, không rút, không đổi ra gì.
+- Hết giờ thì máy làm thay theo luật của trò.
+
+## Phỏm
+
+**Mục tiêu**
+- Ghép bài thành phỏm để còn ít điểm lẻ nhất.
+
+**Một lượt**
+- Tới lượt thì ăn lá người trước vừa đánh, hoặc bốc một lá. Sau đó đánh ra một lá.
+- Chỉ ăn được khi lá đó ghép thành phỏm. Mỗi phỏm chỉ chứa một lá ăn.
+- Đánh đủ 4 lá thì máy tự hạ phỏm và gửi lá lẻ vào phỏm của người khác.
+
+**Thắng thua**
+- Ít điểm lẻ nhất thì thắng. Nhì trả 10, ba trả 20, bét trả 30.
+- Không có phỏm nào là móm, trả 40. Đủ 9 lá trong phỏm là ù, mỗi người trả 50.
+- Bị ăn một lá trả 10, bị ăn lá cuối trả 40.
+
+**Phỏm là gì**
+- 3 hoặc 4 lá cùng số, hoặc từ 3 lá liền nhau cùng chất.
+- A tính 1 điểm, J 11, Q 12, K 13. A chỉ đứng dưới 2.
+
+**Cần biết**
+- Chỉ dùng điểm ảo, mỗi người bắt đầu 1000 điểm. Không nạp, không rút, không đổi ra gì.
+- Hết giờ thì máy làm thay theo luật của trò.
+
+## Mậu binh
+
+**Mục tiêu**
+- Xếp 13 lá thành ba chi mạnh hơn của người khác.
+
+**Một lượt**
+- Chạm hai lá để đổi chỗ. Chi đầu 3 lá, chi giữa 5 lá, chi cuối 5 lá.
+- Chi cuối phải mạnh nhất, rồi tới chi giữa, chi đầu yếu nhất. Xếp sai là binh lủng.
+- Bấm Xếp giúp thì máy xếp cho. Vừa ý thì bấm Xếp xong.
+
+**Thắng thua**
+- So từng cặp người chơi, từng chi. Hơn một chi được 10 điểm. Hơn cả ba chi thì gấp đôi.
+- Binh lủng trả 60 cho mỗi người không lủng.
+
+**Điểm thêm**
+- Ba lá ở chi đầu tính 3 phần.
+- Chi giữa: cù lũ 2 phần, tứ quý 8, thùng phá sảnh 10.
+- Chi cuối: tứ quý 4 phần, thùng phá sảnh 5.
+
+**Tới trắng**
+- Sảnh rồng 13 phần. 6 đôi, ba thùng, ba sảnh 6 phần.
+
+**Cần biết**
+- Chỉ dùng điểm ảo, mỗi người bắt đầu 1000 điểm. Không nạp, không rút, không đổi ra gì.
+- Hết giờ thì máy làm thay theo luật của trò.
+
 ## Tứ sắc
 
 **Mục tiêu**

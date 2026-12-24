@@ -10,8 +10,11 @@ import * as hearts from './hearts.js';
 import * as court from './court.js';
 import * as letter from './letter.js';
 import * as feast from './feast.js';
+import * as sam from './sam.js';
+import * as phom from './phom.js';
+import * as maubinh from './maubinh.js';
 
-export const GAMES = { tienlen, xidach, poker, baicao, baucua, cheat, hearts, court, letter, feast };
+export const GAMES = { tienlen, xidach, poker, baicao, baucua, cheat, hearts, court, letter, feast, sam, phom, maubinh };
 
 export function createGame({ seats, kind, opts = {}, points, rng = Math.random }) {
   const v = GAMES[kind];

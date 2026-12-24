@@ -4,6 +4,9 @@ import { BETS } from './xidach.js';
 import { best } from './poker.js';
 import { rank, pokerRank, suit } from './cards.js';
 import { CLAIM } from './cheat.js';
+import { identify as samSet, beats as samBeats } from './sam.js';
+import { arrange as phomArrange, value as phomValue } from './phom.js';
+import { arrange as mbArrange } from './maubinh.js';
 
 export function think(kind, view, pub, me, level = 'medium', rng = Math.random) {
   return view ? BRAINS[kind](view, pub, me, level, rng) : null;
@@ -164,4 +167,39 @@ function feast(v, _p, me, level, rng) {
   return { kind: 'pick', i: opts[0][1] };
 }
 
-const BRAINS = { tienlen, xidach, poker, baicao: () => null, baucua, cheat, hearts, court, letter, feast }; // bài cào has no choices
+// ---------- sâm lốc ----------
+function sam(v, pub, me, level, rng) {
+  const hand = v.hand, twos = hand.filter((c) => rank(c) === 12).length;
+  if (v.phase === 'call') return { kind: 'call', sam: level !== 'easy' && (twos === 3 || (twos === 2 && new Set(hand.map(rank)).size <= 5)) };
+  const table = v.lead && v.lead.by !== me ? v.lead : null, top = Math.max(...hand.map(rank)), opts = [];
+  for (let m = 1; m < 1 << hand.length; m++) {
+    const s = samSet(hand.filter((_, i) => m & (1 << i)));
+    if (s && samBeats(s, table) && !(v.high && s.type === 'single' && s.key < top)) opts.push(s);
+  }
+  if (!opts.length) return { kind: 'pass' };
+  if (level === 'easy' && table && rng() < 0.25) return { kind: 'pass' };
+  const hurry = v.sam && v.sam !== me; // someone called sâm: stopping them is all that counts
+  const danger = hurry || v.sam === me || Math.min(...Object.entries(pub.counts).filter(([u]) => u !== me).map(([, n]) => n)) <= 3;
+  // breaking a pair or a triple to play a single costs a little; twos and four of a kind are kept for later
+  const cost = (s) => (s.n === hand.length ? -100 : 0) + s.key - s.n * (table ? 0 : 2) + (danger ? 0 : s.cards.filter((c) => rank(c) === 12).length * 12 + (s.type === 'quad' ? 15 : 0))
+    + (s.type === 'single' && hand.filter((c) => rank(c) === s.key).length > 1 ? 3 : 0);
+  const best = opts.reduce((a, b) => (cost(b) < cost(a) ? b : a));
+  if (level === 'hard' && table && !danger && best.key === 12 && best.n < hand.length) return { kind: 'pass' };
+  return { kind: 'play', cards: best.cards };
+}
+
+// ---------- phỏm: throw the card that leaves the fewest points and the most cards one step from a phỏm ----------
+function phom(v, _p, me, level, rng) {
+  if (v.phase === 'take') return { kind: v.canEat && (level !== 'easy' || rng() < 0.7) ? 'eat' : 'draw' };
+  const near = (a, b) => rank(a) === rank(b) || (suit(a) === suit(b) && Math.abs(phomValue(a) - phomValue(b)) <= 2);
+  const cost = (c) => {
+    const a = phomArrange(v.hand.filter((x) => x !== c), v.eaten[me]);
+    const pairs = level === 'easy' || v.drops[me] >= 3 ? 0 : a.rest.filter((x) => a.rest.some((y) => y !== x && near(x, y))).length;
+    return a.pts - pairs * 4;
+  };
+  return { kind: 'drop', c: v.canDrop.map((c) => [cost(c), c]).reduce((a, b) => (b[0] < a[0] ? b : a))[1] };
+}
+
+const maubinh = (v) => ({ kind: 'set', cards: mbArrange(v.hand) });
+
+const BRAINS = { tienlen, xidach, poker, baicao: () => null, baucua, cheat, hearts, court, letter, feast, sam, phom, maubinh }; // bài cào has no choices

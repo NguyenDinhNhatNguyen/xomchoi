@@ -9,7 +9,7 @@ import { MIN as EMIN, MAX as EMAX } from './egg/engine.js';
 
 export const GROUPS = [
   { id: 'hidden-side', name: 'Phe ẩn, lừa nhau', color: '#8b6cff', games: ['wolf', 'liar', 'west', 'case', 'gold', 'bluffdeck', 'liardice', 'gunpoker', 'roles', 'court'] },
-  { id: 'cards', name: 'Đánh bài', color: '#e5484d', games: ['card', 'egg', 'tienlen', 'tusac', 'xidach', 'poker', 'baicao', 'hearts', 'letter', 'feast', 'oldmaid', 'gofish', 'greed'] },
+  { id: 'cards', name: 'Đánh bài', color: '#e5484d', games: ['card', 'egg', 'tienlen', 'sam', 'phom', 'maubinh', 'tusac', 'xidach', 'poker', 'baicao', 'hearts', 'letter', 'feast', 'oldmaid', 'gofish', 'greed'] },
   { id: 'duel', name: 'Cờ hai người', color: '#e0b040', games: ['xiangqi', 'chess', 'caro', 'go', 'draughts', 'ganh', 'jungle', 'banqi', 'army', 'shogi', 'morris', 'hex', 'quoridor', 'oanquan', 'ships'] },
   { id: 'table', name: 'Cả nhà quanh bàn', color: '#2fb37a', games: ['ludo', 'estate', 'halma', 'domino', 'mahjong', 'dots', 'loto', 'baucua'] },
   { id: 'luck', name: 'Nhanh tay, hên xui', color: '#22b8cf', games: ['ice', 'tower', 'croc', 'pirate', 'slap', 'spot', 'memory', 'bomb'] },
