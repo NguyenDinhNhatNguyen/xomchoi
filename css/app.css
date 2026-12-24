@@ -1066,3 +1066,9 @@ dialog.pick { width: min(860px, calc(100vw - 20px)); } .pick-head { justify-cont
 .is-offer { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 8px 0; } .is-offer span, .is-pile { display: inline-flex; align-items: center; gap: 4px; }
 .is-cards > div { display: grid; gap: 6px; padding: 8px 0; border-bottom: 1px solid var(--line); } .is-cards > div > div:first-child { display: grid; } .is-cards button { width: auto; justify-self: start; margin: 0; }
 @media (max-width: 480px) { .is-buys { grid-template-columns: repeat(2, 1fr); } .is-people { grid-template-columns: repeat(2, 1fr); } }
+
+/* Cách đi từng quân: pictures in the guide */
+.hw-key { display: flex; align-items: center; gap: 6px; margin: 4px 0 8px; color: var(--muted); font-size: .9rem; } .hw-key i { width: 14px; height: 14px; border-radius: 50%; flex: none; } .hw-key .go { background: #1f8a4c; border: 2px solid #fff; } .hw-key .take { border: 3px solid #e5383b; margin-left: 10px; }
+.hw-list { display: grid; gap: 10px; } .hw { display: grid; grid-template-columns: 172px 1fr; gap: 12px; align-items: center; } .hw p { margin: 2px 0 0; line-height: 1.45; } .hw-pic svg { width: 100%; border: 1px solid #0006; }
+.hw-go { fill: #1f8a4c; stroke: #fff; stroke-width: 2; } .hw-take { fill: none; stroke: #e5383b; stroke-width: 4; }
+@media (max-width: 420px) { .hw { grid-template-columns: 136px 1fr; gap: 10px; } }

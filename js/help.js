@@ -4,12 +4,15 @@ import { CARDS, HEROES } from './games/fun/west.js';
 import { ONE_ROLES } from './games/wolf/onenight.js';
 import { EVENTS } from './games/wolf/events.js';
 import { NAME as EGG_NAME, HELP as EGG_HELP } from './games/egg/cards.js';
+import { HOWTO } from './games/board/howto.js';
 import { VARIANTS } from './games/board/engine.js';
 import { GAMES as FUN } from './games/fun/engine.js';
 import { GAMES as DECK } from './games/deck/engine.js';
 import { groupOf, entry } from './games/catalog.js';
 
 const G = (title, goal, turn, win, ...extra) => ({ title, sections: [['Mục tiêu', goal], ['Một lượt', turn], ['Thắng thua', win], ...extra] });
+export const MOVES = 'Cách đi từng quân'; // the dialog swaps these lines for pictures
+const PIECES = (kind) => [MOVES, HOWTO[kind].map((c) => `${c.name}: ${c.say}`)];
 const CLOCK_BOARD = ['Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.', 'Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.'];
 const FUN_TIMER = ['Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.'];
 const DECK_POINTS = ['Chỉ dùng điểm ảo, mỗi người bắt đầu 1000 điểm. Không nạp, không rút, không đổi ra gì.', 'Hết giờ thì máy làm thay theo luật của trò.'];
@@ -51,17 +54,19 @@ const GUIDES = {
   caro: G('Cờ caro', ['Xếp 5 quân liền nhau theo hàng ngang, dọc hoặc chéo.'], ['Đặt một quân vào ô trống. Bên X đi trước.'],
     ['Có 5 quân liền nhau thì thắng, 6 quân trở lên cũng tính.', 'Bàn đầy mà chưa ai thắng thì hòa.'],
     ['Cần biết', ['Bật luật chặn hai đầu thì đường 5 quân bị chặn cả hai đầu không tính thắng. Mép bàn không tính là chặn.', ...CLOCK_BOARD]]),
-  xiangqi: G('Cờ tướng', ['Chiếu bí Tướng đối thủ.'], ['Đi một quân theo luật của quân đó. Bên Đỏ đi trước.', 'Không được đi để Tướng mình bị chiếu. Hai Tướng không được đối mặt trên một cột trống.'],
+  xiangqi: G('Cờ tướng', ['Chiếu bí Tướng đối thủ.'], ['Đi một quân theo cách đi của quân đó, xem hình bên dưới. Bên Đỏ đi trước.', 'Không được đi để Tướng mình bị chiếu. Hai Tướng không được đối mặt trên một cột trống.'],
     ['Bên tới lượt mà không còn nước đi thì thua.', 'Lặp thế 3 lần mà một bên chiếu mãi thì bên đó thua, còn lại là hòa.', '120 nước liền không ăn quân thì hòa.'],
-    ['Các quân', ['Tướng, Sĩ: đi trong cung.', 'Tượng: đi chéo 2 ô, không qua sông, bị cản mắt.', 'Mã: đi chữ L, bị cản chân.', 'Xe: đi thẳng xa bao nhiêu cũng được.', 'Pháo: đi như Xe, ăn quân phải nhảy qua đúng một quân.', 'Tốt: đi thẳng, qua sông mới được đi ngang, không đi lùi.']],
+    PIECES('xiangqi'),
     ['Cờ tướng úp', ['Trừ hai Tướng, mọi quân được xáo rồi úp. Không ai biết quân úp là gì.', 'Quân úp đi theo quân đứng ở chỗ đó lúc đầu. Đi một nước thì lật lên.', 'Sĩ và Tượng đã lật được đi khắp bàn.']],
     ['Cần biết', CLOCK_BOARD]),
-  chess: G('Cờ vua', ['Chiếu hết Vua đối thủ.'], ['Đi một quân theo luật của quân đó. Trắng đi trước.', 'Có nhập thành, bắt tốt qua đường và phong cấp.', 'Không được đi để Vua mình bị chiếu.'],
+  chess: G('Cờ vua', ['Chiếu hết Vua đối thủ.'], ['Đi một quân theo cách đi của quân đó, xem hình bên dưới. Trắng đi trước.', 'Có nhập thành, bắt tốt qua đường và phong cấp.', 'Không được đi để Vua mình bị chiếu.'],
     ['Chiếu hết thì thắng.', 'Hết nước đi mà không bị chiếu thì hòa. Máy tự xử hòa khi lặp thế 3 lần, 50 nước không ăn quân và không đi tốt, hoặc không đủ quân chiếu hết.'],
+    PIECES('chess'),
     ['Các kiểu chơi', ['Cổ điển.', 'Cờ vua 960: hàng sau xếp ngẫu nhiên. Muốn nhập thành thì chạm Vua rồi chạm Xe.', 'Sương mù: chỉ thấy ô quân mình đi tới được. Không có chiếu, ăn được Vua là thắng.']],
     ['Cần biết', CLOCK_BOARD]),
   shogi: G('Cờ tướng Nhật', ['Chiếu bí Vua đối thủ.'], ['Đi một quân, hoặc thả một quân đã ăn được vào ô trống. Bên Tiên đi trước.', 'Quân vào 3 hàng cuối phía đối thủ thì được chọn phong cấp.'],
     ['Bên tới lượt mà hết nước đi thì thua.', 'Một thế lặp lại lần thứ 4 thì hòa. Bên chiếu liên tục trong vòng lặp thì thua.', 'Quá 400 lượt đi thì hòa.'],
+    PIECES('shogi'),
     ['Cần biết', ['Quân ăn được về tay mình và mất cấp.', 'Không thả Tốt để chiếu hết. Không có hai Tốt chưa phong cấp của mình trên một cột.', ...CLOCK_BOARD]]),
   banqi: G('Cờ úp lật bài', ['Ăn hết quân đối thủ.'], ['Lật một quân úp, hoặc đi một quân ngửa của mình một ô ngang hay dọc.', 'Quân lật đầu tiên quyết định màu của người đi trước.'],
     ['Bị ăn hết quân, hoặc tới lượt mà không còn nước đi, thì thua.', '50 lượt không lật và không ăn quân thì hòa.'],
@@ -69,13 +74,15 @@ const GUIDES = {
     ['Cần biết', CLOCK_BOARD]),
   jungle: G('Cờ thú', ['Đưa một con vào hang đối thủ.'], ['Đi một con một ô ngang hay dọc. Bên dưới đi trước.'],
     ['Vào được hang đối thủ thì thắng.', 'Bị ăn hết, hoặc tới lượt mà không còn nước đi, thì thua.', '100 lượt liền không con nào bị ăn thì hòa.'],
-    ['Cách ăn', ['Cấp từ cao xuống thấp: Voi, Sư tử, Hổ, Báo, Sói, Chó, Mèo, Chuột. Ăn được con cùng cấp hoặc thấp hơn.', 'Chuột ăn được Voi, Voi không ăn được Chuột.', 'Chỉ Chuột được xuống nước. Sư tử và Hổ được nhảy qua hồ nếu không có Chuột cản.', 'Con địch đứng trong bẫy của bạn thì con nào của bạn cũng ăn được.']],
-    ['Cờ thú úp', ['Bàn 4x4, 16 con úp kín. Lật, đi và ăn giống cờ úp lật bài, cấp theo cờ thú.']],
+    PIECES('jungle'),
+    ['Cách ăn', ['Cấp từ cao xuống thấp: Voi, Sư tử, Hổ, Báo, Sói, Chó, Mèo, Chuột. Ăn được con thấp hơn. Cùng cấp thì không ăn được nhau.', 'Chuột ăn được Voi, Voi không ăn được Chuột.', 'Chỉ Chuột được xuống nước. Sư tử và Hổ được nhảy qua hồ nếu không có Chuột cản.', 'Con địch đứng trong bẫy của bạn thì con nào của bạn cũng ăn được.']],
+    ['Luật thêm (tick ở sảnh, không áp dụng cho Cờ thú úp)', ['Cùng cấp ăn được nhau, cả hai cùng mất.', 'Phá bẫy: ăn con địch đứng trong bẫy của bạn thì con ăn cũng mất theo.', 'Chó cũng bơi được.']],
+    ['Cờ thú úp', ['Bàn 4x4, 16 con úp kín. Lật, đi và ăn giống cờ úp lật bài, cấp theo cờ thú, cùng cấp vẫn ăn được.']],
     ['Cần biết', CLOCK_BOARD]),
   go: G('Cờ vây', ['Chiếm nhiều đất hơn đối thủ.'], ['Đặt một quân vào giao điểm trống, hoặc bỏ lượt. Đen đi trước.', 'Nhóm quân địch hết khí thì bị nhấc khỏi bàn.'],
     ['Hai bên bỏ lượt liền nhau thì đếm điểm: quân trên bàn cộng đất trống chỉ giáp quân mình. Trắng được thêm 7,5 điểm.', 'Bên nhiều điểm hơn thắng.'],
     ['Cần biết', ['Không đặt quân làm nhóm mình hết khí, trừ khi nước đó ăn được quân.', 'Không đặt quân làm bàn trở lại đúng một thế đã có.', 'Lúc đếm điểm, chạm một quân để đánh dấu cả nhóm là quân chết. Hai bên cùng đồng ý thì hết ván.', ...CLOCK_BOARD]]),
-  army: G('Cờ quân đội', ['Ăn Cờ hiệu của đối thủ.'], ['Đầu ván mỗi người đổi chỗ quân mình rồi bấm "Xếp xong".', 'Mỗi lượt đi một quân một bước. Trên đường sắt được đi thẳng xa. Công binh được rẽ trên đường sắt.', 'Đi vào ô có quân địch là đánh nhau.'],
+  army: G('Cờ quân đội', ['Ăn Cờ hiệu của đối thủ.'], ['Đầu ván mỗi người đổi chỗ quân mình rồi bấm "Xếp xong".', 'Mỗi lượt đi một quân một bước. Trên đường sắt được đi thẳng xa. Công binh được rẽ trên đường sắt.', 'Mìn, Cờ hiệu và quân đã vào sở chỉ huy thì đứng yên.', 'Đi vào ô có quân địch là đánh nhau.'],
     ['Ăn được Cờ hiệu đối thủ thì thắng.', 'Tới lượt mà không còn nước đi thì thua.', '100 lượt không có trận đánh thì hòa.'],
     ['Đánh nhau', ['Cấp cao hơn thắng, cùng cấp thì cả hai cùng mất.', 'Bom đụng quân nào thì cả hai cùng mất.', 'Công binh gỡ được Mìn. Quân khác đánh vào Mìn thì mất.', 'Không đánh được quân đứng trong trại.', 'Mỗi người chỉ thấy cấp quân mình.']],
     ['Các kiểu chơi', ['Lục quân đầy đủ: 25 quân, có đường sắt, trại và sở chỉ huy.', 'Bàn nhỏ dễ chơi: 10 quân, không có đường sắt hay trại.']],

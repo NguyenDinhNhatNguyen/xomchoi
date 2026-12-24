@@ -120,7 +120,7 @@ export function reportBox(send) {
 }
 
 // How-to-play dialog: guide = { title, sections: [[heading, [lines]]] }. Other games of the same tile are chips on top.
-export function helpBox(getGuide, kinds, current) {
+export function helpBox(getGuide, kinds, current, figure = () => null) { // figure(kind, heading): a drawing that replaces a section's lines
   const d = h('dialog', { class: 'help', 'aria-label': 'Cách chơi' });
   const draw = (kind) => {
     const g = getGuide(kind);
@@ -129,6 +129,8 @@ export function helpBox(getGuide, kinds, current) {
         h('button', { type: 'button', class: 'chip-btn' + (k === kind ? ' on' : ''), 'aria-pressed': String(k === kind), onclick: () => draw(k) }, label))),
       h('h2', {}, g.title),
       ...g.sections.map(([head, lines]) => {
+        const pic = figure(kind, head);
+        if (pic) return h('section', {}, h('h3', {}, head), pic);
         const list = h('ul', {}, lines.map((l) => h('li', {}, l)));
         // long lists (Ma sói roles, card lists) stay folded so the basics fit on one screen
         return lines.length > 8 ? h('details', { class: 'help-more' }, h('summary', {}, h('h3', {}, `${head} (${lines.length})`)), list) : h('section', {}, h('h3', {}, head), list);

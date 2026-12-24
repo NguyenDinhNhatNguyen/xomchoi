@@ -6,13 +6,14 @@ export const id = 'jungle';
 export const name = 'Cờ thú';
 export const SIDES = ['Đỏ', 'Xanh'];
 export const MODES = [['standard', 'Cổ điển'], ['dark', 'Cờ thú úp']];
+export const RULES = [['tie', 'Cùng cấp ăn được nhau, cả hai cùng mất', false], ['trapDie', 'Phá bẫy: ăn con đứng trong bẫy thì cả hai cùng mất', false], ['dogSwim', 'Chó cũng bơi được', false]]; // J10-J12, classic board only
 const W = 7, H = 9;
 const RANK = { E: 8, L: 7, T: 6, P: 5, W: 4, D: 3, C: 2, R: 1 };
 const GLYPH = { E: '🐘', L: '🦁', T: '🐯', P: '🐆', W: '🐺', D: '🐶', C: '🐱', R: '🐭' };
 export const NAME = { E: 'Voi', L: 'Sư tử', T: 'Hổ', P: 'Báo', W: 'Sói', D: 'Chó', C: 'Mèo', R: 'Chuột' };
 const START = ['L5T', '1D3C1', 'R1P1W1E', '7', '7', '7', 'e1w1p1r', '1c3d1', 't5l'].map((r) => r.replace(/[A-Za-z]/g, (c) => (c === c.toUpperCase() ? c.toLowerCase() : c.toUpperCase())));
 
-// J4 with JU3: equal or lower rank, the rat beats the elephant, the elephant never takes the rat.
+// JU3: equal or lower rank, the rat beats the elephant, the elephant never takes the rat.
 const beats = (a, b) => (a === 'E' && b === 'R' ? false : a === 'R' && b === 'E' ? true : RANK[a] >= RANK[b]);
 
 const dark = makeFlip({
@@ -39,7 +40,7 @@ export function parse(rows, turn = 0) {
 }
 
 export function create(opts = {}, rng = Math.random) {
-  return opts.mode === 'dark' ? dark.create(opts, rng) : parse(START, 0);
+  return opts.mode === 'dark' ? dark.create(opts, rng) : { ...parse(START, 0), ...Object.fromEntries(RULES.map(([k]) => [k, !!opts.rules?.[k]])) };
 }
 
 function boardMoves(g, side) {
@@ -50,7 +51,7 @@ function boardMoves(g, side) {
     for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
       let nx = x + dx, ny = y + dy;
       if (!inBoard(nx, ny)) continue;
-      if (water(nx, ny) && c.p !== 'R') {
+      if (water(nx, ny) && c.p !== 'R' && !(g.dogSwim && c.p === 'D')) {
         if (c.p !== 'L' && c.p !== 'T') continue; // J3
         let blocked = false;
         while (inBoard(nx, ny) && water(nx, ny)) { if (cells[ny * W + nx]) blocked = true; nx += dx; ny += dy; }
@@ -62,7 +63,7 @@ function boardMoves(g, side) {
       if (!t) { out.push({ from: i, to }); continue; }
       if (t.s === side) continue;
       if (water(x, y) !== water(nx, ny)) continue; // J5: no taking between water and land
-      if (TRAP[side].includes(to) || beats(c.p, t.p)) out.push({ from: i, to, cap: true }); // J6
+      if (TRAP[side].includes(to) || (beats(c.p, t.p) && (c.p !== t.p || g.tie))) out.push({ from: i, to, cap: true }); // J6
     }
   });
   return out;
@@ -81,14 +82,16 @@ export function apply(g, side, key, rng) {
   const m = moves(g, side).find((x) => x.key === key);
   if (!m) throw new Error('Nước đi không hợp lệ');
   const cells = [...g.cells], c = cells[m.from], t = cells[m.to];
-  cells[m.to] = c; cells[m.from] = null;
+  const both = !!t && (TRAP[side].includes(m.to) ? g.trapDie : g.tie && c.p === t.p); // J10, J11
+  cells[m.to] = both ? null : c; cells[m.from] = null;
   const s = { ...g, cells, turn: 1 - side, quiet: m.cap ? 0 : g.quiet + 1, last: { from: m.from, to: m.to } };
-  return { g: s, cap: !!m.cap, check: false, text: `${NAME[c.p]} ${keyOf(m.from)} → ${keyOf(m.to)}${t ? `, ăn ${NAME[t.p]}` : ''}` };
+  return { g: s, cap: !!m.cap, check: false, text: `${NAME[c.p]} ${keyOf(m.from)} → ${keyOf(m.to)}${t ? `, ăn ${NAME[t.p]}${both ? ', cả hai cùng mất' : ''}` : ''}` };
 }
 
 export function end(g) {
   if (g.flip) return dark.end(g);
   for (const s of [0, 1]) if (g.cells[DEN[1 - s]]?.s === s) return { winner: s, reason: 'den' }; // J7
+  if (!g.cells.some(Boolean)) return { winner: null, reason: 'bothGone' };
   if (!moves(g, g.turn).length) return { winner: 1 - g.turn, reason: 'mate' }; // J8
   if (g.quiet >= 100) return { winner: null, reason: 'quiet' }; // J9
   return null;

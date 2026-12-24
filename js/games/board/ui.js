@@ -17,11 +17,11 @@ const REASON = {
   repeat: 'lặp thế cờ', quiet: 'quá lâu không có quân nào bị ăn', time: 'hết giờ', resign: 'đầu hàng', agreed: 'hai bên đồng ý hòa',
   score: 'tính điểm', flag: 'ăn được Cờ hiệu', stalemate: 'hết nước đi mà không bị chiếu', king: 'ăn được Vua', material: 'không bên nào đủ quân chiếu hết',
   fifty: '50 nước không ăn quân, không đi tốt', long: 'ván quá 400 lượt đi',
-  den: 'vào được hang đối thủ', nomoves: 'bên kia hết nước đi', allTaken: 'bên kia hết quân', connect: 'nối được hai cạnh', goal: 'tới được hàng đích', wiped: 'bên kia hết quân', flipquiet: '50 lượt không lật, không ăn quân',
+  den: 'vào được hang đối thủ', bothGone: 'hai bên cùng hết quân', nomoves: 'bên kia hết nước đi', allTaken: 'bên kia hết quân', connect: 'nối được hai cạnh', goal: 'tới được hàng đích', wiped: 'bên kia hết quân', flipquiet: '50 lượt không lật, không ăn quân',
 };
 const parse = (v) => { try { return typeof v === 'string' ? JSON.parse(v) : null; } catch { return null; } };
 const NS = 'http://www.w3.org/2000/svg';
-function svg(tag, attrs = {}, ...kids) {
+export function svg(tag, attrs = {}, ...kids) {
   const el = document.createElementNS(NS, tag);
   for (const [k, v] of Object.entries(attrs)) {
     if (v == null) continue;
@@ -39,7 +39,7 @@ const mmss = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Ma
 const ARMY_TITLE = { 9: '司令', 8: '军长', 7: '师长', 6: '旅长', 5: '团长', 4: '营长', 3: '连长', 2: '排长', '⛏': '工兵', '💣': '炸弹', '💥': '地雷', '🚩': '军旗' };
 const SOLID = { '♔': '♚', '♕': '♛', '♖': '♜', '♗': '♝', '♘': '♞', '♙': '♟' };
 const KOMA_SIZE = { '王': 1, '玉': 1, '飛': 0.97, '角': 0.97, '龍': 0.97, '馬': 0.97, '金': 0.94, '銀': 0.94, '全': 0.94, '桂': 0.91, '圭': 0.91, '香': 0.89, '杏': 0.89, '歩': 0.86, 'と': 0.86 };
-function pieceEl(kind, c, cx, cy, S) {
+export function pieceEl(kind, c, cx, cy, S) {
   const txt = (t, cls, extra = {}) => svg('text', { x: cx, y: cy, class: `ptext ${cls}`, ...extra }, t);
   if (kind === 'chess') return [txt((SOLID[c.t] ?? c.t) + '\uFE0E', `chessman p${c.s}`)];
   if (kind === 'shogi') {

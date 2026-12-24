@@ -867,7 +867,7 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Chiếu bí Tướng đối thủ.
 
 **Một lượt**
-- Đi một quân theo luật của quân đó. Bên Đỏ đi trước.
+- Đi một quân theo cách đi của quân đó, xem hình bên dưới. Bên Đỏ đi trước.
 - Không được đi để Tướng mình bị chiếu. Hai Tướng không được đối mặt trên một cột trống.
 
 **Thắng thua**
@@ -875,13 +875,14 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Lặp thế 3 lần mà một bên chiếu mãi thì bên đó thua, còn lại là hòa.
 - 120 nước liền không ăn quân thì hòa.
 
-**Các quân**
-- Tướng, Sĩ: đi trong cung.
-- Tượng: đi chéo 2 ô, không qua sông, bị cản mắt.
-- Mã: đi chữ L, bị cản chân.
-- Xe: đi thẳng xa bao nhiêu cũng được.
-- Pháo: đi như Xe, ăn quân phải nhảy qua đúng một quân.
-- Tốt: đi thẳng, qua sông mới được đi ngang, không đi lùi.
+**Cách đi từng quân**
+- Tướng: Đi 1 bước ngang hoặc dọc, không ra khỏi cung (ô vuông có gạch chéo).
+- Sĩ: Đi chéo 1 bước, không ra khỏi cung.
+- Tượng: Đi chéo đúng 2 bước, không qua sông. Có quân đứng ở giữa đường chéo thì bị cản.
+- Mã: Đi 1 bước thẳng rồi 1 bước chéo ra ngoài. Có quân đứng sát ở bước thẳng thì bị cản hướng đó.
+- Xe: Đi ngang hoặc dọc bao xa cũng được, không nhảy qua quân khác.
+- Pháo: Đi như Xe. Muốn ăn quân thì phải nhảy qua đúng một quân đứng giữa.
+- Tốt: Chưa qua sông: tiến 1 bước. Qua sông rồi: tiến hoặc sang ngang 1 bước. Không bao giờ lùi.
 
 **Cờ tướng úp**
 - Trừ hai Tướng, mọi quân được xáo rồi úp. Không ai biết quân úp là gì.
@@ -901,13 +902,23 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Chiếu hết Vua đối thủ.
 
 **Một lượt**
-- Đi một quân theo luật của quân đó. Trắng đi trước.
+- Đi một quân theo cách đi của quân đó, xem hình bên dưới. Trắng đi trước.
 - Có nhập thành, bắt tốt qua đường và phong cấp.
 - Không được đi để Vua mình bị chiếu.
 
 **Thắng thua**
 - Chiếu hết thì thắng.
 - Hết nước đi mà không bị chiếu thì hòa. Máy tự xử hòa khi lặp thế 3 lần, 50 nước không ăn quân và không đi tốt, hoặc không đủ quân chiếu hết.
+
+**Cách đi từng quân**
+- Vua: Đi 1 ô theo mọi hướng, không được vào ô đang bị địch nhắm tới.
+- Hậu: Đi ngang, dọc hoặc chéo bao xa cũng được.
+- Xe: Đi ngang hoặc dọc bao xa cũng được.
+- Tượng: Đi chéo bao xa cũng được, nên luôn ở nguyên một màu ô.
+- Mã: Đi chữ L: 2 ô thẳng rồi 1 ô ngang. Nhảy qua được quân khác.
+- Tốt: Tiến 1 ô, nước đầu được tiến 2 ô. Chỉ ăn chéo lên 1 ô. Tới hàng cuối thì đổi thành Hậu, Xe, Tượng hoặc Mã.
+- Nhập thành: Vua đi 2 ô về phía Xe, Xe nhảy sang bên kia Vua. Cần: cả hai chưa đi lần nào, giữa hai quân trống, Vua không bị chiếu và không đi qua ô bị nhắm tới.
+- Bắt tốt qua đường: Tốt địch vừa tiến 2 ô tới đứng sát bên Tốt của bạn thì được ăn nó bằng nước đi chéo, chỉ ngay lượt đó.
 
 **Các kiểu chơi**
 - Cổ điển.
@@ -1022,14 +1033,24 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Bị ăn hết, hoặc tới lượt mà không còn nước đi, thì thua.
 - 100 lượt liền không con nào bị ăn thì hòa.
 
+**Cách đi từng quân**
+- Mọi con thú: Đi 1 ô ngang hoặc dọc, không xuống nước, không vào hang của mình.
+- Chuột: Đi như trên và được bơi xuống nước.
+- Sư tử, Hổ: Được nhảy thẳng qua hồ sang bờ bên kia. Có Chuột đang bơi trên đường nhảy thì không nhảy được.
+
 **Cách ăn**
-- Cấp từ cao xuống thấp: Voi, Sư tử, Hổ, Báo, Sói, Chó, Mèo, Chuột. Ăn được con cùng cấp hoặc thấp hơn.
+- Cấp từ cao xuống thấp: Voi, Sư tử, Hổ, Báo, Sói, Chó, Mèo, Chuột. Ăn được con thấp hơn. Cùng cấp thì không ăn được nhau.
 - Chuột ăn được Voi, Voi không ăn được Chuột.
 - Chỉ Chuột được xuống nước. Sư tử và Hổ được nhảy qua hồ nếu không có Chuột cản.
 - Con địch đứng trong bẫy của bạn thì con nào của bạn cũng ăn được.
 
+**Luật thêm (tick ở sảnh, không áp dụng cho Cờ thú úp)**
+- Cùng cấp ăn được nhau, cả hai cùng mất.
+- Phá bẫy: ăn con địch đứng trong bẫy của bạn thì con ăn cũng mất theo.
+- Chó cũng bơi được.
+
 **Cờ thú úp**
-- Bàn 4x4, 16 con úp kín. Lật, đi và ăn giống cờ úp lật bài, cấp theo cờ thú.
+- Bàn 4x4, 16 con úp kín. Lật, đi và ăn giống cờ úp lật bài, cấp theo cờ thú, cùng cấp vẫn ăn được.
 
 **Cần biết**
 - Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
@@ -1066,6 +1087,7 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 **Một lượt**
 - Đầu ván mỗi người đổi chỗ quân mình rồi bấm "Xếp xong".
 - Mỗi lượt đi một quân một bước. Trên đường sắt được đi thẳng xa. Công binh được rẽ trên đường sắt.
+- Mìn, Cờ hiệu và quân đã vào sở chỉ huy thì đứng yên.
 - Đi vào ô có quân địch là đánh nhau.
 
 **Thắng thua**
@@ -1101,6 +1123,19 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Bên tới lượt mà hết nước đi thì thua.
 - Một thế lặp lại lần thứ 4 thì hòa. Bên chiếu liên tục trong vòng lặp thì thua.
 - Quá 400 lượt đi thì hòa.
+
+**Cách đi từng quân**
+- Vua (王, 玉): Đi 1 ô theo mọi hướng.
+- Xe (飛): Đi ngang hoặc dọc bao xa cũng được.
+- Tượng (角): Đi chéo bao xa cũng được.
+- Kim (金): Đi 1 ô mọi hướng, trừ chéo lùi. Không phong cấp.
+- Ngân (銀): Đi 1 ô thẳng lên hoặc 1 ô chéo.
+- Mã (桂): Nhảy 2 ô lên rồi 1 ô ngang, chỉ nhảy về phía trước. Nhảy qua được quân khác.
+- Hương (香): Chỉ đi thẳng lên, bao xa cũng được.
+- Tốt (歩): Tiến 1 ô và ăn cũng thẳng lên 1 ô.
+- Xe phong cấp (龍): Đi như Xe, thêm 1 ô chéo.
+- Tượng phong cấp (馬): Đi như Tượng, thêm 1 ô ngang hoặc dọc.
+- Ngân, Mã, Hương, Tốt phong cấp (chữ đỏ): Đi giống hệt Kim.
 
 **Cần biết**
 - Quân ăn được về tay mình và mất cấp.

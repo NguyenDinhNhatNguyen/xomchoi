@@ -1,7 +1,8 @@
 // Lobby: create or join a room, list players, mount the chosen game.
 import * as net from './net.js';
 import { reportBox, h, show, toast, tiles, icon, confirmBox, helpBox } from './ui.js';
-import { guide, familyOf } from './help.js';
+import { guide, familyOf, MOVES } from './help.js';
+import { moveCards } from './games/board/howto-ui.js';
 import { supportUrl } from './config.js';
 import * as liar from './games/liar/ui.js';
 import * as wolf from './games/wolf/ui.js';
@@ -258,7 +259,7 @@ async function enter(code) {
       h('div', { class: 'row' },
         muteBtn,
         pauseBtn,
-        h('button', { class: 'icon-btn', onclick: () => { helpBox(guide, familyOf(current.id), current.id); } }, icon('help'), 'Cách chơi'),
+        h('button', { class: 'icon-btn', onclick: () => { helpBox(guide, familyOf(current.id), current.id, (kind, head) => (head === MOVES ? moveCards(kind) : null)); } }, icon('help'), 'Cách chơi'),
         inviteBtn,
         h('button', { class: 'icon-btn icon-only', title: 'Báo lỗi', 'aria-label': 'Báo lỗi', onclick: () => report(current.id) }, icon('bug')),
         voiceBtn,

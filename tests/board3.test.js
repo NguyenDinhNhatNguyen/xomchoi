@@ -147,7 +147,7 @@ test('J4/J5: ăn theo cấp, Chuột ăn Voi, Voi không ăn Chuột, Chuột d�
   // E(0,6) vs rat (1,6) ; W(3,6) vs wolf w(4,6)
   const k = keys(jg, g);
   assert.ok(!k.includes('0,6-1,6'), 'Voi không ăn Chuột');
-  assert.ok(k.includes('3,6-4,6'), 'cùng cấp thì ăn được');
+  assert.ok(!k.includes('3,6-4,6'), 'cùng cấp thì không ăn được (người dùng đổi luật 24/12/2026)');
   const g2 = jg.parse(['l6', '7', '7', '7', '7', '7', 'eR5', '7', '6E'], 0);
   assert.ok(keys(jg, g2).includes('1,6-0,6'), 'Chuột ăn Voi');
   const g3 = jg.parse(['l6', '7', '7', '7', '7', 'eR5', '7', '7', '6E'], 0); // rat at (1,5) is in water

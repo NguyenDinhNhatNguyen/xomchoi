@@ -85,12 +85,16 @@ Các điểm đánh dấu (mình tự quyết) đang chờ bạn xem lại.
 - **J1:** Bàn 7 cột 9 hàng. Mỗi bên 8 con, cấp từ cao xuống thấp: Voi, Sư tử, Hổ, Báo, Sói, Chó, Mèo, Chuột. Bên dưới đi trước.
 - **J2:** Mỗi lượt đi một con một ô ngang hay dọc.
 - **J3:** Giữa bàn có hai hồ nước. Chỉ Chuột được xuống nước. Sư tử và Hổ được nhảy qua hồ theo hàng ngang hoặc dọc, nhưng không nhảy được nếu có Chuột (bên nào cũng vậy) đang ở dưới nước trên đường nhảy.
-- **J4:** Con vật ăn được con địch cùng cấp hoặc cấp thấp hơn. Chuột ăn được Voi, Voi không ăn được Chuột.
+- **J4:** Con vật ăn được con địch cấp thấp hơn. Cùng cấp thì không ăn được nhau (bạn chốt), trừ khi con kia đứng trong bẫy của mình. Chuột ăn được Voi, Voi không ăn được Chuột.
 - **J5:** Chuột dưới nước không ăn được con trên bờ. Con trên bờ không ăn được Chuột dưới nước.
 - **J6:** Quanh mỗi hang có 3 ô bẫy. Con địch đứng trong bẫy của bạn thì con nào của bạn cũng ăn được.
 - **J7:** Không được vào hang của mình. Vào được hang đối thủ thì thắng.
 - **J8:** Bên bị ăn hết quân, hoặc tới lượt mà không còn nước đi, thì thua.
 - **J9 (mình tự quyết):** 100 lượt đi liền không có con nào bị ăn thì hòa.
+- **J10 (ô tick, mặc định tắt):** Cùng cấp ăn được nhau, cả hai cùng mất.
+- **J11 Phá bẫy (ô tick, mặc định tắt):** Ăn con địch đứng trong bẫy của mình thì con ăn cũng mất theo.
+- **J12 (ô tick, mặc định tắt):** Chó cũng bơi được, theo cùng luật dưới nước với Chuột (J3, J5).
+- Hai bên cùng hết quân một lúc thì hòa (mình tự quyết). J10-J12 không áp dụng cho Cờ thú úp.
 
 ## Cờ thú úp (mình tự quyết theo kiểu chơi phổ biến)
 - **JU1:** Bàn 4x4. 16 con vật (mỗi bên đủ 8 con) được xáo rồi úp kín cả bàn.
