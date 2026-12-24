@@ -8,6 +8,7 @@ import { boardCues } from '../../cues.js';
 import { feed, boardNews } from '../../news.js';
 import { VARIANTS, createGame, submit, tick, privateFor, publicFor } from './engine.js';
 import { think } from './bot.js';
+import { coordsFor } from './coords.js';
 import { isBot, botControls, botRunner } from '../../bots.js';
 
 
@@ -37,6 +38,7 @@ const mmss = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Ma
 // ---------- piece drawings and coordinates (pure, so they sit outside mount) ----------
 // Army chess: the titles printed on real pieces; the engine's rank or symbol stays as a small corner mark.
 const ARMY_TITLE = { 9: '司令', 8: '军长', 7: '师长', 6: '旅长', 5: '团长', 4: '营长', 3: '连长', 2: '排长', '⛏': '工兵', '💣': '炸弹', '💥': '地雷', '🚩': '军旗' };
+const BEAST = { '🐘': 'Voi 8', '🦁': 'Sư tử 7', '🐯': 'Hổ 6', '🐆': 'Báo 5', '🐺': 'Sói 4', '🐶': 'Chó 3', '🐱': 'Mèo 2', '🐭': 'Chuột 1' };
 const SOLID = { '♔': '♚', '♕': '♛', '♖': '♜', '♗': '♝', '♘': '♞', '♙': '♟' };
 const KOMA_SIZE = { '王': 1, '玉': 1, '飛': 0.97, '角': 0.97, '龍': 0.97, '馬': 0.97, '金': 0.94, '銀': 0.94, '全': 0.94, '桂': 0.91, '圭': 0.91, '香': 0.89, '杏': 0.89, '歩': 0.86, 'と': 0.86 };
 export function pieceEl(kind, c, cx, cy, S) {
@@ -71,24 +73,11 @@ export function pieceEl(kind, c, cx, cy, S) {
       !c.hid && txt(ARMY_TITLE[c.t] ?? c.t, `rank p${c.s}`, { y: cy + 1 }), !c.hid && /^\d$/.test(c.t) && svg('text', { x: cx + w / 2 - 3, y: cy - hh / 2 + 7, class: `rank-n p${c.s}` }, c.t)].filter(Boolean);
   }
   if (c.s === 'h') return [svg('circle', { cx, cy, r: S * 0.42, class: 'disc back' })];
-  return [svg('circle', { cx, cy, r: S * 0.42, class: `piece p${c.s}` }), picSvg(c.t, cx - S * 0.3, cy - S * 0.3, S * 0.6, `p${c.s}`) ?? txt(c.t, `p${c.s}`)];
-}
-
-// [axis, side, label(k)]: 'model-bottom' / 'model-top' put file labels on that model side, whichever way the board is turned.
-const LETTERS = 'ABCDEFGHJKLMNOPQRST'; // board-game letters skip I
-const CN_NUM = ['九', '八', '七', '六', '五', '四', '三', '二', '一'];
-const JP_NUM = ['一', '二', '三', '四', '五', '六', '七', '八', '九'];
-function coordsFor(kind, b) {
-  const lower = (k) => 'abcdefghijklmnopqrstuvwxyz'[k], fromBottom = (k) => String(b.h - k);
-  switch (kind) {
-    case 'chess': case 'draughts': case 'jungle': case 'morris': return [['x', 'bottom', lower], ['y', 'left', fromBottom]];
-    case 'xiangqi': return [['x', 'model-bottom', (k) => CN_NUM[k]], ['x', 'model-top', (k) => String(k + 1)]];
-    case 'shogi': return [['x', 'top', (k) => String(b.w - k)], ['y', 'right', (k) => JP_NUM[k]]];
-    case 'go': case 'caro': return [['x', 'bottom', (k) => LETTERS[k]], ['x', 'top', (k) => LETTERS[k]], ['y', 'left', fromBottom], ['y', 'right', fromBottom]];
-    case 'hex': return [['x', 'top', lower], ['y', 'left', (k) => String(k + 1)]];
-    case 'quoridor': return [['x', 'bottom', (k) => (k % 2 ? '' : lower(k / 2))], ['y', 'left', (k) => (k % 2 ? '' : String((b.h + 1) / 2 - k / 2))]];
-    default: return [];
+  if (BEAST[c.t]) { // cờ thú: the faces look alike, so each piece carries its name and rank
+    const tag = BEAST[c.t], w = 6 + tag.length * 5;
+    return [svg('circle', { cx, cy, r: S * 0.44, class: `piece p${c.s}` }), picSvg(c.t, cx - S * 0.26, cy - S * 0.38, S * 0.52, `p${c.s}`), svg('rect', { x: cx - w / 2, y: cy + S * 0.14, width: w, height: 12, rx: 2, class: `beast p${c.s}` }), txt(tag, 'beast-t', { y: cy + S * 0.14 + 6 })];
   }
+  return [svg('circle', { cx, cy, r: S * 0.42, class: `piece p${c.s}` }), picSvg(c.t, cx - S * 0.3, cy - S * 0.3, S * 0.6, `p${c.s}`) ?? txt(c.t, `p${c.s}`)];
 }
 
 export function mount(root, ctx) {

@@ -1,6 +1,7 @@
 // Cờ đam, rules D1-D8 in docs/board-rules.md. Cell i = row * N + col, pieces stand on dark squares only.
 // N is 8, or 10 in the international mode (D8). g.style 'english' (D7): men capture forward only, kings move one square.
 // A move key is the path "r,c-r,c-..." so a multi-capture is one move.
+import { cellName } from './coords.js';
 export const id = 'draughts';
 export const name = 'Cờ đam';
 export const SIDES = ['Trắng', 'Đen'];
@@ -65,7 +66,7 @@ export function moves(g, side) {
   if (g.turn !== side || g.quiet >= DRAW_PLIES) return [];
   const mine = g.cells.map((c, i) => (c?.s === side ? i : -1)).filter((i) => i >= 0);
   const caps = mine.flatMap((i) => captures(g, i, side));
-  const mk = (path, taken) => ({ key: path.map(tag).join('-'), from: path[0], to: path.at(-1), cap: taken.length > 0, label: path.map(tag).join(' → '), taken });
+  const mk = (path, taken) => ({ key: path.map(tag).join('-'), from: path[0], to: path.at(-1), cap: taken.length > 0, label: path.map((i) => cellName(i, N, N)).join(' → '), taken });
   if (caps.length) { // D3: a capture is compulsory
     const most = Math.max(...caps.map((x) => x.taken.length));
     return caps.filter((x) => !g.maxTake || x.taken.length === most).map((x) => mk(x.path, x.taken)); // D8: take the most

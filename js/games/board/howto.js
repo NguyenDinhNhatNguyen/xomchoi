@@ -42,7 +42,7 @@ export const HOWTO = {
   ],
   jungle: [
     { name: 'Mọi con thú', say: 'Đi 1 ô ngang hoặc dọc, không xuống nước, không vào hang của mình.', at: { '3,6': 'D' }, who: ['3,6'], crop: [1, 5, 5, 3] },
-    { name: 'Chuột', say: 'Đi như trên và được bơi xuống nước.', at: { '0,4': 'R' }, who: ['0,4'], crop: [0, 3, 4, 3] },
+    { name: 'Chuột', say: 'Đi như trên và được bơi xuống nước. Đang ở dưới nước thì không ăn được con trên bờ, kể cả Voi. Lên bờ rồi mới ăn được.', at: { '0,4': 'R' }, who: ['0,4'], crop: [0, 3, 4, 3] },
     { name: 'Sư tử, Hổ', say: 'Được nhảy thẳng qua hồ sang bờ bên kia. Có Chuột đang bơi trên đường nhảy thì không nhảy được.', at: { '3,4': 'L', '1,4': 'r' }, who: ['3,4'], crop: [0, 2, 7, 5] },
   ],
 };

@@ -122,6 +122,16 @@ export function moves(g, side) {
     .map((m) => ({ ...m, key: `${keyOf(m.from)}-${keyOf(m.to)}` }));
 }
 
+// The usual written form: files count from each side's own right hand; "bình" is sideways, "tiến" forward, "thoái" back.
+function written(cells, m, side) {
+  const file = (i) => (side === 0 ? W - (i % W) : (i % W) + 1), row = (i) => Math.floor(i / W), dy = (row(m.from) - row(m.to)) * (side === 0 ? 1 : -1);
+  const c = cells[m.from], same = c.hid ? [] : cells.flatMap((o, i) => (o && o.s === side && !o.hid && o.p === c.p && i % W === m.from % W ? [i] : []));
+  if (side === 1) same.reverse(); // front piece first
+  const k = same.indexOf(m.from), who = same.length > 1 ? (k === 0 ? 'trước' : k === same.length - 1 ? 'sau' : 'giữa') : file(m.from);
+  const step = file(m.from) !== file(m.to) ? file(m.to) : Math.abs(dy);
+  return `${c.hid ? 'Quân úp cột' : NAME[c.p]} ${who} ${dy === 0 ? 'bình' : dy > 0 ? 'tiến' : 'thoái'} ${step}`;
+}
+
 export function apply(g, side, key) {
   const m = moves(g, side).find((x) => x.key === key);
   if (!m) throw new Error('Nước đi không hợp lệ');
@@ -129,9 +139,9 @@ export function apply(g, side, key) {
   const s = { ...g, cells: moved(g.cells, m), turn: 1 - side, quiet: m.cap ? 0 : g.quiet + 1, last: { from: m.from, to: m.to } };
   const check = inCheck(s.cells, 1 - side);
   s.hist = [...g.hist, { key: posKey(s), side, check }];
-  const who = piece.hid ? `Quân úp lật ra ${NAME[piece.real]},` : NAME[piece.p];
+  const turned = piece.hid ? `, lật ra ${NAME[piece.real]}` : '';
   const eat = taken?.hid ? `, ăn quân úp là ${NAME[taken.real]}` : ''; // U5
-  return { g: s, cap: m.cap, check, text: `${who} ${keyOf(m.from)} → ${keyOf(m.to)}${eat}` };
+  return { g: s, cap: m.cap, check, text: `${written(g.cells, m, side)}${turned}${eat}` };
 }
 
 export function end(g) {

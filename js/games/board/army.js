@@ -1,6 +1,7 @@
 // Cờ quân đội, rules Q1-Q12 in docs/board-rules.md. Pure functions.
 // Cell index = y * 5 + x. y = 0 is Xanh's (side 1) back row; Đỏ (side 0) sits at the bottom and moves first.
 // Pieces: '9'..'1' ranks (1 = Công binh), 'B' bom, 'M' mìn, 'F' cờ hiệu. Move key "x,y-x,y"; setup keys "sI-J", "random", "ready".
+import { cellName } from './coords.js';
 export const id = 'army';
 export const name = 'Cờ quân đội';
 export const SIDES = ['Đỏ', 'Xanh'];
@@ -170,12 +171,13 @@ export function apply(g, side, key, rng = Math.random) {
   const cells = [...g.cells], c = cells[m.from], t = cells[m.to];
   const flagShown = [...g.flagShown];
   cells[m.from] = null;
-  let text = `đi ${keyOf(m.from)} → ${keyOf(m.to)}`, over = null;
+  const at = (i) => cellName(i, W, cells.length / W);
+  let text = `đi ${at(m.from)} → ${at(m.to)}`, over = null;
   if (t) {
     const r = fight(c.p, t.p);
     if (r === 'a') cells[m.to] = c;
     if (r === 'both') cells[m.to] = null;
-    text = `đánh ở ${keyOf(m.to)}: ${t.p === 'F' ? 'ăn được Cờ hiệu' : r === 'a' ? 'bên tấn công thắng' : r === 'd' ? 'bên bị đánh thắng' : 'cả hai cùng mất'}`; // Q8: no ranks
+    text = `đánh ở ${at(m.to)}: ${t.p === 'F' ? 'ăn được Cờ hiệu' : r === 'a' ? 'bên tấn công thắng' : r === 'd' ? 'bên bị đánh thắng' : 'cả hai cùng mất'}`; // Q8: no ranks
     if (t.p === 'F') over = { winner: side, reason: 'flag' };
     for (const [piece, gone] of [[c, r !== 'a'], [t, r !== 'd']]) {
       if (piece.p === '9' && gone) { flagShown[piece.s] = true; text += `. Tư lệnh ${SIDES[piece.s]} đã mất, lộ chỗ Cờ hiệu`; } // Q7

@@ -156,12 +156,12 @@ test('J4/J5: ăn theo cấp, Chuột ăn Voi, Voi không ăn Chuột, Chuột d�
   assert.ok(!keys(jg, g4).includes('0,5-1,5'), 'trên bờ không ăn Chuột dưới nước');
 });
 
-test('J6/J7: con địch trong bẫy của mình bị con yếu ăn, không vào hang mình, vào hang địch thì thắng', () => {
+test('J6/J7: con địch trong bẫy của mình vẫn bị ăn theo cấp, không vào hang mình, vào hang địch thì thắng', () => {
   const g = jg.parse(['7', '7', '7', '7', '7', '7', '7', '2Re3', '2C1l2'], 0); // black lion on red trap (4,8)
   const k = keys(jg, g);
   assert.ok(k.includes('2,8-3,8') === false, 'không vào hang mình');
   const trap = jg.parse(['l6', '7', '7', '7', '7', '7', '7', '7', '1Ce4'], 0); // black elephant on red trap (2,8), red cat beside
-  assert.ok(keys(jg, trap).includes('1,8-2,8'), 'Mèo ăn Voi đang đứng trong bẫy');
+  assert.ok(!keys(jg, trap).includes('1,8-2,8'), 'Mèo không ăn được Voi trong bẫy, vẫn theo cấp (người dùng đổi luật 25/12/2026)');
   const den = jg.parse(['2R3l', '7', '7', '7', '7', '7', '7', '7', '6e'], 0); // red rat next to black den (3,0)
   const r = jg.apply(den, 0, '2,0-3,0');
   assert.deepEqual(jg.end(r.g), { winner: 0, reason: 'den' });

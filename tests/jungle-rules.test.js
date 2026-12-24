@@ -12,7 +12,6 @@ const cell = (g, x, y) => g.cells[y * 7 + x];
 test('J4: cùng cấp không ăn được nhau, cấp thấp hơn vẫn ăn được', () => {
   assert.ok(!keys(at({ '3,6': 'W', '4,6': 'w', '0,0': 'e' })).includes('3,6-4,6'));
   assert.ok(keys(at({ '3,6': 'W', '4,6': 'd', '0,0': 'e' })).includes('3,6-4,6'));
-  assert.ok(keys(at({ '4,7': 'W', '3,7': 'w', '0,0': 'e' })).includes('4,7-3,7'), 'trong bẫy của mình thì con nào cũng ăn được');
 });
 
 test('J10: tick cùng cấp thì ăn được và cả hai cùng mất', () => {
@@ -21,11 +20,18 @@ test('J10: tick cùng cấp thì ăn được và cả hai cùng mất', () => {
   const low = J.apply(at({ '3,6': 'W', '4,6': 'd', '0,0': 'e' }, { tie: true }), 0, '3,6-4,6'); assert.equal(cell(low.g, 4, 6).p, 'W', 'khác cấp thì con ăn còn sống');
 });
 
-test('J11: tick phá bẫy thì ăn con đứng trong bẫy xong cả hai cùng mất', () => {
-  const o = { '3,6': 'R', '3,7': 'l', '0,0': 'e', '6,8': 'E' };
-  assert.equal(cell(J.apply(at(o), 0, '3,6-3,7').g, 3, 7).p, 'R', 'không tick: con ăn còn sống');
-  const r = J.apply(at(o, { trapDie: true }), 0, '3,6-3,7'); assert.equal(cell(r.g, 3, 7), null); assert.equal(cell(r.g, 3, 6), null);
-  assert.equal(cell(J.apply(at({ '3,5': 'E', '3,6': 'l', '0,0': 'e' }, { trapDie: true }), 0, '3,5-3,6').g, 3, 6).p, 'E', 'ngoài bẫy thì như thường');
+test('J6: con đứng trong bẫy nhà mình thì địch không ăn được, đứng trong bẫy địch thì vẫn ăn theo cấp', () => {
+  assert.ok(!keys(at({ '3,2': 'E', '3,1': 'c', '0,0': 'l' })).includes('3,2-3,1'), 'Mèo trú trong bẫy nhà, Voi không ăn được');
+  const inMine = (o) => keys(at({ ...o, '0,0': 'e' })).includes('3,6-3,7');
+  assert.ok(!inMine({ '3,6': 'W', '3,7': 'l' }), 'Sói không ăn được Sư tử dù nó đứng trong bẫy của Sói'); assert.ok(inMine({ '3,6': 'W', '3,7': 'd' }));
+  assert.equal(cell(J.apply(at({ '3,6': 'W', '3,7': 'd', '0,0': 'e' }, { trapDie: true }), 0, '3,6-3,7').g, 3, 7).p, 'W', 'phá bẫy không đụng tới nước ăn thường');
+});
+
+test('J11: tick phá bẫy thì con lớn hơn ăn được con đang trú, cả hai cùng mất', () => {
+  const on = (o, more = {}) => at({ ...o, '0,0': 'l', '6,8': 'T' }, { trapDie: true, ...more });
+  const r = J.apply(on({ '3,2': 'E', '3,1': 'c' }), 0, '3,2-3,1'); assert.equal(cell(r.g, 3, 1), null); assert.equal(cell(r.g, 3, 2), null); assert.match(r.text, /cả hai cùng mất/);
+  assert.ok(!keys(on({ '3,2': 'R', '3,1': 'c' })).includes('3,2-3,1'), 'nhỏ hơn thì không'); assert.ok(!keys(on({ '3,2': 'C', '3,1': 'c' }, { tie: true })).includes('3,2-3,1'), 'cùng cấp thì không');
+  assert.ok(keys(on({ '3,2': 'R', '3,1': 'e' })).includes('3,2-3,1'), 'Chuột vẫn trị được Voi');
 });
 
 test('J12: tick chó bơi được: xuống nước, đánh nhau với Chuột dưới nước, không ăn lên bờ', () => {

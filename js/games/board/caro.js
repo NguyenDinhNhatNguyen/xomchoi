@@ -1,4 +1,5 @@
 // Cờ caro, rules K1-K4 in docs/board-rules.md. Pure functions, a move key is "row,col".
+import { stoneName } from './coords.js';
 export const id = 'caro';
 export const name = 'Cờ caro';
 export const SIDES = ['X', 'O'];
@@ -43,13 +44,13 @@ function winLine(g, i) {
 export function apply(g, side, key) {
   const m = moves(g, side).find((x) => x.key === key);
   if (!m) throw new Error('Nước đi không hợp lệ');
-  const s = { ...g, cells: [...g.cells] };
+  const s = { ...g, cells: [...g.cells] }, n = Math.sqrt(g.cells.length);
   s.cells[m.to] = side;
   s.last = { to: m.to };
   s.line = winLine(s, m.to);
   if (s.line) s.win = side;
   s.turn = 1 - side;
-  return { g: s, cap: false, check: false, text: `${SIDES[side]} ${key}` };
+  return { g: s, cap: false, check: false, text: `${SIDES[side]} ${stoneName(m.to, n, n)}` };
 }
 
 export function end(g) {

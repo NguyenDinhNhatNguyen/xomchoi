@@ -1,12 +1,13 @@
 // Cờ thú J1-J9 and cờ thú úp JU1-JU3 in docs/board-rules.md. Pure functions.
 // Cell index = y * 7 + x, y = 0 is side 1's back row. Side 0 (bottom) moves first. Move key is "x,y-x,y".
 import { makeFlip } from './flip.js';
+import { cellName } from './coords.js';
 
 export const id = 'jungle';
 export const name = 'Cờ thú';
 export const SIDES = ['Đỏ', 'Xanh'];
 export const MODES = [['standard', 'Cổ điển'], ['dark', 'Cờ thú úp']];
-export const RULES = [['tie', 'Cùng cấp ăn được nhau, cả hai cùng mất', false], ['trapDie', 'Phá bẫy: ăn con đứng trong bẫy thì cả hai cùng mất', false], ['dogSwim', 'Chó cũng bơi được', false]]; // J10-J12, classic board only
+export const RULES = [['tie', 'Cùng cấp ăn được nhau, cả hai cùng mất', false], ['trapDie', 'Phá bẫy: con lớn hơn ăn được con đang trú trong bẫy, cả hai cùng mất', false], ['dogSwim', 'Chó cũng bơi được', false]]; // J10-J12, classic board only
 const W = 7, H = 9;
 const RANK = { E: 8, L: 7, T: 6, P: 5, W: 4, D: 3, C: 2, R: 1 };
 const GLYPH = { E: '🐘', L: '🦁', T: '🐯', P: '🐆', W: '🐺', D: '🐶', C: '🐱', R: '🐭' };
@@ -63,7 +64,8 @@ function boardMoves(g, side) {
       if (!t) { out.push({ from: i, to }); continue; }
       if (t.s === side) continue;
       if (water(x, y) !== water(nx, ny)) continue; // J5: no taking between water and land
-      if (TRAP[side].includes(to) || (beats(c.p, t.p) && (c.p !== t.p || g.tie))) out.push({ from: i, to, cap: true }); // J6
+      const bigger = c.p !== t.p && beats(c.p, t.p); // J4
+      if (TRAP[1 - side].includes(to) ? bigger && g.trapDie : bigger || (c.p === t.p && g.tie)) out.push({ from: i, to, cap: true }); // J6, J10, J11
     }
   });
   return out;
@@ -82,10 +84,10 @@ export function apply(g, side, key, rng) {
   const m = moves(g, side).find((x) => x.key === key);
   if (!m) throw new Error('Nước đi không hợp lệ');
   const cells = [...g.cells], c = cells[m.from], t = cells[m.to];
-  const both = !!t && (TRAP[side].includes(m.to) ? g.trapDie : g.tie && c.p === t.p); // J10, J11
+  const both = !!t && (TRAP[1 - side].includes(m.to) || c.p === t.p); // J10, J11
   cells[m.to] = both ? null : c; cells[m.from] = null;
   const s = { ...g, cells, turn: 1 - side, quiet: m.cap ? 0 : g.quiet + 1, last: { from: m.from, to: m.to } };
-  return { g: s, cap: !!m.cap, check: false, text: `${NAME[c.p]} ${keyOf(m.from)} → ${keyOf(m.to)}${t ? `, ăn ${NAME[t.p]}${both ? ', cả hai cùng mất' : ''}` : ''}` };
+  return { g: s, cap: !!m.cap, check: false, text: `${NAME[c.p]} ${cellName(m.from, W, H)} → ${cellName(m.to, W, H)}${t ? `, ăn ${NAME[t.p]}${both ? ', cả hai cùng mất' : ''}` : ''}` };
 }
 
 export function end(g) {

@@ -2,6 +2,7 @@
 // Cell index = y * N + x; x = 0 is file N, y = 0 is rank a (Gote's side). Sente (side 0) moves first, upwards.
 // N is 9, or 5 for the small board (N8). It is read from the position at every entry point.
 // Move keys are USI: "7g7f", "8h2b+", "P*5e". A drop's `from` is "h:P" so the UI can select a piece in hand.
+import { JP_NUM } from './coords.js';
 export const id = 'shogi';
 export const name = 'Cờ tướng Nhật';
 export const SIDES = ['Tiên', 'Hậu'];
@@ -159,7 +160,8 @@ export function apply(g, side, key) {
   const s = { ...g, cells, hands, turn: 1 - side, ply: g.ply + 1, last: { from: m.drop ? null : m.from, to: m.to } };
   const check = inCheck(cells, 1 - side);
   s.hist = [...g.hist, { key: posKey(s), side, check }];
-  const text = m.drop ? `thả ${NAME[m.drop]} xuống ${sqName(m.to)}` : `${NAME[piece.p]} ${sqName(m.from)}-${sqName(m.to)}${m.promo ? ' phong cấp' : ''}`;
+  const at = (i) => `${N - (i % N)}${JP_NUM[Math.floor(i / N)]}`; // as printed on the board
+  const text = m.drop ? `thả ${NAME[m.drop]} xuống ${at(m.to)}` : `${NAME[piece.p]} ${at(m.from)} → ${at(m.to)}${m.promo ? ' phong cấp' : ''}`;
   return { g: s, cap: !!taken, check, text };
 }
 

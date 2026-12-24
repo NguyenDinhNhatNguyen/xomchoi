@@ -1,6 +1,7 @@
 // Shared engine for flip games (cờ úp lật bài L1-L8, cờ thú úp JU1-JU3 in docs/board-rules.md).
 // Every piece starts face down. cell = { s: colour 0|1, p, up }. Seats are 0 and 1; g.color[seat] is that seat's colour.
 // cfg: { w, h, set: { p: count }, char: [{p: glyph}, {p: glyph}], name: {p: text}, colors: [name, name], canCap(a, b), cannon }
+import { cellName } from './coords.js';
 const ORTHO = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 const QUIET = 50; // L8
 
@@ -60,7 +61,7 @@ export function makeFlip(cfg) {
     } else {
       const c = cells[m.from], t = cells[m.to];
       cells[m.to] = c; cells[m.from] = null;
-      text = `${cfg.name[c.p]} ${key(m.from)} → ${key(m.to)}${t ? `, ăn ${cfg.name[t.p]}` : ''}`;
+      text = `${cfg.name[c.p]} ${cellName(m.from, w, h)} → ${cellName(m.to, w, h)}${t ? `, ăn ${cfg.name[t.p]}` : ''}`;
     }
     const busy = m.from == null || m.cap;
     return { g: { ...g, cells, color, turn: 1 - side, quiet: busy ? 0 : g.quiet + 1, last: { from: m.from, to: m.to } }, cap: !!m.cap, check: false, text };

@@ -1,5 +1,6 @@
 // Cờ gánh, rules G1-G6 in docs/board-rules.md. A 5x5 grid of points, i = row * 5 + col.
 // Lines run across and down everywhere, and diagonally through points where row + col is even.
+import { cellName } from './coords.js';
 export const id = 'ganh';
 export const name = 'Cờ gánh';
 export const SIDES = ['Đỏ', 'Xanh'];
@@ -74,7 +75,7 @@ export function apply(g, side, key) {
   cells[m.to] = side;
   const won = carry(cells, m.to, side) + surround(cells, side);
   const s = { cells, turn: 1 - side, quiet: won ? 0 : g.quiet + 1, last: { from: m.from, to: m.to } };
-  return { g: s, cap: won > 0, check: false, text: `${SIDES[side]} ${m.key.replace('-', ' → ')}${won ? `, ăn ${won} quân` : ''}` };
+  return { g: s, cap: won > 0, check: false, text: `${SIDES[side]} ${cellName(m.from, N, N)} → ${cellName(m.to, N, N)}${won ? `, ăn ${won} quân` : ''}` };
 }
 
 export function end(g) {
