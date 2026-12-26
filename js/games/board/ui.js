@@ -1,5 +1,6 @@
 // Board game screens. The host device runs engine.js; the two players send moves, everyone else watches.
 import { seatsFor, lastSeats } from '../../seats.js';
+import { paperPiece, paperLines, paperTop } from './paper-ui.js';
 import { triPiece, triMap, triZone } from './triarmy-art.js';
 import { now as roomNow } from '../../clock.js';
 import * as net from '../../net.js';
@@ -22,7 +23,8 @@ const REASON = {
   score: 'tính điểm', flag: 'ăn được Cờ hiệu', stalemate: 'hết nước đi mà không bị chiếu', king: 'ăn được Vua', material: 'không bên nào đủ quân chiếu hết',
   fifty: '50 nước không ăn quân, không đi tốt', long: 'ván quá 400 lượt đi',
   den: 'vào được hang đối thủ', bothGone: 'hai bên cùng hết quân', nomoves: 'bên kia hết nước đi', allTaken: 'bên kia hết quân', connect: 'nối được hai cạnh', goal: 'tới được hàng đích',
-  boom: 'làm nổ Vua bên kia', hill: 'Vua lên được đồi', checks: 'chiếu đủ 3 lần', race: 'Vua về đích trước', bothHome: 'hai Vua cùng về đích', lostAll: 'mất hết quân trước', stuck: 'hết nước đi trước', cluster: 'nối hết quân thành một cụm',wiped: 'bên kia hết quân', flipquiet: '50 lượt không lật, không ăn quân',
+  boom: 'làm nổ Vua bên kia', hill: 'Vua lên được đồi', checks: 'chiếu đủ 3 lần', race: 'Vua về đích trước', bothHome: 'hai Vua cùng về đích', lostAll: 'mất hết quân trước', stuck: 'hết nước đi trước', cluster: 'nối hết quân thành một cụm',
+  three: 'đủ 3 ô thẳng hàng', filled: 'lấp đầy bàn, không ai có 5 dấu liền', covered: 'phủ kín bàn', gaps: 'hết 7 vòng vẫn còn ô trống', caught: 'bắt được quân mã', highest: 'có số lớn nhất', tie: 'bằng nhau',wiped: 'bên kia hết quân', flipquiet: '50 lượt không lật, không ăn quân',
 };
 const parse = (v) => { try { return typeof v === 'string' ? JSON.parse(v) : null; } catch { return null; } };
 const NS = 'http://www.w3.org/2000/svg';
@@ -35,6 +37,7 @@ export function svg(tag, attrs = {}, ...kids) {
   el.append(...kids.filter((k) => k != null));
   return el;
 }
+const isButton = (m) => (m.to == null || m.button) && m.label;
 const mmss = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 
 // The Cờ tile shows the 2-player boards (this file) and three multi-player board games run by the
@@ -47,6 +50,7 @@ const SOLID = { '♔': '♚', '♕': '♛', '♖': '♜', '♗': '♝', '♘': '
 const KOMA_SIZE = { '王': 1, '玉': 1, '飛': 0.97, '角': 0.97, '龍': 0.97, '馬': 0.97, '金': 0.94, '銀': 0.94, '全': 0.94, '桂': 0.91, '圭': 0.91, '香': 0.89, '杏': 0.89, '歩': 0.86, 'と': 0.86 };
 export function pieceEl(kind, c, cx, cy, S) {
   const txt = (t, cls, extra = {}) => svg('text', { x: cx, y: cy, class: `ptext ${cls}`, ...extra }, t);
+  if (c.k) return paperPiece(c, cx, cy, S);
   if (kind === 'chess') return [txt((SOLID[c.t] ?? c.t) + '\uFE0E', `chessman p${c.s}`)];
   if (kind === 'shogi') {
     const k = KOMA_SIZE[c.t] ?? 0.9, w = S * 0.8 * k, hh = S * 0.9 * k;
@@ -228,8 +232,9 @@ export function mount(root, ctx) {
       if (hits.length === 1 && !hits[0].ask) return send({ kind: 'move', key: hits[0].key });
       if (hits.length) { choice = hits; return render(); } // promotion: let the player pick
       if (movable.has(i)) { sel = sel === i ? null : i; choice = null; return render(); }
-      const put = moves.find((m) => m.from == null && m.to === i);
-      if (put) return send({ kind: 'move', key: put.key });
+      const puts = moves.filter((m) => m.from == null && m.to === i);
+      if (puts.length === 1 && !puts[0].ask) return send({ kind: 'move', key: puts[0].key });
+      if (puts.length) { choice = puts; return render(); }
       if (sel != null) { sel = null; choice = null; render(); }
     };
     const g = svg('g');
@@ -272,6 +277,8 @@ export function mount(root, ctx) {
         const [x1, y1] = pos(a), [x2, y2] = pos(c), mx = (x1 + x2) / 2 - cx0, my = (y1 + y2) / 2 - cy0, k = (S * 0.62) / Math.hypot(mx, my);
         g.append(svg('line', { x1: x1 + mx * k, y1: y1 + my * k, x2: x2 + mx * k, y2: y2 + my * k, class: `edge e${s}` }));
       }
+    } else if (b.grid === 'paper') {
+      g.append(...paperLines(b, S, pad));
     } else if (b.grid === 'wall') {
       // nothing: the grooves are drawn as cells
     } else {
@@ -293,6 +300,7 @@ export function mount(root, ctx) {
       if (targets.has(i)) kids.push(svg('circle', { cx, cy, r: full ? S * 0.46 : 6, class: risky(i) ? 'target danger' : full ? 'target ring' : 'target' }));
       g.append(svg('g', { onclick: () => tap(i), role: 'button', 'aria-label': `Ô ${i % b.w + 1}-${Math.floor(i / b.w) + 1}` }, ...kids));
     }
+    if (b.grid === 'paper') g.append(...paperTop(b, S, pad));
     // Coordinates as players of each game write them; labels follow the model file/rank, sides follow the screen.
     const M = inter ? 30 : 22, P = (x, y) => pos(y * b.w + x), half = b.grid === 'hex' ? 0 : inter ? S * 0.5 + 2 : S / 2; // on crossings, clear the piece radius
     const xs = [0, b.w - 1].map((x) => P(x, 0)[0]), ys = [0, b.h - 1].map((y) => P(0, y)[1]);
@@ -352,6 +360,8 @@ export function mount(root, ctx) {
 
   // Say what a tap does: placing games only drop stones, others move pieces, some do both.
   function moveHint(ms) {
+    const said = (mine?.board ?? pub.board).hint;
+    if (said) return said;
     const drops = ms.some((m) => m.from == null && m.to != null), walks = ms.some((m) => m.from != null);
     if (pub.kind === 'triarmy') return pub.board.part ? 'Nhóm vừa đi còn quân đi được, đi tiếp hoặc bấm Xong lượt.' : 'Chạm quân rồi chạm chỗ muốn đi. Vòng đỏ nét đứt là chỗ máy bay sẽ bị bắn rơi.';
     if (drops && !walks) return 'Chạm một chỗ trống để đặt quân.';
@@ -395,8 +405,8 @@ export function mount(root, ctx) {
       !me && h('p', { class: 'muted' }, 'Bạn đang xem ván này.'),
       me && coach(myTurn ? `Tới lượt bạn. ${moveHint(me.moves ?? [])}${b.cells.some((c) => c?.s === 'h') ? ' Chạm quân úp để lật.' : ''}` : 'Chờ bên kia đi...', myTurn),
       offerBox, b.note && h('p', { class: 'box' }, b.note), ...board, choiceBox,
-      me && me.moves.some((m) => m.to == null && m.label) && h('div', { class: 'row' },
-        me.moves.filter((m) => m.to == null && m.label).map((m) => h('button', { class: m.key === 'agree' || m.key === 'end' ? 'primary' : '', onclick: () => send({ kind: 'move', key: m.key }) }, m.label))),
+      me && me.moves.some(isButton) && h('div', { class: 'row' },
+        me.moves.filter(isButton).map((m) => h('button', { class: m.key === 'agree' || m.key === 'end' ? 'primary' : '', onclick: () => send({ kind: 'move', key: m.key }) }, m.label))),
       me && h('div', { class: 'row' },
         myTurn && pub.offer == null && h('button', { onclick: () => send({ kind: 'offer' }) }, 'Xin hòa'),
         pub.offer === me.side && h('span', { class: 'muted' }, 'Đã xin hòa, chờ trả lời.'),

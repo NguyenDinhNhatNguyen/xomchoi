@@ -17,8 +17,14 @@ import * as walls from './walls.js';
 import * as triarmy from './triarmy.js';
 import * as breakthrough from './breakthrough.js';
 import * as lines from './lines.js';
+import * as superxo from './paper/superxo.js';
+import * as order from './paper/order.js';
+import * as callrow from './paper/callrow.js';
+import * as dandelion from './paper/dandelion.js';
+import * as knights from './paper/knights.js';
+import * as chain from './paper/chain.js';
 
-export const VARIANTS = { caro, xiangqi, chess, shogi, banqi, jungle, go, army, draughts, ganh, morris, hex, walls, triarmy, breakthrough, lines };
+export const VARIANTS = { caro, xiangqi, chess, shogi, banqi, jungle, go, army, draughts, ganh, morris, hex, walls, triarmy, breakthrough, lines, superxo, order, callrow, dandelion, knights, chain };
 
 export function createGame({ seats, kind, opts = {}, clock = 0, now = roomNow(), rng = Math.random }) {
   const v = VARIANTS[kind];

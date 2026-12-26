@@ -1146,3 +1146,14 @@ body:has(.ar:not(.done)) .callout { top: 64px; }
 /* Đột phá and Nối đội hình share the draughts board; in Nối đội hình Black is side 0 */
 .v-lines .stone.p0 { fill: #2a2320; stroke: #000; } .v-lines .stone.p1 { fill: #f3ead7; stroke: #6b5536; } .v-lines .man-ring.p0 { stroke: #5a4a40; } .v-lines .man-ring.p1 { stroke: #b9a27d; }
 .v-chess .cell.goal { fill: #f2d15c; } .v-chess .cell.dark.goal { fill: #d9ae35; }
+
+/* Giấy bút: a squared notebook page, blue and red pens */
+.g-paper .bboard { fill: #fcfbf5; rx: 0; } .g-paper .oly { stroke: #cfe0ef; stroke-width: .7; fill: none; } .g-paper .coord { fill: #7a7f8c; }
+.g-paper .cell { fill: transparent; stroke: none; } .g-paper .cell.play { fill: #ffe98a99; } .g-paper .cell.last { fill: #dfe6ee; } .g-paper .cell.sel { fill: #cfe3c4; }
+.g-paper .rule { stroke: #3f4657; stroke-width: 1.2; fill: none; stroke-linecap: round; } .g-paper .rule.fat { stroke-width: 3; }
+.g-paper .over { pointer-events: none; } .g-paper .veil { fill: #fcfbf5; opacity: .72; }
+.g-paper .ink { fill: none; stroke-width: 3; stroke-linecap: round; } .g-paper .ink.big { stroke-width: 8; }
+.g-paper .ink.i0 { stroke: #1d4fb8; } .g-paper .ink.i1 { stroke: #cc2f2b; } .g-paper .ink.ix { stroke: #8b8f99; stroke-width: 2; }
+.g-paper .hand-num { font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; font-weight: 700; } .g-paper .hand-num.i0, .g-paper .horse.i0 { fill: #1d4fb8; } .g-paper .hand-num.i1, .g-paper .horse.i1 { fill: #cc2f2b; }
+.g-paper .horse-eye { fill: #fcfbf5; }
+.g-paper .stem { stroke: #4b8b3b; stroke-width: 2; fill: none; } .g-paper .rays { stroke: #6f7686; stroke-width: 1.2; fill: none; stroke-linecap: round; } .g-paper .puff { fill: #6f7686; } .g-paper .heart { fill: #c9971c; } .g-paper .seed { fill: #7a5a2c; }

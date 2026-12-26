@@ -12,7 +12,7 @@ const shown = GROUPS.flatMap((g) => g.games);
 test('Trò nào cũng nằm đúng một nhóm, hoặc trong danh sách ẩn', () => {
   for (const id of every) assert.equal([...shown, ...HIDDEN].filter((x) => x === id).length, 1, id);
   assert.equal(shown.length + HIDDEN.length, every.length, 'không có mã lạ');
-  assert.equal(GROUPS.length, 6);
+  assert.equal(GROUPS.length, 7);
 });
 
 test('Trò nào cũng có tên, số người, màn hình và hướng dẫn', () => {

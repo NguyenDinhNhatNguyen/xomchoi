@@ -1372,6 +1372,118 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 **Kiểu chơi thêm**
 - Bắn loạt: mỗi lượt bắn số phát bằng số tàu mình còn nổi. Bắn trúng không được bắn thêm.
 
+# Giấy bút
+
+## Siêu caro
+
+**Mục tiêu**
+- Thắng 3 bàn caro nhỏ thẳng hàng trên bàn lớn.
+
+**Một lượt**
+- Đánh một dấu vào ô trống. X đi trước, nước đầu đánh đâu cũng được.
+- Vị trí ô vừa đánh trong bàn nhỏ chỉ định bàn nhỏ mà đối thủ phải đánh. Ví dụ đánh ở góc trên phải thì đối thủ phải đánh trong bàn nhỏ góc trên phải.
+
+**Thắng thua**
+- Có 3 bàn nhỏ thẳng hàng ngang, dọc hoặc chéo thì thắng.
+- Hết chỗ đánh mà chưa ai thắng thì hòa.
+
+**Cần biết**
+- Bàn nhỏ đã có người thắng hoặc đã đầy thì đóng lại. Bị chỉ tới bàn đó thì được đánh bàn nào còn mở cũng được.
+- Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
+- Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
+
+## Trật tự và hỗn loạn
+
+**Mục tiêu**
+- Trật tự muốn có 5 dấu giống nhau liền nhau. Hỗn loạn muốn ngăn điều đó.
+
+**Một lượt**
+- Viết X hoặc O vào một ô trống. Cả hai bên đều dùng được cả hai dấu, mỗi lượt chọn lại. Trật tự đi trước.
+
+**Thắng thua**
+- Có 5 dấu giống nhau liền nhau theo hàng ngang, dọc hoặc chéo thì Trật tự thắng, ai viết cũng tính.
+- Đầy bàn mà chưa có thì Hỗn loạn thắng.
+
+**Cần biết**
+- Trật tự dễ thắng hơn. Nên chơi hai ván đổi vai cho công bằng.
+- Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
+- Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
+
+## Gọi hàng
+
+**Mục tiêu**
+- Có 3 dấu của mình liền nhau.
+
+**Một lượt**
+- Chọn một hàng ngang hoặc một cột còn ô trống.
+- Đối thủ chọn ô trống nào trong hàng đó để đặt dấu của bạn.
+- Sau đó đổi vai: Đối thủ chọn hàng, bạn chọn ô.
+
+**Thắng thua**
+- Có 3 dấu của mình liền nhau theo hàng ngang hoặc dọc thì thắng.
+- Đầy bàn mà chưa ai có thì hòa.
+
+**Cần biết**
+- Đường chéo không tính.
+- Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
+- Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
+
+## Bồ công anh
+
+**Mục tiêu**
+- Bồ công anh muốn phủ kín bàn. Gió muốn chừa lại ít nhất một ô.
+
+**Một lượt**
+- Bồ công anh trồng một bông hoa vào ô trống.
+- Gió chọn một hướng chưa dùng. Hạt bay từ mọi bông hoa trên bàn theo hướng đó tới tận mép, rơi vào từng ô trống.
+
+**Thắng thua**
+- Cả bàn kín hoa và hạt thì Bồ công anh thắng ngay.
+- Hết 7 vòng mà còn ô trống thì Gió thắng.
+
+**Cần biết**
+- Có 8 hướng gió, mỗi hướng chỉ dùng một lần.
+- Hạt không bay từ hạt, chỉ bay từ hoa.
+- Bàn 6x6 dễ cho Gió, bàn 5x5 dễ hơn cho Bồ công anh.
+- Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
+- Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
+
+## Truy đuổi quân mã
+
+**Mục tiêu**
+- Bắt quân mã của đối thủ hoặc làm nó hết đường đi.
+
+**Một lượt**
+- Đi quân mã của mình theo hình chữ L như trong cờ vua: 2 ô theo một hướng rồi rẽ ngang 1 ô. Xanh đi trước.
+- Ô vừa rời đi bị gạch bỏ, từ đó không ai vào được nữa.
+
+**Thắng thua**
+- Nhảy trúng ô của mã đối thủ thì thắng.
+- Đối thủ tới lượt mà không còn nước đi thì bạn cũng thắng.
+
+**Cần biết**
+- Mã vẫn nhảy qua được các ô bị gạch.
+- Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
+- Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
+
+## Chuỗi số
+
+**Mục tiêu**
+- Viết được con số lớn nhất bàn.
+
+**Một lượt**
+- Chạm một số của mình rồi chạm ô trống bên cạnh, tính cả chéo. Ô đó nhận số lớn hơn 1 đơn vị. Xanh đi trước.
+- Có thể nối tiếp số cao nhất, hoặc rẽ nhánh từ một số cũ để chặn đường.
+
+**Thắng thua**
+- Khi không ai viết thêm được nữa, ai có số lớn nhất thì thắng. Bằng nhau thì hòa.
+
+**Cần biết**
+- Mỗi bên có sẵn 1, 2, 3 từ góc của mình. Chỉ so số lớn nhất, không cộng điểm.
+- Hết chỗ viết thì mất lượt, bên kia viết tiếp.
+- Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
+- Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
+
 # Cả nhà quanh bàn
 
 ## Chinh phạt bản đồ
