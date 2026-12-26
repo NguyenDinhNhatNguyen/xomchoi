@@ -251,7 +251,7 @@ const GUIDES = {
     ['Không có thắng thua. Hết số lượt chủ phòng chọn thì xong.'], ['Cần biết', ['Chủ phòng thêm được câu riêng ở sảnh.', 'Trò này không có bot.']]),
   faces: G('Đoán người', ['Đoán đúng người bí mật của bên kia trước.'], ['Mỗi bên chọn một người bí mật trong 24 gương mặt, hoặc bấm Ngẫu nhiên.', 'Tới lượt thì hỏi một đặc điểm, ví dụ Màu tóc. Máy trả lời thật, người không khớp tự úp xuống.', 'Thay vì hỏi, chạm một người rồi bấm Đoán.'],
     ['Đoán đúng thì thắng. Người đi trước đoán đúng thì bên kia còn một lượt đoán cuối, cũng đúng thì hòa.', 'Đoán sai thì mất lượt, gương mặt đó bị úp.']),
-  ships: G('Bắn tàu', ['Bắn chìm hết tàu đối thủ trước.'], ['Đầu ván kéo tàu tới chỗ bạn muốn, chạm vào tàu để xoay, rồi bấm "Sẵn sàng".', 'Bắn một ô của đối thủ. Trúng thì được bắn tiếp.'],
+  ships: G('Bắn tàu', ['Bắn chìm hết tàu đối thủ trước.'], ['Đầu ván kéo tàu tới chỗ bạn muốn. Ô sáng cho biết tàu sẽ đậu ở đâu.', 'Chạm vào tàu để xoay, hoặc bấm nút Xoay dưới biển. Xếp xong thì bấm "Sẵn sàng".', 'Bắn một ô của đối thủ. Trúng thì được bắn tiếp.'],
     ['Chìm hết tàu thì thua.'], ['Cần biết', ['Mỗi bên có 5 tàu dài 5, 4, 3, 3, 2 ô.', ...FUN_TIMER]]),
   liardice: G('Xúc xắc nói dối', ['Giữ được xúc xắc tới cuối cùng.'], ['Hô cược "có ít nhất N con mặt M" trên cả bàn. Cược sau phải nhiều con hơn, hoặc cùng số con nhưng mặt lớn hơn.', 'Hoặc bắt nói dối: cả bàn lật xúc xắc ra đếm.'],
     ['Bắt sai thì người bắt mất 1 xúc xắc, bắt đúng thì người cược mất 1.', 'Hết xúc xắc thì bị loại. Người cuối cùng còn xúc xắc thắng.'], ['Cần biết', ['Chỉ mình thấy xúc xắc của mình.', ...FUN_TIMER]]),

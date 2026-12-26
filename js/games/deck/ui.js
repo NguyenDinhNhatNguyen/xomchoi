@@ -214,11 +214,11 @@ export function mount(root, ctx) {
       me && coach(myPlace >= 0 ? '' : myTurn ? (v.mustPlay != null ? `Nước đầu phải có lá ${label(v.mustPlay)}. Chạm các lá muốn đánh rồi bấm Đánh.`
         : !lead || lead.by === ctx.uid ? 'Bạn mở vòng mới: chạm các lá muốn đánh rồi bấm Đánh.' : `Chạm các lá đè được bộ của ${name(lead.by)} rồi bấm Đánh, hoặc Bỏ lượt.`)
         : `Chờ ${name(v.turn)} đánh...`, myTurn),
-      me && h('div', { class: 'hand dhand' }, v.hand.map((c) => cardEl(c, { sel: sel.includes(c), onclick: () => toggle(c) }))),
       me && h('div', { class: 'row act-row' },
         h('button', { class: 'primary', disabled: !myTurn || !sel.length, onclick: () => send({ kind: 'play', cards: sel }) }, 'Đánh'),
         h('button', { disabled: !myTurn || !lead || lead.by === ctx.uid, onclick: () => send({ kind: 'pass' }) }, 'Bỏ lượt'),
         sel.length > 0 && h('button', { class: 'link', onclick: () => { sel = []; render(); } }, 'Bỏ chọn')),
+      me && h('div', { class: 'hand dhand' }, v.hand.map((c) => cardEl(c, { sel: sel.includes(c), onclick: () => toggle(c) }))),
     ];
   }
   // ---------- sâm lốc ----------
@@ -226,8 +226,8 @@ export function mount(root, ctx) {
     const myTurn = me?.waiting, lead = v.lead;
     if (v.phase === 'call') return [
       me && coach(myTurn ? 'Xem bài rồi chọn: Báo sâm nếu tin là không ai đè được bạn tới hết bài.' : 'Đã chọn. Chờ người khác chọn.', myTurn),
-      me && h('div', { class: 'hand dhand' }, v.hand.map((c) => cardEl(c))),
       myTurn && h('div', { class: 'row act-row' }, h('button', { class: 'primary', onclick: () => send({ kind: 'call', sam: false }) }, 'Không báo'), h('button', { onclick: () => send({ kind: 'call', sam: true }) }, 'Báo sâm')),
+      me && h('div', { class: 'hand dhand' }, v.hand.map((c) => cardEl(c))),
     ];
     const toggle = (c) => { sel = sel.includes(c) ? sel.filter((x) => x !== c) : [...sel, c]; render(); };
     const open = !lead || lead.by === ctx.uid;
@@ -235,11 +235,11 @@ export function mount(root, ctx) {
       v.sam && h('p', { class: 'box center' }, `${v.sam === ctx.uid ? 'Bạn' : name(v.sam)} đang báo sâm. Đè được một lần là chặn được sâm.`),
       h('div', { class: 'box' }, h('p', { class: 'muted' }, lead ? `Trên bàn (${name(lead.by)}):` : 'Bàn trống, người tới lượt mở vòng mới.'), lead && h('div', { class: 'hand' }, lead.cards.map((c) => cardEl(c)))),
       me && coach(!myTurn ? `Chờ ${name(v.turn)} đánh...` : v.high ? 'Người kế còn 1 lá: đánh lẻ thì phải đánh lá lớn nhất.' : open ? 'Bạn mở vòng mới: chạm các lá muốn đánh rồi bấm Đánh.' : `Chạm các lá đè được bộ của ${name(lead.by)} rồi bấm Đánh, hoặc Bỏ lượt.`, myTurn),
-      me && h('div', { class: 'hand dhand' }, v.hand.map((c) => cardEl(c, { sel: sel.includes(c), onclick: () => toggle(c) }))),
       me && h('div', { class: 'row act-row' },
         h('button', { class: 'primary', disabled: !myTurn || !sel.length, onclick: () => send({ kind: 'play', cards: sel }) }, 'Đánh'),
         h('button', { disabled: !myTurn || open, onclick: () => send({ kind: 'pass' }) }, 'Bỏ lượt'),
         sel.length > 0 && h('button', { class: 'link', onclick: () => { sel = []; render(); } }, 'Bỏ chọn')),
+      me && h('div', { class: 'hand dhand' }, v.hand.map((c) => cardEl(c, { sel: sel.includes(c), onclick: () => toggle(c) }))),
     ];
   }
   // ---------- phỏm ----------
@@ -255,10 +255,10 @@ export function mount(root, ctx) {
       h('div', { class: 'ph-mid' }, h('div', { class: 'ph-stock' }, v.deck ? back() : null, h('small', {}, `Nọc còn ${v.deck} lá`)),
         v.last && v.phase === 'take' && h('div', { class: 'ph-last' }, cardEl(v.last.c), h('small', {}, `${v.last.by === ctx.uid ? 'Bạn' : name(v.last.by)} vừa đánh`))),
       me && coach(!myTurn ? `Chờ ${name(v.turn)}...` : drop ? 'Chạm một lá rồi bấm Đánh lá này.' : v.canEat ? 'Lá vừa đánh ghép được phỏm: Ăn, hoặc bốc một lá từ nọc.' : 'Bấm Bốc một lá từ nọc.', myTurn),
-      me && !v.laid[ctx.uid] && h('div', { class: 'ph-mine' }, v.groups.map((g, i, a) => g.length > 0 && h('div', { class: 'ph-group' + (i < a.length - 1 ? ' done' : '') },
-        h('small', {}, i < a.length - 1 ? 'Phỏm' : `Lẻ: ${v.left} điểm`), h('div', { class: 'hand static' }, g.map((c) => cardEl(c, { sel: sel.includes(c), onclick: drop && v.canDrop.includes(c) ? () => { sel = [c]; render(); } : null })))))),
       myTurn && h('div', { class: 'row act-row' }, drop ? h('button', { class: 'primary', disabled: pick == null, onclick: () => send({ kind: 'drop', c: pick }) }, 'Đánh lá này')
         : [v.canEat && h('button', { class: 'primary', onclick: () => send({ kind: 'eat' }) }, 'Ăn'), h('button', { class: v.canEat ? '' : 'primary', onclick: () => send({ kind: 'draw' }) }, 'Bốc')]),
+      me && !v.laid[ctx.uid] && h('div', { class: 'ph-mine' }, v.groups.map((g, i, a) => g.length > 0 && h('div', { class: 'ph-group' + (i < a.length - 1 ? ' done' : '') },
+        h('small', {}, i < a.length - 1 ? 'Phỏm' : `Lẻ: ${v.left} điểm`), h('div', { class: 'hand static' }, g.map((c) => cardEl(c, { sel: sel.includes(c), onclick: drop && v.canDrop.includes(c) ? () => { sel = [c]; render(); } : null })))))),
     ];
   }
   // ---------- mậu binh ----------
@@ -271,11 +271,11 @@ export function mount(root, ctx) {
     const tap = (c) => { if (mbSel == null || mbSel === c) mbSel = mbSel === c ? null : c; else { const i = mb.indexOf(mbSel), j = mb.indexOf(c); [mb[i], mb[j]] = [mb[j], mb[i]]; mbSel = null; } render(); };
     return [
       coach(done ? `Đã xếp xong. Chờ ${pub.waiting.length} người nữa.` : mbSel != null ? 'Chạm lá thứ hai để đổi chỗ.' : 'Chạm hai lá để đổi chỗ. Chi cuối phải mạnh nhất, chi đầu yếu nhất.', !done),
-      h('div', { class: 'mb-rows' }, mbSplit(cards).map((r, i) => h('div', { class: 'mb-row' }, h('div', { class: 'mb-name' }, h('strong', {}, ROW_NAME[i]), h('small', {}, HAND_NAME[mbScore(r)[0]])),
-        h('div', { class: 'hand static' }, r.map((c) => cardEl(c, { sel: mbSel === c, onclick: done ? null : () => tap(c) })))))),
       !done && h('p', { class: foul ? 'mb-foul' : 'mb-ok', role: 'status' }, mbInstant(cards) ? `Tới trắng: ${mbInstant(cards)[1]}!` : foul ? 'Đang binh lủng: chi trước mạnh hơn chi sau.' : 'Xếp đúng luật.'),
       !done && h('div', { class: 'row act-row' }, h('button', { class: 'primary', onclick: async () => { if (foul && !(await confirmBox('Bài đang binh lủng, chắc chắn bị phạt. Vẫn xếp xong?', 'Vẫn xong'))) return; send({ kind: 'set', cards: mb }); } }, 'Xếp xong'),
         h('button', { onclick: () => { mb = mbArrange(v.hand); mbSel = null; render(); } }, 'Xếp giúp')),
+      h('div', { class: 'mb-rows' }, mbSplit(cards).map((r, i) => h('div', { class: 'mb-row' }, h('div', { class: 'mb-name' }, h('strong', {}, ROW_NAME[i]), h('small', {}, HAND_NAME[mbScore(r)[0]])),
+        h('div', { class: 'hand static' }, r.map((c) => cardEl(c, { sel: mbSel === c, onclick: done ? null : () => tap(c) })))))),
     ];
   }
   // ---------- xì dách ----------
@@ -503,6 +503,7 @@ export function mount(root, ctx) {
   }
   const RENDER = { tienlen, xidach, poker, baucua, cheat, hearts, court, letter, feast, sam, phom, maubinh };
 
+  let was = false; // was it my turn at the last redraw?
   function render() {
     updateTimer();
     if (!pub || pub.phase === 'lobby') return renderLobby();
@@ -511,6 +512,7 @@ export function mount(root, ctx) {
     const log = logBox(pub.lines.slice(-6).map((l) => h('li', {}, `${name(l.uid)}: ${l.text}`)));
     if (spinning()) return show(root, h('div', { class: 'deck-table' }, reels(v.dice), ...bcBoard(v, { bets: v.placed })));
     if (pub.phase === 'over') {
+      was = false;
       const r = pub.result, mineChange = r.change[ctx.uid];
       return show(root,
         h('div', { class: 'card ' + (mineChange > 0 ? 'win' : mineChange < 0 ? 'lose' : '') }, h('h2', {}, r.winner ? `${name(r.winner)} thắng (${r.text})` : r.text),
@@ -533,6 +535,9 @@ export function mount(root, ctx) {
       h('div', { class: 'deck-table' }, opponents(), ...RENDER[pub.kind](v, me)),
       log);
     if (pub.kind === 'baucua') flyChips();
+    // My turn begins: bring the whole hand on screen when its buttons sit right above it.
+    if (me?.waiting && !was) setTimeout(() => root.querySelector('.act-row + :is(.dhand, .ph-mine, .mb-rows)')?.scrollIntoView({ block: 'nearest' }));
+    was = !!me?.waiting;
   }
 
   let spinTimer;

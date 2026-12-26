@@ -1,6 +1,6 @@
 // Bắn tàu screen, plugged into fun/ui.js RENDER. The sea is one SVG with A-J and 1-10 on its edges; ships are drawn from above.
 import { h, toast, callout } from '../../ui.js';
-import { N, FLEET, berth } from './ships.js';
+import { N, FLEET, berth, nearest } from './ships.js';
 
 const S = 20, M = 16; // cell size, margin for the coordinates
 const at = (i) => `${'ABCDEFGHIJ'[i % N]}${Math.floor(i / N) + 1}`;
@@ -24,7 +24,7 @@ function shipG(k, cells, cls, extra = '') {
 const FIRE = '<path d="M10 2q1 4 4 6 3 3 1 7-2 3-5 3t-5-3q-2-3 0-6 1 2 2 2-1-5 3-9z" fill="#ff7a2f" stroke="#7a1d0c" stroke-width=".8"/><path d="M10 9q3 3 2 6-1 2-2 2t-2-2q-1-3 2-6z" fill="#ffd95a"/>';
 const SPLASH = '<circle cx="10" cy="10" r="6" fill="none" stroke="#cfe8fb" stroke-width="1.2" opacity=".75"/><circle cx="10" cy="10" r="2.4" fill="#e6f4ff"/>';
 
-function sea(b, { fleet, onFire, edit, label }) {
+function sea(b, { fleet, onFire, edit, state, label }) {
   const hit = new Map(b.shots), size = M + N * S + 2;
   let s = `<rect x="${M}" y="${M}" width="${N * S}" height="${N * S}" fill="url(#seaFill)"/><defs><linearGradient id="seaFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f6596"/><stop offset="1" stop-color="#123f66"/></linearGradient></defs>`;
   for (let k = 0; k < N; k++) {
@@ -46,58 +46,91 @@ function sea(b, { fleet, onFire, edit, label }) {
     box.addEventListener('click', fire);
     box.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fire(e); } });
   }
-  if (edit) arrange(box, fleet, edit);
+  if (edit) arrange(box, fleet, edit, state);
   return box;
 }
 
-// Drag a ship to move it, tap it to turn it.
-function arrange(box, fleet, send) {
-  const svg = box.firstChild;
-  const move = (k, i, flat) => { if (!berth(fleet, k, i, flat)) return false; send({ kind: 'move', ship: k, i, across: flat }); return true; };
-  const turn = (k) => {
-    const cells = fleet[k], flat = !across(cells), head = Math.min(...cells), step = flat ? 1 : N;
-    for (let back = 0; back < cells.length; back++) { // near an edge, turn around another part of the ship
-      const i = head - back * step;
-      if (i >= 0 && (!flat || Math.floor(i / N) === Math.floor(head / N)) && move(k, i, flat)) return;
-    }
-    toast('Không đủ chỗ để xoay ở đây');
+// Drag a ship to move it, tap it (or press the button) to turn it. Made for fingers: a touch near a ship takes that ship,
+// a small slip is still a tap, and a ship let go over a blocked spot settles in the nearest free one.
+function arrange(box, fleet, send, state) {
+  const svg = box.firstChild, els = [...box.querySelectorAll('.sh.edit')], headOf = (k) => Math.min(...fleet[k]);
+  const put = (k, i, flat) => { if (i < 0) return false; if (i !== headOf(k) || flat !== across(fleet[k])) send({ kind: 'move', ship: k, i, across: flat }); return true; };
+  const turn = (k) => { const flat = !across(fleet[k]), i = headOf(k); if (!put(k, nearest(fleet, k, i % N, Math.floor(i / N), flat, fleet[k].length), flat)) toast('Không đủ chỗ để xoay ở đây'); };
+  const button = h('button', { onclick: () => turn(state.k) });
+  const choose = (k) => {
+    state.k = k;
+    els.forEach((el, j) => el.classList.toggle('on', j === k));
+    button.disabled = k == null; button.textContent = k == null ? 'Chạm một tàu để chọn' : `Xoay ${NAMES[k].toLowerCase()}`;
   };
   const where = (e) => { const r = svg.getBoundingClientRect(), z = (M + N * S + 2) / r.width; return [(e.clientX - r.left) * z, (e.clientY - r.top) * z]; };
-  for (const el of box.querySelectorAll('.sh.edit')) {
-    const k = Number(el.dataset.k), [x0, y0] = xy(Math.min(...fleet[k]));
-    let from = null, d = [0, 0];
-    el.addEventListener('pointerdown', (e) => { from = where(e); d = [0, 0]; el.setPointerCapture(e.pointerId); el.classList.add('drag'); });
-    el.addEventListener('pointermove', (e) => { if (!from) return; const p = where(e); d = [p[0] - from[0], p[1] - from[1]]; el.setAttribute('transform', `translate(${x0 + d[0]} ${y0 + d[1]})`); });
-    el.addEventListener('pointercancel', () => { from = null; el.setAttribute('transform', `translate(${x0} ${y0})`); });
-    el.addEventListener('pointerup', () => {
-      if (!from) return;
-      from = null;
-      el.classList.remove('drag');
-      if (Math.hypot(...d) < 4) return turn(k);
-      const c = Math.round((x0 + d[0] - M) / S), r = Math.round((y0 + d[1] - M) / S);
-      if (c < 0 || r < 0 || c >= N || r >= N || !move(k, r * N + c, across(fleet[k]))) { el.setAttribute('transform', `translate(${x0} ${y0})`); toast('Chỗ này không đặt được: chạm tàu khác hoặc ra ngoài biển'); }
+  const under = ([x, y], reach) => { // the ship closest to a point
+    let best = null, min = reach;
+    fleet.forEach((cells, k) => {
+      const [a, b] = xy(headOf(k)), f = across(cells), w = f ? cells.length * S : S, l = f ? S : cells.length * S;
+      const d = Math.hypot(Math.max(a - x, 0, x - a - w), Math.max(b - y, 0, y - b - l));
+      if (d < min) { min = d; best = k; }
     });
-    el.addEventListener('keydown', (e) => {
-      const go = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -N, ArrowDown: N }[e.key], head = Math.min(...fleet[k]);
-      if (go) { e.preventDefault(); if (Math.abs(go) === N || Math.floor((head + go) / N) === Math.floor(head / N)) move(k, head + go, across(fleet[k])); } else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); turn(k); }
-    });
-  }
+    return best;
+  };
+  svg.addEventListener('contextmenu', (e) => e.preventDefault()); // a long press must not open the phone's menu
+  svg.addEventListener('pointerdown', (e) => {
+    if (e.button || !e.isPrimary) return;
+    const from = where(e), k = under(from, e.pointerType === 'mouse' ? 1 : S * 0.8);
+    if (k == null) return;
+    choose(k);
+    const el = els[k], flat = across(fleet[k]), len = fleet[k].length, [x0, y0] = xy(headOf(k)), mark = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    let d = [0, 0], spot = -1;
+    const tap = () => Math.max(Math.abs(d[0]), Math.abs(d[1])) < S / 2; // less than half a cell cannot be a move
+    const clamp = (v, top) => Math.max(0, Math.min(top, v));
+    const move = (ev) => {
+      if (ev.pointerId !== e.pointerId) return;
+      const p = where(ev); d = [p[0] - from[0], p[1] - from[1]];
+      el.classList.toggle('drag', !tap());
+      el.setAttribute('transform', `translate(${x0 + d[0]} ${y0 + d[1]})`);
+      spot = nearest(fleet, k, clamp((x0 + d[0] - M) / S, flat ? N - len : N - 1), clamp((y0 + d[1] - M) / S, flat ? N - 1 : N - len), flat, 2.5);
+      if (tap() || spot < 0) return mark.remove();
+      const [x, y] = xy(spot);
+      for (const [a, v] of Object.entries({ class: 'landing', x, y, width: flat ? len * S : S, height: flat ? S : len * S })) mark.setAttribute(a, v);
+      if (!mark.parentNode) svg.insertBefore(mark, els[0]);
+    };
+    const stop = (ev) => { // listeners sit on the document, so a redraw of the page cannot cut a drag short
+      if (ev.pointerId !== e.pointerId) return;
+      for (const [n, f] of [['pointermove', move], ['pointerup', stop], ['pointercancel', stop]]) document.removeEventListener(n, f);
+      mark.remove(); el.classList.remove('drag');
+      const back = () => el.setAttribute('transform', `translate(${x0} ${y0})`);
+      if (ev.type === 'pointercancel') return back();
+      if (tap()) { back(); return turn(k); }
+      if (!put(k, spot, flat)) { back(); return toast('Chỗ này không còn chỗ trống cho tàu'); }
+      const [x, y] = xy(spot); el.setAttribute('transform', `translate(${x} ${y})`);
+    };
+    for (const [n, f] of [['pointermove', move], ['pointerup', stop], ['pointercancel', stop]]) document.addEventListener(n, f);
+  });
+  els.forEach((el, k) => el.addEventListener('keydown', (e) => {
+    const go = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -N, ArrowDown: N }[e.key], head = headOf(k), flat = across(fleet[k]);
+    if (go) { e.preventDefault(); if ((Math.abs(go) === N || Math.floor((head + go) / N) === Math.floor(head / N)) && berth(fleet, k, head + go, flat)) put(k, head + go, flat); } else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); turn(k); }
+  }));
+  choose(state.k);
+  box.classList.add('edit');
+  box.append(h('div', { class: 'row center' }, button));
 }
 // the enemy fleet as a checklist
 const toSink = (b) => { const left = b.sunk.map((s) => s.length); return h('div', { class: 'fleetlist' }, FLEET.map((len, k) => { const i = left.indexOf(len), gone = i >= 0; if (gone) left.splice(i, 1); const s = h('span', { class: gone ? 'gone' : '', role: 'img', 'aria-label': `${NAMES[k]} ${len} ô${gone ? ', đã chìm' : ''}` }); s.innerHTML = `<svg viewBox="0 0 ${len * S} ${S}" style="width:${len * 14}px">${SHIP[k]}</svg>`; return s; })); };
 
 export function shipsScreen({ you, name, send, uid, seats }) {
-  let sunk = null;
+  let sunk = null, yard = null, key = '';
+  const state = { k: null }; // the ship touched last while placing
   return function ships(v, me) {
     const all = seats(), foe = all.find((u) => u !== uid), n = Object.fromEntries(all.map((u) => [u, v.boards[u].sunk.length]));
     if (sunk && me) for (const u of all) if (n[u] > (sunk[u] ?? 0) && v.phase === 'fire') callout('', u === uid ? 'Tàu bạn chìm!' : 'Bắn chìm một tàu!', u === uid ? 'bad' : 'good');
     sunk = n;
     if (!me) return all.map((u) => h('div', { class: 'box' }, h('p', { class: 'muted' }, `Biển của ${name(u)}`), sea(v.boards[u], { fleet: v.reveal?.[u], label: 'Biển' })));
     if (v.phase === 'place') {
-      const ready = v.ready.includes(uid);
-      return [h('div', { class: 'box' }, h('p', { class: 'muted' }, ready ? 'Đội tàu của bạn đã vào vị trí.' : 'Kéo tàu để dời, chạm vào tàu để xoay.'), sea(v.boards[uid], { fleet: v.fleet, edit: ready ? null : send, label: 'Biển của bạn' }),
+      const ready = v.ready.includes(uid), now = `${ready}:${JSON.stringify(v.fleet)}`;
+      if (now !== key || !yard) { key = now; yard = sea(v.boards[uid], { fleet: v.fleet, edit: ready ? null : send, state, label: 'Biển của bạn' }); } // kept between redraws, so a ship in hand stays there
+      return [h('div', { class: 'box' }, h('p', { class: 'muted' }, ready ? 'Đội tàu của bạn đã vào vị trí.' : 'Kéo tàu để dời, ô sáng là chỗ tàu sẽ đậu. Chạm vào tàu hoặc bấm nút dưới biển để xoay.'), yard,
         ready ? h('p', { class: 'muted center' }, 'Đã sẵn sàng, chờ đối thủ.') : h('div', { class: 'row center' }, h('button', { onclick: () => send({ kind: 'shuffle' }) }, 'Xếp ngẫu nhiên'), h('button', { class: 'primary', onclick: () => send({ kind: 'ready' }) }, 'Sẵn sàng')))];
     }
+    yard = null; state.k = null;
     return [
       h('div', { class: 'box' }, h('p', { class: 'muted' }, me.waiting ? 'Chạm một ô trên biển đối thủ để bắn:' : `Biển của ${name(foe)}`), sea(v.boards[foe], { onFire: me.waiting ? (i) => send({ kind: 'fire', i }) : null, label: 'Biển đối thủ' }), toSink(v.boards[foe])),
       h('div', { class: 'box' }, h('p', { class: 'muted' }, 'Biển của bạn'), sea(v.boards[uid], { fleet: v.fleet, label: 'Biển của bạn' })),

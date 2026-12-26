@@ -27,10 +27,12 @@ export function disc(k, { cls = '', onclick } = {}) {
 const CALL = ['', 'một lá', 'một đôi', 'bộ ba'];
 
 export function tamcucScreen({ you, send, render, uid }) {
-  let sel = [], hand = '', seen, trick;
+  let sel = [], hand = '', seen, trick, was = false;
   return function tamcuc(v, me) {
     const my = !!me?.waiting, cards = v.hand ?? [], key = `${v.handNo}:${cards.join()}`;
     if (hand !== key) { hand = key; sel = []; }
+    if (my && !was) setTimeout(() => document.querySelector('.tchand')?.scrollIntoView({ block: 'nearest' })); // your turn: bring the whole hand on screen
+    was = my;
     if (seen !== undefined && v.handNo !== seen && v.past) callout('', `Hết ván ${v.handNo}: ${Object.entries(v.past.taken).map(([u, n]) => `${you(u)} ${n}`).join(', ')}`, '');
     const t = v.last && JSON.stringify(v.last); if (trick !== undefined && t !== trick && t) play([v.last.winner === uid ? 'win' : 'card']); trick = t; seen = v.handNo;
     const chosen = sel.map((i) => cards[i]), lead = v.phase === 'lead', good = power(chosen) != null, legal = lead ? !!v.sets?.some((s) => [...s].sort().join() === [...chosen].sort().join()) : chosen.length === v.need;
@@ -49,8 +51,9 @@ export function tamcucScreen({ you, send, render, uid }) {
         h('div', { class: 'tcplays' }, v.last.plays.map((p) => h('div', { class: p.u === v.last.winner ? 'won' : '' }, h('div', { class: 'tcrow' }, p.cards ? p.cards.map((k) => slip(k, { cls: 'sm' })) : Array.from({ length: p.n }, () => back('sm'))), h('small', {}, `${you(p.u)}${p.cards ? '' : ', úp bỏ'}`))))),
       tip && coach(tip, my),
       v.sons && h('div', { class: 'row center act-row' }, h('button', { class: 'primary', onclick: () => send({ kind: 'show', yes: true }) }, v.sons.length === 5 ? 'Trình ngũ tử' : 'Trình tứ tử'), h('button', { onclick: () => send({ kind: 'show', yes: false }) }, 'Giữ lại')),
-      v.hand && h('div', { class: 'tchand' }, cards.map((k, i) => slip(k, { cls: `${sel.includes(i) ? 'sel' : ''}${i && isRed(cards[i - 1]) !== isRed(k) ? ' gap' : ''}`, onclick: () => { if (my && !v.sons) toggle(i); } }))),
+      // Above the hand: the row sticks to the bottom of the screen and would cover the cards from below.
       my && !v.sons && h('div', { class: 'row center act-row' }, h('button', { class: 'primary', disabled: !legal, onclick: () => send({ kind: 'play', cards: chosen }) }, label)),
+      v.hand && h('div', { class: 'tchand' }, cards.map((k, i) => slip(k, { cls: `${sel.includes(i) ? 'sel' : ''}${i && isRed(cards[i - 1]) !== isRed(k) ? ' gap' : ''}`, onclick: () => { if (my && !v.sons) toggle(i); } }))),
     ];
   };
 }

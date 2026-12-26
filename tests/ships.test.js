@@ -29,3 +29,13 @@ test('BT2: chồng một phần lên chính chỗ cũ của nó thì được, s
   B.apply(g, 'a', { kind: 'ready' }, seeded(1));
   assert.throws(() => B.apply(g, 'a', { kind: 'move', ship: 0, i: 0, across: true }, seeded(1)));
 });
+
+test('BT2: thả hoặc xoay vào chỗ vướng thì tàu về chỗ trống gần nhất, xa quá thì thôi', () => {
+  const row = (r, c, n) => Array.from({ length: n }, (_, k) => r * 10 + c + k), fleet = [row(0, 0, 5), row(2, 0, 4), row(4, 0, 3), row(6, 0, 3), row(9, 8, 2)];
+  assert.equal(B.nearest(fleet, 4, 8, 9, true, 2.5), 98, 'chỗ đang đậu vẫn hợp lệ');
+  assert.equal(B.nearest(fleet, 4, 3.2, 6.9, true, 2.5), 73, 'thả lệch thì vào ô gần nhất');
+  const i = B.nearest(fleet, 4, 1, 4, true, 2.5); assert.ok(B.berth(fleet, 4, i, true)); assert.ok([31, 51].includes(i), 'hàng 5 có tàu thì lên hoặc xuống một hàng');
+  assert.equal(B.nearest(fleet, 4, 1, 4, true, 0.5), -1);
+  assert.equal(B.nearest(fleet, 4, 8, 9, false, 2), 88, 'xoay ở mép dưới thì lùi lên một ô');
+  assert.equal(B.nearest(fleet, 0, 0, 0, false, 5), 4, 'xoay tàu 5 ô khi bên dưới có tàu khác');
+});

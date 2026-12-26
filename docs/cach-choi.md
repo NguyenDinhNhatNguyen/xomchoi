@@ -1549,7 +1549,8 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Bắn chìm hết tàu đối thủ trước.
 
 **Một lượt**
-- Đầu ván kéo tàu tới chỗ bạn muốn, chạm vào tàu để xoay, rồi bấm "Sẵn sàng".
+- Đầu ván kéo tàu tới chỗ bạn muốn. Ô sáng cho biết tàu sẽ đậu ở đâu.
+- Chạm vào tàu để xoay, hoặc bấm nút Xoay dưới biển. Xếp xong thì bấm "Sẵn sàng".
 - Bắn một ô của đối thủ. Trúng thì được bắn tiếp.
 
 **Thắng thua**

@@ -30,6 +30,13 @@ export function berth(fleet, ship, i, across) {
   return fleet.some((s, k) => k !== ship && s.some((x) => cells.includes(x))) ? null : cells;
 }
 
+// BT2: the free berth whose first cell is closest to column c, row r (fractions allowed), or -1 when none is within reach.
+export function nearest(fleet, ship, c, r, across, reach) {
+  let best = -1, min = reach + 1e-9;
+  for (let i = 0; i < N * N; i++) { const d = Math.hypot((i % N) - c, Math.floor(i / N) - r); if (d < min && berth(fleet, ship, i, across)) { min = d; best = i; } }
+  return best;
+}
+
 export function create(seats, opts, rng) {
   return { salvo: opts?.mode === 'salvo', left: null, seats: [...seats], phase: 'place', fleets: Object.fromEntries(seats.map((u) => [u, place(rng)])), shots: Object.fromEntries(seats.map((u) => [u, []])), ready: [], turn: 0 };
 }
