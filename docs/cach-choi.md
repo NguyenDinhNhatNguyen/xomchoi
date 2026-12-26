@@ -1029,6 +1029,7 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Vua lên đồi: đưa Vua vào một trong 4 ô d4, e4, d5, e5 cũng thắng.
 - Chiếu ba lần: chiếu đủ 3 lần cũng thắng. Hai quân cùng chiếu vẫn tính 1 lần.
 - Đua Vua: không có tốt, hai bên cùng xuất phát phía dưới. Không ai được chiếu Vua bên kia. Vua tới hàng 8 trước thì thắng. Trắng tới trước thì Đen còn một lượt, cũng tới thì hòa.
+- Truy đuổi quân mã: mỗi bên chỉ có một quân mã. Ô vừa rời đi bị gạch, không ai vào lại được. Bắt được mã kia, hoặc làm nó hết đường đi, là thắng.
 
 **Cần biết**
 - Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
@@ -1048,6 +1049,11 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 **Thắng thua**
 - Có 5 quân liền nhau thì thắng, 6 quân trở lên cũng tính.
 - Bàn đầy mà chưa ai thắng thì hòa.
+
+**Ba kiểu chơi khác hẳn**
+- Siêu caro: 9 bàn nhỏ trong một bàn lớn. Ô bạn đánh chỉ định bàn nhỏ mà đối thủ phải đánh. Thắng 3 bàn nhỏ thẳng hàng là thắng.
+- Trật tự và hỗn loạn: Cả hai bên đều đánh được X và O. Trật tự cần 5 dấu giống nhau liền nhau, Hỗn loạn cần lấp đầy bàn mà không để điều đó xảy ra.
+- Gọi hàng: Bạn chọn hàng hoặc cột, đối thủ chọn ô cho dấu của bạn. 3 dấu liền nhau ngang hoặc dọc là thắng.
 
 **Cần biết**
 - Bật luật chặn hai đầu thì đường 5 quân bị chặn cả hai đầu không tính thắng. Mép bàn không tính là chặn.
@@ -1556,62 +1562,6 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 **Kiểu chơi thêm**
 - Bắn loạt: mỗi lượt bắn số phát bằng số tàu mình còn nổi. Bắn trúng không được bắn thêm.
 
-# Giấy bút
-
-## Siêu caro
-
-**Mục tiêu**
-- Thắng 3 bàn caro nhỏ thẳng hàng trên bàn lớn.
-
-**Một lượt**
-- Đánh một dấu vào ô trống. X đi trước, nước đầu đánh đâu cũng được.
-- Vị trí ô vừa đánh trong bàn nhỏ chỉ định bàn nhỏ mà đối thủ phải đánh. Ví dụ đánh ở góc trên phải thì đối thủ phải đánh trong bàn nhỏ góc trên phải.
-
-**Thắng thua**
-- Có 3 bàn nhỏ thẳng hàng ngang, dọc hoặc chéo thì thắng.
-- Hết chỗ đánh mà chưa ai thắng thì hòa.
-
-**Cần biết**
-- Bàn nhỏ đã có người thắng hoặc đã đầy thì đóng lại. Bị chỉ tới bàn đó thì được đánh bàn nào còn mở cũng được.
-- Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
-- Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
-
-## Trật tự và hỗn loạn
-
-**Mục tiêu**
-- Trật tự muốn có 5 dấu giống nhau liền nhau. Hỗn loạn muốn ngăn điều đó.
-
-**Một lượt**
-- Viết X hoặc O vào một ô trống. Cả hai bên đều dùng được cả hai dấu, mỗi lượt chọn lại. Trật tự đi trước.
-
-**Thắng thua**
-- Có 5 dấu giống nhau liền nhau theo hàng ngang, dọc hoặc chéo thì Trật tự thắng, ai viết cũng tính.
-- Đầy bàn mà chưa có thì Hỗn loạn thắng.
-
-**Cần biết**
-- Trật tự dễ thắng hơn. Nên chơi hai ván đổi vai cho công bằng.
-- Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
-- Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
-
-## Gọi hàng
-
-**Mục tiêu**
-- Có 3 dấu của mình liền nhau.
-
-**Một lượt**
-- Chọn một hàng ngang hoặc một cột còn ô trống.
-- Đối thủ chọn ô trống nào trong hàng đó để đặt dấu của bạn.
-- Sau đó đổi vai: Đối thủ chọn hàng, bạn chọn ô.
-
-**Thắng thua**
-- Có 3 dấu của mình liền nhau theo hàng ngang hoặc dọc thì thắng.
-- Đầy bàn mà chưa ai có thì hòa.
-
-**Cần biết**
-- Đường chéo không tính.
-- Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
-- Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
-
 ## Bồ công anh
 
 **Mục tiêu**
@@ -1619,34 +1569,17 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 
 **Một lượt**
 - Bồ công anh trồng một bông hoa vào ô trống.
-- Gió chọn một hướng chưa dùng. Hạt bay từ mọi bông hoa trên bàn theo hướng đó tới tận mép, rơi vào từng ô trống.
+- Gió chạm một cánh la bàn. Bàn hiện trước những ô hạt sẽ rơi, bấm Thổi thì mới chốt. Hạt bay từ mọi bông hoa trên bàn theo hướng đó tới tận mép, rơi vào từng ô trống.
 
 **Thắng thua**
 - Cả bàn kín hoa và hạt thì Bồ công anh thắng ngay.
-- Hết 7 vòng mà còn ô trống thì Gió thắng.
+- Hết 7 vòng mà còn ô trống thì Gió thắng. Ô còn trống được viền đỏ.
 
 **Cần biết**
 - Có 8 hướng gió, mỗi hướng chỉ dùng một lần.
+- Muốn ván dài hơn thì chọn bàn 8x8: 12 vòng, mỗi hướng thổi được hai lần.
 - Hạt không bay từ hạt, chỉ bay từ hoa.
 - Bàn 6x6 dễ cho Gió, bàn 5x5 dễ hơn cho Bồ công anh.
-- Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
-- Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
-
-## Truy đuổi quân mã
-
-**Mục tiêu**
-- Bắt quân mã của đối thủ hoặc làm nó hết đường đi.
-
-**Một lượt**
-- Đi quân mã của mình theo hình chữ L như trong cờ vua: 2 ô theo một hướng rồi rẽ ngang 1 ô. Xanh đi trước.
-- Ô vừa rời đi bị gạch bỏ, từ đó không ai vào được nữa.
-
-**Thắng thua**
-- Nhảy trúng ô của mã đối thủ thì thắng.
-- Đối thủ tới lượt mà không còn nước đi thì bạn cũng thắng.
-
-**Cần biết**
-- Mã vẫn nhảy qua được các ô bị gạch.
 - Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
 - Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
 
@@ -1663,8 +1596,10 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Khi không ai viết thêm được nữa, ai có số lớn nhất thì thắng. Bằng nhau thì hòa.
 
 **Cần biết**
-- Mỗi bên có sẵn 1, 2, 3 từ góc của mình. Chỉ so số lớn nhất, không cộng điểm.
+- Mỗi bên có sẵn 1, 2, 3 từ góc của mình. Bình thường chỉ so số lớn nhất.
+- Chủ phòng tick "Tính tổng" thì cộng tất cả các số của mỗi bên, tổng lớn hơn là thắng.
 - Hết chỗ viết thì mất lượt, bên kia viết tiếp.
+- Muốn ván dài: chọn bàn 8x8.
 - Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
 - Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
 
@@ -1675,32 +1610,34 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 
 **Một lượt**
 - Đầu ván hai bên lần lượt chọn một quả để đứng. Người chọn sau được đi trước.
-- Mỗi lượt bước sang một quả còn trống chạm vào quả đang đứng. Quả vừa rời đi bị tô kín.
+- Mỗi lượt bước sang một quả còn trống chạm vào quả đang đứng. Quả vừa rời đi đã hết mật nên héo.
 
 **Thắng thua**
 - Tới lượt mà không còn quả nào để bước sang thì thua.
 
 **Cần biết**
-- Quả đã tô kín thì không ai vào lại được. Không bước vào quả đối thủ đang đứng.
-- Chủ phòng chọn chùm 15, 21 hoặc 28 quả.
+- Quả đã héo thì không ai vào lại được. Không bước vào quả đối thủ đang đứng.
+- Chủ phòng chọn chùm 15, 21, 28 hoặc 45 quả.
+- Muốn ván dài: tick luật ong bay thẳng qua quả héo tới quả tươi đầu tiên. Chùm 45 quả luôn dùng luật này.
 - Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
 - Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
 
 ## Gạch que
 
 **Mục tiêu**
-- Đừng để mình phải gạch que cuối cùng.
+- Đừng để mình phải lấy que cuối cùng.
 
 **Một lượt**
-- Có 4 hàng: 1, 3, 5 và 7 que. Mỗi lượt gạch ít nhất 1 que, gạch bao nhiêu cũng được nhưng chỉ trong một hàng.
-- Chạm một que thì gạch từ que đó tới hết hàng. Máy hỏi lại số que trước khi gạch.
+- Có 4 hàng: 1, 3, 5 và 7 que. Mỗi lượt lấy ít nhất 1 que, lấy bao nhiêu cũng được nhưng chỉ trong một hàng.
+- Chạm từng que muốn lấy, que được chọn nhô lên. Chạm lại để bỏ chọn. Bấm nút Lấy để chốt.
 
 **Thắng thua**
-- Ai gạch que cuối cùng thì thua.
+- Ai lấy que cuối cùng thì thua.
 
 **Cần biết**
-- Chủ phòng có thể tick luật ngược lại: Gạch que cuối cùng thì thắng.
+- Chủ phòng có thể tick luật ngược lại: Lấy que cuối cùng thì thắng.
 - Người đi sau có lợi thế nếu tính kỹ.
+- Muốn ván dài: chọn 5 hàng, hàng cuối có 9 que.
 - Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
 - Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
 
@@ -1718,6 +1655,7 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 
 **Cần biết**
 - Số nhỏ nên để ở chỗ nguy hiểm, số lớn nên để xa các vòng còn trống.
+- Muốn ván dài: chọn tháp 9 tầng, mỗi người viết từ 1 tới 22.
 - Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
 - Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
 
@@ -1727,13 +1665,14 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Đừng tạo ra tam giác có cả 3 cạnh màu của mình.
 
 **Một lượt**
-- Có 6 chấm. Mỗi lượt chạm hai chấm để nối bằng một đường thẳng màu của mình. Hai chấm đã nối thì không nối lại.
+- Có 6 đinh. Mỗi lượt chạm hai đinh để căng một sợi dây màu của mình. Hai đinh đã có dây thì không căng lại.
 
 **Thắng thua**
 - Ai tạo ra tam giác 3 cạnh cùng màu của mình trước thì thua. Trò này không có hòa.
 
 **Cần biết**
-- Các đường được cắt nhau. Chỉ tính tam giác có cả 3 đỉnh là các chấm ban đầu.
+- Các dây được bắt chéo nhau. Chỉ tính tam giác có cả 3 đỉnh là các đinh ban đầu.
+- Muốn ván dài: chọn 8 đinh.
 - Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
 - Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
 
@@ -1753,6 +1692,7 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Hai vùng phải chung một đoạn ranh giới. Chỉ chạm nhau ở góc thì không tính.
 - Bản đồ có 45 vùng, mỗi ván một hình khác.
 - Chạm lại vùng vừa chọn để bỏ chọn.
+- Muốn ván dài: chọn bản đồ 70 vùng.
 - Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
 - Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
 
@@ -1762,17 +1702,18 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Là người vẽ chiếc thòng lọng cuối cùng.
 
 **Một lượt**
-- Đặt tay lên một chấm, kéo đường cong tới một chấm chưa ai dùng rồi thả ra. Chấm đó bị khoanh tròn.
-- Hoặc chạm hai chấm để máy tự tìm đường.
+- Đặt tay lên một cọc, kéo dây tới một cọc chưa ai dùng rồi thả ra. Cọc đó bị khoanh tròn.
+- Hoặc chạm hai cọc để máy tự tìm đường.
 
 **Thắng thua**
 - Tới lượt mà không còn cách vẽ thì thua.
 
 **Cần biết**
-- Nét vẽ không được cắt nét cũ, không tự cắt mình, không đi qua chấm khác và không ra ngoài bàn.
-- Mỗi chấm làm điểm bắt đầu tối đa 2 lần. Chấm có vạch bên dưới là đã dùng 1 lần.
-- Chấm bị khoanh, hoặc đã dùng 2 lần, thì mờ đi và không dùng được nữa.
-- Nét bút có độ dày, nên vẽ khéo có thể chặn đường của đối thủ.
+- Dây không được cắt dây cũ, không tự cắt mình, không đi qua cọc khác và không ra ngoài bàn.
+- Mỗi cọc làm điểm bắt đầu tối đa 2 lần. Cọc có vạch bên dưới là đã dùng 1 lần.
+- Cọc bị khoanh, hoặc đã dùng 2 lần, thì mờ đi và không dùng được nữa.
+- Dây có độ dày, nên kéo khéo có thể chặn đường của đối thủ.
+- Muốn ván dài: chọn 36 cọc.
 - Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
 - Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
 

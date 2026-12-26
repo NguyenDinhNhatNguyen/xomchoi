@@ -3,23 +3,28 @@
 import { cellName } from '../coords.js';
 export const id = 'lasso', name = 'Thòng lọng', SIDES = ['Xanh', 'Đỏ'];
 export const SIZE = 320, MAX_PTS = 120, LOOP = 11;
-const STEP = 4, M = SIZE / STEP, GAP = 5, FREE_R = 17, USED_R = 9; // GAP: room kept beside a line; *_R: room kept around a dot
+export const MODES = [['standard', '25 cọc'], ['big', '36 cọc, ván dài hơn']];
+let side0 = SIZE, M = SIZE / 4; // the board being worked on; set by use() before any geometry
+const use = (g) => { side0 = g.dots.length === 36 ? 380 : SIZE; M = side0 / STEP; };
+const STEP = 4, GAP = 5, FREE_R = 17, USED_R = 9; // GAP: room kept beside a line; *_R: room kept around a dot
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 const toSeg = (p, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy, t = l ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l)) : 0; return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy); };
 const turn = (p, q, r) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
 const crosses = (a, b, c, d) => turn(a, b, c) * turn(a, b, d) < 0 && turn(c, d, a) * turn(c, d, b) < 0;
 const cellAt = (k) => [(k % M) * STEP + STEP / 2, Math.floor(k / M) * STEP + STEP / 2];
 
-export const create = () => ({ dots: Array.from({ length: 25 }, (_, i) => [40 + (i % 5) * 60, 40 + Math.floor(i / 5) * 60]), starts: Array(25).fill(0), caught: Array(25).fill(false), curves: [], turn: 0, last: null });
+export const create = (opts = {}) => { const n = opts.mode === 'big' ? 6 : 5, c = n * n; return { dots: Array.from({ length: c }, (_, i) => [40 + (i % n) * 60, 40 + Math.floor(i / n) * 60]), starts: Array(c).fill(0), caught: Array(c).fill(false), curves: [], turn: 0, last: null }; };
+const wide = (g) => Math.sqrt(g.dots.length);
 const fresh = (g, i) => !g.starts[i] && !g.caught[i], canStart = (g, i) => !g.caught[i] && g.starts[i] < 2;
 const room = (g, i) => (fresh(g, i) || g.caught[i] ? FREE_R : USED_R);
 
 // Squares of a fine grid the pen may pass, numbered by connected area.
 const seen = new WeakMap();
 function field(g) {
+  use(g);
   if (seen.has(g)) return seen.get(g);
   const area = new Int16Array(M * M).fill(-1); // -1 blocked, 0 open, then the area number
-  for (let k = 0; k < M * M; k++) { const [x, y] = cellAt(k); if (x > 5 && y > 5 && x < SIZE - 5 && y < SIZE - 5 && g.dots.every((d, i) => dist([x, y], d) > room(g, i))) area[k] = 0; }
+  for (let k = 0; k < M * M; k++) { const [x, y] = cellAt(k); if (x > 5 && y > 5 && x < side0 - 5 && y < side0 - 5 && g.dots.every((d, i) => dist([x, y], d) > room(g, i))) area[k] = 0; }
   for (const c of g.curves) for (let n = 1; n < c.pts.length; n++) {
     const [a, b] = [c.pts[n - 1], c.pts[n]], lo = (v) => Math.max(0, Math.floor((v - GAP) / STEP)), hi = (v) => Math.min(M - 1, Math.floor((v + GAP) / STEP));
     for (let r = lo(Math.min(a[1], b[1])); r <= hi(Math.max(a[1], b[1])); r++) for (let q = lo(Math.min(a[0], b[0])); q <= hi(Math.max(a[0], b[0])); q++) if (area[r * M + q] === 0 && toSeg(cellAt(r * M + q), a, b) < GAP) area[r * M + q] = -1;
@@ -42,7 +47,7 @@ const linked = (f, a, b) => { for (const x of f.lands[a]) if (f.lands[b].has(x))
 export function moves(g, side) {
   if (side !== g.turn) return [];
   const f = field(g), out = [];
-  for (let a = 0; a < 25; a++) if (canStart(g, a)) for (let b = 0; b < 25; b++) if (a !== b && fresh(g, b) && linked(f, a, b)) out.push({ key: `${a}-${b}`, from: a, to: b });
+  for (let a = 0; a < g.dots.length; a++) if (canStart(g, a)) for (let b = 0; b < g.dots.length; b++) if (a !== b && fresh(g, b) && linked(f, a, b)) out.push({ key: `${a}-${b}`, from: a, to: b });
   return out;
 }
 export const end = (g) => (moves(g, g.turn).length ? null : { winner: 1 - g.turn, reason: 'lastlasso' });
@@ -74,9 +79,10 @@ const fit = (g, a, b, way) => { // tie the ends to the dot and to the loop
 
 // Why a line cannot be drawn, or null when it is fine.
 export function problem(g, a, b, pts) {
+  use(g);
   for (let i = 1; i < pts.length; i++) {
     const [p, q] = [pts[i - 1], pts[i]];
-    if ([p, q].some(([x, y]) => x < 4 || y < 4 || x > SIZE - 4 || y > SIZE - 4)) return 'Nét vẽ đi ra ngoài bàn';
+    if ([p, q].some(([x, y]) => x < 4 || y < 4 || x > side0 - 4 || y > side0 - 4)) return 'Nét vẽ đi ra ngoài bàn';
     for (const [k, d] of g.dots.entries()) if (k !== a && k !== b && toSeg(d, p, q) < room(g, k) - 5) return 'Nét vẽ chạm vào chấm khác';
     for (const c of g.curves) for (let j = 1; j < c.pts.length; j++) {
       if (crosses(p, q, c.pts[j - 1], c.pts[j])) return 'Nét vẽ cắt nét cũ';
@@ -108,7 +114,7 @@ export function apply(g, side, key) {
   }
   const starts = [...g.starts], caught = [...g.caught];
   starts[a]++; caught[b] = true;
-  return { g: { ...g, starts, caught, curves: [...g.curves, { s: side, a, b, pts: line }], turn: 1 - side, last: b }, cap: false, check: false, text: `${SIDES[side]} kéo từ ${cellName(a, 5, 5)} bắt ${cellName(b, 5, 5)}` };
+  return { g: { ...g, starts, caught, curves: [...g.curves, { s: side, a, b, pts: line }], turn: 1 - side, last: b }, cap: false, check: false, text: `${SIDES[side]} kéo từ ${cellName(a, wide(g), wide(g))} bắt ${cellName(b, wide(g), wide(g))}` };
 }
 
 // If no line ever closes a gap, only two counts matter: dots never used, and dots used once as a start.
@@ -122,6 +128,6 @@ export function pick(g, side, level, rng) {
   return near(good.length ? good : list);
 }
 export const view = (g) => ({
-  w: 5, h: 5, grid: 'paper', shape: 'dots', noflip: true, last: null, mark: g.last == null ? [] : [g.last], size: [SIZE, SIZE], at: g.dots, curves: g.curves, starts: g.starts, caught: g.caught, dots: g.dots, cells: Array(25).fill(null),
-  hint: 'Kéo từ một chấm tới chấm chưa dùng, hoặc chạm hai chấm để máy vẽ giúp.', note: 'Không cắt nét cũ. Chấm có vạch đã làm điểm đầu một lần, chấm mờ thì không dùng được nữa. Ai vẽ thòng lọng cuối cùng thì thắng.',
+  w: wide(g), h: wide(g), grid: 'paper', shape: 'dots', noflip: true, last: null, mark: g.last == null ? [] : [g.last], size: g.dots.length === 36 ? [380, 380] : [SIZE, SIZE], at: g.dots, curves: g.curves, starts: g.starts, caught: g.caught, dots: g.dots, cells: Array(g.dots.length).fill(null),
+  hint: 'Kéo dây từ một cọc tới cọc chưa dùng, hoặc chạm hai cọc để máy quăng giúp.', note: 'Dây không được cắt dây cũ. Cọc có vạch đã làm điểm đầu một lần, cọc mờ thì không dùng được nữa. Ai vẽ thòng lọng cuối cùng thì thắng.',
 });

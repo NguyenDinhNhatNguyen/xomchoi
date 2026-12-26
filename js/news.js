@@ -108,6 +108,7 @@ export function boardNews(prev, next, uid, you) {
   const out = same(prev, next) ? newLines(prev.lines, next.lines).filter((l) => l.check).map(() => say('Chiếu!', 'bad')) : [];
   if (next.kind === 'chess' && same(prev, next) && newLines(prev.lines, next.lines).some((l) => /nổ mất/.test(l.text))) out.push(say('Nổ!', 'bad'));
   if (next.kind === 'beasts' && same(prev, next)) for (const l of newLines(prev.lines, next.lines)) for (const m of l.text.matchAll(/, ([^,]+) sập bẫy/g)) out.push(say(`${m[1]} sập bẫy!`, 'bad'));
+  if (next.kind === 'grapes' && same(prev, next) && prev.lines.length < 2 && next.lines.length === 2) out.push(say(`${you(next.seats[next.lines[1].side])} chọn sau nên đi trước`));
   if (next.kind === 'hideout' && same(prev, next)) for (const l of newLines(prev.lines, next.lines)) { const [, fight] = l.text.split(': '); if (fight) out.push(say(cap(fight))); }
   if (next.kind === 'shobu' && same(prev, next) && newLines(prev.lines, next.lines).some((l) => /rơi khỏi bàn/.test(l.text))) out.push(say('Một quân rơi khỏi bàn!', 'bad'));
   if (next.kind === 'triarmy' && same(prev, next)) for (const l of newLines(prev.lines, next.lines)) {

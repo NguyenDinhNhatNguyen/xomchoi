@@ -37,8 +37,16 @@ import * as lasso from './paper/lasso.js';
 
 export const VARIANTS = { caro, xiangqi, chess, shogi, banqi, jungle, go, army, draughts, ganh, morris, hex, walls, triarmy, breakthrough, lines, beasts, drop, janggi, shobu, hideout, superxo, order, callrow, dandelion, knights, chain, grapes, sticks, blackhole, triangle, bridges, lasso };
 
-export function createGame({ seats, kind, opts = {}, clock = 0, now = roomNow(), rng = Math.random }) {
-  const v = VARIANTS[kind];
+// Whole games offered as a way to play another one: in the lobby they are modes, once started they run under their own name.
+export const EXTRA = {
+  caro: [['superxo', 'Siêu caro: 9 bàn nhỏ trong một bàn lớn'], ['order', 'Trật tự và hỗn loạn: hai bên hai mục tiêu'], ['callrow', 'Gọi hàng: bạn chọn hàng, đối thủ chọn ô']],
+  chess: [['knights', 'Truy đuổi quân mã: mỗi bên một quân mã']],
+};
+export const realKind = (kind, mode) => (EXTRA[kind]?.some(([k]) => k === mode) ? mode : kind);
+
+export function createGame({ seats, kind: asked, opts = {}, clock = 0, now = roomNow(), rng = Math.random }) {
+  const kind = realKind(asked, opts.mode), v = VARIANTS[kind];
+  if (kind !== asked) opts = { ...opts, mode: opts.size ?? 'standard' }; // the borrowed game has sizes of its own
   if (!v) throw new Error('Không có loại cờ này');
   if (seats?.length !== 2 || seats[0] === seats[1]) throw new Error('Cần chọn đúng 2 người chơi khác nhau');
   return {

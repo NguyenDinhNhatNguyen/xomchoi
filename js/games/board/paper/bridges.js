@@ -1,7 +1,8 @@
 // Bắc cầu, rules BA1-BA4 in docs/paper-rules.md. A map of 45 regions, new for every game. Key 'a-b-c': b is the middle region.
 export const id = 'bridges', name = 'Bắc cầu', SIDES = ['Xanh', 'Đỏ'];
 export const W = 340, H = 360;
-const N = 45, EDGE = 7; // regions must share at least this much border: touching at a corner is not next to each other
+export const MODES = [['standard', 'Bản đồ 45 vùng'], ['big', 'Bản đồ 70 vùng, ván dài hơn']];
+const EDGE = 7; // regions must share at least this much border: touching at a corner is not next to each other
 const cut = (poly, p, q, j) => { // keep the part of poly nearer to p than to q; the new border remembers region j
   const out = [], side = ([x, y]) => (x - p[0]) ** 2 + (y - p[1]) ** 2 - (x - q[0]) ** 2 - (y - q[1]) ** 2;
   poly.forEach((a, i) => {
@@ -12,25 +13,26 @@ const cut = (poly, p, q, j) => { // keep the part of poly nearer to p than to q;
   });
   return out;
 };
-const cells = (pts) => pts.map((p, i) => pts.reduce((poly, q, j) => (i === j ? poly : cut(poly, p, q, j)), [[0, 0, -1], [W, 0, -1], [W, H, -1], [0, H, -1]]));
+const cells = (pts, [W, H]) => pts.map((p, i) => pts.reduce((poly, q, j) => (i === j ? poly : cut(poly, p, q, j)), [[0, 0, -1], [W, 0, -1], [W, H, -1], [0, H, -1]]));
 const centre = (poly) => { let a = 0, x = 0, y = 0; poly.forEach((p, i) => { const q = poly[(i + 1) % poly.length], k = p[0] * q[1] - q[0] * p[1]; a += k; x += (p[0] + q[0]) * k; y += (p[1] + q[1]) * k; }); return [x / (3 * a), y / (3 * a)]; };
 const r1 = (v) => Math.round(v * 10) / 10;
 
-function draw(rng) {
+function draw(rng, N, size) {
+  const [W, H] = size;
   let pts = [];
   while (pts.length < N) { // far from the points already there, so no region is tiny
     let best = null, far = -1;
     for (let k = 0; k < 12; k++) { const p = [rng() * W, rng() * H], d = Math.min(1e9, ...pts.map((q) => Math.hypot(p[0] - q[0], p[1] - q[1]))); if (d > far) { far = d; best = p; } }
     pts.push(best);
   }
-  for (let k = 0; k < 2; k++) pts = cells(pts).map(centre);
-  const polys = cells(pts), border = pts.map(() => ({}));
+  for (let k = 0; k < 2; k++) pts = cells(pts, size).map(centre);
+  const polys = cells(pts, size), border = pts.map(() => ({}));
   polys.forEach((poly, i) => poly.forEach((a, k) => { const b = poly[(k + 1) % poly.length]; if (a[2] >= 0 && Math.hypot(a[0] - b[0], a[1] - b[1]) >= EDGE) border[i][a[2]] = [r1((a[0] + b[0]) / 2), r1((a[1] + b[1]) / 2)]; }));
   const near = border.map((b, i) => Object.keys(b).map(Number).filter((j) => border[j][i]));
-  return { pts: polys.map((p) => centre(p).map(r1)), polys: polys.map((p) => p.map(([x, y]) => [r1(x), r1(y)])), near, border };
+  return { pts: polys.map((p) => centre(p).map(r1)), polys: polys.map((p) => p.map(([x, y]) => [r1(x), r1(y)])), near, border, size };
 }
 
-export const create = (opts = {}, rng = Math.random) => ({ map: draw(rng), used: Array(N).fill(null), bridges: [], turn: 0, last: null });
+export const create = (opts = {}, rng = Math.random) => ({ map: opts.mode === 'big' ? draw(rng, 70, [430, 440]) : draw(rng, 45, [W, H]), used: Array(opts.mode === 'big' ? 70 : 45).fill(null), bridges: [], turn: 0, last: null });
 const open = (near, used, b) => near[b].filter((a) => used[a] == null);
 const any = (near, used) => used.some((u, b) => u == null && open(near, used, b).length >= 2);
 const triples = (near, used) => used.flatMap((u, b) => { if (u != null) return []; const l = open(near, used, b); return l.flatMap((a, i) => l.slice(i + 1).map((c) => [a, b, c])); });
@@ -59,7 +61,7 @@ export function pick(g, side, level, rng) {
   return list.find((t) => { const n = [...g.used]; for (const r of t) n[r] = 2; return !wins(n); })?.join('-') ?? any1();
 }
 export const view = (g) => ({
-  w: N, h: 1, grid: 'paper', shape: 'map', noflip: true, trail: true, last: null, mark: g.last ?? [], size: [W, H], polys: g.map.polys, at: g.map.pts, bridges: g.bridges,
+  w: g.used.length, h: 1, grid: 'paper', shape: 'map', noflip: true, trail: true, last: null, mark: g.last ?? [], size: g.map.size, polys: g.map.polys, at: g.map.pts, bridges: g.bridges,
   cells: g.used.map((s) => (s == null ? null : { k: 'taken', s })),
   hint: 'Chạm lần lượt 3 vùng liền nhau còn trống để bắc cầu.', note: 'Cầu xong thì cả 3 vùng đó đóng lại. Ai bắc được cây cầu cuối cùng thì thắng.',
 });

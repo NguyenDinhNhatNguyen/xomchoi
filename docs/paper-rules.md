@@ -27,6 +27,7 @@ Chỗ ghi (tự quyết) là bài gốc không nói rõ.
 - **BC2:** Gió chọn một trong 8 hướng chưa dùng.
 - **BC3:** Hạt bay từ mọi bông hoa theo hướng đó tới mép bàn, rơi vào từng ô trống.
 - **BC4:** Phủ kín bàn thì Bồ công anh thắng ngay. Hết 7 vòng còn ô trống thì Gió thắng.
+- **BC5 (tự quyết, cho ván dài hơn):** Bàn 8x8, 12 vòng, mỗi hướng thổi được hai lần. Bot mức vừa đấu 12 ván: Bồ công anh thắng 8, Gió thắng 4.
 
 ## Truy đuổi quân mã
 - **QM1:** Bàn 8x8, hai mã ở hai góc đối diện (a1 và h8). Xanh đi trước.
@@ -40,9 +41,10 @@ Chỗ ghi (tự quyết) là bài gốc không nói rõ.
 - **CS3:** Được rẽ nhánh từ số cũ.
 - **CS4:** Không ai viết thêm được thì số lớn nhất thắng, bằng nhau thì hòa (tự quyết).
 - **CS5 (tự quyết):** Hết chỗ viết thì mất lượt.
+- **CS6 (tick để bật):** So tổng tất cả các số của mỗi bên thay cho số lớn nhất.
 
 ## Chùm nho
-- **CN1:** Chùm 21 quả, thêm chùm 15 và 28 quả để chọn (tự quyết). Hai bên lần lượt chọn một quả để đứng.
+- **CN1:** Chùm 21 quả, thêm chùm 15, 28 và 45 quả để chọn (tự quyết). Hai bên lần lượt chọn một quả để đứng.
 - **CN2:** Người chọn sau đi trước.
 - **CN3:** Mỗi lượt sang một quả trống chạm quả đang đứng. Quả rời đi bị tô, không ai vào lại.
 - **CN4:** Tới lượt mà hết chỗ đi thì thua.
@@ -75,3 +77,16 @@ Chỗ ghi (tự quyết) là bài gốc không nói rõ.
 - **TL2:** Mỗi chấm làm điểm đầu tối đa 2 lần. Chấm đã bị khoanh thì không kéo tiếp được.
 - **TL3:** Nét vẽ không cắt nét cũ, không ra ngoài bàn, không qua chấm khác. Nét bút có độ dày nên phải còn khe đủ rộng mới đi qua được (tự quyết).
 - **TL4:** Ai vẽ chiếc cuối cùng thì thắng.
+
+## Bản dài (chốt ngày 26/12, người dùng thấy ván hết nhanh quá)
+Bản gốc vẫn là mặc định. Số lượt là trung bình khi bot mức vừa đấu nhau, bản gốc rồi tới bản dài.
+- **DD1 Trật tự và hỗn loạn:** 8x8, cần 3 hàng 5 dấu (17 lên 37 lượt, nghiêng về Trật tự) hoặc 4 hàng (63 lượt, nghiêng về Hỗn loạn). 6 dấu liền tính hai hàng.
+- **DD2 Gọi hàng:** 6x6, 4 dấu liền (22 lên 47).
+- **DD3 Truy đuổi quân mã:** 10x10, không bắt quân (34 lên 52).
+- **DD4 Chuỗi số:** 8x8 (30 lên 58).
+- **DD5 Chùm nho (CN5):** Ong bay thẳng qua quả héo tới quả tươi đầu tiên, ong kia chặn đường. Chùm 45 quả luôn dùng luật này (17 lên 43).
+- **DD6 Gạch que:** 5 hàng, thêm hàng 9 que (9 lên 13).
+- **DD7 Hố đen:** 9 tầng, 45 vòng, số 1 tới 22 (20 lên 44).
+- **DD8 Né tam giác:** 8 đinh (14 lên 24).
+- **DD9 Bắc cầu:** 70 vùng (13 lên 19).
+- **DD10 Thòng lọng:** 36 cọc (15 lên 21).
