@@ -40,3 +40,26 @@ Chỗ ghi (tự quyết) là bài gốc không nói rõ.
 - **CS3:** Được rẽ nhánh từ số cũ.
 - **CS4:** Không ai viết thêm được thì số lớn nhất thắng, bằng nhau thì hòa (tự quyết).
 - **CS5 (tự quyết):** Hết chỗ viết thì mất lượt.
+
+## Chùm nho
+- **CN1:** Chùm 21 quả, thêm chùm 15 và 28 quả để chọn (tự quyết). Hai bên lần lượt chọn một quả để đứng.
+- **CN2:** Người chọn sau đi trước.
+- **CN3:** Mỗi lượt sang một quả trống chạm quả đang đứng. Quả rời đi bị tô, không ai vào lại.
+- **CN4:** Tới lượt mà hết chỗ đi thì thua.
+
+## Gạch que
+- **GQ1:** 4 hàng 1, 3, 5, 7 que.
+- **GQ2:** Mỗi lượt gạch ít nhất 1 que trong đúng một hàng.
+- **GQ3:** Gạch que cuối cùng thì thua.
+- **GQ4 (tick để bật):** Gạch que cuối cùng thì thắng.
+
+## Hố đen
+- **HD1:** Tháp 6 tầng, 21 vòng tròn.
+- **HD2:** Hai bên thay phiên viết 1 tới 10 theo thứ tự tăng dần.
+- **HD3:** Vòng trống còn lại là hố đen, hút mọi số chạm vào nó.
+- **HD4:** Tổng bị hút thấp hơn thì thắng, bằng nhau thì hòa (tự quyết).
+
+## Né tam giác
+- **NT1:** 6 chấm. Mỗi lượt nối hai chấm chưa nối.
+- **NT2:** Đường được cắt nhau.
+- **NT3:** Ai tạo tam giác 3 cạnh của mình trước thì thua. Chỉ tính tam giác có đỉnh là các chấm.

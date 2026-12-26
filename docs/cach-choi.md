@@ -1484,6 +1484,75 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
 - Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
 
+## Chùm nho
+
+**Mục tiêu**
+- Là người cuối cùng còn chỗ để đi trên chùm nho.
+
+**Một lượt**
+- Đầu ván hai bên lần lượt chọn một quả để đứng. Người chọn sau được đi trước.
+- Mỗi lượt bước sang một quả còn trống chạm vào quả đang đứng. Quả vừa rời đi bị tô kín.
+
+**Thắng thua**
+- Tới lượt mà không còn quả nào để bước sang thì thua.
+
+**Cần biết**
+- Quả đã tô kín thì không ai vào lại được. Không bước vào quả đối thủ đang đứng.
+- Chủ phòng chọn chùm 15, 21 hoặc 28 quả.
+- Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
+- Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
+
+## Gạch que
+
+**Mục tiêu**
+- Đừng để mình phải gạch que cuối cùng.
+
+**Một lượt**
+- Có 4 hàng: 1, 3, 5 và 7 que. Mỗi lượt gạch ít nhất 1 que, gạch bao nhiêu cũng được nhưng chỉ trong một hàng.
+- Chạm một que thì gạch từ que đó tới hết hàng. Máy hỏi lại số que trước khi gạch.
+
+**Thắng thua**
+- Ai gạch que cuối cùng thì thua.
+
+**Cần biết**
+- Chủ phòng có thể tick luật ngược lại: Gạch que cuối cùng thì thắng.
+- Người đi sau có lợi thế nếu tính kỹ.
+- Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
+- Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
+
+## Hố đen
+
+**Mục tiêu**
+- Để hố đen hút của mình ít điểm hơn đối thủ.
+
+**Một lượt**
+- Tháp có 21 vòng tròn. Hai bên thay phiên viết số vào vòng trống, mỗi người lần lượt từ 1 tới 10.
+
+**Thắng thua**
+- Viết hết số thì còn đúng một vòng trống, đó là hố đen. Nó hút mọi số chạm vào nó.
+- Ai có tổng số bị hút thấp hơn thì thắng. Bằng nhau thì hòa.
+
+**Cần biết**
+- Số nhỏ nên để ở chỗ nguy hiểm, số lớn nên để xa các vòng còn trống.
+- Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
+- Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
+
+## Né tam giác
+
+**Mục tiêu**
+- Đừng tạo ra tam giác có cả 3 cạnh màu của mình.
+
+**Một lượt**
+- Có 6 chấm. Mỗi lượt chạm hai chấm để nối bằng một đường thẳng màu của mình. Hai chấm đã nối thì không nối lại.
+
+**Thắng thua**
+- Ai tạo ra tam giác 3 cạnh cùng màu của mình trước thì thua. Trò này không có hòa.
+
+**Cần biết**
+- Các đường được cắt nhau. Chỉ tính tam giác có cả 3 đỉnh là các chấm ban đầu.
+- Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
+- Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
+
 # Cả nhà quanh bàn
 
 ## Chinh phạt bản đồ

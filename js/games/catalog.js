@@ -11,7 +11,7 @@ export const GROUPS = [
   { id: 'hidden-side', name: 'Phe ẩn, lừa nhau', color: '#8b6cff', games: ['wolf', 'liar', 'west', 'case', 'gold', 'bluffdeck', 'liardice', 'gunpoker', 'roles', 'court'] },
   { id: 'cards', name: 'Đánh bài', color: '#e5484d', games: ['card', 'egg', 'tienlen', 'sam', 'phom', 'maubinh', 'tusac', 'xidach', 'poker', 'baicao', 'hearts', 'letter', 'feast', 'oldmaid', 'gofish', 'greed'] },
   { id: 'duel', name: 'Cờ hai người', color: '#e0b040', games: ['xiangqi', 'chess', 'caro', 'go', 'draughts', 'breakthrough', 'lines', 'ganh', 'jungle', 'banqi', 'triarmy', 'army', 'shogi', 'morris', 'hex', 'walls', 'oanquan', 'ships'] },
-  { id: 'paper', name: 'Giấy bút', color: '#4f8fd6', games: ['superxo', 'order', 'callrow', 'dandelion', 'knights', 'chain'] },
+  { id: 'paper', name: 'Giấy bút', color: '#4f8fd6', games: ['superxo', 'order', 'callrow', 'dandelion', 'knights', 'chain', 'grapes', 'sticks', 'blackhole', 'triangle'] },
   { id: 'table', name: 'Cả nhà quanh bàn', color: '#2fb37a', games: ['conquest', 'island', 'land', 'ludo', 'estate', 'halma', 'domino', 'mahjong', 'dots', 'loto', 'baucua'] },
   { id: 'luck', name: 'Nhanh tay, hên xui', color: '#22b8cf', games: ['stack', 'dash', 'hop', 'wall', 'ice', 'tower', 'croc', 'pirate', 'slap', 'spot', 'memory', 'bomb'] },
   { id: 'talk', name: 'Đoán và tám chuyện', color: '#e86fa3', games: ['quiz', 'jumble', 'rebus', 'songs', 'wave', 'codes', 'draw', 'twotruths', 'truthdare'] },

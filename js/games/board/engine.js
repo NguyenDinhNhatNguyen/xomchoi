@@ -23,8 +23,12 @@ import * as callrow from './paper/callrow.js';
 import * as dandelion from './paper/dandelion.js';
 import * as knights from './paper/knights.js';
 import * as chain from './paper/chain.js';
+import * as grapes from './paper/grapes.js';
+import * as sticks from './paper/sticks.js';
+import * as blackhole from './paper/blackhole.js';
+import * as triangle from './paper/triangle.js';
 
-export const VARIANTS = { caro, xiangqi, chess, shogi, banqi, jungle, go, army, draughts, ganh, morris, hex, walls, triarmy, breakthrough, lines, superxo, order, callrow, dandelion, knights, chain };
+export const VARIANTS = { caro, xiangqi, chess, shogi, banqi, jungle, go, army, draughts, ganh, morris, hex, walls, triarmy, breakthrough, lines, superxo, order, callrow, dandelion, knights, chain, grapes, sticks, blackhole, triangle };
 
 export function createGame({ seats, kind, opts = {}, clock = 0, now = roomNow(), rng = Math.random }) {
   const v = VARIANTS[kind];

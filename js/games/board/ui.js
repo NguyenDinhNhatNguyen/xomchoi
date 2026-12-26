@@ -1,6 +1,6 @@
 // Board game screens. The host device runs engine.js; the two players send moves, everyone else watches.
 import { seatsFor, lastSeats } from '../../seats.js';
-import { paperPiece, paperLines, paperTop } from './paper-ui.js';
+import { paperPiece, paperLines, paperTop, paperShape } from './paper-ui.js';
 import { triPiece, triMap, triZone } from './triarmy-art.js';
 import { now as roomNow } from '../../clock.js';
 import * as net from '../../net.js';
@@ -24,7 +24,7 @@ const REASON = {
   fifty: '50 nước không ăn quân, không đi tốt', long: 'ván quá 400 lượt đi',
   den: 'vào được hang đối thủ', bothGone: 'hai bên cùng hết quân', nomoves: 'bên kia hết nước đi', allTaken: 'bên kia hết quân', connect: 'nối được hai cạnh', goal: 'tới được hàng đích',
   boom: 'làm nổ Vua bên kia', hill: 'Vua lên được đồi', checks: 'chiếu đủ 3 lần', race: 'Vua về đích trước', bothHome: 'hai Vua cùng về đích', lostAll: 'mất hết quân trước', stuck: 'hết nước đi trước', cluster: 'nối hết quân thành một cụm',
-  three: 'đủ 3 ô thẳng hàng', filled: 'lấp đầy bàn, không ai có 5 dấu liền', covered: 'phủ kín bàn', gaps: 'hết 7 vòng vẫn còn ô trống', caught: 'bắt được quân mã', highest: 'có số lớn nhất', tie: 'bằng nhau',wiped: 'bên kia hết quân', flipquiet: '50 lượt không lật, không ăn quân',
+  three: 'đủ 3 ô thẳng hàng', filled: 'lấp đầy bàn, không ai có 5 dấu liền', covered: 'phủ kín bàn', gaps: 'hết 7 vòng vẫn còn ô trống', caught: 'bắt được quân mã', highest: 'có số lớn nhất', laststick: 'que cuối cùng đã bị gạch', hole: 'hố đen hút ít điểm hơn', triangle: 'bên kia tạo tam giác trước', tie: 'bằng nhau',wiped: 'bên kia hết quân', flipquiet: '50 lượt không lật, không ăn quân',
 };
 const parse = (v) => { try { return typeof v === 'string' ? JSON.parse(v) : null; } catch { return null; } };
 const NS = 'http://www.w3.org/2000/svg';
@@ -224,6 +224,7 @@ export function mount(root, ctx) {
       pos = (i) => { const [x, y] = xy(i); return [2 + unit(x), 2 + unit(y)]; };
       size = (i) => [(i % b.w) % 2 ? G : S, Math.floor(i / b.w) % 2 ? G : S];
     }
+    if (b.shape) ({ W, H: Hh, pos } = paperShape(b, S));
     const targets = sel == null ? new Set() : new Set(moves.filter((m) => m.from === sel).map((m) => m.to));
     const risky = (i) => moves.every((m) => m.from !== sel || m.to !== i || m.ask); // only suicidal ways to go there
     const movable = new Set(moves.filter((m) => m.from != null).map((m) => m.from));
@@ -278,7 +279,7 @@ export function mount(root, ctx) {
         g.append(svg('line', { x1: x1 + mx * k, y1: y1 + my * k, x2: x2 + mx * k, y2: y2 + my * k, class: `edge e${s}` }));
       }
     } else if (b.grid === 'paper') {
-      g.append(...paperLines(b, S, pad));
+      g.append(...paperLines(b, S, W, Hh, pos));
     } else if (b.grid === 'wall') {
       // nothing: the grooves are drawn as cells
     } else {
@@ -290,14 +291,15 @@ export function mount(root, ctx) {
     const lastSet = new Set([b.last?.from, b.last?.to].filter((x) => x != null));
     const markSet = new Set(b.mark ?? []);
     for (let i = 0; i < b.w * b.h; i++) {
+      if (b.skip?.[i]) continue;
       const [cx, cy] = pos(i), c = b.cells[i];
       const dark = (b.grid === 'checker' || b.grid === 'draughts') && (i % b.w + Math.floor(i / b.w)) % 2 === 1;
       const cls = ['cell', dark && 'dark', b.terrain?.[i], c?.fog && 'fog', lastSet.has(i) && 'last', sel === i && 'sel', markSet.has(i) && 'mark', b.check === i && 'checked'].filter(Boolean).join(' ');
       const [sw, sh] = size(i), hexPts = () => [0, 1, 2, 3, 4, 5].map((k) => { const a = Math.PI / 3 * k + Math.PI / 6; return `${cx + S * 0.57 * Math.cos(a)},${cy + S * 0.57 * Math.sin(a)}`; }).join(' ');
-      const kids = [b.grid === 'hex' ? svg('polygon', { points: hexPts(), class: `${cls} hexcell` }) : svg('rect', { x: cx - sw / 2, y: cy - sh / 2, width: sw, height: sh, class: cls })];
+      const kids = [b.shape ? svg('circle', { cx, cy, r: b.shape === 'ring' ? 13 : S * 0.47, class: `${cls} round` }) : b.grid === 'hex' ? svg('polygon', { points: hexPts(), class: `${cls} hexcell` }) : svg('rect', { x: cx - sw / 2, y: cy - sh / 2, width: sw, height: sh, class: cls })];
       if (c && !c.fog) kids.push(...pieceEl(kind, c, cx, cy, S));
       const full = c && !c.fog;
-      if (targets.has(i)) kids.push(svg('circle', { cx, cy, r: full ? S * 0.46 : 6, class: risky(i) ? 'target danger' : full ? 'target ring' : 'target' }));
+      if (targets.has(i)) kids.push(svg('circle', { cx, cy, r: b.shape === 'ring' ? 17 : full ? S * 0.46 : 6, class: risky(i) ? 'target danger' : full || b.shape === 'ring' ? 'target ring' : 'target' }));
       g.append(svg('g', { onclick: () => tap(i), role: 'button', 'aria-label': `Ô ${i % b.w + 1}-${Math.floor(i / b.w) + 1}` }, ...kids));
     }
     if (b.grid === 'paper') g.append(...paperTop(b, S, pad));
@@ -306,6 +308,14 @@ export function mount(root, ctx) {
     const xs = [0, b.w - 1].map((x) => P(x, 0)[0]), ys = [0, b.h - 1].map((y) => P(0, y)[1]);
     const edge = { top: Math.min(...ys) - half - 12, bottom: Math.max(...ys) + half + 13, left: Math.min(...xs) - half - 12, right: Math.max(...xs) + half + 12 };
     for (const [axis, side, label] of coordsFor(kind, b)) {
+      if (b.shape) { // letters along the longest row, numbers at the start of each row
+        const base = b.shape === 'pyramid' ? b.h - 1 : 0;
+        for (let k = 0; k < (axis === 'x' ? b.w : b.h); k++) {
+          const [px, py] = axis === 'x' ? P(k, base) : P(0, k), up = b.shape === 'ring' ? 0 : b.shape === 'pyramid' ? S * 0.66 : -S * 0.68;
+          g.append(svg('text', { x: axis === 'x' ? px : px - S * 0.68, y: axis === 'x' ? py + up : py, class: 'coord' + (b.shape === 'ring' ? ' dot-name' : '') }, label(k)));
+        }
+        continue;
+      }
       const n = axis === 'x' ? b.w : b.h;
       for (let k = 0; k < n; k++) {
         const t = label(k);
@@ -394,7 +404,7 @@ export function mount(root, ctx) {
     if (pub.phase === 'over') {
       const r = pub.result;
       const title = r.winner == null ? 'Hòa' : `${name(r.winner)} thắng`;
-      return show(root, h('div', { class: 'card ' + (r.winner === ctx.uid ? 'win' : r.winner == null ? '' : 'lose') }, h('h2', {}, `${title} (${REASON[r.reason] ?? r.reason})`)),
+      return show(root, h('div', { class: 'card ' + (r.winner === ctx.uid ? 'win' : r.winner == null ? '' : 'lose') }, h('h2', {}, `${title} (${r.winner == null && r.reason === 'hole' ? 'hố đen hút bằng nhau' : REASON[r.reason] ?? r.reason})`)),
         players(), ...board, log,
         ctx.isHost && h('div', { class: 'row' }, h('button', { class: 'primary', onclick: () => start(true) }, 'Ván mới, đổi lượt đi trước'), h('button', { onclick: backToLobby }, icon('home'), 'Về sảnh')));
     }

@@ -16,6 +16,7 @@ export function coordsFor(kind, b) {
     case 'go': case 'caro': return [['x', 'bottom', (k) => LETTERS[k]], ['x', 'top', (k) => LETTERS[k]], ['y', 'left', fromBottom], ['y', 'right', fromBottom]];
     case 'hex': return [['x', 'top', abc], ['y', 'left', (k) => String(k + 1)]];
     case 'walls': return [['x', 'bottom', (k) => (k % 2 ? '' : abc(k / 2))], ['y', 'left', (k) => (k % 2 ? '' : String((b.h + 1) / 2 - k / 2))]];
+    case 'triangle': return [['x', 'top', (k) => 'ABCDEF'[k]], ['y', 'left', () => '']]; // six dots, letters only
     default: return [['x', 'bottom', abc], ['y', 'left', fromBottom]];
   }
 }

@@ -18,21 +18,39 @@ export function paperPiece(c, cx, cy, S) {
     const y = cy - S * 0.08, rays = Array.from({ length: 10 }, (_, n) => { const a = (n * Math.PI) / 5, x2 = cx + Math.cos(a) * S * 0.27, y2 = y + Math.sin(a) * S * 0.27; return [`M${cx} ${y}L${x2} ${y2}`, el('circle', { cx: x2, cy: y2, r: 1.7, class: 'puff' })]; });
     return [el('path', { class: 'stem', d: `M${cx} ${y}Q${cx + 3} ${cy + S * 0.2} ${cx - 1} ${cy + S * 0.42}` }), el('path', { class: 'rays', d: rays.map((r) => r[0]).join('') }), ...rays.map((r) => r[1]), el('circle', { cx, cy: y, r: 3, class: 'heart' })];
   }
+  if (c.k === 'pawn') return [el('circle', { cx, cy, r: S * 0.27, class: `pawn i${c.s}` }), el('circle', { cx: cx - S * 0.08, cy: cy - S * 0.09, r: S * 0.06, class: 'shine' })];
+  if (c.k === 'juice') return [el('circle', { cx, cy, r: S * 0.43, class: 'juice' }), el('path', { class: 'hatch', d: [-0.24, -0.08, 0.08, 0.24].map((o) => `M${cx + S * (o - 0.14)} ${cy + S * 0.24}L${cx + S * (o + 0.14)} ${cy - S * 0.24}`).join('') })];
+  if (c.k === 'hole') return [el('circle', { cx, cy, r: S * 0.45, class: 'hole' }), el('path', { class: 'swirl', d: `M${cx} ${cy}q${S * 0.1} ${-S * 0.12} ${S * 0.17} ${S * 0.03}t${-S * 0.2} ${S * 0.2}t${-S * 0.28} ${-S * 0.22}t${S * 0.3} ${-S * 0.33}` })];
+  if (c.k === 'stick') return [el('path', { class: `stick${c.by == null ? '' : ' gone'}`, d: `M${cx + wob(k)} ${cy - S * 0.36}L${cx - wob(k)} ${cy + S * 0.36}` }), ...(c.by == null ? [] : [el('path', { class: ink(c.by), d: `M${cx - S * 0.26} ${cy + S * 0.2}L${cx + S * 0.26} ${cy - S * 0.2 + wob(k + 1)}` })])];
   if (c.k === 'seed') return [el('path', { class: 'rays', d: `M${cx} ${cy + 6}V${cy - 3}M${cx} ${cy - 3}L${cx - 5} ${cy - 8}M${cx} ${cy - 3}V${cy - 9}M${cx} ${cy - 3}L${cx + 5} ${cy - 8}` }), el('ellipse', { cx, cy: cy + 7, rx: 1.8, ry: 3.2, class: 'seed' })];
   return [];
 }
 
+// Boards that are not squares: a pyramid, a bunch of grapes (upside-down pyramid) or six dots in a ring.
+export function paperShape(b, S) {
+  const n = b.w, row = S * 0.87;
+  if (b.shape === 'ring') { const R = 92; return { W: 240, H: 220, pos: (i) => [120 + R * Math.cos((i * Math.PI) / 3), 110 + R * Math.sin((i * Math.PI) / 3)] }; }
+  const top = b.shape === 'bunch' ? S * 1.3 : 0; // room for the stalk
+  return { W: n * S + 8, H: (n - 1) * row + S + 8 + top, pos: (i) => { const r = Math.floor(i / n), c = i % n; return [4 + S / 2 + (b.shape === 'bunch' ? c + r / 2 : c + (n - 1 - r) / 2) * S, 4 + S / 2 + top + r * row]; } };
+}
+
 // The page and the ruled lines under the squares.
-export function paperLines(b, S, pad) {
-  const out = [], M = 22, W = b.w * S + pad * 2, H = b.h * S + pad * 2;
+export function paperLines(b, S, W, H, pos) {
+  const out = [], M = 22;
   let d = '';
   for (let p = -M + 10; p < W + M; p += 10) d += `M${p} ${-M}V${H + M}`;
   for (let p = -M + 10; p < H + M; p += 10) d += `M${-M} ${p}H${W + M}`;
   out.push(el('path', { d, class: 'oly' }));
+  if (b.shape === 'bunch') { // the stalk and two leaves above the first row
+    const x = W / 2, y = pos(0)[1] - S * 0.95;
+    out.push(el('path', { class: 'stalk', d: `M${x} ${y + S * 0.5}q-3 -20 4 -44` }), el('path', { class: 'leaf', d: `M${x} ${y - 6}q-14 -24 -46 -16q8 10 2 16q18 10 44 0z` }), el('path', { class: 'leaf', d: `M${x + 2} ${y - 6}q12 -24 44 -18q-6 10 0 16q-20 12 -44 2z` }), el('path', { class: 'vein', d: `M${x} ${y - 6}q-20 -6 -36 -8M${x + 2} ${y - 6}q18 -6 34 -8` }));
+  }
+  for (const l of b.lines ?? []) { const [x1, y1] = pos(l.a), [x2, y2] = pos(l.b); out.push(el('path', { class: `${ink(l.s)}${l.s ? ' dash' : ''}${l.bold ? ' bold' : ''}`, d: `M${x1} ${y1}L${x2} ${y2}` })); }
   return out;
 }
 // Drawn over the squares: the player's own ruled lines and the large marks of small boards already won.
 export function paperTop(b, S, pad) {
+  if (b.shape || b.plain) return [];
   const out = [], w = b.w * S, h = b.h * S;
   const rule = (x1, y1, x2, y2, k, fat) => out.push(el('path', { class: `rule${fat ? ' fat' : ''}`, d: `M${x1} ${y1}Q${(x1 + x2) / 2 + wob(k)} ${(y1 + y2) / 2 + wob(k + 5)} ${x2} ${y2}` }));
   for (let i = 0; i <= b.w; i++) rule(pad + i * S, pad, pad + i * S, pad + h, i, b.thick && i % b.thick === 0);
