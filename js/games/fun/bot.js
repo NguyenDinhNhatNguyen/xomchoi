@@ -17,6 +17,8 @@ import { legal as legalQ, sow as sowQ } from './oanquan.js';
 import { movable, target, abs as absL, HOME, TRACK } from './ludo.js';
 import { bestMove as halmaBest, reach as halmaReach } from './halma.js';
 import { isSuit as mjSuit } from './mahjong.js';
+import { power as tcPower, setsOf as tcSets, fullSet as tcFull } from './tamcuc.js';
+import { isWin as mxWin } from './xqmahjong.js';
 import { arrange as tsArrange, locked as tsLocked, typeOf as tsType } from './tusac.js';
 import { hot as slapHot } from './slap.js';
 import { isTrue as bdTrue } from './bluffdeck.js';
@@ -508,10 +510,47 @@ function tusac(v, _p, _me, level, rng) {
   return { kind: 'discard', card: from.reduce((a, b) => (friends(b) < friends(a) ? b : a)) };
 }
 
+// Tam Cúc: counts what is still out. A set is worth playing when few unseen cards can beat it.
+function tamcuc(v, _p, me, level, rng) {
+  if (v.phase === 'show') return { kind: 'show', yes: true };
+  const hand = [...v.hand].sort((a, b) => tcPower([a]) - tcPower([b])), low = hand.slice(0, v.need || 1);
+  if (v.phase === 'dump') return { kind: 'play', cards: low };
+  const out = tcFull(); // shortcut: only the last trick is remembered, not every card played this hand
+  for (const k of [...v.hand, ...(v.last?.plays ?? []).flatMap((p) => p.cards ?? [])]) { const i = out.indexOf(k); if (i >= 0) out.splice(i, 1); }
+  const left = v.counts[me], others = v.seats.length - 1, held = Math.min(1, (left * others) / Math.max(1, out.length));
+  const chance = (cards) => {
+    const p = tcPower(cards);
+    if (cards.length === 1) return (1 - held * 0.75) ** out.filter((k) => tcPower([k]) > p).length;
+    const better = tcSets(out).filter((s) => s.length === cards.length && tcPower(s) > p).length;
+    return (1 - (cards.length === 2 ? 0.16 : 0.1) * held) ** better;
+  };
+  const noise = () => rng() * (level === 'easy' ? 1.2 : level === 'medium' ? 0.25 : 0.05);
+  if (v.phase === 'lead') { // win big, or get rid of a small card
+    const best = v.sets.map((s) => ({ s, v: chance(s) * s.length * v.seats.length - (s.length === 1 ? 0.12 * tcPower(s) * (1 - chance(s)) : 0) + noise() })).sort((a, b) => b.v - a.v)[0];
+    return { kind: 'play', cards: best.s };
+  }
+  const mine = tcSets(v.hand).filter((s) => s.length === v.need).map((s) => ({ s, c: chance(s) + noise() * 0.3 })).sort((a, b) => a.c - b.c);
+  const good = mine.find((x) => x.c > (level === 'hard' ? 0.45 : 0.35)); // the cheapest set that should be enough
+  return { kind: 'play', cards: good ? good.s : v.need > 1 && mine.length ? mine.at(-1).s : low };
+}
+
+// Mạt chược cờ tướng: keep the four tiles that most unseen tiles can finish, now or one draw later.
+function xqmahjong(v, _p, _me, level, rng) {
+  if (v.canWin) return { kind: 'win' };
+  if (level === 'easy' && rng() < 0.35) return { kind: 'discard', card: pick(v.hand, rng) };
+  const out = tcFull(); for (const k of [...v.hand, ...Object.values(v.discards).flat()]) { const i = out.indexOf(k); if (i >= 0) out.splice(i, 1); }
+  const kinds = [...new Set(out)], count = (k) => out.filter((x) => x === k).length, drop = (h, i) => h.filter((_, j) => j !== i);
+  const outs = (h) => kinds.reduce((n, k) => n + (mxWin([...h, k]) ? count(k) : 0), 0);
+  const value = (h) => { const now = outs(h); return now * 40 + (level === 'medium' && now ? 0 : kinds.reduce((n, k) => { const h5 = [...h, k]; return n + count(k) * Math.max(...h5.map((_, i) => outs(drop(h5, i)))); }, 0)); };
+  let best = null, top = -1;
+  v.hand.forEach((k, i) => { if (v.hand.indexOf(k) !== i) return; const x = value(drop(v.hand, i)) + rng(); if (x > top) { top = x; best = k; } });
+  return { kind: 'discard', card: best };
+}
+
 // CH6: solves now and then, so people get time to think
 const solver = (v, _p, _me, level, rng) => (v.key && rng() < (level === 'easy' ? 0.04 : level === 'hard' ? 0.12 : 0.07) ? { kind: 'try', ...v.key } : null);
 
-const BRAINS = { faces: (v, _p, _me, level, rng) => facesBot(v, level, rng), conquest: (v, _p, me, level, rng) => conquestBot(v, me, level, rng), island: (v, _p, me, level, rng) => islandBot(v, me, level, rng), land: (_v, p, me, level, rng) => landBot(p.view, me, level, rng), wall: (_v, p, me, level, rng) => botPlay(p.view, me, level, rng), stack: (_v, p, me, level, rng) => stackBot(p.view, me, level, rng), dash: (_v, p, me, level, rng) => dashBot(p.view, me, level, rng), hop: (_v, p, me, level, rng) => hopBot(p.view, me, level, rng), jumble: solver, rebus: solver, west, case: caseBot, ice, tower, croc: pickFree, pirate: pickFree, greed, gunpoker, roles, bluffpoker, bluffdeck, guess, memory, oldmaid, gofish, bomb, whomost, ships, liardice, dots, oanquan, ludo, quiz, estate, halma, domino, loto, mahjong, tusac, slap, spot, gold };
+const BRAINS = { faces: (v, _p, _me, level, rng) => facesBot(v, level, rng), conquest: (v, _p, me, level, rng) => conquestBot(v, me, level, rng), island: (v, _p, me, level, rng) => islandBot(v, me, level, rng), land: (_v, p, me, level, rng) => landBot(p.view, me, level, rng), wall: (_v, p, me, level, rng) => botPlay(p.view, me, level, rng), stack: (_v, p, me, level, rng) => stackBot(p.view, me, level, rng), dash: (_v, p, me, level, rng) => dashBot(p.view, me, level, rng), hop: (_v, p, me, level, rng) => hopBot(p.view, me, level, rng), jumble: solver, rebus: solver, west, case: caseBot, ice, tower, croc: pickFree, pirate: pickFree, greed, gunpoker, roles, bluffpoker, bluffdeck, guess, memory, oldmaid, gofish, bomb, whomost, ships, liardice, dots, oanquan, ludo, quiz, estate, halma, domino, loto, mahjong, tusac, tamcuc, xqmahjong, slap, spot, gold };
 export function think(kind, view, pub, me, level, rng = Math.random) {
   return view && BRAINS[kind] ? BRAINS[kind](view, pub, me, level, rng) : null;
 }

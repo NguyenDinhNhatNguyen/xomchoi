@@ -153,4 +153,4 @@ Cập nhật: 23/12/2026. Mỗi game sẽ được chốt luật và lập kế 
 
 ### 9. Bộ cờ tướng (yêu cầu ngày 26/12)
 - [x] Cờ Mãn Châu, Cờ tướng mini, Cờ ba quân, Cờ tướng Hàn Quốc, Shōbu, Trận giấu quân.
-- [ ] Tam Cúc, Mạt chược cờ tướng.
+- [x] Tam Cúc, Mạt chược cờ tướng.

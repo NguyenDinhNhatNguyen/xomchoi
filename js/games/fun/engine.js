@@ -33,6 +33,8 @@ import * as halma from './halma.js';
 import * as domino from './domino.js';
 import * as mahjong from './mahjong.js';
 import * as tusac from './tusac.js';
+import * as tamcuc from './tamcuc.js';
+import * as xqmahjong from './xqmahjong.js';
 import * as loto from './loto.js';
 import * as slap from './slap.js';
 import * as spot from './spot.js';
@@ -49,7 +51,7 @@ import * as tower from './tower.js';
 import * as croc from './croc.js';
 import * as pirate from './pirate.js';
 
-export const GAMES = { guess, memory, oldmaid, gofish, bomb, whomost, twotruths, truthdare, ships, faces, ludo, oanquan, dots, liardice, quiz, jumble, rebus, songs, wall, stack, dash, hop, land, island, conquest, wave, codes, draw, estate, halma, domino, mahjong, tusac, loto, slap, spot, gold, bluffdeck, bluffpoker, roles, west, case: casefile, gunpoker, greed, ice, tower, croc, pirate };
+export const GAMES = { guess, memory, oldmaid, gofish, bomb, whomost, twotruths, truthdare, ships, faces, ludo, oanquan, dots, liardice, quiz, jumble, rebus, songs, wall, stack, dash, hop, land, island, conquest, wave, codes, draw, estate, halma, domino, mahjong, tusac, tamcuc, xqmahjong, loto, slap, spot, gold, bluffdeck, bluffpoker, roles, west, case: casefile, gunpoker, greed, ice, tower, croc, pirate };
 
 export function createGame({ seats, kind, opts = {}, rng = Math.random }) {
   const v = GAMES[kind];

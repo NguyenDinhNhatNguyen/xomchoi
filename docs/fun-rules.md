@@ -341,6 +341,26 @@ Nguồn: bộ bài theo pagat.com/rummy/si_se_pai.html, cách chơi theo cs.cmu.
 - **TS11 Luật thêm (tick để bật):** Có quằn thì nhân đôi điểm. Người đánh ra lá cho người khác tới phải trả thay cả bàn.
 - **TS12 Hết giờ:** Máy bỏ qua, khui, hoặc đánh giúp một lá lẻ.
 
+## Tam Cúc (2-4 người, chốt ngày 26/12)
+- **TC1:** 32 lá như một bộ cờ tướng: mỗi màu 1 Tướng, 2 Sĩ, 2 Tượng, 2 Xe, 2 Pháo, 2 Mã, 5 Tốt. 4 người mỗi người 8 lá, 2 người 16 lá. 3 người bỏ 1 Tốt đỏ, 1 Tốt đen, mỗi người 10 lá.
+- **TC2:** Người gọi ra 1, 2 hoặc 3 lá. Ván đầu người ngồi đầu gọi, các ván sau xoay vòng.
+- **TC3:** Gọi hai là đôi giống nhau cùng màu. Gọi ba là Tướng Sĩ Tượng hoặc Xe Pháo Mã cùng màu.
+- **TC4:** Tướng, Sĩ, Tượng, Xe, Pháo, Mã, Tốt từ lớn tới nhỏ. Cùng loại thì đỏ hơn đen. Bộ Tướng Sĩ Tượng hơn bộ Xe Pháo Mã.
+- **TC5:** Mọi người khác chọn kín đúng số lá đó rồi cùng lật.
+- **TC6:** Bài lớn nhất ăn hết quân của lượt và gọi tiếp. Không có bộ hợp lệ thì úp bỏ, không được tranh, không lộ lá. Bằng nhau thì người gần người gọi hơn được (mình tự quyết).
+- **TC7:** Hết bài thì ai thu nhiều quân nhất thắng. Nhiều ván thì cộng dồn.
+- **TC8 (ô tick, theo Wikipedia tiếng Việt):** Lượt gọi đầu của ván không ra Tướng, Sĩ. 3 người thì cấm cả Tượng. Trên tay toàn lá bị cấm thì được ra.
+- **TC9 (ô tick):** Người gọi ở lượt cuối thắng bằng đôi Tốt đen thì cộng 2, bằng Xe Pháo Mã đen thì cộng 3. Bị đè thì người đè cộng gấp đôi. Các nguồn ghi khác nhau, ở đây theo Wikipedia tiếng Việt.
+- **TC10 (ô tick):** Đầu ván có 4 hoặc 5 Tốt cùng màu thì được trình, giữ luôn số quân đó, người khác bỏ cùng số lá không tính cho ai. Ngũ tử được giành quyền gọi. Tứ tử chỉ giành quyền gọi khi chơi 3 người.
+
+## Mạt chược cờ tướng (2-4 người, chốt ngày 26/12)
+- **MX1:** 32 quân của một bộ cờ tướng. Mỗi người 4 quân. Người đi trước bốc quân thứ năm.
+- **MX2:** Ù khi 5 quân gồm một bộ ba và một đôi. Bộ ba: Tướng Sĩ Tượng, Xe Pháo Mã, hoặc ba Tốt, cùng màu. Đôi: hai quân giống nhau cùng màu.
+- **MX3:** Mỗi lượt bốc một quân rồi bỏ một quân. Máy tự bốc.
+- **MX4:** Được ù bằng quân người khác vừa bỏ. Không được lấy quân đó để làm việc khác.
+- **MX5 (mình tự quyết):** Nhiều người cùng ù một quân thì người gần lượt hơn được.
+- **MX6:** Hết quân để bốc thì ván hòa. Người ù đi đầu ván sau. Hết số ván thì ai ù nhiều nhất thắng.
+
 ## Miền Tây (4-7 người)
 Kiểu chơi phe ẩn bắn nhau theo khoảng cách. Tên, nhân vật, hình, số lá và cách gieo may rủi do mình tự đặt.
 - **MT1 Vai:** 4 người: 1 Cảnh sát trưởng, 1 Kẻ phản bội, 2 Băng cướp. 5 người thêm 1 Phó cảnh sát. 6 người thêm 1 Băng cướp nữa. 7 người thêm 1 Phó cảnh sát nữa. Chỉ Cảnh sát trưởng lật vai và đi trước.

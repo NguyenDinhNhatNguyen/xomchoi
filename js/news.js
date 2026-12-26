@@ -20,7 +20,7 @@ export function feed(show) {
 // Which log lines are big news, per game. null: that screen announces its own events. Small moves stay in the log only.
 export const HOT = {
   ludo: /đá một|về đích|xuất/, oanquan: /ăn \d/, dots: /khép/, halma: /về đích|loại/, domino: /hết quân|Ván tắc/, mahjong: /^(phỗng|kháng|ăn|Ù|Tự bốc|Hết quân)/,
-  estate: /phá sản|Kẹt xe|^mua|đấu giá|hội chợ|bay tới|đồng ý đổi|trả nợ|thuê|hội|thưởng|phạt/i, tusac: /^(ăn|làm khạp)/, loto: /kinh/i, slap: /đập/, spot: /tìm ra|chạm sai/,
+  estate: /phá sản|Kẹt xe|^mua|đấu giá|hội chợ|bay tới|đồng ý đổi|trả nợ|thuê|hội|thưởng|phạt/i, tusac: /^(ăn|làm khạp)/, tamcuc: /^(ăn|trình)/, xqmahjong: /^(ù|Hết quân)/, loto: /kinh/i, slap: /đập/, spot: /tìm ra|chạm sai/,
   gold: /gãy|sửa|sập|vàng|soi/, bomb: /không hợp lệ|gạch từ/, oldmaid: /đôi/, gofish: /được \d+ lá|trúng lá/, memory: /trúng cặp/, liardice: /cược|bắt nói dối/,
   wall: /đứng ngoài/, stack: /thả trượt|đứng ngoài/, dash: /về đích|đứng ngoài/, hop: /vấp|đứng ngoài/, land: /^xong/, conquest: /chiếm được|bị loại|đổi thẻ/, island: /đổ ra 7|xây làng|lên phố|dời bọn cướp|dùng lá|đổi hàng với/, quiz: /hết giờ/, jumble: /Đáp án/, rebus: /Đáp án/, songs: /đáp án|ra đề|bỏ lượt/i, wave: /gợi ý|hết giờ/, codes: /gợi ý|:|dừng/, draw: /đoán đúng|hết giờ|bỏ lượt/, truthdare: /quay trúng/, twotruths: /lật câu/, whomost: null, guess: null,
   ships: null, faces: /^(hỏi|đoán|trả lời)/, ice: /rơi thêm/, tower: null, croc: null, pirate: null, greed: /nổ|bắt một người/, bluffdeck: /úp/, bluffpoker: /hô/, gunpoker: /tố|bỏ bài/, roles: /./,

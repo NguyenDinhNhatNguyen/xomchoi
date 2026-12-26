@@ -36,6 +36,7 @@ import { landScreen } from './land-ui.js';
 import { islandScreen } from './island-ui.js';
 import { conquestScreen } from './conquest-ui.js';
 import { tusacScreen } from './tusac-ui.js';
+import { tamcucScreen, xqmahjongScreen } from './xqcards-ui.js';
 import { westScreen } from './west-ui.js';
 import { caseScreen } from './case-ui.js';
 import { shipsScreen } from './ships-ui.js';
@@ -65,6 +66,8 @@ const INTRO = {
   mahjong: ['4 người, thiếu thì thêm bot. Mỗi lượt bốc một quân rồi đánh một quân.', 'Ghép đủ 4 bộ (3 số liên tiếp cùng hoa, hoặc 3 quân giống nhau) và 1 đôi là Ù.', 'Người khác đánh ra quân bạn cần thì được Phỗng, Kháng, Ăn hoặc Ù.'],
   case: ['Máy giấu một nghi phạm, một hung khí và một nơi. Các lá còn lại chia cho mọi người.', 'Tới lượt thì nêu một bộ ba. Người kế có lá trùng phải cho riêng bạn xem một lá.', 'Ghi sổ, loại trừ dần, rồi kết án. Sai thì hết quyền phá án.'],
   west: ['Mỗi người có vai bí mật. Chỉ Cảnh sát trưởng lộ mặt.', 'Mỗi lượt rút 2 lá, đánh bài và bắn tối đa một phát vào người trong tầm súng.', 'Băng cướp phải hạ Cảnh sát trưởng. Phe cảnh sát phải hạ hết cướp và kẻ phản bội.'],
+  tamcuc: ['Bộ bài 32 lá, chia đều. Người gọi ra một lá, một đôi hoặc bộ ba, người khác chọn kín cùng số lá rồi cùng lật.', 'Bài lớn nhất ăn hết quân của lượt và được gọi tiếp. Ai thu nhiều quân nhất thì thắng.'],
+  xqmahjong: ['Mỗi người 4 quân cờ tướng. Tới lượt thì bốc một quân, bỏ một quân.', 'Ù khi có một bộ ba và một đôi. Bộ ba: Tướng Sĩ Tượng, Xe Pháo Mã, hoặc ba Tốt, cùng màu.'],
   tusac: ['Bộ bài 4 màu, mỗi người 20 lá. Ăn lá người trước đánh hoặc khui một lá, ghép thành bộ rồi đánh ra một lá.', 'Bộ gồm: đôi, khạp, quằn, Tướng Sĩ Tượng, Xe Pháo Mã, 3-4 Chốt khác màu. Tướng đứng lẻ cũng được.', 'Không còn lá lẻ nào là tới. Điểm là điểm ảo.'],
   slap: ['Máy lật lá ra giữa bàn liên tục.', 'Gặp lá bàn tay hoặc hai lá giống nhau liền nhau thì bấm ĐẬP thật nhanh để lấy cả chồng.', 'Đập sai mất 2 lá. Ai nhiều lá nhất thì thắng.'],
   spot: ['Lá của bạn và lá giữa luôn có đúng một hình chung.', 'Tìm ra thì chạm vào hình đó trước người khác để lấy lá giữa.', 'Chạm sai bị khóa tới lá sau. Lấy nhiều lá nhất thì thắng.'],
@@ -247,7 +250,7 @@ export function mount(root, ctx) {
     const score = v.scores ?? (v.books && Object.fromEntries(Object.entries(v.books).map(([u, b]) => [u, b.length])));
     return h('div', { class: 'box seats' }, pub.seats.map((u) => {
       const turn = pub.waiting.includes(u) && !GAMES[pub.kind].hidden;
-      const extra = [v.broken?.[u] && 'gãy cuốc', v.counts && `${v.counts[u]} ${pub.kind === 'liardice' ? 'xúc xắc' : ['domino', 'mahjong'].includes(pub.kind) ? 'quân' : 'lá'}`, score?.[u] != null && `${score[u]} ${v.books ? 'bộ' : 'điểm'}`, v.holder === u && 'cầm bom', v.cash && (v.out.includes(u) ? 'phá sản' : `${v.cash[u]} tiền${v.jailed[u] != null ? ' · kẹt xe' : ''}`), v.team && `đội ${TEAMS[v.team[u]]}${v.captain.includes(u) ? ', đội trưởng' : ''}`].filter(Boolean).join(' · ');
+      const extra = [v.broken?.[u] && 'gãy cuốc', v.counts && `${v.counts[u]} ${pub.kind === 'liardice' ? 'xúc xắc' : ['domino', 'mahjong', 'xqmahjong'].includes(pub.kind) ? 'quân' : 'lá'}`, score?.[u] != null && `${score[u]} ${v.books ? 'bộ' : 'điểm'}`, v.holder === u && 'cầm bom', v.cash && (v.out.includes(u) ? 'phá sản' : `${v.cash[u]} tiền${v.jailed[u] != null ? ' · kẹt xe' : ''}`), v.team && `đội ${TEAMS[v.team[u]]}${v.captain.includes(u) ? ', đội trưởng' : ''}`].filter(Boolean).join(' · ');
       return h('div', { class: 'row' + (turn ? ' turn' : '') }, h('strong', {}, `${turn ? '▶ ' : ''}${name(u)}${u === ctx.uid ? ' (bạn)' : ''}`), h('span', { class: 'muted' }, extra));
     }));
   }
@@ -1048,6 +1051,8 @@ export function mount(root, ctx) {
   const BAR = barScreens({ you, name, send: (a) => send(a), render: () => render(), uid: ctx.uid });
   const greed = greedScreen({ you, send: (a) => send(a), uid: ctx.uid });
   const tusac = tusacScreen({ you, send: (a) => send(a), render: () => render(), uid: ctx.uid });
+  const tamcuc = tamcucScreen({ you, send: (a) => send(a), render: () => render(), uid: ctx.uid });
+  const xqmahjong = xqmahjongScreen({ you, send: (a) => send(a), render: () => render(), uid: ctx.uid });
   const casefile = caseScreen({ you, name, send: (a) => send(a), render: () => render(), uid: ctx.uid });
   const ships = shipsScreen({ you, name, send: (a) => send(a), render: () => render(), uid: ctx.uid, seats: () => pub.seats });
   const faces = facesScreen({ you, send: (a) => send(a), render: () => render(), uid: ctx.uid, round: () => pub.round });
@@ -1061,14 +1066,14 @@ export function mount(root, ctx) {
   const arcadeUi = arcadeScreen({ you, name, uid: ctx.uid, send: (a) => { if (mine?.round === pub.round) send(a); }, rerender: () => render() });
   const LIVE = { wall, stack: arcadeUi, dash: arcadeUi, hop: arcadeUi }; // each device runs its own game and draws it by itself
   const TOYS = toyScreens({ you, send: (a) => send(a), render: () => render() });
-  const RENDER = { faces, songs, conquest, island, land, ...BAR, ...TOYS, ...WORDS, greed, tusac, west, case: casefile, guess, memory, oldmaid, gofish, bomb, whomost, twotruths, truthdare, ships, liardice, dots, oanquan, ludo, quiz, wave, codes, draw, estate, halma, domino, mahjong, loto, slap, spot, gold };
+  const RENDER = { faces, songs, conquest, island, land, ...BAR, ...TOYS, ...WORDS, greed, tusac, tamcuc, xqmahjong, west, case: casefile, guess, memory, oldmaid, gofish, bomb, whomost, twotruths, truthdare, ships, liardice, dots, oanquan, ludo, quiz, wave, codes, draw, estate, halma, domino, mahjong, loto, slap, spot, gold };
 
   function summary(v) {
     if (pub.kind === 'whomost') return (v.results ?? []).map((r) => {
       const best = Object.entries(r.counts).sort((a, b) => b[1] - a[1])[0];
       return h('div', { class: 'row' }, h('span', {}, r.q), h('strong', {}, `${name(best[0])} (${best[1]})`));
     });
-    if (['ice', 'tower', 'croc', 'pirate', 'ships', 'faces', 'west', 'case', 'tusac', 'oanquan', 'land', 'island', 'conquest'].includes(pub.kind)) return RENDER[pub.kind](v, null); // the last picture is the fun part
+    if (['ice', 'tower', 'croc', 'pirate', 'ships', 'faces', 'west', 'case', 'tusac', 'tamcuc', 'xqmahjong', 'oanquan', 'land', 'island', 'conquest'].includes(pub.kind)) return RENDER[pub.kind](v, null); // the last picture is the fun part
     if (['jumble', 'rebus', 'songs'].includes(pub.kind)) return RENDER[pub.kind](v, null);
     if (LIVE[pub.kind]) return LIVE[pub.kind].summary(v, pub.kind, pub.seats);
     if (pub.kind === 'guess') return [h('p', {}, `Số bí mật: ${v.secret}`)];
@@ -1095,7 +1100,7 @@ export function mount(root, ctx) {
     }
     if (LIVE[pub.kind]) return LIVE[pub.kind].draw(root, pub, log);
     const hidden = GAMES[pub.kind].hidden;
-    return show(root, h('p', { class: 'game-title' }, GAMES[pub.kind].name), !['land', 'island', 'conquest'].includes(pub.kind) && players(v),
+    return show(root, h('p', { class: 'game-title' }, GAMES[pub.kind].name), !['land', 'island', 'conquest', 'tamcuc', 'xqmahjong'].includes(pub.kind) && players(v),
       !me && h('p', { class: 'muted' }, 'Bạn đang xem ván này.'),
       me && !hidden && !['loto', 'slap', 'spot'].includes(pub.kind) && h('p', { class: me.waiting ? 'your-turn' : 'muted' }, me.waiting ? 'Tới lượt bạn. ' : 'Chờ người khác... ', timer),
       me && !hidden && TURN_TIP[pub.kind] && coach(me.waiting || ['loto', 'slap', 'spot'].includes(pub.kind) ? [TURN_TIP[pub.kind]].map((x) => (typeof x === 'function' ? x(v) : x))[0] : 'Chờ người khác làm xong lượt...', me.waiting),

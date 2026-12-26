@@ -114,6 +114,8 @@ const ART = {
   domino: `<rect x="7" y="2.5" width="10" height="19" rx="1.5"/><path d="M7 12h10"/>${dot(12, 7.25)}${dot(9.8, 14.8)}${dot(14.2, 18.8)}`,
   case: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/><path class="a" d="M8.5 9a2 2 0 1 1 2.7 1.9c-.5.2-.7.6-.7 1.1"/><circle class="f a" cx="10.5" cy="14" r=".9"/>',
   west: '<path class="a" d="M12 2.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6.1-5.4-3-5.4 3 1.2-6.1-4.5-4.2 6.1-.7z"/><circle cx="12" cy="11.5" r="2"/>',
+  tamcuc: '<path d="M4 4h6v16H4zM11 3h6v17h-6z"/><path class="a" d="M18.500 5.500l3 .8-3.300 14-1.200-.3M7 8v3M14 7v3M5.500 15h3M12.500 15h3"/>',
+  xqmahjong: '<circle cx="7" cy="8" r="4"/><circle cx="17" cy="8" r="4"/><circle cx="12" cy="16.500" r="4"/><path class="a" d="M5.500 8h3M15.500 8h3M10.500 16.500h3M12 15v3"/>',
   tusac: '<rect x="3" y="5" width="4" height="14"/><rect x="7.7" y="3" width="4" height="14"/><rect x="12.4" y="5" width="4" height="14"/><rect class="a" x="17.1" y="7" width="4" height="14"/>',
   mahjong: '<rect x="5" y="3" width="14" height="18" rx="2"/><circle class="a" cx="12" cy="12" r="3.5"/><circle class="f a" cx="12" cy="12" r="1.1"/>',
 };

@@ -700,6 +700,34 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 **Thời gian**
 - Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
 
+## Tam Cúc
+
+**Mục tiêu**
+- Thu được nhiều quân nhất khi hết bài.
+
+**Một lượt**
+- Người gọi ra một lá, một đôi giống nhau cùng màu, hoặc bộ ba cùng màu: Tướng Sĩ Tượng, hoặc Xe Pháo Mã.
+- Những người khác chọn kín cùng số lá, rồi cả bàn cùng lật.
+- Không có đôi hay bộ ba hợp lệ thì chọn đủ số lá để úp bỏ. Lá úp bỏ không được tranh và không ai thấy.
+
+**Thắng thua**
+- Bài lớn nhất ăn hết quân của lượt đó và được gọi tiếp.
+- Hết bài thì ai thu nhiều quân nhất thắng. Chơi nhiều ván thì cộng dồn.
+
+**So bài**
+- Từ lớn tới nhỏ: Tướng, Sĩ, Tượng, Xe, Pháo, Mã, Tốt. Cùng loại thì đỏ hơn đen.
+- Bộ Tướng Sĩ Tượng lớn hơn bộ Xe Pháo Mã.
+- Bằng nhau thì người ngồi gần người gọi hơn được ăn.
+
+**Luật thêm, chủ phòng tick để bật**
+- Lượt gọi đầu không được ra Tướng, Sĩ. Chơi 3 người thì cấm cả Tượng.
+- Kết: gọi đôi Tốt đen ở lượt cuối mà thắng thì cộng 2, bộ Xe Pháo Mã đen thì cộng 3. Bị người khác đè thì người đè được gấp đôi.
+- Tứ tử là 4 Tốt cùng màu, ngũ tử là 5. Đầu ván trình ra thì giữ luôn, người khác phải bỏ cùng số lá. Ngũ tử được giành quyền gọi.
+
+**Cần biết**
+- 4 người mỗi người 8 lá, 2 người mỗi người 16 lá. 3 người thì bỏ một Tốt đỏ và một Tốt đen, mỗi người 10 lá.
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
 ## Xì dách
 
 **Mục tiêu**
@@ -1967,6 +1995,30 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 **Cần biết**
 - Thứ tự ưu tiên khi nhiều người cùng muốn một quân: Ù, rồi Phỗng hoặc Kháng, rồi Ăn.
 - Chạm một quân để chọn, chạm lần nữa để đánh.
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+## Mạt chược cờ tướng
+
+**Mục tiêu**
+- Gom một bộ ba và một đôi trước mọi người.
+
+**Một lượt**
+- Mỗi người cầm 4 quân. Tới lượt thì máy bốc cho một quân, rồi bạn bỏ một quân ra giữa bàn.
+- Đủ bộ thì bấm Ù. Quân người khác vừa bỏ mà làm bạn đủ bộ thì cũng được ù.
+
+**Thắng thua**
+- Ù thì được tính một ván thắng và đi đầu ván sau.
+- Hết quân để bốc mà chưa ai ù thì ván hòa.
+- Hết số ván thì ai ù nhiều nhất thắng.
+
+**Các bộ**
+- Bộ ba: Tướng Sĩ Tượng, Xe Pháo Mã, hoặc ba Tốt. Ba quân phải cùng màu.
+- Đôi: hai quân giống nhau và cùng màu.
+- Ví dụ: Xe đỏ, Pháo đỏ, Mã đỏ và hai Sĩ đen.
+
+**Cần biết**
+- Dùng đúng 32 quân của một bộ cờ tướng.
+- Hai người cùng ù một quân thì người gần lượt hơn được.
 - Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
 
 ## Nối ô vuông
