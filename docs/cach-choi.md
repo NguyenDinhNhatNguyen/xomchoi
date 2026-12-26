@@ -1138,6 +1138,41 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
 - Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
 
+## Đại chiến muông thú
+
+**Mục tiêu**
+- Đưa một con Thỏ của mình tới hàng cuối bên kia.
+
+**Một lượt**
+- Đầu ván Vàng xếp quân trong hai hàng của mình, rồi tới Bạc. Muốn nhanh thì bấm Xếp xong để dùng cách xếp sẵn.
+- Mỗi lượt đi 1 tới 4 bước, chia cho mấy quân cũng được. Mỗi bước sang ô trống kề bên theo hàng ngang hoặc dọc.
+- Đi xong thì bấm Xong lượt. Đủ 4 bước thì máy tự chuyển lượt. Bấm Làm lại lượt để đi lại từ đầu lượt.
+
+**Thắng thua**
+- Hết lượt mà có Thỏ ở hàng cuối bên kia thì thắng.
+- Bên nào mất hết Thỏ thì thua.
+- Tới lượt mà không còn nước đi thì thua.
+
+**Sức mạnh**
+- Từ mạnh tới yếu: Voi, Lạc đà, Ngựa, Chó, Mèo, Thỏ. Số ghi trên quân là sức mạnh.
+- Thỏ không được tự đi lùi.
+- Đứng cạnh quân địch mạnh hơn mà không có quân mình bên cạnh thì bị đóng băng, không đi được. Quân bị đóng băng hiện mờ.
+
+**Đẩy và kéo**
+- Đẩy: chạm quân địch yếu hơn đang đứng cạnh quân mình, rồi chạm ô muốn đẩy nó tới. Quân mình bước vào ô nó vừa đứng.
+- Kéo: đi quân mình sang ô trống rồi chọn kéo theo quân địch yếu hơn đứng cạnh.
+- Mỗi lần đẩy hoặc kéo tốn 2 bước.
+
+**Ô bẫy**
+- Có 4 ô bẫy: c3, f3, c6, f6. Quân đứng trên bẫy mà không có quân mình bên cạnh thì mất.
+- Không ai ăn quân trực tiếp. Muốn loại quân địch thì đẩy hoặc kéo nó vào bẫy.
+
+**Cần biết**
+- Hết lượt thì thế cờ phải khác đầu lượt, và không được lặp cùng một thế lần thứ ba.
+- Sau 150 lượt mỗi bên mà chưa ai thắng thì hòa.
+- Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
+- Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
+
 ## Cờ úp lật bài
 
 **Mục tiêu**

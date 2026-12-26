@@ -25,7 +25,8 @@ const REASON = {
   fifty: '50 nước không ăn quân, không đi tốt', long: 'ván quá 400 lượt đi',
   den: 'vào được hang đối thủ', bothGone: 'hai bên cùng hết quân', nomoves: 'bên kia hết nước đi', allTaken: 'bên kia hết quân', connect: 'nối được hai cạnh', goal: 'tới được hàng đích',
   boom: 'làm nổ Vua bên kia', hill: 'Vua lên được đồi', checks: 'chiếu đủ 3 lần', race: 'Vua về đích trước', bothHome: 'hai Vua cùng về đích', lostAll: 'mất hết quân trước', stuck: 'hết nước đi trước', cluster: 'nối hết quân thành một cụm',
-  three: 'đủ 3 ô thẳng hàng', filled: 'lấp đầy bàn, không ai có 5 dấu liền', covered: 'phủ kín bàn', gaps: 'hết 7 vòng vẫn còn ô trống', caught: 'bắt được quân mã', highest: 'có số lớn nhất', laststick: 'que cuối cùng đã bị gạch', hole: 'hố đen hút ít điểm hơn', lastbridge: 'bắc cây cầu cuối cùng', lastlasso: 'vẽ thòng lọng cuối cùng', triangle: 'bên kia tạo tam giác trước', tie: 'bằng nhau',wiped: 'bên kia hết quân', flipquiet: '50 lượt không lật, không ăn quân',
+  three: 'đủ 3 ô thẳng hàng', filled: 'lấp đầy bàn, không ai có 5 dấu liền', covered: 'phủ kín bàn', gaps: 'hết 7 vòng vẫn còn ô trống', caught: 'bắt được quân mã', highest: 'có số lớn nhất', laststick: 'que cuối cùng đã bị gạch', hole: 'hố đen hút ít điểm hơn', lastbridge: 'bắc cây cầu cuối cùng', lastlasso: 'vẽ thòng lọng cuối cùng',
+  home: 'Thỏ về tới đích', rabbits: 'bên kia mất hết Thỏ', toolong: '150 lượt mỗi bên chưa phân thắng bại', triangle: 'bên kia tạo tam giác trước', tie: 'bằng nhau',wiped: 'bên kia hết quân', flipquiet: '50 lượt không lật, không ăn quân',
 };
 const parse = (v) => { try { return typeof v === 'string' ? JSON.parse(v) : null; } catch { return null; } };
 const NS = 'http://www.w3.org/2000/svg';
@@ -83,8 +84,8 @@ export function pieceEl(kind, c, cx, cy, S) {
       !c.hid && txt(ARMY_TITLE[c.t] ?? c.t, `rank p${c.s}`, { y: cy + 1 }), !c.hid && /^\d$/.test(c.t) && svg('text', { x: cx + w / 2 - 3, y: cy - hh / 2 + 7, class: `rank-n p${c.s}` }, c.t)].filter(Boolean);
   }
   if (c.s === 'h') return [svg('circle', { cx, cy, r: S * 0.42, class: 'disc back' })];
-  if (BEAST[c.t]) { // cờ thú: the faces look alike, so each piece carries its name and rank
-    const tag = BEAST[c.t], w = 6 + tag.length * 5;
+  if (c.tag || BEAST[c.t]) { // cờ thú: the faces look alike, so each piece carries its name and rank
+    const tag = c.tag ?? BEAST[c.t], w = 6 + tag.length * 5;
     return [svg('circle', { cx, cy, r: S * 0.44, class: `piece p${c.s}` }), picSvg(c.t, cx - S * 0.26, cy - S * 0.38, S * 0.52, `p${c.s}`), svg('rect', { x: cx - w / 2, y: cy + S * 0.14, width: w, height: 12, rx: 2, class: `beast p${c.s}` }), txt(tag, 'beast-t', { y: cy + S * 0.14 + 6 })];
   }
   return [svg('circle', { cx, cy, r: S * 0.42, class: `piece p${c.s}` }), picSvg(c.t, cx - S * 0.3, cy - S * 0.3, S * 0.6, `p${c.s}`) ?? txt(c.t, `p${c.s}`)];
@@ -307,7 +308,7 @@ export function mount(root, ctx) {
       if (b.skip?.[i]) continue;
       const [cx, cy] = pos(i), c = b.cells[i];
       const dark = (b.grid === 'checker' || b.grid === 'draughts') && (i % b.w + Math.floor(i / b.w)) % 2 === 1;
-      const cls = ['cell', dark && 'dark', b.terrain?.[i], c?.fog && 'fog', lastSet.has(i) && 'last', (sel === i || trail.includes(i)) && 'sel', b.polys && targets.has(i) && 'play', markSet.has(i) && 'mark', b.check === i && 'checked'].filter(Boolean).join(' ');
+      const cls = ['cell', dark && 'dark', b.terrain?.[i], c?.fog && 'fog', c?.ice && 'ice', lastSet.has(i) && 'last', (sel === i || trail.includes(i)) && 'sel', b.polys && targets.has(i) && 'play', markSet.has(i) && 'mark', b.check === i && 'checked'].filter(Boolean).join(' ');
       const [sw, sh] = size(i), hexPts = () => [0, 1, 2, 3, 4, 5].map((k) => { const a = Math.PI / 3 * k + Math.PI / 6; return `${cx + S * 0.57 * Math.cos(a)},${cy + S * 0.57 * Math.sin(a)}`; }).join(' ');
       const kids = b.at ? paperCell(b, i, cls) : [b.shape ? svg('circle', { cx, cy, r: b.shape === 'ring' ? 13 : S * 0.47, class: `${cls} round` }) : b.grid === 'hex' ? svg('polygon', { points: hexPts(), class: `${cls} hexcell` }) : svg('rect', { x: cx - sw / 2, y: cy - sh / 2, width: sw, height: sh, class: cls })];
       if (c && !c.fog) kids.push(...pieceEl(kind, c, cx, cy, S));
@@ -451,7 +452,7 @@ export function mount(root, ctx) {
       me && coach(myTurn ? `Tới lượt bạn. ${moveHint(me.moves ?? [])}${b.cells.some((c) => c?.s === 'h') ? ' Chạm quân úp để lật.' : ''}` : 'Chờ bên kia đi...', myTurn),
       offerBox, b.note && h('p', { class: 'box' }, b.note), ...board, choiceBox,
       me && me.moves.some(isButton) && h('div', { class: 'row' },
-        me.moves.filter(isButton).map((m) => h('button', { class: m.key === 'agree' || m.key === 'end' ? 'primary' : '', onclick: () => send({ kind: 'move', key: m.key }) }, m.label))),
+        me.moves.filter(isButton).map((m) => h('button', { class: m.key === 'agree' || m.key === 'end' || m.key === 'ready' ? 'primary' : '', onclick: () => send({ kind: 'move', key: m.key }) }, m.label))),
       me && h('div', { class: 'row' },
         myTurn && pub.offer == null && h('button', { onclick: () => send({ kind: 'offer' }) }, 'Xin hòa'),
         pub.offer === me.side && h('span', { class: 'muted' }, 'Đã xin hòa, chờ trả lời.'),

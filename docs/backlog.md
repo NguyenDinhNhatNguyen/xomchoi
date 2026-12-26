@@ -144,3 +144,8 @@ Cập nhật: 23/12/2026. Mỗi game sẽ được chốt luật và lập kế 
 - [ ] Giao diện, hiệu ứng và cơ chế của mọi game, không để sơ sài.
 - [ ] Hiệu ứng chia bài, rút bài, lật bài cho mọi game bài.
 - [ ] Đợt 2-4 của kế hoạch làm lại giao diện.
+
+### 8. Bộ cờ vua và giấy bút (yêu cầu ngày 26/12)
+- [x] Cờ vua: ngược, nổ, vua lên đồi, chiếu ba lần, đua vua. Thêm Đột phá, Nối đội hình, Đại chiến muông thú.
+- [x] Nhóm Giấy bút: 12 trò, luật ở docs/paper-rules.md.
+- [ ] Cân bằng Trật tự và hỗn loạn: bot đấu bot thì Trật tự thắng gần như mọi ván.

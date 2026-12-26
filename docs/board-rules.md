@@ -74,6 +74,21 @@ Các điểm đánh dấu (mình tự quyết) đang chờ bạn xem lại.
 - **NH4:** Mọi quân của mình nối thành một cụm (tính cả chéo) thì thắng. Còn một quân cũng là đã nối. Cả hai cùng nối thì người vừa đi thắng (mình tự quyết).
 - **NH5 (mình tự quyết):** Hết nước đi thì thua. Lặp thế 3 lần, hoặc quá 400 lượt đi, thì hòa.
 
+## Đại chiến muông thú
+Cơ chế theo Arimaa của Omar Syed. Tên, hình và lời hướng dẫn là của mình.
+- **MT1:** Bàn 8x8. Mỗi bên 1 Voi, 1 Lạc đà, 2 Ngựa, 2 Chó, 2 Mèo, 8 Thỏ, mạnh giảm dần theo thứ tự đó.
+- **MT2:** Vàng xếp quân trong hai hàng của mình trước, rồi tới Bạc. Có cách xếp sẵn (tự quyết).
+- **MT3:** Mỗi lượt 1 tới 4 bước, mỗi bước sang ô trống kề ngang hoặc dọc. Thỏ không tự đi lùi.
+- **MT4 Đẩy:** Quân mình đẩy quân địch yếu hơn đứng cạnh sang ô trống rồi vào chỗ nó. Tốn 2 bước.
+- **MT5 Kéo:** Quân mình sang ô trống rồi kéo quân địch yếu hơn đứng cạnh vào ô vừa rời. Tốn 2 bước.
+- **MT6 Đóng băng:** Đứng cạnh địch mạnh hơn mà không có bạn bên cạnh thì không đi được.
+- **MT7 Bẫy:** c3, f3, c6, f6. Đứng trên bẫy mà không có bạn bên cạnh thì mất quân, xét sau từng bước.
+- **MT8:** Hết lượt thì thế cờ phải khác đầu lượt, và không tạo cùng một thế (cùng bên tới lượt) lần thứ ba.
+- **MT9:** Hết lượt mà có Thỏ ở hàng cuối bên kia thì bên đó thắng. Cả hai cùng có thì người vừa đi thắng.
+- **MT10:** Mất hết Thỏ thì thua.
+- **MT11:** Tới lượt mà không còn nước đi thì thua.
+- **MT12 (tự quyết):** Sau 150 lượt mỗi bên thì hòa.
+
 ## Cờ tướng Nhật (Shogi, luật chuẩn)
 - **N1:** Bàn 9x9, bên Tiên đi trước. Quân: Vua, Xe, Tượng, Kim, Ngân, Mã, Hương, Tốt, đi theo luật thông thường.
 - **N2:** Quân đi vào, đi trong hoặc đi ra khỏi 3 hàng cuối phía đối thủ thì được chọn phong cấp. Vua và Kim không phong cấp. Bắt buộc phong cấp khi quân không còn nước đi nếu giữ nguyên: Tốt và Hương ở hàng cuối, Mã ở hai hàng cuối.
