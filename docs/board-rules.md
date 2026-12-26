@@ -16,6 +16,15 @@ Các điểm đánh dấu (mình tự quyết) đang chờ bạn xem lại.
 - **K4:** Bàn đầy mà chưa ai thắng thì hòa.
 - **K5:** Kiểu chơi đánh ở giao điểm: luật như K1-K4, chỉ đổi cách vẽ bàn.
 - **K6:** Kiểu bàn 3x3: 3 quân liền hàng ngang, dọc hoặc chéo là thắng, không có luật chặn hai đầu. Kín bàn thì hòa.
+- **K7:** Kiểu giấy không giới hạn: luật như K1-K3. Giấy bắt đầu 15x15. Đánh vào 5 hàng hoặc 5 cột ngoài cùng thì giấy nở thêm 5 ô về phía đó. Tên ô cũ giữ nguyên. Giới hạn kỹ thuật là 99x99 ô.
+- **K8:** Kiểu bàn 3x3 dời quân: mỗi bên đánh 3 quân, sau đó mỗi lượt phải dời một quân của mình sang ô trống bất kỳ. 3 quân thẳng hàng thì thắng. Lặp cùng một thế 3 lần thì hòa (mình tự quyết).
+- **K9:** Hai bên cùng nhìn bàn một hướng, không quay ngược.
+
+## Thả quân
+- **TQ1:** Bàn đứng 9 cột 7 hàng. Đỏ đi trước, hai bên lần lượt thả một quân.
+- **TQ2:** Quân rơi xuống ô trống thấp nhất của cột. Cột đầy thì không thả được.
+- **TQ3:** 5 quân liền nhau ngang, dọc hoặc xéo thì thắng. Kiểu chọn ở sảnh: 4 quân liền, bàn 7 cột 6 hàng.
+- **TQ4:** Đầy bàn mà chưa ai thắng thì hòa. Hai bên cùng nhìn một hướng.
 
 ## Cờ tướng (luật chuẩn)
 - **T1:** Bàn 9x10, bên Đỏ đi trước. Quân: Tướng, Sĩ, Tượng, Xe, Pháo, Mã, Tốt, đi theo luật thông thường.

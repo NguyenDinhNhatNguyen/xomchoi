@@ -9,6 +9,7 @@ import * as whomost from './whomost.js';
 import * as twotruths from './twotruths.js';
 import * as truthdare from './truthdare.js';
 import * as ships from './ships.js';
+import * as faces from './faces.js';
 import * as ludo from './ludo.js';
 import * as oanquan from './oanquan.js';
 import * as dots from './dots.js';
@@ -48,7 +49,7 @@ import * as tower from './tower.js';
 import * as croc from './croc.js';
 import * as pirate from './pirate.js';
 
-export const GAMES = { guess, memory, oldmaid, gofish, bomb, whomost, twotruths, truthdare, ships, ludo, oanquan, dots, liardice, quiz, jumble, rebus, songs, wall, stack, dash, hop, land, island, conquest, wave, codes, draw, estate, halma, domino, mahjong, tusac, loto, slap, spot, gold, bluffdeck, bluffpoker, roles, west, case: casefile, gunpoker, greed, ice, tower, croc, pirate };
+export const GAMES = { guess, memory, oldmaid, gofish, bomb, whomost, twotruths, truthdare, ships, faces, ludo, oanquan, dots, liardice, quiz, jumble, rebus, songs, wall, stack, dash, hop, land, island, conquest, wave, codes, draw, estate, halma, domino, mahjong, tusac, loto, slap, spot, gold, bluffdeck, bluffpoker, roles, west, case: casefile, gunpoker, greed, ice, tower, croc, pirate };
 
 export function createGame({ seats, kind, opts = {}, rng = Math.random }) {
   const v = GAMES[kind];

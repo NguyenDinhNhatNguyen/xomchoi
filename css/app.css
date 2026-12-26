@@ -1174,3 +1174,20 @@ body:has(.ar:not(.done)) .callout { top: 64px; }
 .v-beasts .cell.trap { fill: #6b4a2e; stroke: #3d2816; stroke-width: 3; }
 .v-beasts .piece.p0 { fill: #ffe9a8; stroke: #a8740f; stroke-width: 3; } .v-beasts .piece.p1 { fill: #eef1f5; stroke: #55606e; stroke-width: 3; } .v-beasts .beast.p0 { fill: #8a5a00; } .v-beasts .beast.p1 { fill: #3c4654; }
 .v-beasts g:has(> .cell.ice) > :not(.cell):not(.target) { opacity: .5; }
+/* endless caro paper: squares keep a tappable size, the sheet scrolls */
+.board.sheet { overflow: auto; -webkit-overflow-scrolling: touch; max-height: 74vh; touch-action: pan-x pan-y; } .board.sheet .bsvg { width: calc(var(--cols) * 34px); min-width: 100%; max-width: none; }
+/* Thả quân: an upright frame, chips drop in behind it */
+.v-drop .bboard { fill: #14284a; } .v-drop .coord { fill: #cfdcf2; } .v-drop .drop-back { fill: #0c1526; } .v-drop .drop-frame { fill: #2559a8; stroke: #17396f; stroke-width: 1.5; } .v-drop .cell { fill: transparent; stroke: none; }
+.bsvg .chip { stroke-width: 1.5; } .bsvg .chip.p0 { fill: #d63a34; stroke: #8e1f1b; } .bsvg .chip.p1 { fill: #f2c33a; stroke: #a37b10; } .bsvg .chip-mark { fill: none; stroke-width: 2.5; } .bsvg .chip-mark.p0 { stroke: #8e1f1b; } .bsvg .chip-mark.p1 { stroke: #8a670a; }
+.v-drop :is(.drop-land, .drop-won, .drop-last) { pointer-events: none; fill: none; } .v-drop .drop-land { stroke: #7f9ccb; stroke-width: 1.5; stroke-dasharray: 3 3; } .v-drop .drop-won { stroke: #fff; stroke-width: 4; } .v-drop .drop-last { stroke: #fff; stroke-width: 1.8; }
+@media (prefers-reduced-motion: no-preference) { .v-drop .falling { animation: chipfall .45s cubic-bezier(.5, 0, .9, .6) backwards; } }
+@keyframes chipfall { from { transform: translateY(var(--drop)); } }
+.v-drop .cell:is(.last, .mark, .sel) { fill: transparent; } .board-tools { margin-bottom: 8px; }
+/* Đoán người: a tray of portrait cards that tip over when ruled out */
+.fc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; background: #6b4526; padding: 8px; border: 2px solid #3e2713; } @media (min-width: 640px) { .fc-grid { grid-template-columns: repeat(6, 1fr); gap: 8px; } }
+.fc { display: block; padding: 0; width: 100%; min-width: 0; background: #fbf6e9; border: 2px solid #2b1a0d; border-radius: 3px; color: #2b211b; overflow: hidden; text-align: center; } .fc-pic, .fc-pic svg { display: block; width: 100%; } .fc-name { display: block; font-weight: 700; font-size: .84rem; line-height: 1.65; }
+.fc.sel { border-color: #ffc83d; box-shadow: 0 0 0 3px #ffc83d; } .fc.off { background: #40301f; border-color: #2b1a0d; } .fc.off .fc-pic { filter: grayscale(1) brightness(.5); opacity: .3; } .fc.off .fc-name { color: #d3c1a5; text-decoration: line-through; }
+.fc-traits { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; } .fc-traits button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 2px; min-height: 52px; width: 100%; font-size: .84rem; } .fc-traits small { color: var(--accent); } .fc-traits button.known { opacity: 1; border-color: #4f9d6e; } .fc-traits button.known small { color: #8fe0b0; font-weight: 700; }
+.fc-bar { position: sticky; bottom: 8px; z-index: 5; display: flex; gap: 8px; box-shadow: 0 4px 18px #000a; margin-right: 0; } .fc-bar button { flex: 1; }
+.fc-mine { display: flex; gap: 12px; align-items: center; } .fc-mine .fc { flex: 0 0 84px; } .fc-mine p { margin: 4px 0 0; font-size: .86rem; } .fc-reveal { display: grid; gap: 12px; }
+@media (max-width: 899px) { .fc-bar { padding-right: 68px; } }

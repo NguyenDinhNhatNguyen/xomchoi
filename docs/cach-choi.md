@@ -988,6 +988,28 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 **Kiểu chơi thêm**
 - Đánh ở giao điểm như trên giấy kẻ ô, hoặc đánh trong ô.
 - Bàn 3x3: 3 quân liền là thắng.
+- Giấy không giới hạn: đánh gần mép thì giấy tự nở thêm, vẫn 5 quân liền là thắng. Kéo để xem chỗ khác, bấm Xem cả tờ giấy để nhìn toàn bộ.
+- Bàn 3x3 dời quân: mỗi bên đánh 3 quân, sau đó mỗi lượt dời một quân của mình sang ô trống bất kỳ. Lặp thế 3 lần thì hòa.
+
+## Thả quân
+
+**Mục tiêu**
+- Xếp 5 quân của mình liền nhau, ngang, dọc hoặc xéo.
+
+**Một lượt**
+- Chạm một cột, quân rơi xuống ô trống thấp nhất của cột đó. Đỏ đi trước.
+- Cột đầy thì không thả được nữa.
+
+**Thắng thua**
+- Có 5 quân liền nhau trước thì thắng.
+- Đầy bàn mà chưa ai thắng thì hòa.
+
+**Cần biết**
+- Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
+- Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
+
+**Kiểu chơi thêm**
+- Kiểu 4 quân liền, bàn 7 cột 6 hàng: ván nhanh hơn.
 
 ## Cờ vây
 

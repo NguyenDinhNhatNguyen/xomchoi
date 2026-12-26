@@ -39,6 +39,7 @@ const ART = {
   bridges: '<path d="M3 5l6-2 6 3 6-2v14l-6 3-6-3-6 2zM9 3v15M15 6v15M3 12l6-1 6 2 6-2"/><path class="a" d="M5.500 8.500q6.500-5 13 6M5.500 8.500h.010M18.500 14.500h.010"/>',
   lasso: '<circle class="f" cx="5" cy="19" r="1.500"/><circle class="f" cx="17" cy="7" r="1.500"/><path class="a" d="M5 19c1-8 5-1 7-6 .800-2 .600-3 1.500-4"/><circle class="a" cx="17" cy="7" r="4"/><circle class="f" cx="18" cy="19" r="1.500"/><circle class="f" cx="5" cy="6" r="1.500"/>',
   beasts: '<path d="M8 21v-4.500c-2.500-1-3.500-3-3.500-5.500a5 5 0 0 1 5-5h5a5 5 0 0 1 5 5V21h-3v-4h-5.500v4z"/><path class="a" d="M4.500 11.500C3 12 2.500 13.500 2.500 15.500S3 18.500 4.500 18M9.500 6c1.500 1.500 1.500 4-.500 5.500M6 3.500V2M12 3.500V2M18 3.500V2"/><circle class="f a" cx="7" cy="10" r=".900"/>',
+  drop: '<path d="M4 8h16v12H4z"/><circle cx="8" cy="16.5" r="1.7"/><circle cx="16" cy="16.5" r="1.7"/><circle class="a" cx="12" cy="16.5" r="1.7"/><circle class="a" cx="12" cy="11.8" r="1.7"/><path class="a" d="M12 2v4.5M10.4 5l1.6 1.6L13.6 5"/>',
   breakthrough: '<path d="M4 20v-4h16v4M7 16v-3M17 16v-3"/><path class="a" d="M12 17V4M7.5 8.5L12 4l4.5 4.5"/>',
   lines: '<circle cx="6" cy="7" r="2.6"/><circle cx="12" cy="12" r="2.6"/><circle cx="18" cy="17" r="2.6"/><path class="a" d="M8 8.7l2 1.6M14 13.7l2 1.6M5 18h4M15 6h4"/>',
   draughts: '<ellipse cx="12" cy="8" rx="7" ry="3"/><path d="M5 8v3c0 1.7 3.1 3 7 3s7-1.3 7-3V8"/><path class="a" d="M5 13.5v3c0 1.7 3.1 3 7 3s7-1.3 7-3v-3"/>',
@@ -72,6 +73,7 @@ const ART = {
   whomost: '<circle cx="11" cy="8" r="3.2"/><path d="M5 20.5c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path class="a" d="M19.5 3.5 16 7M19.5 3.5h-3M19.5 3.5v3"/>',
   twotruths: '<path d="m4 6.5 1.5 1.5 3-3M4 12.5 5.5 14l3-3"/><path class="a" d="m4.5 18 3 3m0-3-3 3"/><path d="M11.5 6.5H20M11.5 12.5H20M11.5 19.5H20"/>',
   truthdare: '<circle cx="12" cy="13" r="8"/><path d="M12 5v16M4 13h16M6.3 7.3l11.4 11.4M17.7 7.3 6.3 18.7"/><path class="a" d="M10.5 2h3L12 4.5z"/>',
+  faces: '<path d="M4 4h16v16H4z"/><circle cx="12" cy="11.5" r="4"/><path d="M6.5 20c.6-3 2.8-4 5.5-4s4.9 1 5.5 4"/><path class="a" d="M7.5 9.5c0-5 9-5 9 0"/><path class="a" d="M10 11.5h.01M14 11.5h.01"/>',
   ships: '<path d="M3 15h18l-2.5 5h-13z"/><path d="M7 15v-4h8l2 4"/><path class="a" d="M11 11V4l4 2-4 1.5"/>',
   bluffdeck: '<rect x="3" y="6" width="9" height="13" rx="1.2"/><rect x="9" y="4" width="9" height="13" rx="1.2"/><path class="a" d="M15 19h6v2h-6zM16 19v-2.5M20 19v-2.5"/>', // cards and the trap
   bluffpoker: '<rect x="3" y="5" width="9" height="13" rx="1.2"/><rect x="8" y="7" width="9" height="13" rx="1.2"/><path class="a" d="M19 6v8M19 17v1.5"/>', // cards and a bold claim mark

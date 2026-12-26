@@ -39,6 +39,15 @@ export function svg(tag, attrs = {}, ...kids) {
   el.append(...kids.filter((k) => k != null));
   return el;
 }
+// Endless caro paper arrives as a box and the marks in it: cut out that part as an ordinary board, moves included.
+function sheet(b, myTurn) {
+  if (!b.box) return { b, moves: null };
+  const [x0, y0, x1, y1] = b.box, w = x1 - x0 + 1, h = y1 - y0 + 1, N = 99, at = (i) => (i == null ? null : (Math.floor(i / N) - y0) * w + (i % N) - x0);
+  const cells = Array(w * h).fill(null);
+  for (const [i, s] of Object.entries(b.ink)) cells[at(+i)] = { t: 'XO'[s], s };
+  return { b: { ...b, w, h, cells, last: b.last && { to: at(b.last.to) }, mark: b.mark?.map(at) },
+    moves: myTurn ? cells.flatMap((c, i) => (c ? [] : [{ key: `${Math.floor(i / w) + y0},${(i % w) + x0}`, from: null, to: i }])) : [] };
+}
 const isButton = (m) => (m.to == null || m.button) && m.label;
 const mmss = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 
@@ -77,6 +86,11 @@ export function pieceEl(kind, c, cx, cy, S) {
     return [svg('circle', { cx, cy: cy + 2, r: S * 0.4, class: 'shadow' }), svg('circle', { cx, cy, r: S * 0.4, class: `stone p${c.s}` }),
       svg('circle', { cx, cy, r: S * 0.29, class: `man-ring p${c.s}` }), c.t && txt('♛\uFE0E', `crown p${c.s}`)].filter(Boolean);
   }
+  if (kind === 'drop') { // red has a ring, yellow a cross, so the colours are not the only sign
+    const q = S * 0.17;
+    return [svg('circle', { cx, cy, r: S * 0.42, class: `chip p${c.s}` }), c.s === 0 ? svg('circle', { cx, cy, r: S * 0.24, class: 'chip-mark p0' })
+      : svg('path', { d: `M${cx - q} ${cy}H${cx + q}M${cx} ${cy - q}V${cy + q}`, class: 'chip-mark p1' })];
+  }
   if (kind === 'triarmy') return triPiece(c, cx, cy, S);
   if (kind === 'army') {
     const w = S * 0.9, hh = S * 0.62;
@@ -94,6 +108,7 @@ export function pieceEl(kind, c, cx, cy, S) {
 export function mount(root, ctx) {
   const base = `rooms/${ctx.code}`;
   let pub = null, mine = null, game = null, sel = null, trail = [], choice = null, zones = false, zoom = false, scroll = [0, 0];
+  let paper = null, fall = { id: null, at: 0 }; // endless caro: box and last mark already shown; Thả quân: the chip still falling
   const kind0 = VARIANTS[ctx.initial] ? ctx.initial : 'xiangqi';
   const setup = { kind: kind0, mode: VARIANTS[kind0].MODES?.[0]?.[0] ?? 'standard', clock: 10, block: true, a: null, b: null };
   const tell = feed(callout);
@@ -247,7 +262,7 @@ export function mount(root, ctx) {
       if (hits.length === 1 && !hits[0].ask) return send({ kind: 'move', key: hits[0].key });
       if (hits.length) { choice = hits; return render(); } // promotion: let the player pick
       if (movable.has(i)) { sel = sel === i ? null : i; choice = null; return render(); }
-      const puts = moves.filter((m) => m.from == null && m.to === i);
+      const puts = moves.filter((m) => m.from == null && (b.grid === 'drop' ? m.to % b.w === i % b.w : m.to === i));
       if (puts.length === 1 && !puts[0].ask) return send({ kind: 'move', key: puts[0].key });
       if (puts.length) { choice = puts; return render(); }
       if (sel != null) { sel = null; choice = null; render(); }
@@ -294,13 +309,20 @@ export function mount(root, ctx) {
       }
     } else if (b.grid === 'paper') {
       g.append(...paperLines(b, S, W, Hh, pos));
+    } else if (b.grid === 'drop') { // chips behind, then the upright frame with its round holes
+      const id = `${pub.round}:${b.cells.filter(Boolean).length}`;
+      if (fall.id !== id) fall = { id, at: performance.now() };
+      const R = S * 0.38, hole = (i) => { const [cx, cy] = pos(i); return `M${cx - R} ${cy}a${R} ${R} 0 1 0 ${2 * R} 0a${R} ${R} 0 1 0 ${-2 * R} 0Z`; };
+      g.append(svg('rect', { x: 0, y: 0, width: W, height: Hh, class: 'drop-back' }));
+      b.cells.forEach((c, i) => { if (c) g.append(svg('g', i === b.last?.to ? { class: 'falling', style: `--drop:${-(Math.floor(i / b.w) + 1) * S}px;animation-delay:${Math.round(fall.at - performance.now())}ms` } : {}, ...pieceEl(kind, c, ...pos(i), S))); });
+      g.append(svg('path', { d: `M0 0H${W}V${Hh}H0Z${b.cells.map((_, i) => hole(i)).join('')}`, 'fill-rule': 'evenodd', class: 'drop-frame' }));
+      for (const i of [...(b.mark ?? []), ...(b.mark || !b.last ? [] : [b.last.to])]) { const [cx, cy] = pos(i); g.append(svg('circle', { cx, cy, r: R + 1.5, class: b.mark ? 'drop-won' : 'drop-last' })); }
+      for (const m of moves) { const [cx, cy] = pos(m.to); g.append(svg('circle', { cx, cy, r: R * 0.5, class: 'drop-land' })); }
     } else if (b.grid === 'wall') {
       // nothing: the grooves are drawn as cells
     } else {
-      for (let i = 0; i <= b.w; i++) {
-        g.append(svg('line', { x1: pad + i * S, y1: pad, x2: pad + i * S, y2: pad + b.h * S, class: 'bline' }));
-        g.append(svg('line', { x1: pad, y1: pad + i * S, x2: pad + b.w * S, y2: pad + i * S, class: 'bline' }));
-      }
+      for (let i = 0; i <= b.w; i++) g.append(svg('line', { x1: pad + i * S, y1: pad, x2: pad + i * S, y2: pad + b.h * S, class: 'bline' }));
+      for (let i = 0; i <= b.h; i++) g.append(svg('line', { x1: pad, y1: pad + i * S, x2: pad + b.w * S, y2: pad + i * S, class: 'bline' }));
     }
     const lastSet = new Set([b.last?.from, b.last?.to].filter((x) => x != null));
     const markSet = new Set(b.mark ?? []);
@@ -311,7 +333,7 @@ export function mount(root, ctx) {
       const cls = ['cell', dark && 'dark', b.terrain?.[i], c?.fog && 'fog', c?.ice && 'ice', lastSet.has(i) && 'last', (sel === i || trail.includes(i)) && 'sel', b.polys && targets.has(i) && 'play', markSet.has(i) && 'mark', b.check === i && 'checked'].filter(Boolean).join(' ');
       const [sw, sh] = size(i), hexPts = () => [0, 1, 2, 3, 4, 5].map((k) => { const a = Math.PI / 3 * k + Math.PI / 6; return `${cx + S * 0.57 * Math.cos(a)},${cy + S * 0.57 * Math.sin(a)}`; }).join(' ');
       const kids = b.at ? paperCell(b, i, cls) : [b.shape ? svg('circle', { cx, cy, r: b.shape === 'ring' ? 13 : S * 0.47, class: `${cls} round` }) : b.grid === 'hex' ? svg('polygon', { points: hexPts(), class: `${cls} hexcell` }) : svg('rect', { x: cx - sw / 2, y: cy - sh / 2, width: sw, height: sh, class: cls })];
-      if (c && !c.fog) kids.push(...pieceEl(kind, c, cx, cy, S));
+      if (c && !c.fog && b.grid !== 'drop') kids.push(...pieceEl(kind, c, cx, cy, S));
       const full = c && !c.fog;
       if (targets.has(i) && !b.polys) kids.push(svg('circle', { cx, cy, r: b.shape === 'ring' ? 17 : b.at ? 12 : full ? S * 0.46 : 6, class: risky(i) ? 'target danger' : full || b.shape === 'ring' || b.shape === 'dots' ? 'target ring' : 'target' }));
       g.append(svg('g', { onclick: () => tap(i), onpointerdown: b.curves && moves.length ? (e) => pull(e, i) : null, role: 'button', 'aria-label': `Ô ${i % b.w + 1}-${Math.floor(i / b.w) + 1}` }, ...kids));
@@ -332,7 +354,7 @@ export function mount(root, ctx) {
       }
       const n = axis === 'x' ? b.w : b.h;
       for (let k = 0; k < n; k++) {
-        const t = label(k);
+        const t = label(b.box ? k + b.box[axis === 'x' ? 0 : 1] : k);
         if (t == null || t === '') continue;
         const [px, py] = axis === 'x' ? P(k, side === 'model-bottom' || side === 'model-top' ? (side === 'model-bottom' ? b.h - 1 : 0) : 0) : P(0, k);
         let x = px, y = py;
@@ -353,7 +375,7 @@ export function mount(root, ctx) {
       svg('radialGradient', { id: 'woodDisc', cx: '40%', cy: '35%', r: '75%' }, svg('stop', { offset: '0%', 'stop-color': '#fbe9c4' }), svg('stop', { offset: '100%', 'stop-color': '#d9b072' })),
       svg('linearGradient', { id: 'koma', x1: '0', y1: '0', x2: '0', y2: '1' }, svg('stop', { offset: '0%', 'stop-color': '#f6dca0' }), svg('stop', { offset: '100%', 'stop-color': '#d8b062' })));
     const back = svg('rect', { x: -M, y: -M, width: W + 2 * M, height: Hh + 2 * M, rx: 10, class: 'bboard' });
-    return h('div', { class: 'board' + (kind === 'triarmy' && zoom ? ' zoom' : ''), onscroll: (e) => { scroll = [e.target.scrollLeft, e.target.scrollTop]; } }, svg('svg', { viewBox: `${-M} ${-M} ${W + 2 * M} ${Hh + 2 * M}`, class: `bsvg g-${b.grid} v-${kind}` }, defs, back, g));
+    return h('div', { class: 'board' + (kind === 'triarmy' && zoom ? ' zoom' : b.box && !zoom ? ' sheet' : ''), style: b.box ? `--cols:${b.w + 1}` : null, onscroll: (e) => { scroll = [e.target.scrollLeft, e.target.scrollTop]; } }, svg('svg', { viewBox: `${-M} ${-M} ${W + 2 * M} ${Hh + 2 * M}`, class: `bsvg g-${b.grid} v-${kind}` }, defs, back, g));
   }
 
   // Lasso: drag from a dot to draw the line by hand. Tapping two dots lets the program draw it.
@@ -420,27 +442,44 @@ export function mount(root, ctx) {
     draw();
     const el = zoom && root.querySelector('.board.zoom');
     if (el) [el.scrollLeft, el.scrollTop] = [...scroll];
+    followPaper();
   }
 
-  const tools = () => pub.kind === 'triarmy' && h('div', { class: 'row board-tools' },
+  // Endless caro: keep the same squares in view when paper is added on the left or top, and go to a mark that is out of sight.
+  function followPaper() {
+    const el = root.querySelector('.board.sheet'), raw = mine?.board ?? pub?.board;
+    if (!el || !raw?.box) { paper = null; return; }
+    const [x0, y0, x1] = raw.box, cell = el.querySelector('.bsvg').clientWidth / (x1 - x0 + 2.2), last = raw.last?.to;
+    let [x, y] = paper ? [scroll[0] + (paper.x0 - x0) * cell, scroll[1] + (paper.y0 - y0) * cell] : [(el.scrollWidth - el.clientWidth) / 2, (el.scrollHeight - el.clientHeight) / 2];
+    if (last != null && last !== paper?.last) {
+      const cx = ((last % 99) - x0 + 1.1) * cell, cy = (Math.floor(last / 99) - y0 + 1.1) * cell, m = 2 * cell;
+      if (cx < x + m || cx > x + el.clientWidth - m) x = cx - el.clientWidth / 2;
+      if (cy < y + m || cy > y + el.clientHeight - m) y = cy - el.clientHeight / 2;
+    }
+    [el.scrollLeft, el.scrollTop] = [x, y];
+    scroll = [el.scrollLeft, el.scrollTop];
+    paper = { x0, y0, last };
+  }
+
+  const tools = () => (pub.board.box ? h('div', { class: 'row board-tools' }, h('button', { onclick: () => { zoom = !zoom; render(); } }, zoom ? 'Phóng to giấy' : 'Xem cả tờ giấy')) : pub.kind === 'triarmy' && h('div', { class: 'row board-tools' },
     h('button', { onclick: () => { zones = !zones; render(); } }, zones ? 'Ẩn vùng phòng không' : 'Hiện vùng phòng không'),
-    h('button', { class: 'zoomer', onclick: () => { zoom = !zoom; render(); } }, zoom ? 'Thu nhỏ bàn' : 'Phóng to bàn'));
+    h('button', { class: 'zoomer', onclick: () => { zoom = !zoom; render(); } }, zoom ? 'Thu nhỏ bàn' : 'Phóng to bàn')));
 
   function draw() {
     updateClocks();
     if (!pub || pub.phase === 'lobby') return renderLobby();
     const me = mine && pub.seats.includes(ctx.uid) ? mine : null;
-    const b = me?.board ?? pub.board;
+    const { b, moves: free } = sheet(me?.board ?? pub.board, me && pub.phase === 'play' && pub.toMove.includes(me.side));
     const log = logBox(pub.lines.slice(-6).map((l) => h('li', {}, `${name(pub.seats[l.side])}: ${l.text}${l.check ? ' (chiếu)' : ''}`)), 'Nước đi gần nhất');
     const viewSide = me?.side ?? 0;
-    const board = [tools(), handRow(b, 1 - viewSide, me?.moves ?? [], me?.side), reserveRow(b, 1 - viewSide), boardEl(b, me?.moves ?? [], me?.side === 1 && !b.noflip), reserveRow(b, viewSide), handRow(b, viewSide, me?.moves ?? [], me?.side)];
+    const board = [tools(), handRow(b, 1 - viewSide, me?.moves ?? [], me?.side), reserveRow(b, 1 - viewSide), boardEl(b, free ?? me?.moves ?? [], me?.side === 1 && !b.noflip), reserveRow(b, viewSide), handRow(b, viewSide, me?.moves ?? [], me?.side)];
     const choiceBox = choice && h('div', { class: `box stack${pub.kind === 'triarmy' ? ' tri-pick' : ''}` }, h('p', {}, 'Chọn cách đi:'),
       h('div', { class: 'row' }, choice.map((m) => h('button', { class: 'primary', onclick: () => send({ kind: 'move', key: m.key }) }, m.label ?? m.key)),
         h('button', { onclick: () => { choice = null; render(); } }, 'Hủy')));
     if (pub.phase === 'over') {
       const r = pub.result;
       const title = r.winner == null ? 'Hòa' : `${name(r.winner)} thắng`;
-      return show(root, h('div', { class: 'card ' + (r.winner === ctx.uid ? 'win' : r.winner == null ? '' : 'lose') }, h('h2', {}, `${title} (${r.winner == null && r.reason === 'hole' ? 'hố đen hút bằng nhau' : REASON[r.reason] ?? r.reason})`)),
+      return show(root, h('div', { class: 'card ' + (r.winner === ctx.uid ? 'win' : r.winner == null ? '' : 'lose') }, h('h2', {}, `${title} (${r.winner == null && r.reason === 'hole' ? 'hố đen hút bằng nhau' : r.reason === 'five' && b.k ? `đủ ${b.k} quân liền` : REASON[r.reason] ?? r.reason})`)),
         players(), ...board, log,
         ctx.isHost && h('div', { class: 'row' }, h('button', { class: 'primary', onclick: () => start(true) }, 'Ván mới, đổi lượt đi trước'), h('button', { onclick: backToLobby }, icon('home'), 'Về sảnh')));
     }

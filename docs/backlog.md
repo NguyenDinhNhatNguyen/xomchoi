@@ -149,3 +149,4 @@ Cập nhật: 23/12/2026. Mỗi game sẽ được chốt luật và lập kế 
 - [x] Cờ vua: ngược, nổ, vua lên đồi, chiếu ba lần, đua vua. Thêm Đột phá, Nối đội hình, Đại chiến muông thú.
 - [x] Nhóm Giấy bút: 12 trò, luật ở docs/paper-rules.md.
 - [ ] Cân bằng Trật tự và hỗn loạn: bot đấu bot thì Trật tự thắng gần như mọi ván.
+- [x] Caro giấy không giới hạn, caro 3x3 dời quân, hai bên nhìn cùng hướng. Trò mới Thả quân và Đoán người.

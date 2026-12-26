@@ -39,6 +39,7 @@ import { tusacScreen } from './tusac-ui.js';
 import { westScreen } from './west-ui.js';
 import { caseScreen } from './case-ui.js';
 import { shipsScreen } from './ships-ui.js';
+import { facesScreen } from './faces-ui.js';
 import { isBot, botControls, botRunner } from '../../bots.js';
 
 const TURN_SECONDS = [15, 30, 45, 60, 90, 120];
@@ -89,6 +90,7 @@ const INTRO = {
   wave: ['Mỗi lượt một người thấy vị trí bí mật trên thang giữa hai đầu.', 'Người đó gõ một gợi ý, cả nhóm kéo thanh để đoán vị trí.', 'Đoán càng gần càng nhiều điểm. Người gợi ý được điểm trung bình của nhóm.'],
   codes: ['Hai đội Đỏ và Xanh, mỗi đội có một đội trưởng thấy màu mọi chữ.', 'Đội trưởng gợi ý một từ và một số. Đồng đội chọn chữ của đội mình.', 'Tìm đủ chữ của đội trước thì thắng. Chọn trúng ô bom thì thua ngay.'],
   draw: ['Mỗi người vẽ một lượt, người khác gõ từ để đoán.', 'Đoán đúng càng sớm càng nhiều điểm. Người vẽ được 3 điểm cho mỗi người đoán đúng.', 'Gõ có dấu hay không dấu đều được.'],
+  faces: ['Mỗi bên giữ một người bí mật trong 24 gương mặt.', 'Lần lượt hỏi đặc điểm để loại dần: màu tóc, mũ, kính, râu...', 'Đoán đúng người của bên kia trước thì thắng.'],
   ships: ['Mỗi bên giấu 5 tàu trên biển 10x10.', 'Lần lượt bắn một ô. Trúng thì được bắn tiếp.', 'Đánh chìm hết tàu đối thủ thì thắng.'],
 };
 const parse = (v) => { try { return typeof v === 'string' ? JSON.parse(v) : null; } catch { return null; } };
@@ -1018,6 +1020,7 @@ export function mount(root, ctx) {
     whomost: 'Chạm người hợp với câu hỏi nhất.',
     twotruths: (v) => (v.phase === 'write' ? 'Viết hai câu thật và một câu giả về bạn.' : 'Chạm câu bạn nghĩ là câu giả.'),
     truthdare: 'Làm theo khung bên dưới.',
+    faces: (v) => ({ hide: 'Chọn người bí mật của bạn. Bên kia không thấy.', answer: 'Trả lời câu hỏi theo người bí mật của bạn.', fold: 'Chạm những người không khớp để úp xuống, rồi bấm Xong lượt.', last: 'Bên kia đã đoán đúng. Bạn còn một lượt đoán cuối, đúng thì hòa.' })[v.phase] ?? (v.mode === 'free' ? 'Gõ một câu hỏi về đặc điểm, hoặc chạm một người để đoán.' : 'Chọn một đặc điểm để hỏi, hoặc chạm một người để đoán.'),
     ships: (v) => (v.phase === 'place' ? 'Kéo tàu tới chỗ bạn muốn. Chạm vào tàu để xoay. Ưng rồi thì bấm Sẵn sàng.' : v.salvo ? `Bắn loạt: chạm ${v.shotsLeft} ô trên biển đối thủ, mỗi ô một phát.` : 'Chạm một ô trên biển đối thủ để bắn.'),
     liardice: 'Cược cao hơn người trước, hoặc bắt người trước nói dối.',
     bluffpoker: 'Hô một tay poker cao hơn tay trước, hoặc bắt người vừa hô.',
@@ -1047,6 +1050,7 @@ export function mount(root, ctx) {
   const tusac = tusacScreen({ you, send: (a) => send(a), render: () => render(), uid: ctx.uid });
   const casefile = caseScreen({ you, name, send: (a) => send(a), render: () => render(), uid: ctx.uid });
   const ships = shipsScreen({ you, name, send: (a) => send(a), render: () => render(), uid: ctx.uid, seats: () => pub.seats });
+  const faces = facesScreen({ you, send: (a) => send(a), render: () => render(), uid: ctx.uid, round: () => pub.round });
   const west = westScreen({ you, send: (a) => send(a), render: () => render(), uid: ctx.uid });
   const WORDS = wordScreens({ you, send: (a) => send(a), render: () => render(), uid: ctx.uid, round: () => pub.round });
   const songs = songScreen({ you, send: (a) => send(a), render: () => render(), uid: ctx.uid, round: () => pub.round });
@@ -1057,14 +1061,14 @@ export function mount(root, ctx) {
   const arcadeUi = arcadeScreen({ you, name, uid: ctx.uid, send: (a) => { if (mine?.round === pub.round) send(a); }, rerender: () => render() });
   const LIVE = { wall, stack: arcadeUi, dash: arcadeUi, hop: arcadeUi }; // each device runs its own game and draws it by itself
   const TOYS = toyScreens({ you, send: (a) => send(a), render: () => render() });
-  const RENDER = { songs, conquest, island, land, ...BAR, ...TOYS, ...WORDS, greed, tusac, west, case: casefile, guess, memory, oldmaid, gofish, bomb, whomost, twotruths, truthdare, ships, liardice, dots, oanquan, ludo, quiz, wave, codes, draw, estate, halma, domino, mahjong, loto, slap, spot, gold };
+  const RENDER = { faces, songs, conquest, island, land, ...BAR, ...TOYS, ...WORDS, greed, tusac, west, case: casefile, guess, memory, oldmaid, gofish, bomb, whomost, twotruths, truthdare, ships, liardice, dots, oanquan, ludo, quiz, wave, codes, draw, estate, halma, domino, mahjong, loto, slap, spot, gold };
 
   function summary(v) {
     if (pub.kind === 'whomost') return (v.results ?? []).map((r) => {
       const best = Object.entries(r.counts).sort((a, b) => b[1] - a[1])[0];
       return h('div', { class: 'row' }, h('span', {}, r.q), h('strong', {}, `${name(best[0])} (${best[1]})`));
     });
-    if (['ice', 'tower', 'croc', 'pirate', 'ships', 'west', 'case', 'tusac', 'oanquan', 'land', 'island', 'conquest'].includes(pub.kind)) return RENDER[pub.kind](v, null); // the last picture is the fun part
+    if (['ice', 'tower', 'croc', 'pirate', 'ships', 'faces', 'west', 'case', 'tusac', 'oanquan', 'land', 'island', 'conquest'].includes(pub.kind)) return RENDER[pub.kind](v, null); // the last picture is the fun part
     if (['jumble', 'rebus', 'songs'].includes(pub.kind)) return RENDER[pub.kind](v, null);
     if (LIVE[pub.kind]) return LIVE[pub.kind].summary(v, pub.kind, pub.seats);
     if (pub.kind === 'guess') return [h('p', {}, `Số bí mật: ${v.secret}`)];

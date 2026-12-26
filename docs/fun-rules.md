@@ -456,6 +456,16 @@ Quần đảo tưởng tượng, tên đảo và tên vùng tự đặt.
 - **NN4 Ba mạng:** Vấp mất một mạng, 1,5 giây sau đó không vấp tiếp.
 - **NN5:** Còn một người chạy thì ván dừng khi người đó vượt người xa nhất. Tối đa 3 phút, chủ phòng chọn ngắn hơn được.
 
+## Đoán người (2 người, chốt ngày 26/12)
+- **DG1:** Bàn có 24 gương mặt. Mỗi người có 8 đặc điểm: màu tóc, kiểu tóc, màu mắt, đeo kính, đội mũ, có râu, khuyên tai, màu áo.
+- **DG2:** Mỗi bên chọn một người bí mật. Chỉ mình thấy, hết ván mới lật. Hai bên được chọn trùng người.
+- **DG3 (kiểu chọn đặc điểm, mặc định):** Mỗi lượt hỏi một đặc điểm chưa hỏi, máy trả lời giá trị thật. Người không khớp tự úp xuống. Sau đó tới lượt bên kia.
+- **DG4:** Thay vì hỏi thì đoán một người. Đoán sai thì mất lượt và gương mặt đó bị úp. Luật thêm ở sảnh: Đoán sai là thua ngay.
+- **DG5 (mình tự quyết):** Bên đi trước đoán đúng thì bên kia còn một lượt, chỉ được đoán. Cũng đúng thì hòa. Bên đi sau đoán đúng thì thắng ngay.
+- **DG6 (kiểu tự hỏi bằng lời):** Gõ một câu tối đa 80 chữ cái, bên kia gõ câu trả lời, người hỏi tự úp gương mặt. Máy không kiểm tra câu trả lời đúng hay sai.
+- **DG7 (mình tự quyết):** Hết giờ chọn thì máy chọn giúp. Hết giờ hỏi, úp hoặc đoán thì mất lượt. Hết giờ trả lời thì coi như không trả lời.
+- **DG8:** Bot chỉ dùng câu trả lời của chính nó, không đọc người bí mật của bên kia. Kiểu tự hỏi bằng lời không có bot.
+
 ## Người đi trước (mọi trò đi theo lượt)
 - **DT1:** Ván đầu máy chọn ngẫu nhiên người đi trước.
 - **DT2:** Các ván sau xoay vòng: người ngồi kế được đi trước. Về sảnh rồi bắt đầu lại vẫn xoay tiếp. Đổi sang trò khác thì chọn ngẫu nhiên lại.

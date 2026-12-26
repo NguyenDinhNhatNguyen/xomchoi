@@ -28,7 +28,7 @@ export function think(s, side, level = 'medium', rng = Math.random, budgetMs = 1
   if (!list.length) return null;
   const key = s.kind === 'go' ? goMove(s.g, side, list, rng)
     : s.kind === 'army' && s.g.phase === 'setup' ? 'ready'
-    : s.kind === 'caro' ? caroMove(s.g, side, list, level, rng)
+    : s.kind === 'caro' && !s.g.hist ? caroMove(s.g, side, list, level, rng)
     : v.pick ? v.pick(s.g, side, level, rng)
     : hidden(s) ? blindMove(list, level, rng)
     : searchMove(v, s, side, list, level, rng, budgetMs);
@@ -95,7 +95,7 @@ const DIRS = [[0, 1], [1, 0], [1, 1], [1, -1]];
 const RUN = [0, 1, 10, 100, 1000, 100000];
 function caroMove(g, side, list, level, rng) {
   const n = g.n;
-  if (!g.cells.some((c) => c != null)) return list.find((m) => m.to === Math.floor(n * n / 2))?.key ?? list[0].key;
+  if (!Object.values(g.cells).some((c) => c != null)) return list.find((m) => m.to === Math.floor(n * n / 2))?.key ?? list[0].key;
   const runAt = (i, who) => {
     let total = 0;
     const r0 = Math.floor(i / n), c0 = i % n;
