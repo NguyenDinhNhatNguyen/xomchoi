@@ -106,6 +106,7 @@ export function eggNews(prev, next, uid, you, lineText) {
 
 export function boardNews(prev, next, uid, you) {
   const out = same(prev, next) ? newLines(prev.lines, next.lines).filter((l) => l.check).map(() => say('Chiếu!', 'bad')) : [];
+  if (next.kind === 'chess' && same(prev, next) && newLines(prev.lines, next.lines).some((l) => /nổ mất/.test(l.text))) out.push(say('Nổ!', 'bad'));
   if (next.kind === 'triarmy' && same(prev, next)) for (const l of newLines(prev.lines, next.lines)) {
     if (/bắn rơi/.test(l.text)) out.push(say('Máy bay bị bắn rơi!', 'bad'));
     for (const m of l.text.matchAll(/([^.]+) thành anh hùng/g)) out.push(say(`${m[1].trim()} thành anh hùng!`));

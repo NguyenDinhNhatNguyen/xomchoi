@@ -629,8 +629,8 @@ fieldset.rules label.check { min-height: 32px; }
 .bsvg .mark-o { stroke: #1f5fd6; stroke-width: 3.6; fill: none; pointer-events: none; }
 .v-caro .cell.mark { fill: #ffe27a; } .v-caro .cell.last { fill: #fff2b8; }
 /* draughts */
-.v-draughts .bboard { fill: #4a2f17; } .v-draughts .coord { fill: #f0d9b5; } .v-draughts .cell { fill: #f0d9b5; } .v-draughts .cell.dark { fill: #8b5a2b; }
-.v-draughts .stone.p0 { fill: #f3ead7; stroke: #6b5536; stroke-width: 1; } .v-draughts .stone.p1 { fill: #2a2320; stroke: #000; }
+:is(.v-draughts, .v-breakthrough, .v-lines) .bboard { fill: #4a2f17; } :is(.v-draughts, .v-breakthrough, .v-lines) .coord { fill: #f0d9b5; } :is(.v-draughts, .v-breakthrough, .v-lines) .cell { fill: #f0d9b5; } :is(.v-draughts, .v-breakthrough, .v-lines) .cell.dark { fill: #8b5a2b; }
+:is(.v-draughts, .v-breakthrough, .v-lines) .stone.p0 { fill: #f3ead7; stroke: #6b5536; stroke-width: 1; } :is(.v-draughts, .v-breakthrough, .v-lines) .stone.p1 { fill: #2a2320; stroke: #000; }
 .bsvg .man-ring { fill: none; stroke-width: 1.5; pointer-events: none; } .bsvg .man-ring.p0 { stroke: #b9a27d; } .bsvg .man-ring.p1 { stroke: #5a4a40; }
 .bsvg .crown { font-size: 20px; pointer-events: none; } .bsvg .crown.p0 { fill: #a8751a; } .bsvg .crown.p1 { fill: #f0b429; }
 /* gánh, chín quân, lục giác: wood with glossy stones */
@@ -1143,3 +1143,6 @@ body:has(.ar:not(.done)) .callout { top: 64px; }
 .oaq-score span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .oaq-score strong { font-size: 1.9rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .oaq { grid-template-columns: minmax(0, 1fr) minmax(0, 5fr) minmax(0, 1fr); } .oaq .holes { grid-template-columns: repeat(5, minmax(0, 1fr)); } .oaq .hole, .oaq .quan { min-width: 0; padding: 0; }
 @media (max-width: 700px) { .game .slapbtn { width: calc(100% - 72px); } } /* clear of the chat button */
+/* Đột phá and Nối đội hình share the draughts board; in Nối đội hình Black is side 0 */
+.v-lines .stone.p0 { fill: #2a2320; stroke: #000; } .v-lines .stone.p1 { fill: #f3ead7; stroke: #6b5536; } .v-lines .man-ring.p0 { stroke: #5a4a40; } .v-lines .man-ring.p1 { stroke: #b9a27d; }
+.v-chess .cell.goal { fill: #f2d15c; } .v-chess .cell.dark.goal { fill: #d9ae35; }

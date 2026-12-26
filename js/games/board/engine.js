@@ -15,8 +15,10 @@ import * as morris from './morris.js';
 import * as hex from './hex.js';
 import * as walls from './walls.js';
 import * as triarmy from './triarmy.js';
+import * as breakthrough from './breakthrough.js';
+import * as lines from './lines.js';
 
-export const VARIANTS = { caro, xiangqi, chess, shogi, banqi, jungle, go, army, draughts, ganh, morris, hex, walls, triarmy };
+export const VARIANTS = { caro, xiangqi, chess, shogi, banqi, jungle, go, army, draughts, ganh, morris, hex, walls, triarmy, breakthrough, lines };
 
 export function createGame({ seats, kind, opts = {}, clock = 0, now = roomNow(), rng = Math.random }) {
   const v = VARIANTS[kind];

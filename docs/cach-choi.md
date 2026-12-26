@@ -955,6 +955,11 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Cổ điển.
 - Cờ vua 960: hàng sau xếp ngẫu nhiên. Muốn nhập thành thì chạm Vua rồi chạm Xe.
 - Sương mù: chỉ thấy ô quân mình đi tới được. Không có chiếu, ăn được Vua là thắng.
+- Cờ vua ngược: mất hết quân, hoặc tới lượt mà hết nước đi, thì thắng. Ăn được thì phải ăn. Vua là quân thường, tốt phong được thành Vua, không có nhập thành.
+- Cờ vua nổ: ăn quân thì mất cả quân ăn, quân bị ăn và mọi quân ở 8 ô quanh đó, trừ tốt đứng cạnh. Vua không được ăn quân. Làm nổ Vua bên kia hoặc chiếu hết là thắng.
+- Vua lên đồi: đưa Vua vào một trong 4 ô d4, e4, d5, e5 cũng thắng.
+- Chiếu ba lần: chiếu đủ 3 lần cũng thắng. Hai quân cùng chiếu vẫn tính 1 lần.
+- Đua Vua: không có tốt, hai bên cùng xuất phát phía dưới. Không ai được chiếu Vua bên kia. Vua tới hàng 8 trước thì thắng. Trắng tới trước thì Đen còn một lượt, cũng tới thì hòa.
 
 **Cần biết**
 - Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
@@ -1030,6 +1035,43 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 **Kiểu chơi thêm**
 - Kiểu Anh-Mỹ: vua đi và ăn từng ô một, quân thường không ăn lùi.
 - Quốc tế 10x10: mỗi bên 20 quân, phải chọn cách ăn được nhiều quân nhất.
+
+## Đột phá
+
+**Mục tiêu**
+- Đưa một quân bất kỳ tới hàng cuối bên kia.
+
+**Một lượt**
+- Đi một quân lên một ô, thẳng hoặc chéo. Trắng đi trước.
+- Chỉ ăn được theo đường chéo. Quân đứng ngay trước mặt thì chặn đường, không ăn được.
+
+**Thắng thua**
+- Có quân tới hàng cuối bên kia, hoặc ăn hết quân đối thủ, thì thắng.
+
+**Cần biết**
+- Không đi ngang, không đi lùi, không nhảy qua quân khác. Không bắt buộc phải ăn.
+- Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
+- Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
+
+## Nối đội hình
+
+**Mục tiêu**
+- Nối hết quân của mình thành một cụm liền nhau.
+
+**Một lượt**
+- Đi một quân theo hàng ngang, dọc hoặc chéo. Đen đi trước.
+- Số ô phải đi bằng đúng tổng số quân của cả hai bên nằm trên đường đó, tính cả quân đang đi.
+- Nhảy qua quân mình được, qua quân đối thủ thì không. Dừng đúng quân đối thủ thì ăn quân đó.
+
+**Thắng thua**
+- Mọi quân còn lại chạm nhau, tính cả chéo, thì thắng. Chỉ còn một quân cũng tính là đã nối.
+- Một nước làm cả hai bên cùng nối thì người vừa đi thắng.
+- Lặp thế 3 lần thì hòa. Tới lượt mà không còn nước đi thì thua.
+
+**Cần biết**
+- Ăn nhiều quân đối thủ chưa chắc có lợi, vì họ còn ít quân thì dễ nối hơn.
+- Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
+- Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
 
 ## Cờ gánh
 

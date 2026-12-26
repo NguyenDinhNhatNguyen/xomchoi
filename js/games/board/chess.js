@@ -1,14 +1,16 @@
-// Cờ vua, 960 and fog of war, rules V1-V11 in docs/board-rules.md. Pure functions.
+// Cờ vua, 960, fog of war and five more ways to play, rules V1-V17 in docs/board-rules.md. Pure functions.
 // Cell index = row * 8 + file, row 0 is rank 8 (Black's back rank). White (side 0) moves first.
 // Move keys are UCI ("e2e4", "e7e8q"); castling is "O-O" or "O-O-O".
 export const id = 'chess';
 export const name = 'Cờ vua';
 export const SIDES = ['Trắng', 'Đen'];
-export const MODES = [['standard', 'Cổ điển'], ['960', 'Cờ vua 960'], ['fog', 'Sương mù']]; // a list: numeric object keys would sort first
+export const MODES = [['standard', 'Cổ điển'], ['960', 'Cờ vua 960'], ['fog', 'Sương mù'],
+  ['anti', 'Cờ vua ngược: mất hết quân thì thắng'], ['atomic', 'Cờ vua nổ: ăn quân thì nổ'], ['hill', 'Vua lên đồi: đưa Vua vào giữa bàn'], ['three', 'Chiếu ba lần là thắng'], ['race', 'Đua Vua về hàng 8']];
+const HILL = [27, 28, 35, 36]; // V15: d5 e5 d4 e4 // a list: numeric object keys would sort first
 // White uses outline shapes, Black solid ones: ♟ can draw as an emoji that ignores CSS fill, so colour can't tell sides apart.
 const GLYPH = [{ K: '♔', Q: '♕', R: '♖', B: '♗', N: '♘', P: '♙' }, { K: '♚', Q: '♛', R: '♜', B: '♝', N: '♞', P: '♟' }];
 export const NAME = { K: 'Vua', Q: 'Hậu', R: 'Xe', B: 'Tượng', N: 'Mã', P: 'Tốt' };
-const PROMO = { q: 'Hậu', r: 'Xe', b: 'Tượng', n: 'Mã' };
+const PROMO = { q: 'Hậu', r: 'Xe', b: 'Tượng', n: 'Mã', k: 'Vua' };
 
 const fileOf = (i) => i % 8, rowOf = (i) => i >> 3;
 const sqName = (i) => 'abcdefgh'[fileOf(i)] + (8 - rowOf(i));
@@ -38,6 +40,7 @@ export function parse(fen, opts = {}) {
     castle[s][r > king ? 0 : 1] = r;
   }
   const g = { mode: opts.mode ?? 'standard', cells, turn: turn === 'b' ? 1 : 0, castle, ep: ep === '-' ? null : sqIdx(ep), half: 0, last: null, lastSide: null, kingTaken: null, hist: [] };
+  if (g.mode === 'three') g.checks = [0, 0];
   g.hist.push(posKey(g));
   return g;
 }
@@ -58,13 +61,15 @@ export const OPTIONS = [['odds', 'Chấp quân (Trắng bỏ bớt quân)', [['n
 const ODDS = { n: ['R1BQKBNR', 'KQkq'], r: ['1NBQKBNR', 'Kkq'], q: ['RNB1KBNR', 'KQkq'] };
 export function create(opts = {}, rng = Math.random) {
   const mode = opts.mode ?? 'standard';
-  const o = ODDS[opts.opt?.odds];
+  if (mode === 'race') return parse('8/8/8/8/8/8/krbnNBRK/qrbnNBRQ w - -', { mode }); // V17
+  if (mode === 'anti') return parse('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w - -', { mode });
+  const o = ['standard', 'fog'].includes(mode) ? ODDS[opts.opt?.odds] : null;
   if (mode !== '960') return parse(`rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/${o?.[0] ?? 'RNBQKBNR'} w ${o?.[1] ?? 'KQkq'} -`, { mode });
   const b = back960(rng);
   return parse(`${b.toLowerCase()}/pppppppp/8/8/8/8/PPPPPPPP/${b} w KQkq -`, { mode });
 }
 
-const posKey = (g) => g.turn + g.cells.map((c) => (c ? (c.s ? c.p.toLowerCase() : c.p) : '.')).join('') + JSON.stringify(g.castle) + g.ep;
+const posKey = (g) => g.turn + g.cells.map((c) => (c ? (c.s ? c.p.toLowerCase() : c.p) : '.')).join('') + JSON.stringify(g.castle) + g.ep + (g.checks ?? '');
 
 const KN = [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]];
 const KG = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
@@ -88,7 +93,15 @@ export function attacked(cells, sq, by) {
 }
 
 const kingSq = (cells, s) => cells.findIndex((c) => c?.p === 'K' && c.s === s);
-const fog = (g) => g.mode === 'fog';
+const fog = (g) => g.mode === 'fog', anti = (g) => g.mode === 'anti', atomic = (g) => g.mode === 'atomic';
+const touching = (a, b) => Math.abs(fileOf(a) - fileOf(b)) <= 1 && Math.abs(rowOf(a) - rowOf(b)) <= 1;
+// Is side s in check? V13: never in the reversed game. V14: not while the kings touch, since a king cannot capture.
+function inCheck(g, cells, s) {
+  const k = kingSq(cells, s);
+  if (k < 0 || anti(g)) return false;
+  if (atomic(g)) { const o = kingSq(cells, 1 - s); if (o >= 0 && touching(k, o)) return false; }
+  return attacked(cells, k, 1 - s);
+}
 
 // Moves that follow piece patterns; in fog mode these are also the legal moves (V9).
 function pseudo(g, s) {
@@ -101,7 +114,7 @@ function pseudo(g, s) {
       for (const [a, b] of dirs) {
         for (let ff = f + a, rr = r + b; on(ff, rr); ff += a, rr += b) {
           const t = cells[rr * 8 + ff];
-          if (t?.s === s) break;
+          if (t?.s === s || (t && c.p === 'K' && atomic(g))) break;
           add(i, rr * 8 + ff);
           if (t || !slide) break;
         }
@@ -115,7 +128,7 @@ function pseudo(g, s) {
     else {
       const d = s === 0 ? -1 : 1, last = s === 0 ? 0 : 7, start = s === 0 ? 6 : 1;
       const push = (to, extra) => {
-        if (rowOf(to) === last) for (const p of 'qrbn') add(i, to, { ...extra, promo: p });
+        if (rowOf(to) === last) for (const p of anti(g) ? 'qrbnk' : 'qrbn') add(i, to, { ...extra, promo: p });
         else add(i, to, extra);
       };
       const one = (r + d) * 8 + f;
@@ -167,7 +180,9 @@ function make(g, m) {
     cells[m.from] = null;
     if (m.ep) { const behind = m.to + (s === 0 ? 8 : -8); taken = cells[behind]; cells[behind] = null; }
   }
-  return { cells, taken };
+  let boom = 0;
+  if (taken && atomic(g)) cells.forEach((c, i) => { if (c && (i === m.to || (c.p !== 'P' && touching(i, m.to)))) { cells[i] = null; boom++; } }); // V14
+  return { cells, taken, boom: boom && boom + 1 };
 }
 
 const keyOf = (m) => (m.castle != null ? (m.castle === 0 ? 'O-O' : 'O-O-O') : sqName(m.from) + sqName(m.to) + (m.promo ?? ''));
@@ -176,7 +191,13 @@ export const toMove = (g) => (g.kingTaken != null ? [] : [g.turn]);
 
 export function moves(g, side) {
   if (side !== g.turn || g.kingTaken != null) return [];
-  const list = pseudo(g, side).filter((m) => fog(g) || !attacked(make(g, m).cells, kingSq(make(g, m).cells, side), 1 - side));
+  let list = pseudo(g, side);
+  if (anti(g)) { if (list.some((m) => m.cap)) list = list.filter((m) => m.cap); } // V13
+  else if (!fog(g)) list = list.filter((m) => {
+    const { cells } = make(g, m);
+    if (atomic(g)) { if (kingSq(cells, side) < 0) return false; if (kingSq(cells, 1 - side) < 0) return true; }
+    return !inCheck(g, cells, side) && !(g.mode === 'race' && inCheck(g, cells, 1 - side));
+  });
   return list.map((m) => ({ ...m, key: keyOf(m), label: m.promo ? PROMO[m.promo] : m.castle != null ? (m.castle === 0 ? 'Nhập thành cánh Vua' : 'Nhập thành cánh Hậu') : undefined }));
 }
 
@@ -184,18 +205,20 @@ export function apply(g, side, key) {
   const m = moves(g, side).find((x) => x.key === key);
   if (!m) throw new Error('Nước đi không hợp lệ');
   const piece = g.cells[m.from];
-  const { cells, taken } = make(g, m);
+  const { cells, taken, boom } = make(g, m);
   const castle = g.castle.map((c) => [...c]);
   if (piece.p === 'K') castle[side] = [null, null];
   for (const s of [0, 1]) for (const w of [0, 1]) if (castle[s][w] === m.from || castle[s][w] === m.to) castle[s][w] = null;
+  if (boom) for (const s of [0, 1]) for (const w of [0, 1]) if (castle[s][w] != null && cells[castle[s][w]]?.p !== 'R') castle[s][w] = null;
+  const check = !fog(g) && inCheck(g, cells, 1 - side);
   const s = {
     ...g, cells, castle, turn: 1 - side, ep: m.double ? (m.from + m.to) / 2 : null,
     half: piece.p === 'P' || taken ? 0 : g.half + 1, last: { from: m.from, to: m.castle != null ? m.kTo : m.to }, lastSide: side,
-    kingTaken: taken?.p === 'K' ? side : null,
+    kingTaken: atomic(g) ? (kingSq(cells, 1 - side) < 0 ? side : null) : taken?.p === 'K' && !anti(g) ? side : null,
   };
+  if (g.checks && check) s.checks = g.checks.map((n, k) => n + (k === side ? 1 : 0)); // V16
   s.hist = [...g.hist, posKey(s)];
-  const check = !fog(g) && attacked(cells, kingSq(cells, 1 - side), side);
-  const text = m.castle != null ? m.label : `${NAME[piece.p]} ${sqName(m.from)}-${sqName(m.to)}${m.promo ? ` phong ${PROMO[m.promo]}` : ''}`;
+  const text = m.castle != null ? m.label : `${NAME[piece.p]} ${sqName(m.from)}-${sqName(m.to)}${m.promo ? ` phong ${PROMO[m.promo]}` : ''}${boom ? `, nổ mất ${boom} quân` : ''}`;
   return { g: s, cap: !!taken, check, text: fog(g) ? 'đã đi một nước' : text };
 }
 
@@ -207,15 +230,42 @@ function noMaterial(cells) {
 }
 
 export function end(g) {
-  if (g.kingTaken != null) return { winner: g.kingTaken, reason: 'king' }; // V9
+  if (g.kingTaken != null) return { winner: g.kingTaken, reason: atomic(g) ? 'boom' : 'king' }; // V9, V14
+  if (g.mode === 'hill') { const s = [0, 1].find((x) => HILL.includes(kingSq(g.cells, x))); if (s != null) return { winner: s, reason: 'hill' }; }
+  if (g.checks) { const s = g.checks.findIndex((n) => n >= 3); if (s >= 0) return { winner: s, reason: 'checks' }; }
+  if (g.mode === 'race') { // V17: when White arrives first, Black has one more move to arrive too
+    const [w, b] = [0, 1].map((s) => rowOf(kingSq(g.cells, s)) === 0);
+    if (w && b) return { winner: null, reason: 'bothHome' };
+    if (b) return { winner: 1, reason: 'race' };
+    if (w && (g.turn === 0 || !moves(g, 1).some((m) => g.cells[m.from].p === 'K' && rowOf(m.to) === 0))) return { winner: 0, reason: 'race' };
+  }
   if (!moves(g, g.turn).length) {
+    if (anti(g)) return { winner: g.turn, reason: g.cells.some((c) => c?.s === g.turn) ? 'stuck' : 'lostAll' }; // V13
     if (fog(g)) return { winner: null, reason: 'stalemate' };
-    return attacked(g.cells, kingSq(g.cells, g.turn), 1 - g.turn) ? { winner: 1 - g.turn, reason: 'mate' } : { winner: null, reason: 'stalemate' };
+    return inCheck(g, g.cells, g.turn) ? { winner: 1 - g.turn, reason: 'mate' } : { winner: null, reason: 'stalemate' };
   }
   if (g.hist.filter((k) => k === g.hist.at(-1)).length >= 3) return { winner: null, reason: 'repeat' };
   if (g.half >= 100) return { winner: null, reason: 'fifty' };
-  if (!fog(g) && noMaterial(g.cells)) return { winner: null, reason: 'material' };
+  if (['standard', '960'].includes(g.mode) ? noMaterial(g.cells) : ['atomic', 'three'].includes(g.mode) && g.cells.filter(Boolean).length === 2) return { winner: null, reason: 'material' };
   return null;
+}
+
+const NOTE = {
+  anti: 'Mất hết quân thì thắng. Ăn được quân thì bắt buộc phải ăn. Vua là quân thường, bị ăn cũng không sao.',
+  atomic: 'Ăn quân thì nổ cả 8 ô quanh đó, trừ tốt đứng cạnh. Làm nổ Vua bên kia là thắng. Vua không được ăn quân.',
+  hill: 'Đưa Vua vào một trong 4 ô vàng giữa bàn là thắng. Chiếu hết cũng thắng.',
+  three: 'Chiếu Vua bên kia đủ 3 lần là thắng. Chiếu hết cũng thắng.',
+  race: 'Đưa Vua lên hàng 8 trước là thắng. Không ai được chiếu Vua bên kia. Trắng tới trước thì Đen còn một lượt.',
+};
+
+// For the bot: what each way of playing wants besides pieces. sum = piece balance for this side.
+export function aim(g, side, sum) {
+  if (anti(g)) return -sum;
+  const far = (s) => { const k = kingSq(g.cells, s); return k < 0 ? 9 : Math.max(Math.abs(fileOf(k) - 3.5), Math.abs(rowOf(k) - 3.5)); };
+  if (g.mode === 'hill') return sum + 0.4 * (far(1 - side) - far(side));
+  if (g.checks) return sum + 2.5 * (g.checks[side] ** 2 - g.checks[1 - side] ** 2);
+  if (g.mode === 'race') return sum * 0.4 + 2 * (rowOf(kingSq(g.cells, 1 - side)) - rowOf(kingSq(g.cells, side)));
+  return sum;
 }
 
 // V8: squares a side sees in fog mode: its own pieces and everywhere they can move.
@@ -229,8 +279,13 @@ function sight(g, s) {
 export function view(g, side) {
   const cell = (c) => (c ? { t: GLYPH[c.s][c.p], s: c.s } : null);
   if (!fog(g)) {
-    const k = kingSq(g.cells, g.turn);
-    return { w: 8, h: 8, grid: 'checker', cells: g.cells.map(cell), last: g.last, check: k >= 0 && attacked(g.cells, k, 1 - g.turn) ? k : null };
+    return {
+      w: 8, h: 8, grid: 'checker', cells: g.cells.map(cell), last: g.last, check: inCheck(g, g.cells, g.turn) ? kingSq(g.cells, g.turn) : null,
+      ...(g.mode === 'hill' && { terrain: g.cells.map((_, i) => (HILL.includes(i) ? 'goal' : null)) }),
+      ...(g.mode === 'race' && { terrain: g.cells.map((_, i) => (i < 8 ? 'goal' : null)), noflip: true }),
+      ...(g.checks && { sideNames: SIDES.map((x, s) => `${x}, đã chiếu ${g.checks[s]}/3`) }),
+      ...(NOTE[g.mode] && { note: NOTE[g.mode] }),
+    };
   }
   let seen;
   if (side == null) { const a = sight(g, 0), b = sight(g, 1); seen = new Set([...a].filter((x) => b.has(x))); } // V11

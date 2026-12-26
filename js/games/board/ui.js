@@ -21,7 +21,8 @@ const REASON = {
   repeat: 'lặp thế cờ', quiet: 'quá lâu không có quân nào bị ăn', time: 'hết giờ', resign: 'đầu hàng', agreed: 'hai bên đồng ý hòa',
   score: 'tính điểm', flag: 'ăn được Cờ hiệu', stalemate: 'hết nước đi mà không bị chiếu', king: 'ăn được Vua', material: 'không bên nào đủ quân chiếu hết',
   fifty: '50 nước không ăn quân, không đi tốt', long: 'ván quá 400 lượt đi',
-  den: 'vào được hang đối thủ', bothGone: 'hai bên cùng hết quân', nomoves: 'bên kia hết nước đi', allTaken: 'bên kia hết quân', connect: 'nối được hai cạnh', goal: 'tới được hàng đích', wiped: 'bên kia hết quân', flipquiet: '50 lượt không lật, không ăn quân',
+  den: 'vào được hang đối thủ', bothGone: 'hai bên cùng hết quân', nomoves: 'bên kia hết nước đi', allTaken: 'bên kia hết quân', connect: 'nối được hai cạnh', goal: 'tới được hàng đích',
+  boom: 'làm nổ Vua bên kia', hill: 'Vua lên được đồi', checks: 'chiếu đủ 3 lần', race: 'Vua về đích trước', bothHome: 'hai Vua cùng về đích', lostAll: 'mất hết quân trước', stuck: 'hết nước đi trước', cluster: 'nối hết quân thành một cụm',wiped: 'bên kia hết quân', flipquiet: '50 lượt không lật, không ăn quân',
 };
 const parse = (v) => { try { return typeof v === 'string' ? JSON.parse(v) : null; } catch { return null; } };
 const NS = 'http://www.w3.org/2000/svg';
@@ -66,7 +67,7 @@ export function pieceEl(kind, c, cx, cy, S) {
     return c.s === 0 ? [svg('path', { d: `M${cx - d} ${cy - d}L${cx + d} ${cy + d}M${cx + d} ${cy - d}L${cx - d} ${cy + d}`, class: 'mark-x' })]
       : [svg('circle', { cx, cy, r: d * 1.05, class: 'mark-o' })];
   }
-  if (kind === 'draughts') {
+  if (['draughts', 'breakthrough', 'lines'].includes(kind)) {
     return [svg('circle', { cx, cy: cy + 2, r: S * 0.4, class: 'shadow' }), svg('circle', { cx, cy, r: S * 0.4, class: `stone p${c.s}` }),
       svg('circle', { cx, cy, r: S * 0.29, class: `man-ring p${c.s}` }), c.t && txt('♛\uFE0E', `crown p${c.s}`)].filter(Boolean);
   }
@@ -376,7 +377,7 @@ export function mount(root, ctx) {
     const b = me?.board ?? pub.board;
     const log = logBox(pub.lines.slice(-6).map((l) => h('li', {}, `${name(pub.seats[l.side])}: ${l.text}${l.check ? ' (chiếu)' : ''}`)), 'Nước đi gần nhất');
     const viewSide = me?.side ?? 0;
-    const board = [tools(), handRow(b, 1 - viewSide, me?.moves ?? [], me?.side), reserveRow(b, 1 - viewSide), boardEl(b, me?.moves ?? [], me?.side === 1), reserveRow(b, viewSide), handRow(b, viewSide, me?.moves ?? [], me?.side)];
+    const board = [tools(), handRow(b, 1 - viewSide, me?.moves ?? [], me?.side), reserveRow(b, 1 - viewSide), boardEl(b, me?.moves ?? [], me?.side === 1 && !b.noflip), reserveRow(b, viewSide), handRow(b, viewSide, me?.moves ?? [], me?.side)];
     const choiceBox = choice && h('div', { class: `box stack${pub.kind === 'triarmy' ? ' tri-pick' : ''}` }, h('p', {}, 'Chọn cách đi:'),
       h('div', { class: 'row' }, choice.map((m) => h('button', { class: 'primary', onclick: () => send({ kind: 'move', key: m.key }) }, m.label ?? m.key)),
         h('button', { onclick: () => { choice = null; render(); } }, 'Hủy')));

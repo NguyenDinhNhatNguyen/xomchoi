@@ -26,6 +26,8 @@ const ART = {
   jungle: '<ellipse cx="12" cy="15.5" rx="4" ry="3.5"/><circle class="a" cx="6.5" cy="10" r="1.6"/><circle class="a" cx="9.5" cy="6.5" r="1.6"/><circle class="a" cx="14.5" cy="6.5" r="1.6"/><circle class="a" cx="17.5" cy="10" r="1.6"/>',
   go: '<path d="M3 9h18M3 15h18M9 3v18M15 3v18"/><circle class="f" cx="9" cy="9" r="3.4"/><circle class="f a" cx="15" cy="15" r="3.4"/><circle class="f a" cx="15" cy="9" r="3.4"/>',
   army: '<path d="M6 21V3.5"/><path class="a" d="M6 4h11l-2.5 3.5L17 11H6"/><path d="M3.5 21h5"/>',
+  breakthrough: '<path d="M4 20v-4h16v4M7 16v-3M17 16v-3"/><path class="a" d="M12 17V4M7.5 8.5L12 4l4.5 4.5"/>',
+  lines: '<circle cx="6" cy="7" r="2.6"/><circle cx="12" cy="12" r="2.6"/><circle cx="18" cy="17" r="2.6"/><path class="a" d="M8 8.7l2 1.6M14 13.7l2 1.6M5 18h4M15 6h4"/>',
   draughts: '<ellipse cx="12" cy="8" rx="7" ry="3"/><path d="M5 8v3c0 1.7 3.1 3 7 3s7-1.3 7-3V8"/><path class="a" d="M5 13.5v3c0 1.7 3.1 3 7 3s7-1.3 7-3v-3"/>',
   ganh: '<path d="M4 4h16v16H4zM4 12h16M12 4v16"/><path class="a" d="M4 4l16 16M20 4 4 20"/>',
   morris: '<path d="M3.5 3.5h17v17h-17zM8 8h8v8H8z"/><path class="a" d="M12 3.5V8M12 16v4.5M3.5 12H8M16 12h4.5"/>',

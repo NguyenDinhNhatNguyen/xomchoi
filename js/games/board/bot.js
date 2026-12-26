@@ -3,6 +3,7 @@
 import { VARIANTS } from './engine.js';
 import { distance as hexDistance } from './hex.js';
 import { pathLen } from './walls.js';
+import { aim } from './chess.js';
 
 const VALUE = {
   chess: { P: 1, N: 3, B: 3.2, R: 5, Q: 9, K: 0 },
@@ -44,7 +45,7 @@ function material(kind, g, side) {
   let sum = 0;
   for (const c of g.cells) if (c?.p) sum += (val[c.p] ?? 0) * (c.s === side ? 1 : -1) + (c.pro ? (c.s === side ? 2 : -2) : 0);
   if (g.hands) for (const s of [0, 1]) for (const [p, n] of Object.entries(g.hands[s])) sum += (val[p] ?? 0) * n * 0.9 * (s === side ? 1 : -1);
-  return sum;
+  return kind === 'chess' ? aim(g, side, sum) : sum;
 }
 
 function searchMove(v, s, side, list, level, rng, budgetMs) {
@@ -52,7 +53,7 @@ function searchMove(v, s, side, list, level, rng, budgetMs) {
   const deadline = Date.now() + budgetMs;
   const order = (ms) => [...ms].sort((a, b) => (b.cap ? 1 : 0) - (a.cap ? 1 : 0));
   let timeUp = false;
-  const lazy = MATE_BY_CHECK.includes(s.kind);
+  const lazy = MATE_BY_CHECK.includes(s.kind) && !['anti', 'atomic', 'hill', 'three', 'race'].includes(s.g.mode); // those can be won without a check
   const score = (g, me, depth, alpha, beta, chk = true) => {
     const e = !lazy || chk ? v.end(g) : null; // shortcut: misses draws by repetition or stalemate after a quiet move, fine for a casual bot
     if (e) return e.winner == null ? 0 : (e.winner === me ? WIN + depth : -WIN - depth);

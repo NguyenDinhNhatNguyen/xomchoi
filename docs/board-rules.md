@@ -53,6 +53,27 @@ Các điểm đánh dấu (mình tự quyết) đang chờ bạn xem lại.
 - **V10:** Nhập thành chỉ cần các ô giữa Vua và Xe trống, không xét bị khống chế. Hết nước đi thì hòa. Vẫn có luật 50 nước và lặp 3 lần.
 - **V11:** Người xem chỉ thấy các ô mà cả hai bên đều thấy.
 
+## Năm kiểu cờ vua khác (chọn ở mục Kiểu chơi, luật phổ biến)
+- **V13 Cờ vua ngược:** Ăn được thì phải ăn, được chọn quân nào ăn. Vua là quân thường: không chiếu, không nhập thành, bị ăn thì chơi tiếp, tốt phong được thành Vua. Mất hết quân, hoặc tới lượt mà hết nước đi, thì thắng.
+- **V14 Cờ vua nổ:** Ăn quân thì mất quân ăn, quân bị ăn và mọi quân ở 8 ô quanh ô đó, trừ tốt đứng cạnh. Vua không được ăn quân. Không được đi nước làm nổ Vua mình. Làm nổ Vua bên kia thì thắng, kể cả khi mình đang bị chiếu. Hai Vua đứng sát nhau thì không tính là chiếu.
+- **V15 Vua lên đồi:** Như cổ điển, thêm cách thắng: đưa Vua vào d4, e4, d5 hoặc e5.
+- **V16 Chiếu ba lần:** Như cổ điển, thêm cách thắng: chiếu đủ 3 lần. Chiếu đôi vẫn tính 1 lần.
+- **V17 Đua Vua:** Không có tốt. Hai bên xuất phát ở hàng 1 và 2. Không được đi nước chiếu Vua bên kia. Vua tới hàng 8 trước thì thắng. Trắng tới trước mà Đen tới được ngay lượt sau thì hòa.
+- Năm kiểu này không có chấp quân. Vẫn có luật 50 nước và lặp 3 lần.
+
+## Đột phá
+- **DP1:** Bàn 8x8, mỗi bên 16 quân ở hai hàng gần mình. Trắng đi trước.
+- **DP2:** Mỗi lượt đi một quân lên một ô, thẳng hoặc chéo, vào ô trống.
+- **DP3:** Chỉ ăn quân theo đường chéo lên. Không bắt buộc ăn.
+- **DP4:** Có quân tới hàng cuối bên kia, hoặc ăn hết quân, thì thắng.
+
+## Nối đội hình
+- **NH1:** Mỗi bên 12 quân. Đen ở cạnh trên và dưới, Trắng ở cạnh trái và phải, bốn góc trống.
+- **NH2:** Đen đi trước.
+- **NH3:** Đi ngang, dọc hoặc chéo, đúng số ô bằng tổng số quân trên cả đường đó. Nhảy qua quân mình được, qua quân địch thì không. Dừng ở quân địch thì ăn.
+- **NH4:** Mọi quân của mình nối thành một cụm (tính cả chéo) thì thắng. Còn một quân cũng là đã nối. Cả hai cùng nối thì người vừa đi thắng (mình tự quyết).
+- **NH5 (mình tự quyết):** Hết nước đi thì thua. Lặp thế 3 lần, hoặc quá 400 lượt đi, thì hòa.
+
 ## Cờ tướng Nhật (Shogi, luật chuẩn)
 - **N1:** Bàn 9x9, bên Tiên đi trước. Quân: Vua, Xe, Tượng, Kim, Ngân, Mã, Hương, Tốt, đi theo luật thông thường.
 - **N2:** Quân đi vào, đi trong hoặc đi ra khỏi 3 hàng cuối phía đối thủ thì được chọn phong cấp. Vua và Kim không phong cấp. Bắt buộc phong cấp khi quân không còn nước đi nếu giữ nguyên: Tốt và Hương ở hàng cuối, Mã ở hai hàng cuối.
