@@ -17,6 +17,7 @@ export function coordsFor(kind, b) {
     case 'hex': return [['x', 'top', abc], ['y', 'left', (k) => String(k + 1)]];
     case 'walls': return [['x', 'bottom', (k) => (k % 2 ? '' : abc(k / 2))], ['y', 'left', (k) => (k % 2 ? '' : String((b.h + 1) / 2 - k / 2))]];
     case 'triangle': return [['x', 'top', (k) => 'ABCDEF'[k]], ['y', 'left', () => '']]; // six dots, letters only
+    case 'bridges': return [['x', 'top', (k) => String(k + 1)], ['y', 'left', () => '']]; // regions carry a number
     default: return [['x', 'bottom', abc], ['y', 'left', fromBottom]];
   }
 }

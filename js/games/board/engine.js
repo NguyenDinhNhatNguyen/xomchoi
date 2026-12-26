@@ -27,8 +27,10 @@ import * as grapes from './paper/grapes.js';
 import * as sticks from './paper/sticks.js';
 import * as blackhole from './paper/blackhole.js';
 import * as triangle from './paper/triangle.js';
+import * as bridges from './paper/bridges.js';
+import * as lasso from './paper/lasso.js';
 
-export const VARIANTS = { caro, xiangqi, chess, shogi, banqi, jungle, go, army, draughts, ganh, morris, hex, walls, triarmy, breakthrough, lines, superxo, order, callrow, dandelion, knights, chain, grapes, sticks, blackhole, triangle };
+export const VARIANTS = { caro, xiangqi, chess, shogi, banqi, jungle, go, army, draughts, ganh, morris, hex, walls, triarmy, breakthrough, lines, superxo, order, callrow, dandelion, knights, chain, grapes, sticks, blackhole, triangle, bridges, lasso };
 
 export function createGame({ seats, kind, opts = {}, clock = 0, now = roomNow(), rng = Math.random }) {
   const v = VARIANTS[kind];

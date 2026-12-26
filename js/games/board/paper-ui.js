@@ -26,8 +26,21 @@ export function paperPiece(c, cx, cy, S) {
   return [];
 }
 
+// A smooth line through the points, touching the middle of each piece.
+export const trace = (p) => `M${p[0]}` + p.slice(1, -1).map((q, i) => { const n = p[i + 2]; return `Q${q} ${i === p.length - 3 ? n : [(q[0] + n[0]) / 2, (q[1] + n[1]) / 2]}`; }).join('') + (p.length === 2 ? `L${p[1]}` : '');
+
+// What a dot or a region looks like on its own.
+export function paperCell(b, i, cls) {
+  const [cx, cy] = b.at[i];
+  if (b.polys) return [el('polygon', { points: b.polys[i].join(' '), class: `${cls} region${b.cells[i] ? ` t${b.cells[i].s}` : ''}` })];
+  const out = [el('circle', { cx, cy, r: 20, class: `${cls} hit` }), el('circle', { cx, cy, r: 5, class: `node${b.caught[i] || b.starts[i] > 1 ? ' spent' : ''}` })];
+  if (b.starts[i] === 1) out.push(el('path', { class: 'tick', d: `M${cx - 5} ${cy + 10}h10` })); // one start used
+  return out;
+}
+
 // Boards that are not squares: a pyramid, a bunch of grapes (upside-down pyramid) or six dots in a ring.
 export function paperShape(b, S) {
+  if (b.at) return { W: b.size[0], H: b.size[1], pos: (i) => b.at[i] };
   const n = b.w, row = S * 0.87;
   if (b.shape === 'ring') { const R = 92; return { W: 240, H: 220, pos: (i) => [120 + R * Math.cos((i * Math.PI) / 3), 110 + R * Math.sin((i * Math.PI) / 3)] }; }
   const top = b.shape === 'bunch' ? S * 1.3 : 0; // room for the stalk
@@ -45,11 +58,13 @@ export function paperLines(b, S, W, H, pos) {
     const x = W / 2, y = pos(0)[1] - S * 0.95;
     out.push(el('path', { class: 'stalk', d: `M${x} ${y + S * 0.5}q-3 -20 4 -44` }), el('path', { class: 'leaf', d: `M${x} ${y - 6}q-14 -24 -46 -16q8 10 2 16q18 10 44 0z` }), el('path', { class: 'leaf', d: `M${x + 2} ${y - 6}q12 -24 44 -18q-6 10 0 16q-20 12 -44 2z` }), el('path', { class: 'vein', d: `M${x} ${y - 6}q-20 -6 -36 -8M${x + 2} ${y - 6}q18 -6 34 -8` }));
   }
+  for (const c of b.curves ?? []) out.push(el('path', { class: ink(c.s), d: trace(c.pts) }), el('circle', { class: ink(c.s), cx: b.at[c.b][0], cy: b.at[c.b][1], r: 11 }));
   for (const l of b.lines ?? []) { const [x1, y1] = pos(l.a), [x2, y2] = pos(l.b); out.push(el('path', { class: `${ink(l.s)}${l.s ? ' dash' : ''}${l.bold ? ' bold' : ''}`, d: `M${x1} ${y1}L${x2} ${y2}` })); }
   return out;
 }
 // Drawn over the squares: the player's own ruled lines and the large marks of small boards already won.
 export function paperTop(b, S, pad) {
+  if (b.bridges) return [el('g', { class: 'over' }, ...b.bridges.flatMap(({ s, pts }) => ['deck', 'plank', ink(s)].map((cls) => el('path', { class: `span ${cls}`, d: trace(pts) })).concat([pts[0], pts.at(-1)].map(([cx, cy]) => el('circle', { cx, cy, r: 5, class: `pawn i${s}` })))))];
   if (b.shape || b.plain) return [];
   const out = [], w = b.w * S, h = b.h * S;
   const rule = (x1, y1, x2, y2, k, fat) => out.push(el('path', { class: `rule${fat ? ' fat' : ''}`, d: `M${x1} ${y1}Q${(x1 + x2) / 2 + wob(k)} ${(y1 + y2) / 2 + wob(k + 5)} ${x2} ${y2}` }));

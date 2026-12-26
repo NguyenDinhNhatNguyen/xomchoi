@@ -1,6 +1,6 @@
 // Board game screens. The host device runs engine.js; the two players send moves, everyone else watches.
 import { seatsFor, lastSeats } from '../../seats.js';
-import { paperPiece, paperLines, paperTop, paperShape } from './paper-ui.js';
+import { paperPiece, paperLines, paperTop, paperShape, paperCell, trace } from './paper-ui.js';
 import { triPiece, triMap, triZone } from './triarmy-art.js';
 import { now as roomNow } from '../../clock.js';
 import * as net from '../../net.js';
@@ -12,6 +12,7 @@ import { feed, boardNews } from '../../news.js';
 import { VARIANTS, createGame, submit, tick, privateFor, publicFor } from './engine.js';
 import { think } from './bot.js';
 import { coordsFor } from './coords.js';
+import { MAX_PTS } from './paper/lasso.js';
 import { isBot, botControls, botRunner } from '../../bots.js';
 
 
@@ -24,7 +25,7 @@ const REASON = {
   fifty: '50 nước không ăn quân, không đi tốt', long: 'ván quá 400 lượt đi',
   den: 'vào được hang đối thủ', bothGone: 'hai bên cùng hết quân', nomoves: 'bên kia hết nước đi', allTaken: 'bên kia hết quân', connect: 'nối được hai cạnh', goal: 'tới được hàng đích',
   boom: 'làm nổ Vua bên kia', hill: 'Vua lên được đồi', checks: 'chiếu đủ 3 lần', race: 'Vua về đích trước', bothHome: 'hai Vua cùng về đích', lostAll: 'mất hết quân trước', stuck: 'hết nước đi trước', cluster: 'nối hết quân thành một cụm',
-  three: 'đủ 3 ô thẳng hàng', filled: 'lấp đầy bàn, không ai có 5 dấu liền', covered: 'phủ kín bàn', gaps: 'hết 7 vòng vẫn còn ô trống', caught: 'bắt được quân mã', highest: 'có số lớn nhất', laststick: 'que cuối cùng đã bị gạch', hole: 'hố đen hút ít điểm hơn', triangle: 'bên kia tạo tam giác trước', tie: 'bằng nhau',wiped: 'bên kia hết quân', flipquiet: '50 lượt không lật, không ăn quân',
+  three: 'đủ 3 ô thẳng hàng', filled: 'lấp đầy bàn, không ai có 5 dấu liền', covered: 'phủ kín bàn', gaps: 'hết 7 vòng vẫn còn ô trống', caught: 'bắt được quân mã', highest: 'có số lớn nhất', laststick: 'que cuối cùng đã bị gạch', hole: 'hố đen hút ít điểm hơn', lastbridge: 'bắc cây cầu cuối cùng', lastlasso: 'vẽ thòng lọng cuối cùng', triangle: 'bên kia tạo tam giác trước', tie: 'bằng nhau',wiped: 'bên kia hết quân', flipquiet: '50 lượt không lật, không ăn quân',
 };
 const parse = (v) => { try { return typeof v === 'string' ? JSON.parse(v) : null; } catch { return null; } };
 const NS = 'http://www.w3.org/2000/svg';
@@ -32,7 +33,7 @@ export function svg(tag, attrs = {}, ...kids) {
   const el = document.createElementNS(NS, tag);
   for (const [k, v] of Object.entries(attrs)) {
     if (v == null) continue;
-    if (k === 'onclick') el.addEventListener('click', v); else el.setAttribute(k, v);
+    if (k === 'onclick' || k === 'onpointerdown') el.addEventListener(k.slice(2), v); else el.setAttribute(k, v);
   }
   el.append(...kids.filter((k) => k != null));
   return el;
@@ -91,7 +92,7 @@ export function pieceEl(kind, c, cx, cy, S) {
 
 export function mount(root, ctx) {
   const base = `rooms/${ctx.code}`;
-  let pub = null, mine = null, game = null, sel = null, choice = null, zones = false, zoom = false, scroll = [0, 0];
+  let pub = null, mine = null, game = null, sel = null, trail = [], choice = null, zones = false, zoom = false, scroll = [0, 0];
   const kind0 = VARIANTS[ctx.initial] ? ctx.initial : 'xiangqi';
   const setup = { kind: kind0, mode: VARIANTS[kind0].MODES?.[0]?.[0] ?? 'standard', clock: 10, block: true, a: null, b: null };
   const tell = feed(callout);
@@ -169,7 +170,7 @@ export function mount(root, ctx) {
   const backToLobby = () => { setup.a = setup.b = null; return net.set(`${base}/public`, JSON.stringify({ phase: 'lobby', round: pub?.round || 0 })); };
 
   // ---------- player ----------
-  const send = (act) => { sel = null; choice = null; net.set(`${base}/inbox/${ctx.uid}`, JSON.stringify({ round: mine.round, n: Date.now(), act })); };
+  const send = (act) => { sel = null; trail = []; choice = null; net.set(`${base}/inbox/${ctx.uid}`, JSON.stringify({ round: mine.round, n: Date.now(), act })); };
 
   function renderLobby() {
     const online = Object.entries(ctx.players()).filter(([, p]) => p.online).sort((a, b) => a[1].joinedAt - b[1].joinedAt).map(([u]) => u);
@@ -228,7 +229,19 @@ export function mount(root, ctx) {
     const targets = sel == null ? new Set() : new Set(moves.filter((m) => m.from === sel).map((m) => m.to));
     const risky = (i) => moves.every((m) => m.from !== sel || m.to !== i || m.ask); // only suicidal ways to go there
     const movable = new Set(moves.filter((m) => m.from != null).map((m) => m.from));
+    // Bridges: regions are tapped one after another; a bridge may be read from either end.
+    const roads = b.trail ? moves.flatMap((m) => { const t = m.key.split('-').map(Number); return [t, [...t].reverse()]; }) : [];
+    const starting = (t) => roads.filter((r) => t.every((x, k) => r[k] === x));
+    if (b.trail && !starting(trail).length) trail = [];
+    if (trail.length) for (const r of starting(trail)) targets.add(r[trail.length]);
+    const walk = (i) => {
+      const next = trail.at(-1) === i ? trail.slice(0, -1) : [...trail, i], hits = starting(next);
+      if (next.length === 3 && hits.length) return send({ kind: 'move', key: next.join('-') });
+      trail = hits.length ? next : starting([i]).length ? [i] : [];
+      render();
+    };
     const tap = (i) => {
+      if (b.trail) return walk(i);
       const hits = sel == null ? [] : moves.filter((m) => m.from === sel && m.to === i);
       if (hits.length === 1 && !hits[0].ask) return send({ kind: 'move', key: hits[0].key });
       if (hits.length) { choice = hits; return render(); } // promotion: let the player pick
@@ -294,13 +307,13 @@ export function mount(root, ctx) {
       if (b.skip?.[i]) continue;
       const [cx, cy] = pos(i), c = b.cells[i];
       const dark = (b.grid === 'checker' || b.grid === 'draughts') && (i % b.w + Math.floor(i / b.w)) % 2 === 1;
-      const cls = ['cell', dark && 'dark', b.terrain?.[i], c?.fog && 'fog', lastSet.has(i) && 'last', sel === i && 'sel', markSet.has(i) && 'mark', b.check === i && 'checked'].filter(Boolean).join(' ');
+      const cls = ['cell', dark && 'dark', b.terrain?.[i], c?.fog && 'fog', lastSet.has(i) && 'last', (sel === i || trail.includes(i)) && 'sel', b.polys && targets.has(i) && 'play', markSet.has(i) && 'mark', b.check === i && 'checked'].filter(Boolean).join(' ');
       const [sw, sh] = size(i), hexPts = () => [0, 1, 2, 3, 4, 5].map((k) => { const a = Math.PI / 3 * k + Math.PI / 6; return `${cx + S * 0.57 * Math.cos(a)},${cy + S * 0.57 * Math.sin(a)}`; }).join(' ');
-      const kids = [b.shape ? svg('circle', { cx, cy, r: b.shape === 'ring' ? 13 : S * 0.47, class: `${cls} round` }) : b.grid === 'hex' ? svg('polygon', { points: hexPts(), class: `${cls} hexcell` }) : svg('rect', { x: cx - sw / 2, y: cy - sh / 2, width: sw, height: sh, class: cls })];
+      const kids = b.at ? paperCell(b, i, cls) : [b.shape ? svg('circle', { cx, cy, r: b.shape === 'ring' ? 13 : S * 0.47, class: `${cls} round` }) : b.grid === 'hex' ? svg('polygon', { points: hexPts(), class: `${cls} hexcell` }) : svg('rect', { x: cx - sw / 2, y: cy - sh / 2, width: sw, height: sh, class: cls })];
       if (c && !c.fog) kids.push(...pieceEl(kind, c, cx, cy, S));
       const full = c && !c.fog;
-      if (targets.has(i)) kids.push(svg('circle', { cx, cy, r: b.shape === 'ring' ? 17 : full ? S * 0.46 : 6, class: risky(i) ? 'target danger' : full || b.shape === 'ring' ? 'target ring' : 'target' }));
-      g.append(svg('g', { onclick: () => tap(i), role: 'button', 'aria-label': `Ô ${i % b.w + 1}-${Math.floor(i / b.w) + 1}` }, ...kids));
+      if (targets.has(i) && !b.polys) kids.push(svg('circle', { cx, cy, r: b.shape === 'ring' ? 17 : b.at ? 12 : full ? S * 0.46 : 6, class: risky(i) ? 'target danger' : full || b.shape === 'ring' || b.shape === 'dots' ? 'target ring' : 'target' }));
+      g.append(svg('g', { onclick: () => tap(i), onpointerdown: b.curves && moves.length ? (e) => pull(e, i) : null, role: 'button', 'aria-label': `Ô ${i % b.w + 1}-${Math.floor(i / b.w) + 1}` }, ...kids));
     }
     if (b.grid === 'paper') g.append(...paperTop(b, S, pad));
     // Coordinates as players of each game write them; labels follow the model file/rank, sides follow the screen.
@@ -309,10 +322,10 @@ export function mount(root, ctx) {
     const edge = { top: Math.min(...ys) - half - 12, bottom: Math.max(...ys) + half + 13, left: Math.min(...xs) - half - 12, right: Math.max(...xs) + half + 12 };
     for (const [axis, side, label] of coordsFor(kind, b)) {
       if (b.shape) { // letters along the longest row, numbers at the start of each row
-        const base = b.shape === 'pyramid' ? b.h - 1 : 0;
+        const base = b.shape === 'pyramid' || b.shape === 'dots' ? b.h - 1 : 0;
         for (let k = 0; k < (axis === 'x' ? b.w : b.h); k++) {
-          const [px, py] = axis === 'x' ? P(k, base) : P(0, k), up = b.shape === 'ring' ? 0 : b.shape === 'pyramid' ? S * 0.66 : -S * 0.68;
-          g.append(svg('text', { x: axis === 'x' ? px : px - S * 0.68, y: axis === 'x' ? py + up : py, class: 'coord' + (b.shape === 'ring' ? ' dot-name' : '') }, label(k)));
+          const [px, py] = axis === 'x' ? P(k, base) : P(0, k), up = b.shape === 'ring' || b.polys ? 0 : base ? S * 0.66 : -S * 0.68;
+          g.append(svg('text', { x: axis === 'x' ? px : px - S * 0.68, y: axis === 'x' ? py + up : py, class: 'coord' + (b.polys ? (b.cells[k] ? ' gone-name' : ' area-name') : b.shape === 'ring' ? ' dot-name' : '') }, label(k)));
         }
         continue;
       }
@@ -340,6 +353,28 @@ export function mount(root, ctx) {
       svg('linearGradient', { id: 'koma', x1: '0', y1: '0', x2: '0', y2: '1' }, svg('stop', { offset: '0%', 'stop-color': '#f6dca0' }), svg('stop', { offset: '100%', 'stop-color': '#d8b062' })));
     const back = svg('rect', { x: -M, y: -M, width: W + 2 * M, height: Hh + 2 * M, rx: 10, class: 'bboard' });
     return h('div', { class: 'board' + (kind === 'triarmy' && zoom ? ' zoom' : ''), onscroll: (e) => { scroll = [e.target.scrollLeft, e.target.scrollTop]; } }, svg('svg', { viewBox: `${-M} ${-M} ${W + 2 * M} ${Hh + 2 * M}`, class: `bsvg g-${b.grid} v-${kind}` }, defs, back, g));
+  }
+
+  // Lasso: drag from a dot to draw the line by hand. Tapping two dots lets the program draw it.
+  function pull(e, a) {
+    const board = root.querySelector('.bsvg'), b = mine.board, toBoard = (ev) => { const p = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(board.getScreenCTM().inverse()); return [Math.round(p.x * 10) / 10, Math.round(p.y * 10) / 10]; };
+    let pts = [toBoard(e)];
+    const line = svg('path', { class: `ink i${mine.side} draft` });
+    board.append(line);
+    const move = (ev) => { const p = toBoard(ev), q = pts.at(-1); const n = Math.floor(Math.hypot(p[0] - q[0], p[1] - q[1]) / 4); if (!n) return; for (let k = 1; k <= n; k++) pts.push([0, 1].map((x) => Math.round((q[x] + ((p[x] - q[x]) * k) / n) * 10) / 10)); /* a fast hand skips points */ if (!line.isConnected) root.querySelector('.bsvg')?.append(line); line.setAttribute('d', trace(pts)); };
+    const stop = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', stop); line.remove(); };
+    const up = () => {
+      stop();
+      const last = pts.at(-1), to = b.dots.findIndex((d, i) => i !== a && Math.hypot(d[0] - last[0], d[1] - last[1]) < 24);
+      if (pts.length < 4) return; // a tap, handled by the click
+      if (to < 0) return toast('Kéo tới một chấm chưa dùng');
+      const near = pts.findIndex((p) => Math.hypot(p[0] - b.dots[to][0], p[1] - b.dots[to][1]) < 20); // stop where the loop begins
+      if (near > 0) pts = pts.slice(0, near + 1);
+      const every = Math.ceil(pts.length / (MAX_PTS - 1)), key = `${a}-${to}:${pts.filter((_, k) => k % every === 0 || k === pts.length - 1).map((p) => p.join(',')).join(';')}`;
+      try { VARIANTS.lasso.apply({ ...b, turn: mine.side }, mine.side, key); } catch (err) { return toast(err.message); }
+      send({ kind: 'move', key });
+    };
+    addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', stop);
   }
 
   function players() {

@@ -29,6 +29,7 @@ export function think(s, side, level = 'medium', rng = Math.random, budgetMs = 1
   const key = s.kind === 'go' ? goMove(s.g, side, list, rng)
     : s.kind === 'army' && s.g.phase === 'setup' ? 'ready'
     : s.kind === 'caro' ? caroMove(s.g, side, list, level, rng)
+    : v.pick ? v.pick(s.g, side, level, rng)
     : hidden(s) ? blindMove(list, level, rng)
     : searchMove(v, s, side, list, level, rng, budgetMs);
   return key == null ? null : { kind: 'move', key }; // go scoring: already agreed

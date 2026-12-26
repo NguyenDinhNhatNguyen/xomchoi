@@ -1164,3 +1164,8 @@ body:has(.ar:not(.done)) .callout { top: 64px; }
 .g-paper .stick { stroke: #3f4657; stroke-width: 4; stroke-linecap: round; fill: none; } .g-paper .stick.gone { opacity: .3; }
 .g-paper .stalk { stroke: #6b4f2a; stroke-width: 4; fill: none; stroke-linecap: round; } .g-paper .leaf { fill: #a9cf8f; stroke: #4b8b3b; stroke-width: 1.4; } .g-paper .vein { stroke: #4b8b3b; stroke-width: 1; fill: none; }
 .g-paper .ink.dash { stroke-dasharray: 7 6; } .g-paper .ink.bold { stroke-width: 5; }
+.g-paper .cell.region { fill: #fffef9; stroke: #3f4657; stroke-width: 1.4; stroke-linejoin: round; } .g-paper .cell.region.t0 { fill: #cfdcf5; } .g-paper .cell.region.t1 { fill: #f6d3d0; } .g-paper .cell.region.sel { fill: #cfe3c4; } .g-paper .cell.region.t0.mark { fill: #aac3ee; } .g-paper .cell.region.t1.mark { fill: #efb2ad; }
+.g-paper .area-name { font-size: 11px; pointer-events: none; } .g-paper .gone-name { display: none; }
+.g-paper .span { fill: none; stroke-linecap: round; stroke-linejoin: round; } .g-paper .span.deck { stroke: #6b4f2a; stroke-width: 9; } .g-paper .span.plank { stroke: #d9b98a; stroke-width: 6; stroke-dasharray: 3 2; stroke-linecap: butt; } .g-paper .span.ink { stroke-width: 1.6; }
+.g-paper .cell.region.play { fill: #ffe98a; } .g-paper .cell.hit.mark { fill: #ffe98a66; } .g-paper .cell.hit.sel { fill: #cfe3c4; } .g-paper .cell.hit { stroke: none; } .g-paper .node { fill: #3f4657; } .g-paper .node.spent { fill: #b9bdc6; } .g-paper .tick { stroke: #3f4657; stroke-width: 2; } .g-paper .ink.draft { opacity: .6; stroke-dasharray: 5 5; }
+.v-lasso g[role="button"] { touch-action: none; }

@@ -63,3 +63,15 @@ Chỗ ghi (tự quyết) là bài gốc không nói rõ.
 - **NT1:** 6 chấm. Mỗi lượt nối hai chấm chưa nối.
 - **NT2:** Đường được cắt nhau.
 - **NT3:** Ai tạo tam giác 3 cạnh của mình trước thì thua. Chỉ tính tam giác có đỉnh là các chấm.
+
+## Bắc cầu
+- **BA1:** Bản đồ 45 vùng, mỗi ván máy vẽ một hình mới. Hai vùng liền nhau khi chung một đoạn ranh giới, chỉ chạm góc thì không tính (tự quyết).
+- **BA2:** Mỗi cầu qua đúng 3 vùng còn trống, vùng giữa liền với cả hai vùng đầu.
+- **BA3:** Cầu xong thì cả 3 vùng đóng.
+- **BA4:** Ai bắc cầu cuối cùng thì thắng.
+
+## Thòng lọng
+- **TL1:** 25 chấm, 5 hàng 5 cột. Mỗi lượt kéo từ một chấm tới một chấm chưa dùng (chưa làm điểm đầu, chưa bị khoanh) rồi khoanh chấm đó.
+- **TL2:** Mỗi chấm làm điểm đầu tối đa 2 lần. Chấm đã bị khoanh thì không kéo tiếp được.
+- **TL3:** Nét vẽ không cắt nét cũ, không ra ngoài bàn, không qua chấm khác. Nét bút có độ dày nên phải còn khe đủ rộng mới đi qua được (tự quyết).
+- **TL4:** Ai vẽ chiếc cuối cùng thì thắng.

@@ -36,6 +36,8 @@ const ART = {
   sticks: '<path d="M12 3v4M8 9v4M12 9v4M16 9v4M4 15v5M8 15v5M12 15v5M16 15v5M20 15v5"/><path class="a" d="M14 19.500l8-3.500"/>',
   blackhole: '<circle cx="12" cy="5" r="2.500"/><circle cx="8.800" cy="10.700" r="2.500"/><circle cx="5.600" cy="16.400" r="2.500"/><circle cx="18.400" cy="16.400" r="2.500"/><circle cx="15.200" cy="10.700" r="2.500"/><circle class="f a" cx="12" cy="16.400" r="2.900"/>',
   triangle: '<path d="M6 5l12 0M6 5l6 15"/><path class="a" d="M18 5l-6 15" stroke-dasharray="2.500 2.500"/><circle class="f" cx="6" cy="5" r="1.700"/><circle class="f" cx="18" cy="5" r="1.700"/><circle class="f" cx="12" cy="20" r="1.700"/>',
+  bridges: '<path d="M3 5l6-2 6 3 6-2v14l-6 3-6-3-6 2zM9 3v15M15 6v15M3 12l6-1 6 2 6-2"/><path class="a" d="M5.500 8.500q6.500-5 13 6M5.500 8.500h.010M18.500 14.500h.010"/>',
+  lasso: '<circle class="f" cx="5" cy="19" r="1.500"/><circle class="f" cx="17" cy="7" r="1.500"/><path class="a" d="M5 19c1-8 5-1 7-6 .800-2 .600-3 1.500-4"/><circle class="a" cx="17" cy="7" r="4"/><circle class="f" cx="18" cy="19" r="1.500"/><circle class="f" cx="5" cy="6" r="1.500"/>',
   breakthrough: '<path d="M4 20v-4h16v4M7 16v-3M17 16v-3"/><path class="a" d="M12 17V4M7.5 8.5L12 4l4.5 4.5"/>',
   lines: '<circle cx="6" cy="7" r="2.6"/><circle cx="12" cy="12" r="2.6"/><circle cx="18" cy="17" r="2.6"/><path class="a" d="M8 8.7l2 1.6M14 13.7l2 1.6M5 18h4M15 6h4"/>',
   draughts: '<ellipse cx="12" cy="8" rx="7" ry="3"/><path d="M5 8v3c0 1.7 3.1 3 7 3s7-1.3 7-3V8"/><path class="a" d="M5 13.5v3c0 1.7 3.1 3 7 3s7-1.3 7-3v-3"/>',

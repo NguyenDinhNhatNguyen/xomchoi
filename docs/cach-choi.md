@@ -1553,6 +1553,45 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
 - Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
 
+## Bắc cầu
+
+**Mục tiêu**
+- Là người bắc cây cầu cuối cùng.
+
+**Một lượt**
+- Chạm lần lượt 3 vùng còn trống. Vùng thứ hai phải nằm sát cả vùng thứ nhất và vùng thứ ba.
+- Cầu xong thì cả 3 vùng đóng lại, không ai dùng được nữa.
+
+**Thắng thua**
+- Tới lượt mà không còn chỗ bắc cầu thì thua.
+
+**Cần biết**
+- Hai vùng phải chung một đoạn ranh giới. Chỉ chạm nhau ở góc thì không tính.
+- Bản đồ có 45 vùng, mỗi ván một hình khác.
+- Chạm lại vùng vừa chọn để bỏ chọn.
+- Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
+- Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
+
+## Thòng lọng
+
+**Mục tiêu**
+- Là người vẽ chiếc thòng lọng cuối cùng.
+
+**Một lượt**
+- Đặt tay lên một chấm, kéo đường cong tới một chấm chưa ai dùng rồi thả ra. Chấm đó bị khoanh tròn.
+- Hoặc chạm hai chấm để máy tự tìm đường.
+
+**Thắng thua**
+- Tới lượt mà không còn cách vẽ thì thua.
+
+**Cần biết**
+- Nét vẽ không được cắt nét cũ, không tự cắt mình, không đi qua chấm khác và không ra ngoài bàn.
+- Mỗi chấm làm điểm bắt đầu tối đa 2 lần. Chấm có vạch bên dưới là đã dùng 1 lần.
+- Chấm bị khoanh, hoặc đã dùng 2 lần, thì mờ đi và không dùng được nữa.
+- Nét bút có độ dày, nên vẽ khéo có thể chặn đường của đối thủ.
+- Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
+- Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
+
 # Cả nhà quanh bàn
 
 ## Chinh phạt bản đồ
