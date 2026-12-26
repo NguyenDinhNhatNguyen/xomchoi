@@ -16,7 +16,7 @@ export const sheetName = (c, r) => sheetX(c) + sheetY(r);
 export function coordsFor(kind, b) {
   const fromBottom = (k) => String(b.h - k);
   switch (kind) {
-    case 'xiangqi': return [['x', 'model-bottom', (k) => CN_NUM[k]], ['x', 'model-top', (k) => String(k + 1)]];
+    case 'xiangqi': return [['x', 'model-bottom', (k) => CN_NUM[k + 9 - b.w]], ['x', 'model-top', (k) => String(k + 1)]];
     case 'shogi': return [['x', 'top', (k) => String(b.w - k)], ['y', 'right', (k) => JP_NUM[k]]];
     case 'caro': if (b.box) return [['x', 'bottom', sheetX], ['x', 'top', sheetX], ['y', 'left', sheetY], ['y', 'right', sheetY]]; // falls through
     case 'go': return [['x', 'bottom', (k) => LETTERS[k]], ['x', 'top', (k) => LETTERS[k]], ['y', 'left', fromBottom], ['y', 'right', fromBottom]];

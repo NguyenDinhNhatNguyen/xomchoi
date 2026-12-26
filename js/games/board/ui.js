@@ -2,6 +2,7 @@
 import { seatsFor, lastSeats } from '../../seats.js';
 import { paperPiece, paperLines, paperTop, paperShape, paperCell, trace } from './paper-ui.js';
 import { triPiece, triMap, triZone } from './triarmy-art.js';
+import { hidePiece } from './hideout-art.js';
 import { now as roomNow } from '../../clock.js';
 import * as net from '../../net.js';
 import { h, show, toast, coach, confirmBox, logBox, callout, icon } from '../../ui.js';
@@ -26,6 +27,7 @@ const REASON = {
   den: 'vào được hang đối thủ', bothGone: 'hai bên cùng hết quân', nomoves: 'bên kia hết nước đi', allTaken: 'bên kia hết quân', connect: 'nối được hai cạnh', goal: 'tới được hàng đích',
   boom: 'làm nổ Vua bên kia', hill: 'Vua lên được đồi', checks: 'chiếu đủ 3 lần', race: 'Vua về đích trước', bothHome: 'hai Vua cùng về đích', lostAll: 'mất hết quân trước', stuck: 'hết nước đi trước', cluster: 'nối hết quân thành một cụm',
   three: 'đủ 3 ô thẳng hàng', filled: 'lấp đầy bàn, không ai có 5 dấu liền', covered: 'phủ kín bàn', gaps: 'hết 7 vòng vẫn còn ô trống', caught: 'bắt được quân mã', highest: 'có số lớn nhất', laststick: 'que cuối cùng đã bị gạch', hole: 'hố đen hút ít điểm hơn', lastbridge: 'bắc cây cầu cuối cùng', lastlasso: 'vẽ thòng lọng cuối cùng',
+  facing: 'hai Tướng nhìn thẳng mặt nhau', passes: 'hai bên cùng bỏ lượt', board: 'đẩy hết quân bên kia khỏi một bàn', nopush: '30 lượt mỗi bên không ai mất quân', nofight: '100 lượt mỗi bên không đánh nhau',
   home: 'Thỏ về tới đích', rabbits: 'bên kia mất hết Thỏ', toolong: '150 lượt mỗi bên chưa phân thắng bại', triangle: 'bên kia tạo tam giác trước', tie: 'bằng nhau',wiped: 'bên kia hết quân', flipquiet: '50 lượt không lật, không ăn quân',
 };
 const parse = (v) => { try { return typeof v === 'string' ? JSON.parse(v) : null; } catch { return null; } };
@@ -73,7 +75,12 @@ export function pieceEl(kind, c, cx, cy, S) {
     if (c.s === 'h' || c.hid) return [svg('circle', { cx, cy, r: S * 0.44, class: 'disc back' }), svg('circle', { cx, cy, r: S * 0.32, class: 'ring back' })];
     return [svg('circle', { cx, cy, r: S * 0.44, class: 'disc' }), svg('circle', { cx, cy, r: S * 0.36, class: `ring p${c.s}` }), txt(c.t, `xq p${c.s}`)];
   }
-  if (kind === 'go' || kind === 'ganh' || kind === 'morris' || kind === 'hex') {
+  if (kind === 'janggi') { // eight-sided pieces in three sizes
+    const r = S * [0.35, 0.42, 0.48][c.big ?? 1], k = r * 0.42, pts = [[-k, -r], [k, -r], [r, -k], [r, k], [k, r], [-k, r], [-r, k], [-r, -k]].map(([x, y]) => `${cx + x},${cy + y}`).join(' ');
+    return [svg('polygon', { points: pts, class: 'disc' }), txt(c.t, `xq p${c.s}`, { 'font-size': r * 1.35 })];
+  }
+  if (kind === 'hideout') return hidePiece(c, cx, cy, S);
+  if (['go', 'ganh', 'morris', 'hex', 'shobu'].includes(kind)) {
     const r = kind === 'go' ? S * 0.47 : S * 0.4;
     return [svg('circle', { cx, cy: cy + 1.5, r, class: 'shadow' }), svg('circle', { cx, cy, r, class: `stone p${c.s}` }), c.t && txt(c.t, `p${c.s}`)].filter(Boolean);
   }
@@ -220,7 +227,7 @@ export function mount(root, ctx) {
   // Board drawing: squares (caro) or intersections (xiangqi). Black's player sees the board turned around.
   function boardEl(b, moves, flip) {
     const kind = pub?.kind ?? '';
-    const inter = ['xiangqi', 'go', 'army', 'ganh', 'morris', 'triarmy'].includes(b.grid); // pieces sit on line crossings
+    const inter = ['xiangqi', 'go', 'army', 'ganh', 'morris', 'triarmy', 'janggi'].includes(b.grid); // pieces sit on line crossings
     const S = 40, pad = inter ? S / 2 + 4 : 2;
     let W = inter ? (b.w - 1) * S + pad * 2 : b.w * S + pad * 2;
     const gap = b.gap ? S : 0; // army chess: the front line between the halves
@@ -241,8 +248,12 @@ export function mount(root, ctx) {
       pos = (i) => { const [x, y] = xy(i); return [2 + unit(x), 2 + unit(y)]; };
       size = (i) => [(i % b.w) % 2 ? G : S, Math.floor(i / b.w) % 2 ? G : S];
     }
+    if (b.grid === 'shobu') { // four small boards, a rope between the two sides
+      const GX = 14, GY = 26, sx = (x) => pad + x * S + S / 2 + (x > 3 ? GX : 0), sy = (y) => pad + y * S + S / 2 + (y > 3 ? GY : 0);
+      W += GX; Hh += GY; pos = (i) => { const [x, y] = xy(i); return [sx(x), sy(y)]; };
+    }
     if (b.shape) ({ W, H: Hh, pos } = paperShape(b, S));
-    const targets = sel == null ? new Set() : new Set(moves.filter((m) => m.from === sel).map((m) => m.to));
+    const targets = sel == null || b.swap ? new Set() : new Set(moves.filter((m) => m.from === sel).map((m) => m.to));
     const risky = (i) => moves.every((m) => m.from !== sel || m.to !== i || m.ask); // only suicidal ways to go there
     const movable = new Set(moves.filter((m) => m.from != null).map((m) => m.from));
     // Bridges: regions are tapped one after another; a bridge may be read from either end.
@@ -287,10 +298,12 @@ export function mount(root, ctx) {
       for (let y = 0; y < b.h; y++) line(0, y, b.w - 1, y);
       for (let x = 0; x < b.w; x++) {
         if (x === 0 || x === b.w - 1) line(x, 0, x, b.h - 1);
+        else if (b.w === 7) line(x, 0, x, 6); // the mini board has no river
         else { line(x, 0, x, 4); line(x, 5, x, 9); } // the river cuts the inner files
       }
-      line(3, 0, 5, 2); line(5, 0, 3, 2); line(3, 7, 5, 9); line(5, 7, 3, 9);
-      g.append(svg('text', { x: W / 2, y: pad + 4.5 * S, class: 'river ptext' }, '楚 河　　　漢 界'));
+      const px = (b.w - 3) / 2, py = b.h - 3;
+      line(px, 0, px + 2, 2); line(px + 2, 0, px, 2); line(px, py, px + 2, py + 2); line(px + 2, py, px, py + 2);
+      if (b.w === 9) g.append(svg('text', { x: W / 2, y: pad + 4.5 * S, class: 'river ptext' }, '楚 河　　　漢 界'));
       // the little corner marks where cannons and soldiers start
       const mark = (x, y) => {
         const cx = pad + x * S, cy = pad + y * S, a = 4, l = 8;
@@ -299,8 +312,19 @@ export function mount(root, ctx) {
           g.append(svg('path', { d: `M${cx + sx * a} ${cy + sy * (a + l)}V${cy + sy * a}H${cx + sx * (a + l)}`, class: 'bline xqmark' }));
         }
       };
-      for (const y of [2, 7]) for (const x of [1, 7]) mark(x, y);
-      for (const y of [3, 6]) for (const x of [0, 2, 4, 6, 8]) mark(x, y);
+      if (b.w === 9) for (const y of [2, 7]) for (const x of [1, 7]) mark(x, y);
+      if (b.w === 9) for (const y of [3, 6]) for (const x of [0, 2, 4, 6, 8]) mark(x, y);
+    } else if (b.grid === 'janggi') {
+      const line = (x1, y1, x2, y2) => g.append(svg('line', { x1: pad + x1 * S, y1: pad + y1 * S, x2: pad + x2 * S, y2: pad + y2 * S, class: 'bline' }));
+      for (let y = 0; y < b.h; y++) line(0, y, b.w - 1, y);
+      for (let x = 0; x < b.w; x++) line(x, 0, x, b.h - 1);
+      for (const y of [0, 7]) { line(3, y, 5, y + 2); line(5, y, 3, y + 2); }
+      const cross = (x, y) => g.append(svg('path', { d: `M${pad + x * S - 5} ${pad + y * S - 5}l10 10m0 -10l-10 10`, class: 'bline' })); // where cannons and soldiers start
+      for (const y of [2, 7]) for (const x of [1, 7]) cross(x, y);
+      for (const y of [3, 6]) for (const x of [0, 2, 4, 6, 8]) cross(x, y);
+    } else if (b.grid === 'shobu') {
+      const y = Hh / 2; let d = `M-14 ${y}`; for (let x = -14; x < W + 14; x += 12) d += `q6 -5 12 0`;
+      g.append(svg('path', { d, class: 'rope' }), svg('path', { d, class: 'rope strand' }));
     } else if (b.grid === 'hex') { // coloured bars on each side's two edges, pushed away from the centre
       const n = b.w, [cx0, cy0] = [W / 2, Hh / 2];
       for (const [a, c, s] of [[0, n - 1, 0], [(n - 1) * n, n * n - 1, 0], [0, (n - 1) * n, 1], [n - 1, n * n - 1, 1]]) {
@@ -418,6 +442,14 @@ export function mount(root, ctx) {
         : h('span', { class: 'koma', title: p.name }, h('b', {}, p.t), p.n > 1 && h('small', {}, `×${p.n}`)))) : h('span', { class: 'muted' }, 'trống')));
   }
 
+  // Hidden army: the pieces already lost lie beside the board for both to see.
+  function lostRow(b, s) {
+    const list = b.lost?.[s];
+    if (!list?.length) return null;
+    return h('div', { class: 'row lost-row' }, h('span', { class: 'muted' }, `${VARIANTS[pub.kind].SIDES[s]} đã mất:`),
+      list.map((p) => h('span', { class: 'lost', title: p.name, 'aria-label': `${p.name}, ${p.n} quân` }, svg('svg', { viewBox: '0 0 40 40' }, ...hidePiece({ t: p.t, s }, 20, 20, 44)), p.n > 1 && h('small', {}, `×${p.n}`))));
+  }
+
   // Nine men's morris: the stones still to place wait beside the board, as on a real table.
   function reserveRow(b, s) {
     const n = b.reserve?.[s];
@@ -469,10 +501,11 @@ export function mount(root, ctx) {
     updateClocks();
     if (!pub || pub.phase === 'lobby') return renderLobby();
     const me = mine && pub.seats.includes(ctx.uid) ? mine : null;
-    const { b, moves: free } = sheet(me?.board ?? pub.board, me && pub.phase === 'play' && pub.toMove.includes(me.side));
+    let { b, moves: free } = sheet(me?.board ?? pub.board, me && pub.phase === 'play' && pub.toMove.includes(me.side));
+    if (b.swap) free = b.swap.flatMap((from) => (b.cells[from] ? b.swap.filter((to) => to !== from).map((to) => ({ key: `${from}-${to}`, from, to })) : []));
     const log = logBox(pub.lines.slice(-6).map((l) => h('li', {}, `${name(pub.seats[l.side])}: ${l.text}${l.check ? ' (chiếu)' : ''}`)), 'Nước đi gần nhất');
     const viewSide = me?.side ?? 0;
-    const board = [tools(), handRow(b, 1 - viewSide, me?.moves ?? [], me?.side), reserveRow(b, 1 - viewSide), boardEl(b, free ?? me?.moves ?? [], me?.side === 1 && !b.noflip), reserveRow(b, viewSide), handRow(b, viewSide, me?.moves ?? [], me?.side)];
+    const board = [tools(), handRow(b, 1 - viewSide, me?.moves ?? [], me?.side), reserveRow(b, 1 - viewSide), lostRow(b, 1 - viewSide), boardEl(b, free ?? me?.moves ?? [], me?.side === 1 && !b.noflip), lostRow(b, viewSide), reserveRow(b, viewSide), handRow(b, viewSide, me?.moves ?? [], me?.side)];
     const choiceBox = choice && h('div', { class: `box stack${pub.kind === 'triarmy' ? ' tri-pick' : ''}` }, h('p', {}, 'Chọn cách đi:'),
       h('div', { class: 'row' }, choice.map((m) => h('button', { class: 'primary', onclick: () => send({ kind: 'move', key: m.key }) }, m.label ?? m.key)),
         h('button', { onclick: () => { choice = null; render(); } }, 'Hủy')));

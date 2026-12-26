@@ -914,6 +914,15 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Xe: Đi ngang hoặc dọc bao xa cũng được, không nhảy qua quân khác.
 - Pháo: Đi như Xe. Muốn ăn quân thì phải nhảy qua đúng một quân đứng giữa.
 - Tốt: Chưa qua sông: tiến 1 bước. Qua sông rồi: tiến hoặc sang ngang 1 bước. Không bao giờ lùi.
+- Kỳ Binh (chỉ có ở Cờ Mãn Châu): Mỗi lượt đi như Xe, như Mã, hoặc nhảy qua một quân để ăn như Pháo.
+
+**Cờ Mãn Châu**
+- Đỏ đủ 16 quân. Đen bỏ 2 Mã, 2 Pháo, và một Xe thành Kỳ Binh.
+- Kỳ Binh mỗi lượt chọn đi như Xe, Mã hoặc Pháo. Luật khác giống cờ tướng.
+
+**Cờ tướng mini**
+- Bàn 7x7, mỗi bên 1 Tướng, 2 Xe, 2 Pháo, 2 Mã, 5 Tốt. Không có sông, Tốt được đi ngang ngay từ đầu.
+- Hai Tướng vẫn không được đối mặt trên một cột trống.
 
 **Cờ tướng úp**
 - Trừ hai Tướng, mọi quân được xáo rồi úp. Không ai biết quân úp là gì.
@@ -925,7 +934,39 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
 
 **Kiểu chơi thêm**
-- Chấp quân: bên mạnh bỏ bớt Mã, Pháo, Xe, 2 Mã, hoặc Xe và Mã.
+- Chấp quân: bên mạnh bỏ bớt Mã, Pháo, Xe, 2 Mã, hoặc Xe và Mã. Chỉ dùng cho Cổ điển và Cờ tướng úp.
+
+## Cờ tướng Hàn Quốc
+
+**Mục tiêu**
+- Chiếu bí Tướng đối thủ.
+
+**Một lượt**
+- Trước ván mỗi bên được đổi chỗ Mã và Tượng ở từng cánh. Đỏ chọn trước, rồi tới Xanh.
+- Đi một quân theo cách đi của quân đó, xem hình bên dưới. Xanh đi trước.
+- Không muốn đi thì bấm Bỏ lượt. Đang bị chiếu thì không được bỏ lượt.
+
+**Thắng thua**
+- Bị chiếu mà không còn cách nào thoát thì thua.
+- Hai Tướng nhìn thẳng mặt nhau mà bên tới lượt không tránh thì hòa.
+- Hai bên cùng bỏ lượt, lặp thế 3 lần, hoặc 100 nước liền không ăn quân thì hòa. Lặp vì một bên chiếu mãi thì bên đó thua.
+
+**Cách đi từng quân**
+- Tướng, Sĩ: Đi 1 bước theo đường kẻ trong cung, kể cả đường chéo. Không ra khỏi cung.
+- Xe: Đi ngang hoặc dọc bao xa cũng được. Trong cung đi được cả theo đường chéo.
+- Pháo: Phải nhảy qua đúng một quân mới đi được, kể cả khi tới chỗ trống. Không nhảy qua Pháo, không ăn Pháo.
+- Mã: Đi 1 bước thẳng rồi 1 bước chéo ra ngoài. Bước thẳng có quân đứng thì bị cản hướng đó.
+- Tượng: Đi 1 bước thẳng rồi 2 bước chéo ra ngoài. Hai chỗ đi ngang qua đều phải trống.
+- Tốt: Tiến hoặc sang ngang 1 bước ngay từ đầu. Trong cung địch được tiến chéo theo đường kẻ.
+
+**Tính điểm thay vì hòa**
+- Chủ phòng tick được luật này. Đáng lẽ hòa thì so điểm quân còn lại: Xe 13, Pháo 7, Mã 5, Tượng 3, Sĩ 3, Tốt 2.
+- Đỏ đi sau nên được cộng 1,5 điểm.
+
+**Cần biết**
+- Bàn không có sông. Tượng và Tốt đi khắp bàn.
+- Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
+- Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
 
 ## Cờ vua
 
@@ -1092,6 +1133,27 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 
 **Cần biết**
 - Ăn nhiều quân đối thủ chưa chắc có lợi, vì họ còn ít quân thì dễ nối hơn.
+- Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
+- Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
+
+## Shōbu
+
+**Mục tiêu**
+- Đẩy hết 4 quân đối thủ ra khỏi một bàn nhỏ bất kỳ.
+
+**Một lượt**
+- Bước 1, chuẩn bị: ở một trong hai bàn gần bạn, đi một quân 1 hoặc 2 ô theo hướng bất kỳ. Không được đẩy quân nào.
+- Bước 2, tấn công: ở một bàn khác màu, đi một quân khác đúng hướng và đúng số ô đó. Bước này được đẩy.
+- Mỗi lần đẩy tối đa một quân đối thủ. Không đẩy quân mình, không đẩy khi sau lưng quân đó còn quân khác.
+
+**Thắng thua**
+- Đẩy hết quân đối thủ khỏi một bàn nhỏ thì thắng.
+- Tới lượt mà không đi được đủ hai bước thì thua.
+- 30 lượt mỗi bên liền không ai mất quân thì hòa.
+
+**Cần biết**
+- Hai bàn nằm chéo nhau thì cùng màu.
+- Máy chỉ cho chọn bước 1 khi còn bước 2 hợp lệ. Bấm Chọn lại bước 1 để đổi ý.
 - Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
 - Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
 
@@ -1300,6 +1362,38 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
 - Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
 
+## Trận giấu quân
+
+**Mục tiêu**
+- Cướp lá Cờ mà đối thủ đang giấu.
+
+**Một lượt**
+- Đầu ván xếp quân trong vùng của mình rồi bấm Xếp xong. Đối thủ chỉ thấy lưng quân.
+- Mỗi lượt đi một quân một ô, ngang hoặc dọc. Không đi vào hồ. Bom và Cờ đứng yên. Đỏ đi trước.
+- Đi vào ô có quân địch là đánh. Hai quân lộ mặt, số nhỏ hơn bị loại, bằng nhau thì cả hai cùng mất.
+
+**Thắng thua**
+- Cướp được Cờ thì thắng.
+- Tới lượt mà không còn quân nào đi được thì thua.
+- 100 lượt mỗi bên không ai đánh ai thì hòa.
+
+**Các quân đặc biệt**
+- Nguyên soái (10): lớn nhất, chỉ sợ Bom và Gián điệp.
+- Công binh (3): quân duy nhất gỡ được Bom.
+- Trinh sát (2): đi thẳng bao nhiêu ô trống cũng được, đánh luôn cũng được.
+- Gián điệp: chủ động đánh Nguyên soái thì thắng. Gặp quân khác, hoặc bị đánh, thì thua.
+- Bom: ai đánh vào cũng bị loại, trừ Công binh. Bom vẫn còn nguyên.
+
+**Bộ quân**
+- Mỗi bên 40 quân: Nguyên soái 1, Đại tướng 1, Đại tá 2, Thiếu tá 3, Đại úy 4, Trung úy 4, Trung sĩ 4, Công binh 5, Trinh sát 8, Gián điệp 1, Bom 6, Cờ 1.
+- Ván nhanh, bàn 8x8, mỗi bên 10 quân: Nguyên soái, Đại tướng, Đại úy, 2 Công binh, 2 Trinh sát, Gián điệp, Bom, Cờ.
+
+**Cần biết**
+- Quân đã đánh nhau mà còn sống thì đối thủ biết mặt. Quân của bạn bị lộ có góc vàng. Chủ phòng tick được luật úp lại sau khi đánh.
+- Không được đi qua lại giữa hai ô quá 3 lượt liền.
+- Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
+- Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
+
 ## Cờ tướng Nhật
 
 **Mục tiêu**
@@ -1354,6 +1448,11 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Phải bắt quân không nằm trong hàng 3, trừ khi mọi quân đối thủ đều nằm trong hàng 3.
 - Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
 - Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
+
+**Cờ ba quân**
+- Bàn 9 điểm, mỗi bên 3 quân xếp sẵn ở hàng của mình. Trắng đi trước.
+- Mỗi lượt đi một quân theo đường kẻ sang điểm trống kề bên. Không ăn quân, không nhảy.
+- Ba quân thẳng hàng thì thắng, trừ hàng xuất phát của mình. Không đi được thì thua. Lặp thế 3 lần thì hòa.
 
 ## Cờ lục giác
 
@@ -2156,6 +2255,24 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 **Cần biết**
 - Chủ phòng thêm được câu hỏi riêng của nhóm ở sảnh.
 - Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+## Đoán người
+
+**Mục tiêu**
+- Đoán đúng người bí mật của bên kia trước.
+
+**Một lượt**
+- Mỗi bên chọn một người bí mật trong 24 gương mặt, hoặc bấm Ngẫu nhiên.
+- Tới lượt thì hỏi một đặc điểm, ví dụ Màu tóc. Máy trả lời thật, người không khớp tự úp xuống.
+- Thay vì hỏi, chạm một người rồi bấm Đoán.
+
+**Thắng thua**
+- Đoán đúng thì thắng. Người đi trước đoán đúng thì bên kia còn một lượt đoán cuối, cũng đúng thì hòa.
+- Đoán sai thì mất lượt, gương mặt đó bị úp.
+
+**Kiểu chơi thêm**
+- Tự hỏi bằng lời: gõ câu hỏi, bên kia gõ câu trả lời, bạn tự chạm để úp. Kiểu này cần hai người thật.
+- Chủ phòng tick được luật Đoán sai là thua ngay.
 
 ## Xếp chữ
 

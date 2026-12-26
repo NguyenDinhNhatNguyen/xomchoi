@@ -41,6 +41,40 @@ Các điểm đánh dấu (mình tự quyết) đang chờ bạn xem lại.
 
 - **X12 (chọn ở sảnh):** Chấp quân: Đỏ bỏ 1 Mã, 1 Pháo, 1 Xe, 2 Mã, hoặc Xe và Mã (bên phải), rồi đi trước như thường.
 
+## Cờ Mãn Châu và Cờ tướng mini (kiểu chơi của Cờ tướng)
+- **X13 Cờ Mãn Châu (theo bản của PyChess):** Đỏ đủ 16 quân. Đen bỏ 2 Mã, 2 Pháo, Xe bên trái của bàn (cột a) thành Kỳ Binh. Mỗi lượt Kỳ Binh đi như Xe, như Mã (có bị cản chân), hoặc nhảy qua một quân để ăn như Pháo. Luật khác giống cờ tướng.
+- **X14 Cờ tướng mini:** Bàn 7x7. Mỗi bên 1 Tướng, 2 Xe, 2 Pháo, 2 Mã, 5 Tốt. Hàng cuối: Xe, Pháo, Mã, Tướng, Mã, Pháo, Xe. Hàng hai có Tốt ở vị trí 1, 3, 4, 5, 7. Cung 3x3 ở giữa ba hàng gần mình nhất. Không có sông, Tốt được đi ngang từ đầu, không lùi. Hai Tướng không được đối mặt. T3 đến T6 vẫn áp dụng.
+
+## Cờ tướng Hàn Quốc
+- **JG1:** Bàn 9x10, không có sông. Quân như cờ tướng, riêng Tướng đứng giữa cung. Xanh đi trước.
+- **JG2:** Trước ván mỗi bên được đổi chỗ Mã và Tượng ở từng cánh. Đỏ xếp trước, rồi tới Xanh.
+- **JG3 Pháo:** Đi ngang dọc, phải nhảy qua đúng một quân mới đi được, kể cả khi tới chỗ trống. Không nhảy qua Pháo, không ăn Pháo.
+- **JG4 Trong cung:** Đường chéo nối tâm cung với bốn góc. Tướng và Sĩ đi 1 bước theo đường kẻ, không ra khỏi cung. Xe và Pháo đi được theo đường chéo. Tốt trong cung địch được tiến chéo theo đường kẻ. Ở mọi chỗ, Tốt tiến hoặc sang ngang 1 bước, không lùi.
+- **JG5:** Mã đi 1 thẳng 1 chéo. Tượng đi 1 thẳng 2 chéo. Có quân ở chỗ đi ngang qua thì bị cản.
+- **JG6:** Được bỏ lượt, trừ khi đang bị chiếu. Không được để Tướng mình bị ăn.
+- **JG7:** Bị chiếu mà hết cách thoát thì thua.
+- **JG8:** Hai Tướng nhìn thẳng mặt nhau, bên tới lượt đi xong mà vẫn còn nhìn nhau thì hòa. Ô tick ở sảnh: thay vì hòa thì tính điểm quân, Xe 13, Pháo 7, Mã 5, Tượng 3, Sĩ 3, Tốt 2, Đỏ cộng 1,5.
+- **JG9:** Lặp thế 3 lần mà một bên chiếu mãi thì bên đó thua, không thì hòa. 100 nước liền không ăn quân thì hòa. Hai bên bỏ lượt liên tiếp thì hòa (mình tự quyết).
+
+## Shōbu (theo bài viết người dùng gửi)
+- **SB1:** Bốn bàn 4x4, hai bàn nằm chéo nhau thì cùng màu. Mỗi bàn mỗi bên có 4 quân ở hàng gần mình. Đen đi trước.
+- **SB2 Bước chuẩn bị:** Đi một quân 1 hoặc 2 ô theo hướng bất kỳ ở một trong hai bàn gần mình. Không nhảy, không đẩy. Chỉ hợp lệ khi còn bước tấn công.
+- **SB3 Bước tấn công:** Đi một quân ở bàn khác màu với bàn vừa đi, đúng hướng và đúng số ô.
+- **SB4:** Bước tấn công được đẩy tối đa một quân đối thủ. Không đẩy quân mình, không đẩy khi sau lưng quân đó còn quân khác. Bị đẩy ra ngoài bàn nhỏ thì mất.
+- **SB5:** Đẩy hết quân đối thủ khỏi một bàn nhỏ thì thắng.
+- **SB6 (mình tự quyết):** Không đi được đủ hai bước thì thua. 30 lượt mỗi bên liền không ai mất quân thì hòa.
+
+## Trận giấu quân (kiểu cờ úp quân cướp cờ)
+- **GQ1:** Bàn 10x10, hai hồ 2x2 ở giữa. Mỗi bên 40 quân: Nguyên soái (10) 1, Đại tướng (9) 1, Đại tá (8) 2, Thiếu tá (7) 3, Đại úy (6) 4, Trung úy (5) 4, Trung sĩ (4) 4, Công binh (3) 5, Trinh sát (2) 8, Gián điệp 1, Bom 6, Cờ 1. Ván nhanh (mình tự quyết): bàn 8x8, hai hồ 1x2, mỗi bên 10 quân gồm 10, 9, 6, hai quân 3, hai quân 2, Gián điệp, Bom, Cờ.
+- **GQ2:** Mỗi bên xếp quân kín trong 4 hàng của mình (ván nhanh 2 hàng, có ô trống). Có thế xếp sẵn. Xong cả hai bên thì Đỏ đi trước.
+- **GQ3:** Mỗi lượt đi một quân một ô ngang hoặc dọc. Không vào hồ. Bom và Cờ đứng yên. Trinh sát đi thẳng bao nhiêu ô trống cũng được và được đánh ngay trong nước đó.
+- **GQ4:** Đi vào ô có quân địch là đánh, cả hai lộ mặt. Số nhỏ hơn bị loại, bằng nhau cùng mất. Bên đánh thắng thì vào ô đó.
+- **GQ5:** Đánh vào Bom thì bị loại, Bom còn nguyên, trừ Công binh gỡ được Bom. Gián điệp chủ động đánh Nguyên soái thì thắng, còn lại thua mọi quân khác. Hai Gián điệp gặp nhau thì cùng mất.
+- **GQ6:** Cướp được Cờ thì thắng. Tới lượt mà không còn quân nào đi được thì thua.
+- **GQ7:** Quân đánh xong còn sống thì đối thủ biết mặt tới hết ván. Ô tick ở sảnh: úp lại khi có nước đi kế tiếp.
+- **GQ8:** Không đi qua lại giữa hai ô quá 3 lượt liền, trừ khi không còn nước nào khác.
+- **GQ9 (mình tự quyết):** 100 lượt mỗi bên không ai đánh ai thì hòa.
+
 ## Cờ vua (luật chuẩn)
 - **V1:** Bàn 8x8, Trắng đi trước. Quân đi theo luật thông thường, có nhập thành, bắt tốt qua đường, phong cấp thành Hậu, Xe, Tượng hoặc Mã.
 - **V2:** Không được đi nước để Vua mình bị chiếu. Chiếu hết thì thắng. Hết nước đi mà không bị chiếu thì hòa.
@@ -208,6 +242,9 @@ Các ô tick, không áp dụng cho Cờ thú úp:
 - **CQ4 Bắt quân:** Tạo được một hàng 3 mới (khi đặt hoặc khi đi) thì bắt ngay một quân của đối thủ. Phải bắt quân không nằm trong hàng 3, trừ khi mọi quân đối thủ đều nằm trong hàng 3.
 - **CQ5 Thua:** Còn dưới 3 quân (tính cả quân chưa đặt), hoặc tới lượt mà không đi được.
 - **CQ6 Hòa (mình tự quyết):** 50 nước liền không ai bắt quân.
+
+- **CQ7 Cờ ba quân (kiểu chơi):** Bàn 9 điểm như một cung Tướng. Mỗi bên 3 quân xếp sẵn ở hàng gần mình, Trắng đi trước. Mỗi lượt đi một quân theo đường kẻ sang điểm trống kề bên, đường chéo chỉ qua tâm. Ba quân thẳng hàng thì thắng, trừ hàng xuất phát của mình.
+- **CQ8:** Tới lượt mà không đi được thì thua. Lặp thế 3 lần thì hòa (mình tự quyết). Máy đã giải hết 3.080 thế: hai bên cùng đi đúng thì hòa.
 
 ## Cờ lục giác
 - **LG1:** Bàn hình thoi 9x9 hoặc 11x11 ô lục giác. Đỏ đi trước và nối cạnh trên với cạnh dưới. Xanh nối cạnh trái với cạnh phải.

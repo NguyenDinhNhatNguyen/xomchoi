@@ -150,3 +150,7 @@ Cập nhật: 23/12/2026. Mỗi game sẽ được chốt luật và lập kế 
 - [x] Nhóm Giấy bút: 12 trò, luật ở docs/paper-rules.md.
 - [ ] Cân bằng Trật tự và hỗn loạn: bot đấu bot thì Trật tự thắng gần như mọi ván.
 - [x] Caro giấy không giới hạn, caro 3x3 dời quân, hai bên nhìn cùng hướng. Trò mới Thả quân và Đoán người.
+
+### 9. Bộ cờ tướng (yêu cầu ngày 26/12)
+- [x] Cờ Mãn Châu, Cờ tướng mini, Cờ ba quân, Cờ tướng Hàn Quốc, Shōbu, Trận giấu quân.
+- [ ] Tam Cúc, Mạt chược cờ tướng.

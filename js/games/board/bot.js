@@ -7,7 +7,7 @@ import { aim } from './chess.js';
 
 const VALUE = {
   chess: { P: 1, N: 3, B: 3.2, R: 5, Q: 9, K: 0 },
-  xiangqi: { P: 1, A: 2, E: 2, H: 4, C: 4.5, R: 9, K: 0 },
+  xiangqi: { P: 1, A: 2, E: 2, H: 4, C: 4.5, R: 9, K: 0, B: 14 },
   shogi: { P: 1, L: 3, N: 3, S: 5, G: 6, B: 8, R: 10, K: 0 },
   jungle: { R: 4, C: 2, D: 3, W: 4, P: 5, T: 7, L: 8, E: 9 },
   draughts: { M: 1, K: 3 },
@@ -15,7 +15,7 @@ const VALUE = {
 const DEPTH = { easy: 1, medium: 2, hard: 3 };
 const WIN = 1e6;
 // Checking for mate means generating every reply: in these games only do it after a checking move.
-const MATE_BY_CHECK = ['chess', 'xiangqi', 'shogi'];
+const MATE_BY_CHECK = ['chess', 'xiangqi', 'shogi', 'janggi'];
 const hidden = (s) => s.kind === 'banqi' || s.kind === 'army' || ['dark', 'fog'].includes(s.opts?.mode);
 const pickRandom = (list, rng) => list[Math.floor(rng() * list.length)];
 

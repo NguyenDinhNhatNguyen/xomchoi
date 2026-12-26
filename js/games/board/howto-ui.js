@@ -15,6 +15,11 @@ function picture(kind, card) {
     for (let x = 0; x < w; x++) if (x === 0 || x === w - 1) line(x, 0, x, H - 1); else { line(x, 0, x, 4); line(x, 5, x, H - 1); }
     line(3, 7, 5, 9); line(5, 7, 3, 9); line(3, 0, 5, 2); line(5, 0, 3, 2);
     if (y0 <= 4 && y0 + ch > 5) out.push(svg('text', { x: cw * S / 2, y: py(4.5), class: 'river ptext' }, 'sông'));
+  } else if (kind === 'janggi') {
+    out.push(svg('rect', { width: cw * S, height: ch * S, class: 'bboard' }));
+    for (let y = 0; y < H; y++) line(0, y, w - 1, y);
+    for (let x = 0; x < w; x++) line(x, 0, x, H - 1);
+    line(3, 7, 5, 9); line(5, 7, 3, 9); line(3, 0, 5, 2); line(5, 0, 3, 2);
   } else for (let y = y0; y < y0 + ch; y++) for (let x = x0; x < x0 + cw; x++) {
     out.push(svg('rect', { x: (x - x0) * S, y: (y - y0) * S, width: S, height: S, class: `cell${kind === 'chess' && (x + y) % 2 ? ' dark' : ''} ${view.terrain?.[y * w + x] ?? ''}`, ...(kind === 'chess' ? {} : { stroke: '#3d2a10', 'stroke-width': 1 }) }));
   }

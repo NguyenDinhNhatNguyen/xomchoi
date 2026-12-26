@@ -1191,3 +1191,14 @@ body:has(.ar:not(.done)) .callout { top: 64px; }
 .fc-bar { position: sticky; bottom: 8px; z-index: 5; display: flex; gap: 8px; box-shadow: 0 4px 18px #000a; margin-right: 0; } .fc-bar button { flex: 1; }
 .fc-mine { display: flex; gap: 12px; align-items: center; } .fc-mine .fc { flex: 0 0 84px; } .fc-mine p { margin: 4px 0 0; font-size: .86rem; } .fc-reveal { display: grid; gap: 12px; }
 @media (max-width: 899px) { .fc-bar { padding-right: 68px; } }
+/* cờ tướng Hàn Quốc: pale board, eight-sided pieces */
+.v-janggi .bboard { fill: #ecd29b; } .v-janggi .bline { stroke: #5a3d17; } .v-janggi .xq.p0 { fill: #14694a; } .v-janggi .xq.p1 { fill: #b3202c; }
+/* Shōbu: two dark and two light boards, a rope between the players */
+.v-shobu .bboard { fill: #3a2a1c; } .v-shobu .coord { fill: #ead9bd; } .v-shobu .cell { stroke: #20150c; stroke-width: 1; } .v-shobu .cell.pale { fill: #e6c896; } .v-shobu .cell.deep { fill: #8f5f38; } .v-shobu .cell.off { opacity: .55; }
+.v-shobu .cell.last { fill: #d9b64a; } .v-shobu .cell.sel { fill: #8fb56a; } .v-shobu .stone.p0 { fill: url(#stoneB); stroke: #000; } .v-shobu .stone.p1 { fill: url(#stoneW); stroke: #777; }
+.v-shobu .rope { fill: none; stroke: #c9a366; stroke-width: 7; pointer-events: none; } .v-shobu .rope.strand { stroke: #7d5c2c; stroke-width: 1.5; stroke-dasharray: 4 5; }
+/* Trận giấu quân: castle blocks on a field with two lakes */
+.v-hideout .bboard { fill: #51603a; } .v-hideout .coord { fill: #eef0dc; } .v-hideout .cell { fill: #a8b981; stroke: #7f9159; stroke-width: 1; } .v-hideout .cell.lake { fill: #4d8fb8; stroke: #4d8fb8; pointer-events: none; } .v-hideout .cell.last { fill: #e2d77d; } .v-hideout .cell.sel { fill: #ffd25a; }
+.hd-block { stroke-width: 1.4; pointer-events: none; } .hd-block.p0 { fill: #b32a30; stroke: #5d1014; } .hd-block.p1 { fill: #2b57a7; stroke: #11264f; } .hd-block.back { stroke-width: 2; } .hd-cross { stroke: #ffffff66; stroke-width: 2.5; fill: none; pointer-events: none; }
+.hd-num { fill: #fff; font-weight: 800; font-family: system-ui, sans-serif; } .hd-emblem { fill: #fff; pointer-events: none; } .hd-seen { fill: #ffd23f; pointer-events: none; }
+.lost-row { flex-wrap: wrap; gap: 2px 6px; margin: 4px 0; font-size: .84rem; } .lost { display: inline-flex; align-items: center; } .lost svg { width: 28px; height: 28px; }

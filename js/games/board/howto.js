@@ -4,6 +4,7 @@ import * as chess from './chess.js';
 import * as shogi from './shogi.js';
 import * as jungle from './jungle.js';
 import * as triarmy from './triarmy.js';
+import * as janggi from './janggi.js';
 
 // { name, say, at: { 'x,y': piece }, who: the pieces explained, crop: [x, y, w, h] }. Upper case is my side, which moves up.
 const mid = (p) => ({ at: { '2,2': p }, who: ['2,2'], crop: [0, 0, 5, 5] });
@@ -18,6 +19,15 @@ export const HOWTO = {
     { name: 'Xe', say: 'Đi ngang hoặc dọc bao xa cũng được, không nhảy qua quân khác.', at: { '4,6': 'R', '6,6': 'p' }, who: ['4,6'], crop: [1, 4, 7, 5] },
     { name: 'Pháo', say: 'Đi như Xe. Muốn ăn quân thì phải nhảy qua đúng một quân đứng giữa.', at: { '2,6': 'C', '4,6': 'P', '6,6': 'h' }, who: ['2,6'], crop: [1, 4, 7, 5] },
     { name: 'Tốt', say: 'Chưa qua sông: tiến 1 bước. Qua sông rồi: tiến hoặc sang ngang 1 bước. Không bao giờ lùi.', at: { '2,6': 'P', '5,3': 'P' }, who: ['2,6', '5,3'], crop: [1, 2, 6, 5] },
+    { name: 'Kỳ Binh (chỉ có ở Cờ Mãn Châu)', say: 'Mỗi lượt đi như Xe, như Mã, hoặc nhảy qua một quân để ăn như Pháo.', at: { '2,6': 'B', '4,6': 'P', '6,6': 'h' }, who: ['2,6'], crop: [0, 4, 8, 5] },
+  ],
+  janggi: [
+    { name: 'Tướng, Sĩ', say: 'Đi 1 bước theo đường kẻ trong cung, kể cả đường chéo. Không ra khỏi cung.', at: { '4,8': 'K' }, who: ['4,8'], crop: [2, 6, 5, 4] },
+    { name: 'Xe', say: 'Đi ngang hoặc dọc bao xa cũng được. Trong cung đi được cả theo đường chéo.', at: { '3,7': 'R', '1,7': 'p' }, who: ['3,7'], crop: [0, 5, 7, 5] },
+    { name: 'Pháo', say: 'Phải nhảy qua đúng một quân mới đi được, kể cả khi tới chỗ trống. Không nhảy qua Pháo, không ăn Pháo.', at: { '1,5': 'C', '3,5': 'P', '6,5': 'h', '1,4': 'c' }, who: ['1,5'], crop: [0, 3, 8, 5] },
+    { name: 'Mã', say: 'Đi 1 bước thẳng rồi 1 bước chéo ra ngoài. Bước thẳng có quân đứng thì bị cản hướng đó.', at: { '4,5': 'H', '4,4': 'P' }, who: ['4,5'], crop: [2, 3, 5, 5] },
+    { name: 'Tượng', say: 'Đi 1 bước thẳng rồi 2 bước chéo ra ngoài. Hai chỗ đi ngang qua đều phải trống.', at: { '4,5': 'E', '5,3': 'P' }, who: ['4,5'], crop: [1, 2, 7, 7] },
+    { name: 'Tốt', say: 'Tiến hoặc sang ngang 1 bước ngay từ đầu. Trong cung địch được tiến chéo theo đường kẻ.', at: { '1,4': 'P', '3,2': 'P' }, who: ['1,4', '3,2'], crop: [0, 0, 6, 6] },
   ],
   chess: [
     { name: 'Vua', say: 'Đi 1 ô theo mọi hướng, không được vào ô đang bị địch nhắm tới.', ...mid('K') },
@@ -62,16 +72,16 @@ export const HOWTO = {
   ],
 };
 
-const SIZE = { xiangqi: [9, 10], chess: [8, 8], shogi: [9, 9], jungle: [7, 9], triarmy: [11, 12] };
+const SIZE = { xiangqi: [9, 10], chess: [8, 8], shogi: [9, 9], jungle: [7, 9], triarmy: [11, 12], janggi: [9, 10] };
 // Kings the engine needs, kept outside every picture (a black pawn stops the two generals facing each other).
-const HIDDEN = { xiangqi: { K: '8,9', k: '3,0', p: '3,1' }, chess: { K: '7,7', k: '7,0' }, shogi: { K: '8,8', k: '8,0' }, jungle: {}, triarmy: {} };
+const HIDDEN = { xiangqi: { K: '8,9', k: '3,0', p: '3,1' }, chess: { K: '7,7', k: '7,0' }, shogi: { K: '8,8', k: '8,0' }, jungle: {}, triarmy: {}, janggi: { K: '8,9', k: '8,0' } };
 
 export function howtoBoard(kind, card) {
   const [w, h] = SIZE[kind], at = { ...card.at };
   for (const [p, sq] of Object.entries(HIDDEN[kind])) if (p !== 'K' || !Object.values(at).includes('K')) at[sq] ??= p;
   const rows = Array.from({ length: h }, (_, y) => Array.from({ length: w }, (_, x) => at[`${x},${y}`] ?? '1').join(''));
-  const g = kind === 'xiangqi' ? xiangqi.parse(rows) : kind === 'jungle' ? jungle.parse(rows) : kind === 'triarmy' ? triarmy.parse(rows) : kind === 'shogi' ? shogi.parse(`${rows.join('/')} b - 1`) : chess.parse(`${rows.join('/')} w ${card.cas ?? '-'} ${card.ep ?? '-'}`);
-  const E = { xiangqi, chess, shogi, jungle, triarmy }[kind], from = card.who.map((s) => { const [x, y] = s.split(',').map(Number); return y * w + x; });
+  const g = kind === 'xiangqi' ? xiangqi.parse(rows) : kind === 'janggi' ? janggi.parse(rows) : kind === 'jungle' ? jungle.parse(rows) : kind === 'triarmy' ? triarmy.parse(rows) : kind === 'shogi' ? shogi.parse(`${rows.join('/')} b - 1`) : chess.parse(`${rows.join('/')} w ${card.cas ?? '-'} ${card.ep ?? '-'}`);
+  const E = { xiangqi, chess, shogi, jungle, triarmy, janggi }[kind], from = card.who.map((s) => { const [x, y] = s.split(',').map(Number); return y * w + x; });
   if (card.hero) g.cells[from[0]].hero = true;
   const marks = new Map();
   for (const m of E.moves(g, 0)) if (from.includes(m.from) && (!card.castle || m.castle != null)) marks.set(m.to, !!g.cells[m.to]);

@@ -19,6 +19,9 @@ import * as breakthrough from './breakthrough.js';
 import * as lines from './lines.js';
 import * as beasts from './beasts.js';
 import * as drop from './drop.js';
+import * as janggi from './janggi.js';
+import * as shobu from './shobu.js';
+import * as hideout from './hideout.js';
 import * as superxo from './paper/superxo.js';
 import * as order from './paper/order.js';
 import * as callrow from './paper/callrow.js';
@@ -32,7 +35,7 @@ import * as triangle from './paper/triangle.js';
 import * as bridges from './paper/bridges.js';
 import * as lasso from './paper/lasso.js';
 
-export const VARIANTS = { caro, xiangqi, chess, shogi, banqi, jungle, go, army, draughts, ganh, morris, hex, walls, triarmy, breakthrough, lines, beasts, drop, superxo, order, callrow, dandelion, knights, chain, grapes, sticks, blackhole, triangle, bridges, lasso };
+export const VARIANTS = { caro, xiangqi, chess, shogi, banqi, jungle, go, army, draughts, ganh, morris, hex, walls, triarmy, breakthrough, lines, beasts, drop, janggi, shobu, hideout, superxo, order, callrow, dandelion, knights, chain, grapes, sticks, blackhole, triangle, bridges, lasso };
 
 export function createGame({ seats, kind, opts = {}, clock = 0, now = roomNow(), rng = Math.random }) {
   const v = VARIANTS[kind];
@@ -86,7 +89,7 @@ export function submit(state, u, act, now = roomNow(), rng = Math.random) {
       spend(s, now);
       const r = v.apply(s.g, side, act.key, rng);
       s.g = r.g; s.offer = null; s.step++;
-      s.lines.push({ t: 'move', side, text: r.text, cap: !!r.cap, check: !!r.check });
+      s.lines.push({ t: 'move', side, text: r.hush ?? r.text, cap: !!r.cap, check: !!r.check });
       const e = v.end(s.g);
       if (e) finish(s, e.winner, e.reason);
       return s;
