@@ -13,4 +13,4 @@ const race = makeRace({
   shown: (q, g) => ({ pics: q.pics, kind: q.kind, sizes: q.answer.split(' ').map((w) => [...w].length), first: g.hinted ? q.answer.split(' ').map((w) => [...w][0]) : null }),
   key: (q) => ({ text: q.answer }),
 });
-export const { roundClock, realtime, clockKey, QUESTIONS, SECONDS, waitingOn, create, apply, timeout, end, view } = race;
+export const { roundClock, realtime, clockKey, QUESTIONS, SECONDS, RULES, stop, waitingOn, create, apply, timeout, end, view } = race;

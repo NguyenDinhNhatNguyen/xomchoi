@@ -396,6 +396,43 @@ const GUIDES = {
     ['Cần biết', DECK_POINTS]),
 };
 
+// Played alone (docs/solo-rules.md).
+const KEPT = ['Ván đang chơi dở và kỷ lục lưu ngay trên máy của bạn, không gửi đi đâu.', 'Đổi máy hoặc xóa dữ liệu trình duyệt thì mất.'];
+Object.assign(GUIDES, {
+  klondike: G('Xếp bài Klondike', ['Đưa cả 52 lá lên bốn ô đích, mỗi ô một chất, xếp từ A tới K.'],
+    ['Trên bảy cột: Xếp giảm dần và xen kẽ đỏ đen, ví dụ 7 đỏ dưới 8 đen. Chuyển được cả một nhóm.', 'Lá úp cuối cột tự lật lên khi hết lá đè.', 'Cột trống chỉ nhận K hoặc nhóm bắt đầu bằng K.', 'Hết nước thì chạm chồng rút để lật bài. Hết chồng thì lật lại từ đầu, không giới hạn.'],
+    ['Đủ bốn ô đích là thắng.', 'Có ván chia ra không giải được. Bí quá thì bấm Ván mới.'],
+    ['Điều khiển', ['Chạm lá rồi chạm chỗ muốn đặt, hoặc kéo thả.', 'Chạm hai lần vào một lá để đưa lên ô đích.', 'Lấy lá từ ô đích xuống lại được.']], ['Cần biết', KEPT]),
+  freecell: G('Xếp bài FreeCell', ['Đưa cả 52 lá lên bốn ô đích, mỗi ô một chất, xếp từ A tới K.'],
+    ['Mọi lá đều ngửa ngay từ đầu, thắng thua do tính trước.', 'Trên tám cột: Xếp giảm dần và xen kẽ đỏ đen.', 'Bốn ô tạm bên trái giữ được mỗi ô một lá bất kỳ.', 'Chuyển được một nhóm lá, càng nhiều ô tạm và cột trống thì nhóm càng dài.'],
+    ['Đủ bốn ô đích là thắng.', 'Không còn nước nào đi được là thua, nhưng lùi lại được.'],
+    ['Mẹo', ['Đừng lấp kín bốn ô tạm quá sớm.', 'Cố làm trống một cột, vì cột trống quý hơn ô tạm.']], ['Cần biết', KEPT]),
+  sudoku: G('Sudoku', ['Điền kín bảng 9x9 bằng các số từ 1 tới 9.'],
+    ['Mỗi hàng, mỗi cột và mỗi khung 3x3 phải có đủ 1 tới 9, không trùng.', 'Chọn ô rồi bấm số. Bấm lại số đó để xóa.', 'Ghi nháp: đánh dấu nhỏ những số có thể đúng.'],
+    ['Điền đúng cả bảng là thắng. Mỗi đề chỉ có đúng một đáp án.'],
+    ['Hỗ trợ', ['Số trùng hiện màu đỏ và gạch chân.', 'Số nhỏ dưới mỗi phím là số lần còn phải điền.', 'Bí thì bấm Gợi ý, máy điền đúng một ô.']], ['Cần biết', KEPT]),
+  mines: G('Dò mìn', ['Mở hết các ô không có mìn.'],
+    ['Chạm một ô để mở. Số hiện ra là số mìn ở 8 ô xung quanh.', 'Ô trống không có mìn quanh thì tự mở lan ra.', 'Giữ lâu, bấm chuột phải, hoặc đổi nút sang cắm cờ để đánh dấu ô nghi có mìn.'],
+    ['Mở hết ô an toàn là thắng.', 'Mở trúng mìn là thua.'],
+    ['Mẹo', ['Ô mở đầu tiên và các ô quanh nó luôn an toàn.', 'Đã cắm đủ cờ quanh một số thì chạm số đó để mở nhanh các ô còn lại. Cắm sai cờ là nổ.']], ['Cần biết', KEPT]),
+  merge: G('Ghép số 2048', ['Gộp các ô để có số 2048, rồi lấy điểm càng cao càng tốt.'],
+    ['Vuốt một hướng, mọi ô trượt hết về phía đó.', 'Hai ô cùng số chạm nhau thì gộp thành một ô gấp đôi, và bạn được điểm bằng số mới.', 'Sau mỗi lượt có thêm một ô 2, thỉnh thoảng là ô 4.'],
+    ['Có 2048 rồi vẫn chơi tiếp được.', 'Bàn đầy và không gộp được nữa thì hết ván.'],
+    ['Mẹo', ['Giữ số lớn nhất ở một góc.', 'Bàn 5x5 rộng hơn nên dễ hơn cho người mới.']], ['Cần biết', KEPT]),
+  dominocell: G('Domino FreeCell', ['Đưa 21 quân domino về đúng hàng trên cùng.'],
+    ['Hàng trên có bảy quân đánh dấu từ 0-0 tới 6-0. Trên quân 4-0 phải xếp lần lượt 4-1, 4-2, 4-3, 4-4.', 'Ở các cột bên dưới, chỉ xét số nằm dưới của mỗi quân. Đặt được quân xuống dưới quân có số dưới lớn hơn đúng 1, ví dụ 4-2 dưới 3-3.', 'Chuyển được cả nhóm nếu số dưới giảm dần liên tiếp.', 'Cột trống nhận quân hay nhóm bất kỳ.'],
+    ['Đủ 21 quân về hàng trên là thắng.', 'Kỷ lục tính theo số nước, càng ít càng tốt.'],
+    ['Cần biết', ['Máy chỉ chia những ván giải được.', ...KEPT]]),
+  dungeon: G('Hầm ngục', ['Đi hết hầm 44 lá mà vẫn còn máu.'],
+    ['Mỗi phòng có 4 lá. Chọn xử lý 3 lá theo thứ tự tùy bạn, lá thứ tư ở lại phòng sau.', 'Bích và chuồn là quái, sức từ 2 tới 14. Rô là vũ khí. Cơ là bình máu.', 'Đánh bằng vũ khí thì mất máu bằng sức quái trừ vũ khí. Đánh tay không thì mất đủ.', 'Vũ khí vừa hạ một con thì sau đó chỉ đánh được con nhỏ hơn. Vũ khí mới thay vũ khí cũ.', 'Mỗi phòng chỉ bình máu đầu tiên có tác dụng, máu tối đa 20.'],
+    ['Hết bài mà còn sống là thắng, điểm bằng số máu còn lại. Đầy máu và lá cuối là bình thì cộng thêm số của bình.', 'Hết máu là thua, điểm âm theo sức các quái còn lại.'],
+    ['Bỏ chạy', ['Chưa xử lý lá nào thì được bỏ chạy, 4 lá về cuối hầm.', 'Không bỏ chạy hai phòng liền nhau.']], ['Cần biết', ['Theo trò Scoundrel của Zach Gage và Kurt Bieg.', ...KEPT]]),
+  pairs: G('Ghép cặp xúc xắc', ['Lấy tổng điểm cao nhất trước khi một số bị bỏ 8 lần.'],
+    ['Đổ 5 viên. Chọn 4 viên chia thành hai cặp, đánh dấu vào dòng bằng tổng của mỗi cặp.', 'Viên còn lại bị bỏ và ghi vào khu Viên bỏ.', 'Cả ván chỉ được bỏ tối đa 3 số khác nhau. Đủ 3 số rồi thì phải bỏ một trong ba số đó nếu có đổ ra. Không có thì bỏ viên nào cũng được, không ghi.'],
+    ['Một số bị bỏ lần thứ 8 thì hết ván.'],
+    ['Điểm mỗi dòng', ['Không có dấu nào: 0 điểm. Từ 1 tới 4 dấu: trừ 200. Đúng 5 dấu: 0 điểm.', 'Từ dấu thứ 6 tới thứ 10, mỗi dấu được: 2 và 12 là 100, 3 và 11 là 70, 4 và 10 là 60, 5 và 9 là 50, 6 và 8 là 40, 7 là 30.', 'Vậy nên tập trung vào ít dòng thôi.']], ['Cần biết', ['Theo trò Solitaire Dice của Sid Sackson.', ...KEPT]]),
+});
+
 // Extra modes and options chosen in the lobby; the old way of playing stays the default.
 const MORE = {
   wolf: ['Ô tick Chủ phòng chỉ làm quản trò: chủ phòng không nhận vai, chỉ bấm sang bước và xem diễn biến. Vai mọi người bị che, bấm Xem vai mọi người mới hiện. Hợp khi để một máy giữa bàn hoặc có một người không chơi.', 'Ô tick Ai cũng có chức năng: nút Gợi ý bộ vai không đưa Dân thường vào, máy tự cân bằng điểm.', 'Chat có kênh riêng: Bầy Sói và Ma cà rồng ban đêm, Tình nhân và Anh em kết nghĩa cả ngày lẫn đêm, Gọi hồn ban đêm (Con Ma chỉ trả lời Có hoặc Không), Người đã chết lúc nào cũng mở.', 'Chat bị xóa sạch mỗi lần đổi từ đêm sang ngày và từ ngày sang đêm. Không ai đọc được kênh mình không ở trong, kể cả chủ phòng.', 'Thiếu người thì chủ phòng thêm bot. Bot tự làm việc ban đêm và tự bầu ban ngày, không nói chuyện.'],
@@ -423,6 +460,7 @@ const MORE = {
   liardice: ['Kiểu súng: thua lần bắt thì không mất xúc xắc mà bóp cò một lần. Trúng đạn thì bị loại.'],
   slap: ['Kiểu số: lá có số 1-9. Đập khi hai lá liền nhau cộng lại bằng 10, ngoài các trường hợp thường.'],
 };
+for (const k of ['land', 'jumble', 'rebus', 'memory']) (MORE[k] ??= []).push('Không giới hạn: chủ phòng tick ở sảnh, chơi tới khi chủ phòng bấm Kết thúc ván.');
 for (const [k, lines] of Object.entries(MORE)) GUIDES[k]?.sections.push(['Kiểu chơi thêm', lines]);
 
 export const guide = (kind) => GUIDES[kind] ?? { title: 'Cách chơi', sections: [['Mục tiêu', ['Chưa có hướng dẫn cho trò này.']]] };

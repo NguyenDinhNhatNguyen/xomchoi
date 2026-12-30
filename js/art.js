@@ -120,6 +120,17 @@ const ART = {
   mahjong: '<rect x="5" y="3" width="14" height="18" rx="2"/><circle class="a" cx="12" cy="12" r="3.5"/><circle class="f a" cx="12" cy="12" r="1.1"/>',
 };
 
+Object.assign(ART, {
+  klondike: `${backCard}${front}<path class="a" d="M12.500 10c-2 2.500-3 3.500-3 5a1.600 1.600 0 0 0 3 .6 1.600 1.600 0 0 0 3-.6c0-1.500-1-2.500-3-5zM12.500 16v2"/>`,
+  freecell: '<rect x="3" y="3" width="4" height="5.500"/><rect x="10" y="3" width="4" height="5.500"/><rect x="17" y="3" width="4" height="5.500"/><path class="a" d="M4 12h6v9H4zM4 15h6"/><path class="a" d="M14 12h6v9h-6zM14 15h6"/>',
+  sudoku: '<rect x="3" y="3" width="18" height="18"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/><path class="a" d="M5.300 5l1-.8v3.600M11 11h2.200L11.500 13.800M17 17h2v2h-2z"/>',
+  mines: '<circle cx="11" cy="13.500" r="5.500"/><path d="M11 5v3M11 19v2.500M2.500 13.500h3M5 7.500l2 2M17 19.500l-2-2"/><path class="a" d="M16 12V3l5 2.500L16 8"/>',
+  merge: '<rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect class="a" x="3" y="13" width="18" height="8"/><path class="a" d="m9.500 17 2.500-2 2.500 2"/>',
+  dominocell: `<rect x="4" y="3" width="7" height="13"/><path d="M4 9.500h7"/><rect x="13" y="8" width="7" height="13"/><path d="M13 14.500h7"/>${dot(7.5, 6.2)}${dot(7.5, 12.8)}${dot(16.5, 11.2)}${dot(15.2, 18)}${dot(17.8, 18)}`,
+  dungeon: '<path d="M4 21V11a8 8 0 0 1 16 0v10z"/><path d="M4 16h3M17 16h3M12 3v2.500"/><path class="a" d="M9 21v-8M12 21v-9M15 21v-8M9 16.500h6"/>',
+  pairs: `<rect x="2.500" y="8" width="8.500" height="8.500" rx="1.500"/><rect x="13" y="8" width="8.500" height="8.500" rx="1.500"/>${dot(5, 10.5)}${dot(8.5, 14)}${dot(17.2, 12.2)}<path class="a" d="M6.700 5c2-2.500 8.600-2.500 10.600 0M6.700 19.500c2 2.500 8.600 2.500 10.600 0"/>`,
+});
+
 export function art(id) {
   if (!ART[id]) return null;
   const s = document.createElement('span');

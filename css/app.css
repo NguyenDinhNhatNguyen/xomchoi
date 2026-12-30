@@ -1239,3 +1239,14 @@ body:has(.ar:not(.done)) .callout { top: 64px; }
 .mxtable { display: grid; gap: 8px; padding: 10px; margin: 10px 0; border: 6px solid #5a3b22; background: #2f6b4f; color: #f4f1ea; } @media (min-width: 640px) { .mxtable { grid-template-columns: 1fr 1fr; } } .mxseat { min-height: 62px; padding: 6px 8px; border: 1px solid #ffffff2e; font-size: .86rem; } .mxseat.turn { border-color: #ffd866; } .mxseat .tcrow { margin-top: 5px; }
 .tchand, .dhand, .ph-mine, .mb-rows { scroll-margin-bottom: 84px; } @media (max-width: 460px) { .tchand { gap: 12px 2px; } .tchand .tcslip { width: 38px; } .tchand .tcslip.gap { margin-left: 6px; } } /* eight slips on one line, clear of the chat button */
 .seabox.edit svg { touch-action: none; -webkit-touch-callout: none; } .seabox .landing { fill: #ffd95a55; stroke: var(--accent); stroke-width: 1.5; } .seabox .sh.on { filter: drop-shadow(0 0 1.5px var(--accent)) drop-shadow(0 0 1.5px var(--accent)); } .seabox .row { margin-top: 10px; }
+
+/* Several games in a row: the score table between games */
+.series { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 12px 0; padding: 10px 14px; background: var(--panel); border-left: 4px solid var(--accent); }
+.series[hidden] { display: none; }
+.series h2, .series p, .series ol, .series > .row { flex-basis: 100%; margin: 0; }
+.series .pick { margin: 0; }
+.series-table { list-style: none; padding: 0; }
+.series-table li { display: flex; align-items: baseline; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.series-table small { color: var(--win); } .series-table b { margin-left: auto; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.series-table .top b { color: var(--accent); }
+.series > .row { flex-wrap: wrap; } .series > .row .primary { width: auto; }

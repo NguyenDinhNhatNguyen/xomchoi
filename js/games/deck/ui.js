@@ -3,6 +3,7 @@ import { now as roomNow } from '../../clock.js';
 import * as net from '../../net.js';
 import { h, show, toast, coach, confirmBox, logBox, callout, icon } from '../../ui.js';
 import { seatOrder, seatsFor, spinSeats, nextSeats } from '../../seats.js';
+import { saveSetup, loadSetup } from '../../series.js';
 import { pic } from '../../pics.js';
 import { play } from '../../fx.js';
 import { deckCues } from '../../cues.js';
@@ -68,6 +69,7 @@ export function mount(root, ctx) {
   const base = `rooms/${ctx.code}`;
   let pub = null, mine = null, game = null, sel = [];
   const setup = { kind: GAMES[ctx.initial] ? ctx.initial : 'tienlen', mode: null, turnSec: 60 };
+  Object.assign(setup, loadSetup(ctx.code, setup.kind));
   const tell = feed(callout);
   const name = (u) => ctx.players()[u]?.name ?? '???';
   const timer = h('span', { class: 'muted' });
@@ -119,6 +121,7 @@ export function mount(root, ctx) {
     const opts = { rules, mode, prev: again ? game?.g : null, first: again ? game?.result?.winner : null, round: pub?.round || 0 };
     try { game = createGame({ seats, kind: setup.kind, opts, points }); } catch (e) { return toast(e.message); }
     Object.assign(game, { round: (pub?.round || 0) + 1, turnSec: setup.turnSec, seen: {} });
+    saveSetup(ctx.code, setup.kind, setup);
     sel = [];
     await net.remove(`${base}/inbox`);
     await publish();
@@ -561,5 +564,5 @@ export function mount(root, ctx) {
     unsubs.push(net.watch(`${base}/inbox`, onInbox));
   }
   render();
-  return { rerender: render, kind: () => (pub?.kind && pub.phase !== 'lobby' ? pub.kind : setup.kind), unmount: () => { clearInterval(tick); clearTimeout(spinTimer); bots.stop(); unsubs.forEach((f) => f()); } };
+  return { rerender: render, again: () => start(true), kind: () => (pub?.kind && pub.phase !== 'lobby' ? pub.kind : setup.kind), unmount: () => { clearInterval(tick); clearTimeout(spinTimer); bots.stop(); unsubs.forEach((f) => f()); } };
 }

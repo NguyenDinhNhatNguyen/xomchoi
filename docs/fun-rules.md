@@ -491,3 +491,17 @@ Quần đảo tưởng tượng, tên đảo và tên vùng tự đặt.
 - **DT2:** Các ván sau xoay vòng: người ngồi kế được đi trước. Về sảnh rồi bắt đầu lại vẫn xoay tiếp. Đổi sang trò khác thì chọn ngẫu nhiên lại.
 - **DT3:** Cờ hai người thì chủ phòng chọn bên cho ván đầu, các ván sau tự đổi bên.
 - **DT4:** Trò có luật riêng thì theo luật đó: Tiến lên, Sâm lốc, Phỏm để người thắng đi trước, Xì dách và Poker xoay nhà cái.
+
+## Chơi liên tiếp nhiều ván (mọi trò, trừ Ma sói và Ai là gián điệp, chốt ngày 30/12)
+- **NV1:** Chủ phòng chọn 1, 3, 5, 7 ván hoặc không giới hạn ở sảnh. Mặc định 1 ván.
+- **NV2:** Hết mỗi ván, người thắng được 1 điểm trận và bảng tỉ số hiện ngay. Nhiều người cùng thắng thì ai cũng được 1. Hòa cả bàn thì không ai được. Trò tính bằng điểm ảo mà không nêu người thắng thì lấy người được nhiều điểm nhất ván.
+- **NV3:** Sau 8 giây tự sang ván mới. Chủ phòng sang luôn, hoãn lại hoặc kết thúc trận được.
+- **NV4:** Đủ số ván thì ai thắng nhiều ván nhất thắng trận. Hai người thì dừng sớm khi một bên thắng quá nửa số ván.
+- **NV5:** Người đi trước vẫn xoay vòng theo DT2. Về sảnh thì tỉ số tính lại từ đầu.
+- **NV6:** Chủ phòng đang mở trang khác thì không tự sang ván, để ván không tự chạy khi không ai xem.
+
+## Kiểu không giới hạn (Ghép đất, Xếp chữ, Nhìn hình đoán chữ, Lật hình)
+- **KG1 Ghép đất:** Hết chồng thì xáo thêm một bộ ô đất nữa.
+- **KG2 Xếp chữ, Nhìn hình đoán chữ:** Ra câu mới liên tục, hết câu thì xáo lại.
+- **KG3 Lật hình:** Hết bàn thì ra bàn mới, số cặp cộng dồn.
+- **KG4:** Chủ phòng bấm Kết thúc ván thì tính điểm như bình thường.

@@ -5,6 +5,7 @@ import { now as roomNow } from '../../clock.js';
 import * as net from '../../net.js';
 import { h, show, toast, felt, coach, seatsBar, callout, logBox, icon } from '../../ui.js';
 import { seatOrder, seatsFor } from '../../seats.js';
+import { saveSetup, loadSetup } from '../../series.js';
 import { play } from '../../fx.js';
 import { cardCues } from '../../cues.js';
 import { feed, commonNews } from '../../news.js';
@@ -93,6 +94,7 @@ export function mount(root, ctx) {
   const base = `rooms/${ctx.code}`;
   let pub = null, mine = null, game = null, sel = [], ruleText = '', aimFor = null, wheelAt = null; // aimFor: a card waiting for its pile (E2)
   const setup = { rules: { ...RULES }, turnSec: 60, mode: 'classic', ext: false };
+  Object.assign(setup, loadSetup(ctx.code, 'card'));
   const tell = feed(callout);
   const name = (u) => ctx.players()[u]?.name ?? '???';
   const timer = h('span', { class: 'muted' });
@@ -144,6 +146,7 @@ export function mount(root, ctx) {
       game = createGame({ seats, rules: setup.rules, scores: old, mode: setup.mode, ext: setup.ext && EXT_MODES.includes(setup.mode) });
     } catch (e) { return toast(e.message); }
     Object.assign(game, { round: (pub?.round || 0) + 1, turnSec: setup.turnSec, seen: {} });
+    saveSetup(ctx.code, 'card', setup);
     waitKey = null;
     await net.remove(`${base}/inbox`);
     await publish();
@@ -417,5 +420,5 @@ export function mount(root, ctx) {
     unsubs.push(net.watch(`${base}/inbox`, onInbox));
   }
   render();
-  return { rerender: render, unmount: () => { clearInterval(tick); bots.stop(); unsubs.forEach((f) => f()); } };
+  return { rerender: render, again: () => start(true), unmount: () => { clearInterval(tick); bots.stop(); unsubs.forEach((f) => f()); } };
 }

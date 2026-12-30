@@ -13,7 +13,7 @@ export function wordScreens({ you, send, render, uid, round }) {
     if (wrong) { tried = v.tries; sent = false; }
     return wrong;
   }
-  const status = (v) => h('p', { class: 'muted' }, `Câu ${v.at + 1}/${v.total}. ${v.got.length ? `Đã giải: ${v.got.map(you).join(', ')}.` : 'Chưa ai giải được.'}`);
+  const status = (v) => h('p', { class: 'muted' }, `Câu ${v.at + 1}${v.total ? `/${v.total}` : ''}. ${v.got.length ? `Đã giải: ${v.got.map(you).join(', ')}.` : 'Chưa ai giải được.'}`);
   const mineDone = (v) => (v.got.includes(uid) ? h('p', { class: 'wr-ok center' }, 'Bạn giải đúng rồi! Chờ mọi người.') : v.quit.includes(uid) ? h('p', { class: 'muted center' }, 'Bạn đã chịu câu này. Chờ mọi người.') : null);
   const giveUp = () => h('button', { type: 'button', onclick: () => send({ kind: 'quit' }) }, 'Chịu');
   const before = (l, extra) => l && h('div', { class: 'box wr-last' }, h('small', { class: 'muted' }, 'Câu trước'), extra, h('strong', {}, l.answer), h('small', { class: 'muted' }, l.got.length ? `Giải được: ${l.got.map(you).join(', ')}` : 'Không ai giải được'));

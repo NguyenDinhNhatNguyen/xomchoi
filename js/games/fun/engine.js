@@ -86,6 +86,14 @@ export function submit(state, u, act, rng = Math.random) {
   return after(s, { ...r, by: r.by ?? u });
 }
 
+// KG4: the host ends a game that was started without a limit.
+export function stop(state) {
+  if (state.phase !== 'play' || !state.opts?.rules?.endless || !GAMES[state.kind].stop) throw new Error('Chỉ dừng được ván không giới hạn');
+  const s = structuredClone(state);
+  GAMES[s.kind].stop(s.g);
+  return after(s, { g: s.g, by: null, text: 'Chủ phòng kết thúc ván' });
+}
+
 // F2: the clock ran out on whoever the game waits for.
 export function timeout(state, rng = Math.random) {
   if (state.phase !== 'play') return state;

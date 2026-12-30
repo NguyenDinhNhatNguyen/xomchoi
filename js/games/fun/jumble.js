@@ -33,4 +33,4 @@ const race = makeRace({
   shown: (q) => ({ tiles: q.tiles, groups: q.groups, clue: q.clue, byLetter: q.byLetter }),
   key(q) { const left = q.tiles.map((_, i) => i); return { order: q.right[0].split('\n').map((t) => left.splice(left.findIndex((i) => q.tiles[i] === t), 1)[0]) }; },
 });
-export const { roundClock, realtime, clockKey, QUESTIONS, SECONDS, waitingOn, create, apply, timeout, end, view } = race;
+export const { roundClock, realtime, clockKey, QUESTIONS, SECONDS, RULES, stop, waitingOn, create, apply, timeout, end, view } = race;

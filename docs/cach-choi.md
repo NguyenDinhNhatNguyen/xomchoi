@@ -430,30 +430,6 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Kiểu súng: thua lần bắt thì bóp cò một lần thay cho mất lá.
 - Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
 
-## Triều đình
-
-**Mục tiêu**
-- Là người cuối cùng còn vai.
-
-**Một lượt**
-- Làm một việc: làm ruộng, dâng sớ, hoặc khai một vai để làm việc của vai đó. Được khai gian.
-- Người khác được bắt người khai. Bắt trúng khai gian thì người khai mất vai, bắt nhầm thì người bắt mất vai.
-
-**Thắng thua**
-- Mất cả hai vai thì bị loại. Người cuối cùng còn vai thắng.
-
-**Các vai**
-- Quan thuế: mỗi người khác nộp bạn 1 lượng.
-- Thích khách: trả 3 lượng, một người mất một vai. Thái y chặn được.
-- Tướng quân: bạn được 2 lượng, một người mất 1 lượng.
-- Sứ thần: xem lá trên cùng rồi đổi.
-- Thái y: xem bí mật một vai của một người.
-- Dâng sớ: trả 6 lượng, một người mất một vai, không ai chặn được. Có từ 9 lượng thì bắt buộc dâng sớ.
-
-**Cần biết**
-- Chỉ dùng điểm ảo, mỗi người bắt đầu 1000 điểm. Không nạp, không rút, không đổi ra gì.
-- Hết giờ thì máy làm thay theo luật của trò.
-
 # Đánh bài
 
 ## Một Lá
@@ -1814,6 +1790,9 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Đừng dùng hết quân sớm, vì hết quân thì không nhận thêm được phần mới.
 - Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
 
+**Kiểu chơi thêm**
+- Không giới hạn: chủ phòng tick ở sảnh, chơi tới khi chủ phòng bấm Kết thúc ván.
+
 ## Cờ cá ngựa
 
 **Mục tiêu**
@@ -2217,6 +2196,9 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Hai ô vừa lật sai được để ngửa tới lần lật kế tiếp. Nhớ kỹ nhé.
 - Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
 
+**Kiểu chơi thêm**
+- Không giới hạn: chủ phòng tick ở sảnh, chơi tới khi chủ phòng bấm Kết thúc ván.
+
 ## Chuyền bom
 
 **Mục tiêu**
@@ -2289,6 +2271,9 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Bấm Chịu nếu bí. Mọi người xong hết thì sang câu mới, không chờ bot.
 - Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
 
+**Kiểu chơi thêm**
+- Không giới hạn: chủ phòng tick ở sảnh, chơi tới khi chủ phòng bấm Kết thúc ván.
+
 ## Nhìn hình đoán chữ
 
 **Mục tiêu**
@@ -2306,6 +2291,9 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Mỗi gạch dưới hình là một chữ cái. Qua nửa thời gian thì hiện chữ đầu của mỗi tiếng.
 - Bấm Chịu nếu bí. Mọi người xong hết thì sang câu mới, không chờ bot.
 - Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+**Kiểu chơi thêm**
+- Không giới hạn: chủ phòng tick ở sảnh, chơi tới khi chủ phòng bấm Kết thúc ván.
 
 ## Đoán bài hát
 
@@ -2423,3 +2411,186 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 **Cần biết**
 - Chủ phòng thêm được câu riêng ở sảnh.
 - Trò này không có bot.
+
+# Chơi một mình
+
+## Xếp bài Klondike
+
+**Mục tiêu**
+- Đưa cả 52 lá lên bốn ô đích, mỗi ô một chất, xếp từ A tới K.
+
+**Một lượt**
+- Trên bảy cột: Xếp giảm dần và xen kẽ đỏ đen, ví dụ 7 đỏ dưới 8 đen. Chuyển được cả một nhóm.
+- Lá úp cuối cột tự lật lên khi hết lá đè.
+- Cột trống chỉ nhận K hoặc nhóm bắt đầu bằng K.
+- Hết nước thì chạm chồng rút để lật bài. Hết chồng thì lật lại từ đầu, không giới hạn.
+
+**Thắng thua**
+- Đủ bốn ô đích là thắng.
+- Có ván chia ra không giải được. Bí quá thì bấm Ván mới.
+
+**Điều khiển**
+- Chạm lá rồi chạm chỗ muốn đặt, hoặc kéo thả.
+- Chạm hai lần vào một lá để đưa lên ô đích.
+- Lấy lá từ ô đích xuống lại được.
+
+**Cần biết**
+- Ván đang chơi dở và kỷ lục lưu ngay trên máy của bạn, không gửi đi đâu.
+- Đổi máy hoặc xóa dữ liệu trình duyệt thì mất.
+
+## Xếp bài FreeCell
+
+**Mục tiêu**
+- Đưa cả 52 lá lên bốn ô đích, mỗi ô một chất, xếp từ A tới K.
+
+**Một lượt**
+- Mọi lá đều ngửa ngay từ đầu, thắng thua do tính trước.
+- Trên tám cột: Xếp giảm dần và xen kẽ đỏ đen.
+- Bốn ô tạm bên trái giữ được mỗi ô một lá bất kỳ.
+- Chuyển được một nhóm lá, càng nhiều ô tạm và cột trống thì nhóm càng dài.
+
+**Thắng thua**
+- Đủ bốn ô đích là thắng.
+- Không còn nước nào đi được là thua, nhưng lùi lại được.
+
+**Mẹo**
+- Đừng lấp kín bốn ô tạm quá sớm.
+- Cố làm trống một cột, vì cột trống quý hơn ô tạm.
+
+**Cần biết**
+- Ván đang chơi dở và kỷ lục lưu ngay trên máy của bạn, không gửi đi đâu.
+- Đổi máy hoặc xóa dữ liệu trình duyệt thì mất.
+
+## Sudoku
+
+**Mục tiêu**
+- Điền kín bảng 9x9 bằng các số từ 1 tới 9.
+
+**Một lượt**
+- Mỗi hàng, mỗi cột và mỗi khung 3x3 phải có đủ 1 tới 9, không trùng.
+- Chọn ô rồi bấm số. Bấm lại số đó để xóa.
+- Ghi nháp: đánh dấu nhỏ những số có thể đúng.
+
+**Thắng thua**
+- Điền đúng cả bảng là thắng. Mỗi đề chỉ có đúng một đáp án.
+
+**Hỗ trợ**
+- Số trùng hiện màu đỏ và gạch chân.
+- Số nhỏ dưới mỗi phím là số lần còn phải điền.
+- Bí thì bấm Gợi ý, máy điền đúng một ô.
+
+**Cần biết**
+- Ván đang chơi dở và kỷ lục lưu ngay trên máy của bạn, không gửi đi đâu.
+- Đổi máy hoặc xóa dữ liệu trình duyệt thì mất.
+
+## Dò mìn
+
+**Mục tiêu**
+- Mở hết các ô không có mìn.
+
+**Một lượt**
+- Chạm một ô để mở. Số hiện ra là số mìn ở 8 ô xung quanh.
+- Ô trống không có mìn quanh thì tự mở lan ra.
+- Giữ lâu, bấm chuột phải, hoặc đổi nút sang cắm cờ để đánh dấu ô nghi có mìn.
+
+**Thắng thua**
+- Mở hết ô an toàn là thắng.
+- Mở trúng mìn là thua.
+
+**Mẹo**
+- Ô mở đầu tiên và các ô quanh nó luôn an toàn.
+- Đã cắm đủ cờ quanh một số thì chạm số đó để mở nhanh các ô còn lại. Cắm sai cờ là nổ.
+
+**Cần biết**
+- Ván đang chơi dở và kỷ lục lưu ngay trên máy của bạn, không gửi đi đâu.
+- Đổi máy hoặc xóa dữ liệu trình duyệt thì mất.
+
+## Ghép số 2048
+
+**Mục tiêu**
+- Gộp các ô để có số 2048, rồi lấy điểm càng cao càng tốt.
+
+**Một lượt**
+- Vuốt một hướng, mọi ô trượt hết về phía đó.
+- Hai ô cùng số chạm nhau thì gộp thành một ô gấp đôi, và bạn được điểm bằng số mới.
+- Sau mỗi lượt có thêm một ô 2, thỉnh thoảng là ô 4.
+
+**Thắng thua**
+- Có 2048 rồi vẫn chơi tiếp được.
+- Bàn đầy và không gộp được nữa thì hết ván.
+
+**Mẹo**
+- Giữ số lớn nhất ở một góc.
+- Bàn 5x5 rộng hơn nên dễ hơn cho người mới.
+
+**Cần biết**
+- Ván đang chơi dở và kỷ lục lưu ngay trên máy của bạn, không gửi đi đâu.
+- Đổi máy hoặc xóa dữ liệu trình duyệt thì mất.
+
+## Domino FreeCell
+
+**Mục tiêu**
+- Đưa 21 quân domino về đúng hàng trên cùng.
+
+**Một lượt**
+- Hàng trên có bảy quân đánh dấu từ 0-0 tới 6-0. Trên quân 4-0 phải xếp lần lượt 4-1, 4-2, 4-3, 4-4.
+- Ở các cột bên dưới, chỉ xét số nằm dưới của mỗi quân. Đặt được quân xuống dưới quân có số dưới lớn hơn đúng 1, ví dụ 4-2 dưới 3-3.
+- Chuyển được cả nhóm nếu số dưới giảm dần liên tiếp.
+- Cột trống nhận quân hay nhóm bất kỳ.
+
+**Thắng thua**
+- Đủ 21 quân về hàng trên là thắng.
+- Kỷ lục tính theo số nước, càng ít càng tốt.
+
+**Cần biết**
+- Máy chỉ chia những ván giải được.
+- Ván đang chơi dở và kỷ lục lưu ngay trên máy của bạn, không gửi đi đâu.
+- Đổi máy hoặc xóa dữ liệu trình duyệt thì mất.
+
+## Hầm ngục
+
+**Mục tiêu**
+- Đi hết hầm 44 lá mà vẫn còn máu.
+
+**Một lượt**
+- Mỗi phòng có 4 lá. Chọn xử lý 3 lá theo thứ tự tùy bạn, lá thứ tư ở lại phòng sau.
+- Bích và chuồn là quái, sức từ 2 tới 14. Rô là vũ khí. Cơ là bình máu.
+- Đánh bằng vũ khí thì mất máu bằng sức quái trừ vũ khí. Đánh tay không thì mất đủ.
+- Vũ khí vừa hạ một con thì sau đó chỉ đánh được con nhỏ hơn. Vũ khí mới thay vũ khí cũ.
+- Mỗi phòng chỉ bình máu đầu tiên có tác dụng, máu tối đa 20.
+
+**Thắng thua**
+- Hết bài mà còn sống là thắng, điểm bằng số máu còn lại. Đầy máu và lá cuối là bình thì cộng thêm số của bình.
+- Hết máu là thua, điểm âm theo sức các quái còn lại.
+
+**Bỏ chạy**
+- Chưa xử lý lá nào thì được bỏ chạy, 4 lá về cuối hầm.
+- Không bỏ chạy hai phòng liền nhau.
+
+**Cần biết**
+- Theo trò Scoundrel của Zach Gage và Kurt Bieg.
+- Ván đang chơi dở và kỷ lục lưu ngay trên máy của bạn, không gửi đi đâu.
+- Đổi máy hoặc xóa dữ liệu trình duyệt thì mất.
+
+## Ghép cặp xúc xắc
+
+**Mục tiêu**
+- Lấy tổng điểm cao nhất trước khi một số bị bỏ 8 lần.
+
+**Một lượt**
+- Đổ 5 viên. Chọn 4 viên chia thành hai cặp, đánh dấu vào dòng bằng tổng của mỗi cặp.
+- Viên còn lại bị bỏ và ghi vào khu Viên bỏ.
+- Cả ván chỉ được bỏ tối đa 3 số khác nhau. Đủ 3 số rồi thì phải bỏ một trong ba số đó nếu có đổ ra. Không có thì bỏ viên nào cũng được, không ghi.
+
+**Thắng thua**
+- Một số bị bỏ lần thứ 8 thì hết ván.
+
+**Điểm mỗi dòng**
+- Không có dấu nào: 0 điểm. Từ 1 tới 4 dấu: trừ 200. Đúng 5 dấu: 0 điểm.
+- Từ dấu thứ 6 tới thứ 10, mỗi dấu được: 2 và 12 là 100, 3 và 11 là 70, 4 và 10 là 60, 5 và 9 là 50, 6 và 8 là 40, 7 là 30.
+- Vậy nên tập trung vào ít dòng thôi.
+
+**Cần biết**
+- Theo trò Solitaire Dice của Sid Sackson.
+- Ván đang chơi dở và kỷ lục lưu ngay trên máy của bạn, không gửi đi đâu.
+- Đổi máy hoặc xóa dữ liệu trình duyệt thì mất.

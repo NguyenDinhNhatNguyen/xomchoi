@@ -3,12 +3,13 @@ import { now as roomNow, paused } from '../../clock.js';
 import * as net from '../../net.js';
 import { h, show, toast, coach, logBox, callout, icon } from '../../ui.js';
 import { seatOrder, seatsFor } from '../../seats.js';
+import { saveSetup, loadSetup } from '../../series.js';
 import { art } from '../../art.js';
 import { pic } from '../../pics.js';
 import { play, isMuted } from '../../fx.js';
 import { funCues } from '../../cues.js';
 import { feed, tableNews } from '../../news.js';
-import { GAMES, createGame, submit, timeout, privateFor, publicFor } from './engine.js';
+import { GAMES, createGame, submit, timeout, stop, privateFor, publicFor } from './engine.js';
 import { RANGES } from './guess.js';
 import { ROUNDS } from './whomost.js';
 import { TURNS } from './truthdare.js';
@@ -105,6 +106,7 @@ export function mount(root, ctx) {
   let pub = null, mine = null, game = null;
   let askTo = null, askRank = null; // Câu cá: what the player is about to ask
   const setup = { kind: GAMES[ctx.initial] ? ctx.initial : 'ice', questions: '', mode: null, turnSec: 60, max: 100, rounds: 8, turns: 10, truths: '', dares: '' };
+  Object.assign(setup, loadSetup(ctx.code, setup.kind));
   const tell = feed((...n) => (pub?.kind === 'oanquan' ? oaqNews.push(n) : callout(...n)));
   const oaqNews = []; // Ô ăn quan announces after the stones have been sown, not before
   const oaqTell = () => { if (!oaqNow) for (const n of oaqNews.splice(0)) callout(...n); };
@@ -176,6 +178,7 @@ export function mount(root, ctx) {
     const opts = { rules, host: ctx.uid, mode: setup.mode ?? v.MODES?.[0]?.[0], sec: setup.turnSec, max: setup.max, rounds: setup.rounds, turns: setup.turns, truths: lines(setup.truths), dares: lines(setup.dares), questions: lines(setup.questions) };
     try { game = createGame({ seats, kind: setup.kind, opts }); } catch (e) { return toast(e.message); }
     Object.assign(game, { round: (pub?.round || 0) + 1, turnSec: setup.turnSec, seen: {}, clockFor: null });
+    saveSetup(ctx.code, setup.kind, setup);
     askTo = askRank = null;
     for (const o of [heard, botAt]) for (const u in o) delete o[u];
     await net.remove(`${base}/inbox`);
@@ -1105,6 +1108,7 @@ export function mount(root, ctx) {
       me && !hidden && !['loto', 'slap', 'spot'].includes(pub.kind) && h('p', { class: me.waiting ? 'your-turn' : 'muted' }, me.waiting ? 'Tới lượt bạn. ' : 'Chờ người khác... ', timer),
       me && !hidden && TURN_TIP[pub.kind] && coach(me.waiting || ['loto', 'slap', 'spot'].includes(pub.kind) ? [TURN_TIP[pub.kind]].map((x) => (typeof x === 'function' ? x(v) : x))[0] : 'Chờ người khác làm xong lượt...', me.waiting),
       ...RENDER[pub.kind](v, me),
+      ctx.isHost && pub.opts.rules?.endless && h('div', { class: 'row' }, h('button', { onclick: () => { if (game?.phase === 'play') { game = keep(stop(game)); publish(); } } }, 'Kết thúc ván, tính điểm')), // KG4
       log);
   }
 
@@ -1117,5 +1121,5 @@ export function mount(root, ctx) {
     unsubs.push(net.watch(`${base}/inbox`, onInbox));
   }
   render();
-  return { rerender: render, kind: () => (pub?.kind && pub.phase !== 'lobby' ? pub.kind : setup.kind), unmount: () => { wall.stop(); arcadeUi.stop(); clearInterval(tick); bots.stop(); unsubs.forEach((f) => f()); } };
+  return { rerender: render, again: start, kind: () => (pub?.kind && pub.phase !== 'lobby' ? pub.kind : setup.kind), unmount: () => { wall.stop(); arcadeUi.stop(); clearInterval(tick); bots.stop(); unsubs.forEach((f) => f()); } };
 }

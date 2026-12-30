@@ -1,5 +1,6 @@
 // Board game screens. The host device runs engine.js; the two players send moves, everyone else watches.
 import { seatsFor, lastSeats } from '../../seats.js';
+import { saveSetup, loadSetup } from '../../series.js';
 import { paperPiece, paperLines, paperTop, paperShape, paperCell, trace, setSince, compass, windName, rowHeads, matchTable } from './paper-ui.js';
 import { triPiece, triMap, triZone } from './triarmy-art.js';
 import { hidePiece } from './hideout-art.js';
@@ -120,6 +121,7 @@ export function mount(root, ctx) {
   let aim = null, picked = null, shown = { id: null, at: 0 }; // wind or line pointed at, matches picked up, when the last move arrived. Above: endless caro: box and last mark already shown; Thả quân: the chip still falling
   const kind0 = VARIANTS[ctx.initial] ? ctx.initial : 'xiangqi';
   const setup = { kind: kind0, mode: VARIANTS[kind0].MODES?.[0]?.[0] ?? 'standard', clock: 10, block: true, a: null, b: null };
+  Object.assign(setup, loadSetup(ctx.code, kind0));
   const tell = feed(callout);
   const name = (u) => ctx.players()[u]?.name ?? '???';
   const clocks = [h('span'), h('span')];
@@ -171,6 +173,7 @@ export function mount(root, ctx) {
     const opt = Object.fromEntries((VARIANTS[setup.kind].OPTIONS ?? []).map(([k, , vals]) => [k, setup.opt?.[k] ?? vals[0][0]]));
     try { game = createGame({ seats, kind: setup.kind, opts: { block: setup.block, mode: setup.mode, size: setup.size, rules, opt }, clock: setup.clock }); } catch (e) { return toast(e.message); }
     Object.assign(game, { round: (pub?.round || 0) + 1, seen: {} });
+    saveSetup(ctx.code, setup.kind, { ...setup, a: null, b: null });
     seatsFor(`${ctx.code}:${setup.kind}`, seats, null, (s) => s); // so the lobby offers the other side next time
     sel = null;
     await net.remove(`${base}/inbox`);
@@ -572,5 +575,5 @@ export function mount(root, ctx) {
     unsubs.push(net.watch(`${base}/inbox`, onInbox));
   }
   render();
-  return { rerender: render, kind: () => (pub?.kind && pub.phase !== 'lobby' ? pub.kind : setup.kind), unmount: () => { clearInterval(timer); bots.stop(); unsubs.forEach((f) => f()); } };
+  return { rerender: render, again: () => start(true), kind: () => (pub?.kind && pub.phase !== 'lobby' ? pub.kind : setup.kind), unmount: () => { clearInterval(timer); bots.stop(); unsubs.forEach((f) => f()); } };
 }

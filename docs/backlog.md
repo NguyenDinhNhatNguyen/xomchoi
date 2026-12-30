@@ -154,3 +154,13 @@ Cập nhật: 23/12/2026. Mỗi game sẽ được chốt luật và lập kế 
 ### 9. Bộ cờ tướng (yêu cầu ngày 26/12)
 - [x] Cờ Mãn Châu, Cờ tướng mini, Cờ ba quân, Cờ tướng Hàn Quốc, Shōbu, Trận giấu quân.
 - [x] Tam Cúc, Mạt chược cờ tướng.
+
+## Đợt lớn từ các bài domino, bài tây, xúc xắc, cờ Việt (duyệt ngày 30/12)
+- [x] Ẩn Triều đình vì trùng Bài vai ẩn.
+- [x] Đợt 1: Chơi liên tiếp nhiều ván, kiểu không giới hạn, 8 trò một người.
+- [ ] Đợt 2: 8 trò xúc xắc: Knucklebones, Yahtzee, Farkle, Decathlon, Qwixx, Qwinto, 30 Rails, Tenzi.
+- [ ] Đợt 3: Domino: Matador, Bergen, Blind Hughie, All Five 4 đầu, Concentration, Mexican Train, Domino 42.
+- [ ] Đợt 4: Trio, Skull, In Vino Morte, Phản Gián, BraveRats, Cuttle, Regicide.
+- [ ] Đợt 5: Fox in the Forest, Haggis, Ninety-Nine, Parade, Battle Line, Schadenfreude, Botswana, Tichu, Rummikub.
+- [ ] Đợt 6: Cờ Toán Việt Nam, Cờ Mặt Trời, Cờ Đông Sơn, cờ vua Giữ cao điểm của chị Ngọc.
+- [ ] Đợt 7: Trò phá án hợp tác.

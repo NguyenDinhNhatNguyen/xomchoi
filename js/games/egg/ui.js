@@ -3,6 +3,7 @@ import { now as roomNow } from '../../clock.js';
 import * as net from '../../net.js';
 import { h, show, toast, felt, coach, seatsBar, logBox, callout, icon } from '../../ui.js';
 import { seatOrder, seatsFor } from '../../seats.js';
+import { saveSetup, loadSetup } from '../../series.js';
 import { pic } from '../../pics.js';
 import { play } from '../../fx.js';
 import { eggCues } from '../../cues.js';
@@ -46,6 +47,7 @@ export function mount(root, ctx) {
   let pub = null, mine = null, game = null, sel = [], order = [];
   const pickState = { target: null, name: 'lull', pick: null, pos: 0 };
   const setup = { mode: 'basic', ext1: false, ext2: false, ext3: false, zombie: false, gve: false, own: false, turnSec: 60 };
+  Object.assign(setup, loadSetup(ctx.code, 'egg'));
   const tell = feed(callout);
   const name = (u) => ctx.players()[u]?.name ?? '???';
   const timer = h('span', { class: 'muted' });
@@ -95,6 +97,7 @@ export function mount(root, ctx) {
     const seats = seatsFor(`${ctx.code}:egg`, seatOrder(ctx.players()), game?.seats);
     try { game = createGame({ seats, ...setup }); } catch (e) { return toast(e.message); }
     Object.assign(game, { round: (pub?.round || 0) + 1, turnSec: setup.turnSec, seen: {} });
+    saveSetup(ctx.code, 'egg', setup);
     waitKey = null;
     await net.remove(`${base}/inbox`);
     await publish();
@@ -310,5 +313,5 @@ export function mount(root, ctx) {
     unsubs.push(net.watch(`${base}/inbox`, onInbox));
   }
   render();
-  return { rerender: render, unmount: () => { clearInterval(tick); bots.stop(); unsubs.forEach((f) => f()); } };
+  return { rerender: render, again: start, unmount: () => { clearInterval(tick); bots.stop(); unsubs.forEach((f) => f()); } };
 }

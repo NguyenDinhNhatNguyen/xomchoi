@@ -4,7 +4,7 @@ import { fail, shuffle, topOf } from './util.js';
 export const id = 'land', name = 'Ghép đất', MIN = 2, MAX = 5;
 export const SECONDS = [90, 60, 120, 180];
 export const MODES = [['full', 'Ván đủ 60 ô'], ['short', 'Ván nhanh 36 ô']];
-export const RULES = [['farm', 'Tính điểm nông dân trên đồng', false]]; // GD7
+export const RULES = [['farm', 'Tính điểm nông dân trên đồng', false], ['endless', 'Không giới hạn: Hết ô đất thì xáo thêm, chủ phòng bấm kết thúc', false]]; // GD7, KG1
 export const shared = true; // everything on the table is open; only the order of the stack is hidden
 export const MEN = 6;
 
@@ -116,11 +116,11 @@ export function choices(map, men, x, y, farm) { // GD3
 
 export function create(seats, opts, rng) {
   const g = {
-    seats: [...seats], farm: !!opts?.rules?.farm, deck: shuffle(STACK, rng).slice(0, opts?.mode === 'short' ? 35 : 59), cells: [[0, 0, START, 0]], men: [],
+    seats: [...seats], farm: !!opts?.rules?.farm, endless: !!opts?.rules?.endless, deck: shuffle(STACK, rng).slice(0, opts?.mode === 'short' ? 35 : 59), cells: [[0, 0, START, 0]], men: [],
     turn: 0, phase: 'tile', tile: null, last: null, tossed: 0, done: false,
     by: Object.fromEntries(seats.map((u) => [u, { road: 0, town: 0, shrine: 0, field: 0 }])),
   };
-  draw(g);
+  draw(g, rng);
   return g;
 }
 const sum = (o) => o.road + o.town + o.shrine + o.field;
@@ -158,9 +158,10 @@ function settle(g) { // GD4: only what touches the new tile can have been finish
   return said;
 }
 
-function draw(g) {
+function draw(g, rng) {
   const map = mapOf(g.cells);
   g.tile = null;
+  if (g.endless && !g.deck.length) g.deck = shuffle(STACK, rng); // KG1
   while (g.deck.length && g.tile == null) { const t = g.deck.pop(); if (spots(map, t).length) g.tile = t; else g.tossed++; }
   g.phase = 'tile';
   if (g.tile == null) finish(g, map);
@@ -187,14 +188,16 @@ export function townsBy(map, field) {
   }
   return out;
 }
-function next(g) {
+function next(g, rng) {
   const said = settle(g);
   g.turn = (g.turn + 1) % g.seats.length;
-  draw(g);
+  draw(g, rng);
   return { g, text: said.length ? said.join('. ') : null };
 }
 
-export function apply(g, u, act) {
+export function stop(g) { g.tile = null; finish(g, mapOf(g.cells)); }
+
+export function apply(g, u, act, rng) {
   if (g.done || g.seats[g.turn] !== u) fail('Chưa tới lượt bạn');
   if (act?.kind === 'tile' && g.phase === 'tile') {
     const [x, y, r] = [act.x, act.y, act.r];
@@ -202,7 +205,7 @@ export function apply(g, u, act) {
     g.cells.push([x, y, g.tile, r]);
     g.last = [x, y];
     g.phase = 'man';
-    if (!free(g, u) || !choices(mapOf(g.cells), g.men, x, y, g.farm).length) return next(g);
+    if (!free(g, u) || !choices(mapOf(g.cells), g.men, x, y, g.farm).length) return next(g, rng);
     return { g, text: null };
   }
   if (act?.kind === 'man' && g.phase === 'man') {
@@ -210,16 +213,16 @@ export function apply(g, u, act) {
       if (!choices(mapOf(g.cells), g.men, ...g.last, g.farm).includes(act.s)) fail('Không đặt người ở đó được');
       g.men.push([u, ...g.last, act.s]);
     }
-    return next(g);
+    return next(g, rng);
   }
   fail('Không hiểu thao tác này');
 }
-export function timeout(g) { // GD8
+export function timeout(g, rng) { // GD8
   const u = g.seats[g.turn];
-  if (g.phase === 'man') return { ...apply(g, u, { kind: 'man', s: null }), by: u };
+  if (g.phase === 'man') return { ...apply(g, u, { kind: 'man', s: null }, rng), by: u };
   const p = spots(mapOf(g.cells), g.tile)[0];
-  const r = apply(g, u, { kind: 'tile', x: p.x, y: p.y, r: p.rs[0] });
-  if (!g.done && g.phase === 'man') return { ...next(g), by: u };
+  const r = apply(g, u, { kind: 'tile', x: p.x, y: p.y, r: p.rs[0] }, rng);
+  if (!g.done && g.phase === 'man') return { ...next(g, rng), by: u };
   return { ...r, by: u };
 }
 export function end(g) {
@@ -229,5 +232,5 @@ export function end(g) {
 }
 export const view = (g, u) => (u ? {} : {
   farm: g.farm, cells: g.cells, men: g.men, turn: g.seats[g.turn], phase: g.phase, tile: g.tile, last: g.last, left: g.deck.length, tossed: g.tossed,
-  scores: scores(g), by: g.by, free: Object.fromEntries(g.seats.map((p) => [p, free(g, p)])), done: g.done,
+  scores: scores(g), by: g.by, free: Object.fromEntries(g.seats.map((p) => [p, free(g, p)])), done: g.done, endless: g.endless,
 });

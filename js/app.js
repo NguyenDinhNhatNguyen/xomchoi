@@ -19,6 +19,7 @@ import { art } from './art.js';
 import { GROUPS, entry, groupOf, roomGame, seatsText } from './games/catalog.js';
 import { mountChat, accessMap } from './chat.js';
 import { roomAccess } from './chatrules.js';
+import { COUNTS, fresh, record, leaders } from './series.js';
 const SCREENS = { wolf, liar, card, egg, board, deck, fun };
 const app = document.getElementById('app');
 const LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ'; // no I or O: easy to read aloud
@@ -50,13 +51,13 @@ async function newCode() {
 
 // Every game under its theme; the buttons on top narrow it to one theme. Used by the home page and by "Đổi trò".
 let onlyGroup = null;
-function gamePicker(onPick, current) {
+function gamePicker(onPick, current, groups = GROUPS) {
   const box = h('div', { class: 'picker' });
   const paint = () => box.replaceChildren(
-    h('div', { class: 'themes', role: 'group', 'aria-label': 'Chọn nhóm trò' }, [{ id: null, name: 'Tất cả', color: 'var(--accent)' }, ...GROUPS].map((g) => h('button', {
+    h('div', { class: 'themes', role: 'group', 'aria-label': 'Chọn nhóm trò' }, [{ id: null, name: 'Tất cả', color: 'var(--accent)' }, ...groups].map((g) => h('button', {
       type: 'button', class: 'theme' + (g.id === onlyGroup ? ' on' : ''), style: `--tc:${g.color}`, 'aria-pressed': String(g.id === onlyGroup), onclick: () => { onlyGroup = g.id; paint(); },
     }, g.name))),
-    ...GROUPS.filter((g) => !onlyGroup || g.id === onlyGroup).map((g) => h('section', { class: 'theme-block', style: `--tc:${g.color}` },
+    ...groups.filter((g) => !groups.some((x) => x.id === onlyGroup) || g.id === onlyGroup).map((g) => h('section', { class: 'theme-block', style: `--tc:${g.color}` },
       h('h3', {}, g.name, h('small', {}, `${g.games.length} trò`)),
       tiles(g.games.map(entry).map((e) => ({ id: e.id, name: e.name, note: seatsText(e), color: g.color })), onPick, current, true))));
   paint();
@@ -66,7 +67,7 @@ function gamePicker(onPick, current) {
 function home(prefill = '') {
   const nameIn = h('input', { maxlength: 16, placeholder: 'Biệt danh, đừng dùng tên thật', value: store.name, autocomplete: 'off' });
   const codeIn = h('input', { maxlength: 4, placeholder: 'ABCD', value: prefill, autocomplete: 'off', class: 'code-in' });
-  const gameTiles = gamePicker((id) => create(id));
+  const gameTiles = gamePicker((id) => (entry(id).screen === 'solo' ? alone(id) : create(id)));
   const needName = () => {
     const n = cleanName(nameIn.value);
     if (!n) toast('Nhập biệt danh trước nhé');
@@ -108,6 +109,15 @@ function home(prefill = '') {
       h('button', { class: 'icon-btn', onclick: aboutBox }, icon('info'), 'Thông tin'),
       supportUrl && h('a', { class: 'icon-btn', href: supportUrl, target: '_blank', rel: 'noopener' }, icon('coffee'), 'Mời mình ly cà phê'),
       net.isLocal && h('span', {}, 'Chế độ thử: mở nhiều tab để giả làm nhiều người.')));
+}
+
+// A game for one: no nickname, no room, nothing sent to the database.
+async function alone(id) {
+  const { mount } = await import('./games/solo/screen.js');
+  const q = net.isLocal ? '&local' : '';
+  history.replaceState(null, '', `${location.pathname}?solo=${id}${q}`);
+  mount(app, id, () => { history.replaceState(null, '', location.pathname + (net.isLocal ? '?local' : '')); home(); });
+  scrollTo(0, 0);
 }
 
 async function enter(code) {
@@ -241,12 +251,59 @@ async function enter(code) {
           await Promise.all(['hostState', 'inbox', 'private', 'public'].map((k) => net.remove(`${base}/${k}`))); // the next screen must not load this game's state
           await net.set(`${base}/family`, { f: entry(id).screen, kind: id });
         } catch (e) { toast(e.message); }
-      }, current.id));
+      }, current.id, GROUPS.filter((g) => g.id !== 'solo')));
     d.addEventListener('close', () => d.remove());
     document.body.append(d);
     d.showModal();
     d.querySelector('.tile.on')?.scrollIntoView({ block: 'center' });
   };
+  // Several games in a row (NV1-NV6): the host's device counts, everyone sees the table after each game.
+  let series = fresh(), pubNow = null;
+  const seriesBox = h('div', { class: 'series', hidden: true });
+  const saveSeries = (s) => { series = s; paintSeries(); if (host === uid) net.set(`${base}/meta/series`, JSON.stringify(s)); };
+  const nextGame = () => { saveSeries({ ...series, nextAt: null }); game.again(); };
+  const secs = h('span', {});
+  const paintSeries = () => {
+    const phase = pubNow?.phase ?? 'lobby', mineRoom = host === uid;
+    seriesBox.hidden = !game?.again || (series.n === 1 && (phase !== 'lobby' || !mineRoom));
+    if (seriesBox.hidden) return;
+    const of = series.n ? `/${series.n}` : '', count = (n) => (n ? `${n} ván` : 'Không giới hạn');
+    if (phase === 'lobby') {
+      return seriesBox.replaceChildren(h('strong', {}, 'Chơi liên tiếp'), ...(mineRoom
+        ? [h('div', { class: 'pick' }, COUNTS.map((n) => h('button', { type: 'button', class: 'chip-btn' + (n === series.n ? ' on' : ''), 'aria-pressed': String(n === series.n), onclick: () => saveSeries(fresh(n)) }, count(n))))]
+        : [h('span', {}, count(series.n))]));
+    }
+    const row = Object.entries(series.wins).sort((a, b) => b[1] - a[1]), top = leaders(series), nameOf = (u) => (u === uid ? 'Bạn' : players[u]?.name ?? 'Người đã rời');
+    if (phase !== 'over') return seriesBox.replaceChildren(h('strong', {}, `Ván ${series.played + 1}${of}`), h('span', { class: 'muted' }, row.slice(0, 6).map(([u, w]) => `${nameOf(u)} ${w}`).join(' · ')));
+    seriesBox.replaceChildren(...[
+      h('h2', {}, !series.done ? `Tỉ số sau ${series.played}${of} ván` : !top.length ? 'Hết trận, không ai thắng ván nào' : top.length > 1 ? `Hòa chung cuộc: ${top.map(nameOf).join(', ')}` : `${nameOf(top[0])} thắng cả trận!`),
+      h('ol', { class: 'series-table' }, row.map(([u, w]) => h('li', { class: top.includes(u) ? 'top' : '' }, h('span', {}, nameOf(u)), series.last?.includes(u) && h('small', {}, 'thắng ván này'), h('b', {}, w)))),
+      series.nextAt && h('p', { class: 'muted', role: 'status' }, 'Tự sang ván mới sau ', secs, ' giây.'),
+      mineRoom && !series.done && h('div', { class: 'row' },
+        h('button', { class: 'primary', onclick: nextGame }, 'Sang ván mới luôn'),
+        series.nextAt && h('button', { onclick: () => saveSeries({ ...series, nextAt: null }) }, 'Khoan đã'),
+        h('button', { onclick: () => saveSeries({ ...series, nextAt: null, done: true }) }, 'Kết thúc trận')),
+    ].filter(Boolean));
+    tickSeries();
+  };
+  const onPublic = (p) => {
+    pubNow = p;
+    const phase = p?.phase ?? 'lobby';
+    if (host === uid && series.n !== 1) {
+      if (phase === 'over') { const s = record(series, p, clock.now()); if (s !== series) return saveSeries(s); }
+      else if (phase === 'lobby') { if (series.played) return saveSeries(fresh(series.n)); }
+      else if (series.done) return saveSeries(fresh(series.n));
+      else if (series.nextAt) return saveSeries({ ...series, nextAt: null });
+    }
+    paintSeries();
+  };
+  const tickSeries = () => {
+    if (!series.nextAt || pubNow?.phase !== 'over') return;
+    const ms = series.nextAt - clock.now();
+    secs.textContent = Math.max(0, Math.ceil(ms / 1000));
+    if (host === uid && ms <= 0 && !document.hidden) nextGame(); // nobody watching: do not keep playing by itself
+  };
+  const seriesTimer = setInterval(tickSeries, 500);
   const mountGame = () => {
     const g = groupOf(current.id);
     gameName.textContent = current.name;
@@ -274,11 +331,14 @@ async function enter(code) {
     playersBox,
     pauseBox,
     gameBar,
+    seriesBox,
     gameRoot,
     chat.el);
 
   const ctx = { code, uid, isHost: host === uid, players: () => players };
   let game = mountGame();
+  try { series = { ...series, ...JSON.parse(meta.series) }; } catch { /* no series yet */ }
+  paintSeries();
   const redraw = () => {
     players = { ...people, ...bots };
     list.replaceChildren(...Object.entries(players)
@@ -289,6 +349,7 @@ async function enter(code) {
         !isBot(u) && u !== uid && host === uid && h('button', { class: 'link', onclick: () => kick(u) }, 'Mời ra'))));
     paintPause();
     game.rerender();
+    paintSeries();
     syncAccess();
   };
   const offs = [
@@ -307,9 +368,12 @@ async function enter(code) {
     net.watch(`${base}/bots`, (v) => { bots = v || {}; diff(seenBots, bots, (n) => `Đã thêm ${n}`, (n) => `Đã bỏ ${n}`, false); seenBots = bots; redraw(); }),
     net.watch(`${base}/kicked/${uid}`, (v) => { if (v) { kicked = true; toast('Chủ phòng đã mời bạn ra khỏi phòng'); exit(); } }),
     net.watch(`${base}/pause`, (v) => { pause = v || {}; paintPause(); game.rerender(); }),
-    net.watch(`${base}/public`, (v) => { const p = parsePub(v); playing = !!p && !['lobby', 'over', 'result'].includes(p.phase); lobbyBtn.hidden = pauseBtn.hidden = !playing; gameBar.hidden = !!p && p.phase !== 'lobby'; pubKnown = true; if (!playing) lastAccess = ''; syncAccess(); if (playing !== wasPlaying) playersBox.open = !playing; if (host === uid && wasPlaying === false && playing) net.remove(`${base}/chat`); wasPlaying = playing; })]; // liar ends on 'result'
-  const unsub = () => offs.forEach((f) => f());
+    net.watch(`${base}/public`, (v) => { const p = parsePub(v); onPublic(p); playing = !!p && !['lobby', 'over', 'result'].includes(p.phase); lobbyBtn.hidden = pauseBtn.hidden = !playing; gameBar.hidden = !!p && p.phase !== 'lobby'; pubKnown = true; if (!playing) lastAccess = ''; syncAccess(); if (playing !== wasPlaying) playersBox.open = !playing; if (host === uid && wasPlaying === false && playing) net.remove(`${base}/chat`); wasPlaying = playing; })]; // liar ends on 'result'
+  if (host !== uid) offs.push(net.watch(`${base}/meta/series`, (v) => { const s = parsePub(v); if (s) { series = s; paintSeries(); } }));
+  const unsub = () => { clearInterval(seriesTimer); offs.forEach((f) => f()); };
 }
 
+const soloId = new URLSearchParams(location.search).get('solo');
 await net.init().catch((e) => show(app, h('p', {}, 'Không kết nối được: ' + e.message)));
-home(cleanCode(new URLSearchParams(location.search).get('r') || ''));
+if (entry(soloId)?.screen === 'solo') alone(soloId);
+else home(cleanCode(new URLSearchParams(location.search).get('r') || ''));
