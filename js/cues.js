@@ -83,7 +83,7 @@ export function deckCues(prev, next, uid) {
 }
 
 // The sound a new move makes in each party game; anything not listed clicks like a card.
-const FUN_SOUND = { ludo: 'dice', estate: 'dice', liardice: 'dice', slap: 'slap', bomb: 'tick', memory: 'flip', spot: 'flip', loto: 'bell', ships: 'boom' };
+const FUN_SOUND = { knuckle: 'dice', yacht: 'dice', farkle: 'dice', deca: 'dice', qwixx: 'dice', qwinto: 'dice', ludo: 'dice', estate: 'dice', liardice: 'dice', slap: 'slap', bomb: 'tick', memory: 'flip', spot: 'flip', loto: 'bell', ships: 'boom' };
 export function funCues(prev, next, uid) {
   if (fresh(prev, next)) return [];
   if (next.phase === 'over' && prev.phase !== 'over') {

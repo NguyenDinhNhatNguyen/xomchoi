@@ -264,7 +264,7 @@ Chỉ lấy kiểu chơi chung của game mua bán đất. Tên, bàn, giá, lá
 - **PN5:** Sau mỗi lần bắt thì chia lại bài. Người vừa bóp cò đi trước nếu còn trong ván, không thì người kế tiếp đi trước.
 - **PN6:** Người cuối cùng còn lại thắng. Hết giờ thì máy bắt nếu đã có người hô, không thì máy hô mậu thầu bằng lá cao nhất trên tay (mình tự quyết).
 
-## Bài vai ẩn (2-6 người, tên vai mình tự đặt)
+## Mạo danh (2-6 người, tên vai mình tự đặt)
 - **VA1:** Bộ 15 lá gồm 5 vai, mỗi vai 3 lá: Trưởng làng, Kẻ trộm, Thương nhân, Phù thủy, Thầy thuốc. Mỗi người 2 lá úp và 2 xu. Lá còn lại úp thành chồng giữa bàn.
 - **VA2:** Tới lượt thì làm một việc:
   - Lấy 1 xu. Không ai bắt hay chặn được.
@@ -280,6 +280,7 @@ Chỉ lấy kiểu chơi chung của game mua bán đất. Tên, bàn, giá, lá
   - Bắt hụt việc của người tới lượt thì việc đó làm luôn, không ai chặn nữa (mình tự quyết).
 - **VA4:** Mất 1 lá là lật ngửa lá đó, ai cũng thấy. Còn 2 lá thì tự chọn lá mất. Mất cả 2 lá thì bị loại. Người cuối cùng còn lá úp thắng.
 - **VA5:** Kiểu có súng (chọn ở sảnh, kiểu mất lá là mặc định): ai thua một lần bắt thì bóp cò một lần thay cho mất lá. Trúng đạn thì lật hết lá và bị loại. Yểm bùa và trục xuất vẫn làm mất lá như thường.
+- **VA7 Bộ vai Triều đình (ô tick, gộp từ trò Triều đình ngày 31/12):** Quan thuế thu mỗi người khác 1 xu và chặn trợ cấp. Tướng quân được 2 xu, một người mất 1 xu, không chặn được. Sứ thần đổi bài. Thích khách trả 3 xu, một người mất 1 lá. Thái y xem trộm một lá và chặn ám sát. Phần còn lại như VA1-VA6.
 - **VA6:** Hết giờ: người tới lượt lấy 1 xu, hoặc trục xuất người kế tiếp nếu có từ 10 xu. Ai đang được hỏi bắt hay chặn thì coi như bỏ qua. Ai đang chọn lá mất thì mất lá đầu. Ai đang đổi bài thì giữ các lá đầu.
 
 ## Poker đạn (2-6 người, thay cho Poker nói dối đã ẩn)

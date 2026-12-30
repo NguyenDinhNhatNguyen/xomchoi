@@ -6,7 +6,7 @@ import { JOKER } from '../deck/cards.js';
 import { faceOf } from '../fun/bluffdeck.js';
 import { SLOTS } from '../fun/trap.js';
 import { HAND_NAME, valid as bpValid, beats as bpBeats, bidText } from '../fun/bluffpoker.js';
-import { ROLE_NAME, CLAIM, BLOCK } from '../fun/roles.js';
+import { CLAIM, blockers, nameOf } from '../fun/roles.js';
 import { HAND_NAME as PK_NAME } from '../deck/poker.js';
 import { MAX_STAKE } from '../fun/gunpoker.js';
 import { pokerHelp } from '../deck/poker-help.js';
@@ -14,7 +14,7 @@ import { pokerHelp } from '../deck/poker-help.js';
 // Stake shown as drawn brass rounds, one per bullet.
 const bullets = (n) => svg('bullets', `Mức đạn ${n}`, `<svg viewBox="0 0 ${n * 12} 30" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<g transform="translate(${i * 12} 0)"><path d="M2 12q4-10 8 0v15H2z" class="bl-tip"/><rect x="2" y="18" width="8" height="9" class="bl-case"/></g>`).join('')}</svg>`);
 
-// Role cards for Bài vai ẩn: one line drawing per role on a 40x40 grid.
+// Role cards for Mạo danh: one line drawing per role on a 40x40 grid.
 const ROLE_ART = {
   chief: '<path d="M6 20 20 8l14 12"/><path d="M10 20v14h20V20"/><path class="ra" d="M17 34v-9h6v9"/>',
   thief: '<path class="ra" d="M5 17q15-7 30 0-2 9-10 7-5-4-10 0-8 2-10-7z"/><circle cx="14" cy="18" r="2.2"/><circle cx="26" cy="18" r="2.2"/>',
@@ -22,12 +22,21 @@ const ROLE_ART = {
   witch: '<path d="M7 32h26"/><path class="ra" d="M12 32 20 6l8 26"/><path d="M15 24h10"/>',
   healer: '<path d="M20 34V14"/><path class="ra" d="M20 23q-10-2-10-12 10 2 10 12zM20 18q10-2 10-12-10 2-10 12z"/>',
 };
+const COURT_ART = {
+  chief: '<path d="M6 34h28M9 34V18h22v16M4 18 20 7l16 11z"/><circle class="ra" cx="20" cy="26" r="5"/><path class="ra" d="M18 24h4v4h-4z"/>',
+  thief: '<path d="M10 24q0-14 10-14t10 14v3H10z"/><path class="ra" d="M20 10V3l7 3-7 3"/><path d="M10 27l-2 8h7l1-5h8l1 5h7l-2-8"/>',
+  merchant: '<path d="M10 8h18v24H10z"/><path d="M10 8q-5 0-5 4h5M28 32q5 0 5-4h-5"/><path class="ra" d="M14 14h10M14 19h10M14 24h6"/>',
+  witch: '<path class="ra" d="M31 5 17 21l3 3L35 9z"/><path d="M13 19l8 8M16 24 6 34"/><path d="M6 12q6-4 10 0"/>',
+  healer: '<path d="M8 18h24q0 12-9 14h-6Q8 30 8 18z"/><path class="ra" d="M22 18 31 6M14 24h12M20 21v7"/>',
+};
+const COURT_POWER = { chief: 'Thu mỗi người 1 xu. Chặn xin trợ cấp.', thief: 'Được 2 xu, một người mất 1 xu.', merchant: 'Đổi bài.', witch: 'Trả 3 xu: ám sát một người.', healer: 'Xem trộm một lá. Chặn ám sát.' };
+let court = false; // which role set the current game shows
 const ROLE_POWER = { chief: 'Thu thuế 3 xu. Chặn xin trợ cấp.', thief: 'Trộm 2 xu. Chặn trộm.', merchant: 'Đổi bài. Chặn trộm.', witch: 'Trả 3 xu: yểm bùa một người.', healer: 'Chặn yểm bùa.' };
 function roleCard(role, props = {}) {
   const art = h('span', { class: 'ra-art', 'aria-hidden': 'true' });
-  art.innerHTML = `<svg viewBox="0 0 40 40">${ROLE_ART[role]}</svg>`; // fixed markup
-  return h(props.onclick ? 'button' : 'span', { class: `rolecard r-${role}${props.up ? ' up' : ''}${props.sel ? ' sel' : ''}`, 'aria-pressed': props.sel ? 'true' : null, onclick: props.onclick ?? null, 'aria-label': ROLE_NAME[role] },
-    art, h('strong', {}, ROLE_NAME[role]), props.small ? null : h('small', {}, ROLE_POWER[role]));
+  art.innerHTML = `<svg viewBox="0 0 40 40">${(court ? COURT_ART : ROLE_ART)[role]}</svg>`; // fixed markup
+  return h(props.onclick ? 'button' : 'span', { class: `rolecard r-${role}${props.up ? ' up' : ''}${props.sel ? ' sel' : ''}`, 'aria-pressed': props.sel ? 'true' : null, onclick: props.onclick ?? null, 'aria-label': nameOf(court, role) },
+    art, h('strong', {}, nameOf(court, role)), props.small ? null : h('small', {}, (court ? COURT_POWER : ROLE_POWER)[role]));
 }
 const roleBack = () => h('span', { class: 'rolecard back', role: 'img', 'aria-label': 'Lá úp' });
 
@@ -53,7 +62,7 @@ const tableCard = (t) => RANK[t] * 4 + 3;
 
 export function barScreens({ you, name, send, render, uid }) {
   let sel = [], seen, bt = 1, br = 2, br2 = 3; // bt/br/br2: the Poker nói dối bid being built
-  let aim = null, keep = []; // Bài vai ẩn: the action waiting for a target, the cards chosen while swapping
+  let aim = null, keep = []; // Mạo danh: the action waiting for a target, the cards chosen while swapping
   let drop = [], raiseTo = 2; // Poker đạn: cards picked to swap, the raise level being chosen // seen: the last reveal announced, undefined before the first paint
 
   // Everyone sees each opened box: a callout and a sound once per reveal.
@@ -130,10 +139,11 @@ export function barScreens({ you, name, send, render, uid }) {
     ];
   }
 
-  const ACT = { tax: 'Thu thuế 3 xu', steal: 'Trộm 2 xu', swap: 'Đổi bài', hex: 'Yểm bùa' };
-  const actLine = (p) => `${you(p.actor)} ${{ aid: 'xin trợ cấp 2 xu', tax: 'nói là Trưởng làng, thu thuế 3 xu', steal: `nói là Kẻ trộm, trộm xu của ${you(p.target)}`, swap: 'nói là Thương nhân, đổi bài', hex: `nói là Phù thủy, yểm bùa ${you(p.target)}` }[p.kind]}`;
+  const actName = (k) => (court ? { steal: 'Ra trận', hex: 'Ám sát', peek: 'Xem trộm một lá' } : { steal: 'Trộm 2 xu', hex: 'Yểm bùa' })[k] ?? 'Trục xuất';
+  const actLine = (p) => `${you(p.actor)} ${(court ? { aid: 'xin trợ cấp 2 xu', tax: 'nói là Quan thuế, thu mỗi người 1 xu', steal: `nói là Tướng quân, đánh ${you(p.target)}`, swap: 'nói là Sứ thần, đổi bài', hex: `nói là Thích khách, ám sát ${you(p.target)}`, peek: `nói là Thái y, xem trộm một lá của ${you(p.target)}` } : { aid: 'xin trợ cấp 2 xu', tax: 'nói là Trưởng làng, thu thuế 3 xu', steal: `nói là Kẻ trộm, trộm xu của ${you(p.target)}`, swap: 'nói là Thương nhân, đổi bài', hex: `nói là Phù thủy, yểm bùa ${you(p.target)}` })[p.kind]}`;
 
   function roles(v, me) {
+    court = v.court;
     const my = me?.waiting, myCards = me ? v.cards[uid] : null;
     const live = Object.keys(v.cards).filter((u) => !v.out.includes(u));
     const others = live.filter((u) => u !== v.turn);
@@ -143,7 +153,7 @@ export function barScreens({ you, name, send, render, uid }) {
     let panel = null;
     if (my && v.phase === 'act') {
       const c = v.coins[v.turn];
-      if (aim) panel = [h('p', {}, `${ACT[aim] ?? 'Trục xuất'}: chọn người`), h('div', { class: 'row' }, others.map((u) => h('button', { onclick: () => { const k = aim; aim = null; send({ kind: k, target: u }); } }, name(u))), h('button', { onclick: () => { aim = null; render(); } }, 'Thôi'))];
+      if (aim) panel = [h('p', {}, `${actName(aim)}: chọn người`), h('div', { class: 'row' }, others.map((u) => h('button', { onclick: () => { const k = aim; aim = null; send({ kind: k, target: u }); } }, name(u))), h('button', { onclick: () => { aim = null; render(); } }, 'Thôi'))];
       else if (c >= 10) panel = [h('p', {}, 'Bạn có từ 10 xu, phải trục xuất một người.'), h('button', { class: 'primary', onclick: () => { aim = 'banish'; render(); } }, 'Trục xuất (7 xu)')];
       else {
         // each action says whose power it is and whether you really hold that role
@@ -153,23 +163,24 @@ export function barScreens({ you, name, send, render, uid }) {
         const pickWho = (k) => () => { aim = k; render(); };
         panel = [h('h3', {}, 'Tới lượt bạn: bấm một việc'), h('div', { class: 'va-acts' },
           job('Lấy 1 xu', 'Không ai cản được', null, () => send({ kind: 'income' })),
-          job('Xin trợ cấp', 'Lấy 2 xu, Trưởng làng được chặn', null, () => send({ kind: 'aid' })),
-          job('Trưởng làng', 'Thu thuế 3 xu', 'chief', () => send({ kind: 'tax' })),
-          job('Kẻ trộm', 'Trộm 2 xu của một người', 'thief', pickWho('steal')),
-          job('Thương nhân', 'Đổi bài với chồng giữa', 'merchant', () => send({ kind: 'swap' })),
-          job('Phù thủy', 'Trả 3 xu, một người mất 1 lá', 'witch', pickWho('hex'), c < 3 && `Cần 3 xu, bạn có ${c}`),
+          job('Xin trợ cấp', `Lấy 2 xu, ${nameOf(court, 'chief')} được chặn`, null, () => send({ kind: 'aid' })),
+          job(nameOf(court, 'chief'), court ? 'Thu mỗi người 1 xu' : 'Thu thuế 3 xu', 'chief', () => send({ kind: 'tax' })),
+          job(nameOf(court, 'thief'), court ? 'Được 2 xu, một người mất 1 xu' : 'Trộm 2 xu của một người', 'thief', pickWho('steal')),
+          court && job('Thái y', 'Xem trộm một lá của một người', 'healer', pickWho('peek')),
+          job(nameOf(court, 'merchant'), 'Đổi bài với chồng giữa', 'merchant', () => send({ kind: 'swap' })),
+          job(nameOf(court, 'witch'), 'Trả 3 xu, một người mất 1 lá', 'witch', pickWho('hex'), c < 3 && `Cần 3 xu, bạn có ${c}`),
           job('Trục xuất', 'Trả 7 xu, một người mất 1 lá', null, pickWho('banish'), c < 7 && `Cần 7 xu, bạn có ${c}`))];
       }
     } else if (my && v.phase === 'react') {
-      const blocks = (BLOCK[p.kind] ?? []).filter(() => p.kind === 'aid' || p.target === uid);
+      const blocks = blockers(court, p.kind).filter(() => p.kind === 'aid' || p.target === uid);
       panel = [h('p', {}, actLine(p)), h('div', { class: 'row wrap' },
         h('button', { onclick: () => send({ kind: 'pass' }) }, 'Để yên'),
-        CLAIM[p.kind] && h('button', { class: 'danger', onclick: () => send({ kind: 'challenge' }) }, `Bắt! Không phải ${ROLE_NAME[CLAIM[p.kind]]}`),
-        blocks.map((r) => h('button', { onclick: () => send({ kind: 'block', role: r }) }, `Chặn: tôi là ${ROLE_NAME[r]}`)))];
+        CLAIM[p.kind] && h('button', { class: 'danger', onclick: () => send({ kind: 'challenge' }) }, `Bắt! Không phải ${nameOf(court, CLAIM[p.kind])}`),
+        blocks.map((r) => h('button', { onclick: () => send({ kind: 'block', role: r }) }, `Chặn: tôi là ${nameOf(court, r)}`)))];
     } else if (my && v.phase === 'blockReact') {
-      panel = [h('p', {}, `${you(v.block.by)} nói là ${ROLE_NAME[v.block.role]} và chặn lại.`), h('div', { class: 'row' },
+      panel = [h('p', {}, `${you(v.block.by)} nói là ${nameOf(court, v.block.role)} và chặn lại.`), h('div', { class: 'row' },
         h('button', { onclick: () => send({ kind: 'pass' }) }, 'Để yên'),
-        h('button', { class: 'danger', onclick: () => send({ kind: 'challenge' }) }, `Bắt! Không phải ${ROLE_NAME[v.block.role]}`))];
+        h('button', { class: 'danger', onclick: () => send({ kind: 'challenge' }) }, `Bắt! Không phải ${nameOf(court, v.block.role)}`))];
     } else if (my && v.phase === 'lose') {
       panel = [h('p', {}, 'Bạn phải mất 1 lá. Chạm lá muốn lật ngửa.')];
     } else if (my && v.phase === 'swap') {
@@ -178,10 +189,11 @@ export function barScreens({ you, name, send, render, uid }) {
         h('div', { class: 'rolecards' }, v.swapOpts.map((r, i) => roleCard(r, { sel: keep.includes(i), onclick: () => { keep = keep.includes(i) ? keep.filter((x) => x !== i) : keep.length < n ? [...keep, i] : keep; render(); } }))),
         h('button', { class: 'primary', disabled: keep.length !== n, onclick: () => { const k = keep; keep = []; send({ kind: 'swap', keep: k }); } }, 'Giữ các lá này')];
     }
-    const status = !p ? `${you(v.turn)} đang chọn việc` : v.phase === 'blockReact' ? `${you(v.block.by)} chặn bằng ${ROLE_NAME[v.block.role]}. Chờ xem có ai bắt không.` : v.phase === 'lose' ? `${you(v.losing)} đang chọn lá để mất` : v.phase === 'swap' ? `${you(p.actor)} đang đổi bài` : `${actLine(p)}. Chờ xem có ai bắt hay chặn không.`;
+    const status = !p ? `${you(v.turn)} đang chọn việc` : v.phase === 'blockReact' ? `${you(v.block.by)} chặn bằng ${nameOf(court, v.block.role)}. Chờ xem có ai bắt không.` : v.phase === 'lose' ? `${you(v.losing)} đang chọn lá để mất` : v.phase === 'swap' ? `${you(p.actor)} đang đổi bài` : `${actLine(p)}. Chờ xem có ai bắt hay chặn không.`;
     return [
       h('div', { class: 'box bar-table' }, h('div', { class: 'bar-pile' }, h('small', {}, `Chồng giữa: ${v.deck} lá`), h('p', {}, status))),
       panel && h('div', { class: 'box va-panel' }, panel),
+      v.peek && h('p', { class: 'box' }, `Bạn đã xem trộm: ${you(v.peek.u)} có lá ${nameOf(court, v.peek.role)} (lúc đó).`),
       h('div', { class: 'bar-seats' }, Object.keys(v.cards).map((u) => h('div', { class: 'bar-seat' + (u === v.turn ? ' turn' : '') + (v.out.includes(u) ? ' gone' : '') },
         h('strong', {}, you(u)), h('small', {}, v.out.includes(u) ? 'bị loại' : `${v.coins[u]} xu`),
         h('div', { class: 'rolecards small' }, v.cards[u].map((c) => (c.up ? roleCard(c.role, { up: true, small: true }) : u === uid && c.role ? roleCard(c.role, { small: true }) : roleBack()))),

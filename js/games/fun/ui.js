@@ -39,6 +39,8 @@ import { conquestScreen } from './conquest-ui.js';
 import { tusacScreen } from './tusac-ui.js';
 import { tamcucScreen, xqmahjongScreen } from './xqcards-ui.js';
 import { westScreen } from './west-ui.js';
+import { diceScreens } from '../dice/screens.js';
+import { tenziScreen } from '../dice/tenzi-ui.js';
 import { caseScreen } from './case-ui.js';
 import { shipsScreen } from './ships-ui.js';
 import { facesScreen } from './faces-ui.js';
@@ -46,13 +48,21 @@ import { isBot, botControls, botRunner } from '../../bots.js';
 
 const TURN_SECONDS = [15, 30, 45, 60, 90, 120];
 const INTRO = {
+  knuckle: ['Mỗi bên có 3 cột, mỗi cột 3 viên. Đổ 1 viên rồi đặt vào một cột của mình.', 'Viên giống nhau trong một cột được nhân điểm: hai viên 5 là 20, ba viên 5 là 45.', 'Đặt trúng số đối thủ có ở cột đối diện thì phá hết các viên đó.'],
+  yacht: ['Mỗi lượt đổ 5 viên, tối đa 3 lần, giữ viên nào tùy ý.', 'Ghi điểm vào một trong 13 ô, mỗi ô chỉ dùng một lần.', 'Sau 13 lượt ai nhiều điểm nhất thì thắng.'],
+  farkle: ['Đổ 6 viên, giữ các viên có điểm, rồi dừng hoặc đổ tiếp phần còn lại.', 'Đổ mà không có viên nào ghi điểm thì mất hết điểm của lượt.', 'Lần đầu ghi điểm cần 500. Tới đích trước thì người khác còn một lượt cuối.'],
+  deca: ['Mười môn điền kinh, mỗi môn đổ xúc xắc một kiểu.', 'Kết quả tốt nhất ở mỗi môn được cộng vào tổng.', 'Luật từng môn hiện ngay trên màn hình khi tới môn đó.'],
+  qwixx: ['Gạch số từ trái sang phải trên 4 hàng màu. Số đã bỏ qua thì mất.', 'Tổng hai viên trắng ai cũng gạch được. Người đổ gạch thêm một viên trắng cộng một viên màu.', 'Khóa đủ hai hàng, hoặc ai đó bị phạt 4 lần thì hết ván.'],
+  qwinto: ['Chọn 1-3 viên màu để đổ, được đổ lại một lần.', 'Ai cũng ghi được tổng vào hàng cùng màu. Số phải tăng dần từ trái sang phải.', 'Đầy hai hàng hoặc bị phạt 4 lần thì hết ván.'],
+  rails: ['Dựng bản đồ có núi, mỏ, 4 ga, rồi đặt 30 đoạn ray.', 'Viên trắng chỉ hàng hoặc cột, viên màu chỉ loại ray.', 'Nối các ga với nhau và với mỏ để lấy điểm. Ai cũng xây bản đồ riêng.'],
+  tenzi: ['Mỗi người 10 viên, đổ cùng lúc, không chờ lượt.', 'Chạm một viên để giữ mọi viên cùng số, rồi đổ lại phần còn lại.', 'Đủ 10 viên giống nhau trước thì thắng.'],
   ice: ['Chim cánh cụt đứng giữa mặt băng.', 'Lần lượt gõ vỡ 1 ô. Ô hết chỗ bám thì rơi theo.', 'Ai làm chim cánh cụt rơi thì thua.'],
   tower: ['Tháp gỗ 18 tầng. Lần lượt rút 1 thanh rồi đặt lên đỉnh.', 'Tầng chỉ còn 1 thanh ở mép làm tháp lung lay.', 'Tháp đổ ở lượt ai thì người đó thua.'],
   croc: ['Cá sấu có 13 răng, 1 răng đau.', 'Lần lượt ấn 1 răng. Ấn trúng răng đau thì hàm sập.', 'Kiểu loại dần: chơi tới khi còn 1 người.'],
   pirate: ['Thùng có 24 lỗ, 1 lỗ làm hải tặc bật ra.', 'Lần lượt cắm 1 thanh kiếm vào lỗ trống.', 'Chủ phòng chọn bật trúng là thua hay là thắng.'],
   greed: ['Rút từng lá số, càng nhiều càng nhiều điểm.', 'Rút trùng số đang có thì nổ, mất điểm vòng đó. Biết dừng đúng lúc.', 'Đủ 7 số khác nhau thì được thưởng 15 điểm. Ai đạt 200 điểm thì hết ván.'],
   gunpoker: ['Poker thường: 2 lá trên tay, 5 lá trên bàn, thêm một lần đổi bài.', 'Cược bằng viên đạn: theo, tố hoặc bỏ bài. Mức đạn tối đa 6.', 'Ngửa bài: ai không có tay cao nhất thì bóp cò bằng số đạn. Trúng đạn thì bị loại.'],
-  roles: ['Mỗi người 2 lá vai úp và 2 xu.', 'Tới lượt thì làm một việc, được nói mình là vai bất kỳ. Người khác được bắt hoặc chặn.', 'Ai thua lần bắt thì mất lá (hoặc bóp cò khẩu súng). Mất cả 2 lá thì bị loại.'],
+  roles: ['Mỗi người 2 lá vai úp và 2 xu.', 'Tới lượt thì làm một việc, được nói mình là vai bất kỳ. Người khác được bắt hoặc chặn.', 'Ai thua lần bắt thì mất lá (hoặc bóp cò khẩu súng). Mất cả 2 lá thì bị loại.', 'Tick bộ vai Triều đình ở trên để chơi với Quan thuế, Tướng quân, Sứ thần, Thích khách, Thái y.'],
   bluffpoker: ['Mỗi người 5 lá úp.', 'Lần lượt hô một tay poker mà bạn nghĩ có trong bài cả bàn gộp lại, tay sau phải cao hơn.', 'Nghi thì bắt. Ai sai phải bóp cò một lần, trúng đạn thì bị loại.'],
   bluffdeck: ['Mỗi vòng máy chọn một lá bàn: K, Q hoặc A.', 'Tới lượt thì úp 1-3 lá và nói đó là lá bàn. Người kế tin thì đánh tiếp, nghi thì bắt.', 'Ai thua lượt bắt phải bóp cò một lần. Trúng đạn thì bị loại.'],
   guess: ['Máy giữ một số bí mật.', 'Lần lượt đoán, máy báo lớn hơn hay nhỏ hơn.', 'Chế độ Bom số: ai đoán trúng thì thua.'],
@@ -1067,16 +1077,18 @@ export function mount(root, ctx) {
   const land = landScreen({ you, send: (a) => send(a), render: () => render(), uid: ctx.uid });
   const wall = wallScreen({ you, name, uid: ctx.uid, timer, send: (a) => { if (mine?.round === pub.round) send(a); }, rerender: () => render() });
   const arcadeUi = arcadeScreen({ you, name, uid: ctx.uid, send: (a) => { if (mine?.round === pub.round) send(a); }, rerender: () => render() });
-  const LIVE = { wall, stack: arcadeUi, dash: arcadeUi, hop: arcadeUi }; // each device runs its own game and draws it by itself
+  const tenzi = tenziScreen({ you, uid: ctx.uid, send: (a) => { if (mine?.round === pub.round) send(a); } });
+  const DICE = diceScreens({ you, name, send: (a) => send(a), render: () => render(), uid: ctx.uid });
+  const LIVE = { wall, tenzi, stack: arcadeUi, dash: arcadeUi, hop: arcadeUi }; // each device runs its own game and draws it by itself
   const TOYS = toyScreens({ you, send: (a) => send(a), render: () => render() });
-  const RENDER = { faces, songs, conquest, island, land, ...BAR, ...TOYS, ...WORDS, greed, tusac, tamcuc, xqmahjong, west, case: casefile, guess, memory, oldmaid, gofish, bomb, whomost, twotruths, truthdare, ships, liardice, dots, oanquan, ludo, quiz, wave, codes, draw, estate, halma, domino, mahjong, loto, slap, spot, gold };
+  const RENDER = { ...DICE, faces, songs, conquest, island, land, ...BAR, ...TOYS, ...WORDS, greed, tusac, tamcuc, xqmahjong, west, case: casefile, guess, memory, oldmaid, gofish, bomb, whomost, twotruths, truthdare, ships, liardice, dots, oanquan, ludo, quiz, wave, codes, draw, estate, halma, domino, mahjong, loto, slap, spot, gold };
 
   function summary(v) {
     if (pub.kind === 'whomost') return (v.results ?? []).map((r) => {
       const best = Object.entries(r.counts).sort((a, b) => b[1] - a[1])[0];
       return h('div', { class: 'row' }, h('span', {}, r.q), h('strong', {}, `${name(best[0])} (${best[1]})`));
     });
-    if (['ice', 'tower', 'croc', 'pirate', 'ships', 'faces', 'west', 'case', 'tusac', 'tamcuc', 'xqmahjong', 'oanquan', 'land', 'island', 'conquest'].includes(pub.kind)) return RENDER[pub.kind](v, null); // the last picture is the fun part
+    if (['ice', 'tower', 'croc', 'pirate', 'ships', 'faces', 'west', 'case', 'tusac', 'tamcuc', 'xqmahjong', 'oanquan', 'land', 'island', 'conquest', ...Object.keys(DICE)].includes(pub.kind)) return RENDER[pub.kind](v, null); // the last picture is the fun part
     if (['jumble', 'rebus', 'songs'].includes(pub.kind)) return RENDER[pub.kind](v, null);
     if (LIVE[pub.kind]) return LIVE[pub.kind].summary(v, pub.kind, pub.seats);
     if (pub.kind === 'guess') return [h('p', {}, `Số bí mật: ${v.secret}`)];
@@ -1097,13 +1109,13 @@ export function mount(root, ctx) {
         : r.winners.length === pub.seats.length && pub.seats.length > 1 ? 'Hòa cả nhóm!' : `${r.winners.map(you).join(', ')} thắng`;
       return show(root,
         h('div', { class: 'card ' + (won ? 'win' : lost ? 'lose' : '') }, h('h2', {}, title), title !== r.text && h('p', { class: 'muted' }, r.text)),
-        !['stack', 'dash', 'hop'].includes(pub.kind) && players(v), ...summary(v),
+        !['stack', 'dash', 'hop', 'tenzi'].includes(pub.kind) && players(v), ...summary(v),
         log,
         ctx.isHost && h('div', { class: 'row' }, h('button', { class: 'primary', onclick: start }, 'Chơi ván mới'), h('button', { onclick: backToLobby }, icon('home'), 'Về sảnh')));
     }
     if (LIVE[pub.kind]) return LIVE[pub.kind].draw(root, pub, log);
     const hidden = GAMES[pub.kind].hidden;
-    return show(root, h('p', { class: 'game-title' }, GAMES[pub.kind].name), !['land', 'island', 'conquest', 'tamcuc', 'xqmahjong'].includes(pub.kind) && players(v),
+    return show(root, h('p', { class: 'game-title' }, GAMES[pub.kind].name), !DICE[pub.kind] && !['land', 'island', 'conquest', 'tamcuc', 'xqmahjong'].includes(pub.kind) && players(v),
       !me && h('p', { class: 'muted' }, 'Bạn đang xem ván này.'),
       me && !hidden && !['loto', 'slap', 'spot'].includes(pub.kind) && h('p', { class: me.waiting ? 'your-turn' : 'muted' }, me.waiting ? 'Tới lượt bạn. ' : 'Chờ người khác... ', timer),
       me && !hidden && TURN_TIP[pub.kind] && coach(me.waiting || ['loto', 'slap', 'spot'].includes(pub.kind) ? [TURN_TIP[pub.kind]].map((x) => (typeof x === 'function' ? x(v) : x))[0] : 'Chờ người khác làm xong lượt...', me.waiting),
@@ -1121,5 +1133,5 @@ export function mount(root, ctx) {
     unsubs.push(net.watch(`${base}/inbox`, onInbox));
   }
   render();
-  return { rerender: render, again: start, kind: () => (pub?.kind && pub.phase !== 'lobby' ? pub.kind : setup.kind), unmount: () => { wall.stop(); arcadeUi.stop(); clearInterval(tick); bots.stop(); unsubs.forEach((f) => f()); } };
+  return { rerender: render, again: start, kind: () => (pub?.kind && pub.phase !== 'lobby' ? pub.kind : setup.kind), unmount: () => { wall.stop(); arcadeUi.stop(); tenzi.stop(); clearInterval(tick); bots.stop(); unsubs.forEach((f) => f()); } };
 }

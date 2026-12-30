@@ -81,6 +81,14 @@ const ART = {
   bluffdeck: '<rect x="3" y="6" width="9" height="13" rx="1.2"/><rect x="9" y="4" width="9" height="13" rx="1.2"/><path class="a" d="M15 19h6v2h-6zM16 19v-2.5M20 19v-2.5"/>', // cards and the trap
   bluffpoker: '<rect x="3" y="5" width="9" height="13" rx="1.2"/><rect x="8" y="7" width="9" height="13" rx="1.2"/><path class="a" d="M19 6v8M19 17v1.5"/>', // cards and a bold claim mark
   roles: '<rect x="4" y="4" width="9" height="14" rx="1.2"/><rect x="11" y="6" width="9" height="14" rx="1.2"/><path class="a" d="M13 12q2.5-2 5 0-1 3-2.5 2-1.5 1-2.5-2z"/>', // role cards with a mask
+  yacht: `<rect x="3" y="11" width="9" height="9" rx="1.500"/>${dot(7.500, 15.500)}<path d="M15 4h6v16h-6z"/><path class="a" d="M16.500 8l1 1.200L20 7M16.500 12.500l1 1.200 2.500-2.200M16.500 17h3"/><path d="M4 8.500l4-5 4 3.500"/>`, // a die and a score card
+  farkle: `<path d="M4 14c0 4 3 7 8 7s8-3 8-7z"/><rect x="5" y="4" width="6" height="6" rx="1.200"/><rect class="a" x="13" y="6" width="6" height="6" rx="1.200"/>${dot(8, 7)}`, // dice falling into a bowl
+  knuckle: '<path d="M4 3h16v8H4zM4 13h16v8H4zM9.300 3v8M14.700 3v8M9.300 13v8M14.700 13v8"/><path class="a" d="M10.500 5.500l3 3M13.500 5.500l-3 3"/>', // two boards of three columns
+  qwixx: '<path d="M3 4h18M3 9.300h18M3 14.700h18M3 20h18"/><path class="a" d="M5 2.500l3 3M8 2.500l-3 3M10 7.800l3 3M13 7.800l-3 3M15 13.200l3 3M18 13.200l-3 3"/>', // four rows with crosses
+  qwinto: '<circle cx="9" cy="5.500" r="2.300"/><circle cx="15" cy="5.500" r="2.300"/><circle cx="6" cy="12" r="2.300"/><path class="a" d="M12 9.500l2.500 1.800-1 3h-3l-1-3z"/><circle cx="18" cy="12" r="2.300"/><circle cx="3.800" cy="18.500" r="2.300"/><circle cx="9.500" cy="18.500" r="2.300"/><circle cx="15.200" cy="18.500" r="2.300"/>',
+  rails: '<path d="M7 21C7 13 11 11 11 3M13 21c0-8 4-10 4-18"/><path class="a" d="M7 18h6M8 14h6.500M10 10h6M11 6h6"/>', // a curving track
+  deca: '<circle cx="14" cy="4.500" r="2"/><path d="M5 9l4-2 4 2-2 5 3 3v4M11 14l-3 3H4M13 9l3 3h3"/><path class="a" d="M17 21h4M3 21h4"/>', // a runner
+  tenzi: `<rect x="3" y="3" width="8" height="8" rx="1.500"/><rect x="13" y="3" width="8" height="8" rx="1.500"/><rect x="3" y="13" width="8" height="8" rx="1.500"/><rect class="a" x="13" y="13" width="8" height="8" rx="1.500"/>${dot(7, 7)}${dot(17, 7)}${dot(7, 17)}${dot(17, 17)}`,
   ice: '<rect x="3" y="12" width="18" height="8"/><path d="M9 12v8M15 12v8"/><path class="a" d="M12 4c-2 0-3 2-3 4v4h6V8c0-2-1-4-3-4z"/>', // ice blocks and a penguin
   tower: '<rect x="7" y="4" width="10" height="3"/><rect x="7" y="8" width="10" height="3"/><rect x="7" y="12" width="4" height="3"/><rect class="a" x="13" y="12" width="4" height="3"/><rect x="7" y="16" width="10" height="3"/>', // wooden tower with a block out
   croc: '<path d="M3 13q2-6 9-6h7q3 0 3 3H8"/><path d="M3 13q2 4 9 4h10"/><path class="a" d="M9 10l1 3 1-3M13 10l1 3 1-3"/>', // open jaws

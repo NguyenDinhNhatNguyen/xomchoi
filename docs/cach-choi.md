@@ -360,26 +360,6 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Đánh xong mà không ai khác còn bài thì người kế bắt buộc phải bắt.
 - Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
 
-## Xúc xắc nói dối
-
-**Mục tiêu**
-- Giữ được xúc xắc tới cuối cùng.
-
-**Một lượt**
-- Hô cược "có ít nhất N con mặt M" trên cả bàn. Cược sau phải nhiều con hơn, hoặc cùng số con nhưng mặt lớn hơn.
-- Hoặc bắt nói dối: cả bàn lật xúc xắc ra đếm.
-
-**Thắng thua**
-- Bắt sai thì người bắt mất 1 xúc xắc, bắt đúng thì người cược mất 1.
-- Hết xúc xắc thì bị loại. Người cuối cùng còn xúc xắc thắng.
-
-**Cần biết**
-- Chỉ mình thấy xúc xắc của mình.
-- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
-
-**Kiểu chơi thêm**
-- Kiểu súng: thua lần bắt thì không mất xúc xắc mà bóp cò một lần. Trúng đạn thì bị loại.
-
 ## Poker đạn
 
 **Mục tiêu**
@@ -405,7 +385,7 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Súng có 6 ổ, 1 viên đạn. Bóp cò càng nhiều càng dễ trúng.
 - Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
 
-## Bài vai ẩn
+## Mạo danh
 
 **Mục tiêu**
 - Là người cuối cùng còn lá vai úp.
@@ -429,6 +409,13 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Có từ 10 xu thì bắt buộc trục xuất.
 - Kiểu súng: thua lần bắt thì bóp cò một lần thay cho mất lá.
 - Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+**Bộ vai Triều đình (tick để bật)**
+- Quan thuế: thu mỗi người 1 xu, chặn xin trợ cấp.
+- Tướng quân: được 2 xu, một người mất 1 xu, không ai chặn được.
+- Sứ thần: đổi bài với chồng giữa.
+- Thích khách: trả 3 xu, một người mất 1 lá.
+- Thái y: xem trộm một lá của một người, chặn được ám sát.
 
 # Đánh bài
 
@@ -1874,27 +1861,6 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 **Kiểu chơi thêm**
 - Bàn nhỏ: mỗi người 6 quân, ván nhanh hơn.
 
-## Domino
-
-**Mục tiêu**
-- Đạt 100 điểm trước.
-
-**Một lượt**
-- Nối một quân vào một đầu dãy. Đầu chạm nhau phải cùng số chấm.
-- Không nối được thì bốc thêm. Kho hết thì bỏ lượt.
-
-**Thắng thua**
-- Hết quân trên tay thì thắng ván, được cộng tổng chấm của người khác.
-- Không ai đi được nữa thì người ít chấm nhất thắng ván.
-- Ai đạt 100 điểm trước thì thắng.
-
-**Cần biết**
-- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
-
-**Kiểu chơi thêm**
-- Không bốc: không nối được thì bỏ lượt.
-- Tính điểm 5: tổng hai đầu dãy chia hết cho 5 thì được cộng điểm ngay.
-
 ## Mạt chược
 
 **Mục tiêu**
@@ -1990,6 +1956,254 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Nhà cái là quỹ chung của bàn, tổng điểm cả phòng không đổi.
 - Chỉ dùng điểm ảo, mỗi người bắt đầu 1000 điểm. Không nạp, không rút, không đổi ra gì.
 - Hết giờ thì máy làm thay theo luật của trò.
+
+# Xúc xắc và domino
+
+## Mười ba ô
+
+**Mục tiêu**
+- Có tổng điểm cao nhất sau 13 lượt.
+
+**Một lượt**
+- Đổ 5 viên. Giữ viên nào tùy ý rồi đổ lại phần còn lại, tối đa 3 lần tính cả lần đầu.
+- Chọn một ô chưa dùng để ghi điểm. Không khớp thì phải ghi 0 vào một ô.
+
+**Thắng thua**
+- Sau 13 lượt ai nhiều điểm nhất thì thắng.
+
+**13 ô**
+- Số 1 tới 6: tổng các viên mang số đó. Sáu ô này đạt từ 63 thì thêm 35.
+- Bộ ba, Bộ bốn, Cơ hội: tổng cả 5 viên.
+- Cù lũ 25, Sảnh nhỏ (4 số liền) 30, Sảnh lớn (5 số liền) 40, Năm viên giống nhau 50.
+
+**Luật thêm (tick sẵn)**
+- Đã ghi 50 ở ô Năm viên giống nhau mà ra nữa thì thêm 100.
+- Khi đó phải ghi vào ô số tương ứng. Ô đó đã dùng thì được ghi Cù lũ, Sảnh nhỏ, Sảnh lớn đủ điểm.
+
+**Cần biết**
+- Chơi một mình cũng được.
+- Trò gốc: Yahtzee, 1956.
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+## Đổ nữa không
+
+**Mục tiêu**
+- Đạt 10.000 điểm, hoặc 5.000 ở kiểu ván ngắn.
+
+**Một lượt**
+- Đổ 6 viên, chạm các viên có điểm để giữ.
+- Dừng lại để ghi điểm, hoặc đổ tiếp các viên còn lại để kiếm thêm.
+- Đổ mà không có gì ghi điểm thì mất hết điểm của lượt.
+- Dùng hết 6 viên thì được đổ lại cả 6.
+
+**Thắng thua**
+- Có người tới đích thì mỗi người còn lại thêm một lượt. Cao điểm nhất thắng.
+
+**Bảng điểm**
+- Một viên 1: 100. Một viên 5: 50.
+- Ba viên 1: 300. Ba viên khác: số đó x 100.
+- Bốn giống nhau 1000, năm 2000, sáu 3000.
+- Sảnh 1-6, ba đôi, bốn cộng một đôi: 1500. Hai bộ ba: 2500.
+
+**Cần biết**
+- Lần đầu ghi điểm cần ít nhất 500 trong một lượt.
+- Tổ hợp phải nằm trong cùng một lần đổ.
+- Trò gốc: Farkle, trò dân gian, bảng điểm theo bản PlayMonster.
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+## Phá cột
+
+**Mục tiêu**
+- Nhiều điểm hơn khi một bên lấp đầy 9 ô.
+
+**Một lượt**
+- Đổ một viên rồi đặt vào một trong ba cột của mình. Mỗi cột tối đa 3 viên.
+- Cột đối diện của đối thủ có viên cùng số thì mọi viên đó bị phá.
+
+**Thắng thua**
+- Một bên đủ 9 viên thì hết ván ngay. Nhiều điểm hơn thắng.
+
+**Tính điểm**
+- Mỗi viên được số chấm của nó.
+- Hai viên cùng số trong một cột thì nhân 2, ba viên thì nhân 3. Hai viên 5 là 20, ba viên 5 là 45.
+
+**Cần biết**
+- Viên màu vàng là cặp đôi, màu xanh là bộ ba.
+- Trò gốc: Knucklebones trong video game Cult of the Lamb, Massive Monster 2022.
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+## Bốn hàng màu
+
+**Mục tiêu**
+- Gạch được nhiều số nhất trên bốn hàng.
+
+**Một lượt**
+- Bước 1: mọi người cộng hai viên trắng, ai muốn thì gạch số đó ở một hàng.
+- Bước 2: riêng người đổ cộng một viên trắng với một viên màu, gạch ở hàng màu đó.
+- Chỉ gạch từ trái sang phải. Số đã bỏ qua thì mất.
+
+**Thắng thua**
+- Khóa hai hàng, hoặc có người bị phạt 4 lần thì hết ván. Nhiều điểm nhất thắng.
+
+**Khóa hàng**
+- Đã gạch ít nhất 5 số mới được gạch số cuối bên phải.
+- Gạch số cuối thì khóa hàng và được tính thêm một dấu. Không ai gạch hàng đó nữa.
+
+**Tính điểm**
+- Hàng có 1, 2, 3, 4, 5, 6 dấu được 1, 3, 6, 10, 15, 21 điểm, cứ thế tăng.
+- Người đổ không gạch gì trong cả hai bước thì bị phạt 5 điểm.
+
+**Cần biết**
+- Trò gốc: Qwixx của Steffen Benndorf, 2012.
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+## Ba hàng số
+
+**Mục tiêu**
+- Lấp ba hàng số để có nhiều điểm nhất.
+
+**Một lượt**
+- Chọn 1 tới 3 viên màu rồi đổ. Không ưng thì được đổ lại tất cả một lần.
+- Mọi người được ghi tổng vào một ô ở hàng cùng màu với viên vừa đổ.
+
+**Thắng thua**
+- Có người lấp đầy hai hàng, hoặc bị phạt 4 lần thì hết ván. Nhiều điểm nhất thắng.
+
+**Cách ghi**
+- Trong một hàng, số phải tăng dần từ trái sang phải. Được chừa ô trống.
+- Trong một cột không có hai số giống nhau.
+- Người đổ không ghi thì bị phạt 5 điểm. Người khác bỏ qua không sao.
+
+**Tính điểm**
+- Hàng chưa đầy: mỗi số 1 điểm. Hàng đầy: bằng số ngoài cùng bên phải.
+- Cột đủ 3 ô thì thêm điểm bằng số trong ô ngũ giác.
+
+**Cần biết**
+- Trò gốc: Qwinto của Bernhard Lach và Uwe Rapp, 2015.
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+## Ba mươi đoạn ray
+
+**Mục tiêu**
+- Nối các ga với nhau và với mỏ bằng 30 đoạn ray.
+
+**Một lượt**
+- Đầu ván: bỏ một ngọn núi, đặt mỏ cạnh núi, đặt 4 ga ở 4 cạnh, chọn một ô thưởng. Có nút Xếp giúp tôi.
+- Mỗi lượt đổ hai viên chung cho cả bàn. Viên trắng chỉ hàng hoặc cột, viên màu chỉ loại ray.
+- Chạm ô sáng để đặt, chạm lại để xoay, rồi bấm Đặt ray.
+
+**Thắng thua**
+- Sau 30 lượt thì tính điểm. Cao nhất thắng.
+
+**Sáu loại ray**
+- 1 cong, 2 thẳng, 3 hai đường cong, 4 giao nhau, 5 chữ Y, 6 thẳng có nhánh.
+- Qua chữ Y hoặc nhánh thì không được quay đầu. Giao nhau thì chỉ đi thẳng.
+
+**Tính điểm**
+- Cặp ga 3-4 được 5, 2-4 được 4, 2-3 và 1-4 được 3, 1-3 được 2, 1-2 được 1.
+- Cộng số ô của đường ngắn nhất, thêm 2 nếu đi qua ô thưởng.
+- 1, 2, 3, 4 ga nối tới mỏ được 2, 6, 12, 20 điểm.
+
+**Cần biết**
+- Mỗi ván được đổi giá trị viên trắng một lần và viên màu một lần.
+- Kiểu cổ phần: không được đổi xúc xắc, mỗi cặp ga chỉ được điểm tới số cổ phần đã mua.
+- Chơi một mình cũng được.
+- Trò gốc: 30 Rails của Julian Anstey, 2016.
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+## Mười môn phối hợp
+
+**Mục tiêu**
+- Có tổng điểm cao nhất sau mười môn.
+
+**Một lượt**
+- Lần lượt chơi từng môn. Luật ngắn của môn hiện ngay trên khay xúc xắc.
+- Môn có 3 lượt thử thì lấy lượt tốt nhất.
+
+**Thắng thua**
+- Cộng điểm cả mười môn, cao nhất thắng.
+- Kiểu huy chương: mỗi môn nhất 3 điểm, nhì 2, ba 1.
+
+**Các môn chạy**
+- 100 m: hai nhóm 4 viên. 400 m: bốn nhóm 2 viên. 1500 m: từng viên một, đủ 8.
+- Được đổ lại tổng cộng 5 lần. Cộng số 1 tới 5, mỗi viên 6 bị trừ 6.
+- Vượt rào: 5 viên một lúc, đổ lại tối đa 5 lần, cộng hết.
+
+**Các môn nhảy**
+- Nhảy xa: chạy đà với 5 viên, mỗi lần giữ ít nhất 1 viên, tổng không quá 8. Rồi nhảy bằng đúng số viên đã giữ.
+- Nhảy cao: 5 viên phải bằng hoặc hơn mức, mức tăng dần 2, mỗi mức 3 lần.
+- Nhảy sào: tự chọn 1 tới 8 viên, có số 1 là hỏng.
+
+**Các môn ném**
+- Đẩy tạ: đổ từng viên, ra số 1 là phạm quy.
+- Ném đĩa chỉ giữ số chẵn, ném lao chỉ giữ số lẻ. Mỗi lần đổ phải giữ được ít nhất 1 viên.
+
+**Cần biết**
+- Từ môn thứ hai, người dẫn điểm đi trước.
+- Chơi một mình cũng được.
+- Trò gốc: Decathlon của Reiner Knizia, luật miễn phí trên knizia.de.
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+## Gom mười viên
+
+**Mục tiêu**
+- Có đủ 10 viên giống nhau trước mọi người.
+
+**Một lượt**
+- Ai cũng đổ cùng lúc, không chờ lượt.
+- Chạm một viên để giữ mọi viên cùng số. Bấm Đổ, hoặc phím cách, để đổ lại phần còn lại.
+
+**Thắng thua**
+- Đủ 10 viên giống nhau sớm nhất thì thắng, tính theo đồng hồ từng máy.
+
+**Các kiểu**
+- Năm và năm: 5 viên một số, 5 viên một số khác.
+- Chia đội: hai đội ngồi xen kẽ, máy chọn số cho mỗi đội. Cả đội phải xong.
+
+**Cần biết**
+- Tối đa 2 phút. Hết giờ thì ai gom được nhiều nhất thắng.
+- Trò gốc: Tenzi.
+
+## Xúc xắc nói dối
+
+**Mục tiêu**
+- Giữ được xúc xắc tới cuối cùng.
+
+**Một lượt**
+- Hô cược "có ít nhất N con mặt M" trên cả bàn. Cược sau phải nhiều con hơn, hoặc cùng số con nhưng mặt lớn hơn.
+- Hoặc bắt nói dối: cả bàn lật xúc xắc ra đếm.
+
+**Thắng thua**
+- Bắt sai thì người bắt mất 1 xúc xắc, bắt đúng thì người cược mất 1.
+- Hết xúc xắc thì bị loại. Người cuối cùng còn xúc xắc thắng.
+
+**Cần biết**
+- Chỉ mình thấy xúc xắc của mình.
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+**Kiểu chơi thêm**
+- Kiểu súng: thua lần bắt thì không mất xúc xắc mà bóp cò một lần. Trúng đạn thì bị loại.
+
+## Domino
+
+**Mục tiêu**
+- Đạt 100 điểm trước.
+
+**Một lượt**
+- Nối một quân vào một đầu dãy. Đầu chạm nhau phải cùng số chấm.
+- Không nối được thì bốc thêm. Kho hết thì bỏ lượt.
+
+**Thắng thua**
+- Hết quân trên tay thì thắng ván, được cộng tổng chấm của người khác.
+- Không ai đi được nữa thì người ít chấm nhất thắng ván.
+- Ai đạt 100 điểm trước thì thắng.
+
+**Cần biết**
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+**Kiểu chơi thêm**
+- Không bốc: không nối được thì bỏ lượt.
+- Tính điểm 5: tổng hai đầu dãy chia hết cho 5 thì được cộng điểm ngay.
 
 # Nhanh tay, hên xui
 

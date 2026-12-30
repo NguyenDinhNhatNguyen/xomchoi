@@ -23,11 +23,12 @@ export const HOT = {
   estate: /phá sản|Kẹt xe|^mua|đấu giá|hội chợ|bay tới|đồng ý đổi|trả nợ|thuê|hội|thưởng|phạt/i, tusac: /^(ăn|làm khạp)/, tamcuc: /^(ăn|trình)/, xqmahjong: /^(ù|Hết quân)/, loto: /kinh/i, slap: /đập/, spot: /tìm ra|chạm sai/,
   gold: /gãy|sửa|sập|vàng|soi/, bomb: /không hợp lệ|gạch từ/, oldmaid: /đôi/, gofish: /được \d+ lá|trúng lá/, memory: /trúng cặp/, liardice: /cược|bắt nói dối/,
   wall: /đứng ngoài/, stack: /thả trượt|đứng ngoài/, dash: /về đích|đứng ngoài/, hop: /vấp|đứng ngoài/, land: /^xong/, conquest: /chiếm được|bị loại|đổi thẻ/, island: /đổ ra 7|xây làng|lên phố|dời bọn cướp|dùng lá|đổi hàng với/, quiz: /hết giờ/, jumble: /Đáp án/, rebus: /Đáp án/, songs: /đáp án|ra đề|bỏ lượt/i, wave: /gợi ý|hết giờ/, codes: /gợi ý|:|dừng/, draw: /đoán đúng|hết giờ|bỏ lượt/, truthdare: /quay trúng/, twotruths: /lật câu/, whomost: null, guess: null,
+  knuckle: /phá/, yacht: /ghi (50|40|30|25) điểm/, farkle: /đổ hụt|dừng, ghi/, deca: /phạm quy|hết môn/, qwixx: /khóa hàng|bị phạt/, qwinto: /bị phạt/, rails: null, tenzi: /gom đủ/,
   ships: null, faces: /^(hỏi|đoán|trả lời)/, ice: /rơi thêm/, tower: null, croc: null, pirate: null, greed: /nổ|bắt một người/, bluffdeck: /úp/, bluffpoker: /hô/, gunpoker: /tố|bỏ bài/, roles: /./,
   west: /^(bắn|thách|giam|cướp|phá|thả)|nổ tung|ngồi tù/, case: /nghi |kết án/,
   tienlen: /tứ quý|đôi thông|hết bài|tới trắng/, xidach: /xét bài/, poker: /tố|tất tay|bỏ bài/, baicao: null, baucua: null, cheat: /bắt nói dối/, hearts: /phạt/, court: /khai|bắt|chặn|dâng sớ|mất vai/, letter: /./, feast: null, sam: /tứ quý|sâm|hết bài|tới trắng/, phom: /ăn lá|móm|hạ phỏm|ù!/, maubinh: null,
 };
-const REALTIME = ['slap', 'spot', 'loto', 'bomb', 'quiz', 'jumble', 'rebus', 'songs', 'wall', 'stack', 'dash', 'hop', 'draw'];
+const REALTIME = ['slap', 'spot', 'loto', 'bomb', 'quiz', 'jumble', 'rebus', 'songs', 'wall', 'stack', 'dash', 'hop', 'draw', 'tenzi'];
 
 export function names(list, you) { const n = list.map(you); return n.length < 2 ? n.join('') : `${n.slice(0, -1).join(', ')} và ${n.at(-1)}`; }
 

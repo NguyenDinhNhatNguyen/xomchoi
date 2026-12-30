@@ -156,9 +156,9 @@ Cập nhật: 23/12/2026. Mỗi game sẽ được chốt luật và lập kế 
 - [x] Tam Cúc, Mạt chược cờ tướng.
 
 ## Đợt lớn từ các bài domino, bài tây, xúc xắc, cờ Việt (duyệt ngày 30/12)
-- [x] Ẩn Triều đình vì trùng Bài vai ẩn.
+- [x] Gộp Bài vai ẩn và Triều đình thành Mạo danh, bộ vai Triều đình là ô tick.
 - [x] Đợt 1: Chơi liên tiếp nhiều ván, kiểu không giới hạn, 8 trò một người.
-- [ ] Đợt 2: 8 trò xúc xắc: Knucklebones, Yahtzee, Farkle, Decathlon, Qwixx, Qwinto, 30 Rails, Tenzi.
+- [x] Đợt 2: 8 trò xúc xắc: Knucklebones, Yahtzee, Farkle, Decathlon, Qwixx, Qwinto, 30 Rails, Tenzi.
 - [ ] Đợt 3: Domino: Matador, Bergen, Blind Hughie, All Five 4 đầu, Concentration, Mexican Train, Domino 42.
 - [ ] Đợt 4: Trio, Skull, In Vino Morte, Phản Gián, BraveRats, Cuttle, Regicide.
 - [ ] Đợt 5: Fox in the Forest, Haggis, Ninety-Nine, Parade, Battle Line, Schadenfreude, Botswana, Tichu, Rummikub.

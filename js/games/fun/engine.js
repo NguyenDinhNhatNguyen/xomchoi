@@ -50,8 +50,16 @@ import * as ice from './ice.js';
 import * as tower from './tower.js';
 import * as croc from './croc.js';
 import * as pirate from './pirate.js';
+import * as knuckle from '../dice/knuckle.js';
+import * as yacht from '../dice/yacht.js';
+import * as farkle from '../dice/farkle.js';
+import * as deca from '../dice/deca.js';
+import * as qwixx from '../dice/qwixx.js';
+import * as qwinto from '../dice/qwinto.js';
+import * as rails from '../dice/rails.js';
+import { game as tenzi } from '../dice/tenzi.js';
 
-export const GAMES = { guess, memory, oldmaid, gofish, bomb, whomost, twotruths, truthdare, ships, faces, ludo, oanquan, dots, liardice, quiz, jumble, rebus, songs, wall, stack, dash, hop, land, island, conquest, wave, codes, draw, estate, halma, domino, mahjong, tusac, tamcuc, xqmahjong, loto, slap, spot, gold, bluffdeck, bluffpoker, roles, west, case: casefile, gunpoker, greed, ice, tower, croc, pirate };
+export const GAMES = { knuckle, yacht, farkle, deca, qwixx, qwinto, rails, tenzi, guess, memory, oldmaid, gofish, bomb, whomost, twotruths, truthdare, ships, faces, ludo, oanquan, dots, liardice, quiz, jumble, rebus, songs, wall, stack, dash, hop, land, island, conquest, wave, codes, draw, estate, halma, domino, mahjong, tusac, tamcuc, xqmahjong, loto, slap, spot, gold, bluffdeck, bluffpoker, roles, west, case: casefile, gunpoker, greed, ice, tower, croc, pirate };
 
 export function createGame({ seats, kind, opts = {}, rng = Math.random }) {
   const v = GAMES[kind];
