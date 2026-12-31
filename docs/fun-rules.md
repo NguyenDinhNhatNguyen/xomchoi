@@ -188,6 +188,12 @@ Chỉ lấy kiểu chơi chung của game mua bán đất. Tên, bàn, giá, lá
 - **DM6 Hết giờ:** Máy nối giúp quân đầu tiên nối được, không có thì bốc, kho hết thì bỏ lượt.
 - **DM7 (kiểu chơi Chặn):** Không có kho bốc. Quân thừa sau khi chia để riêng, không ai được dùng. Không nối được thì bỏ lượt.
 - **DM8 (kiểu chơi Tính điểm 5):** Đánh xong một quân, cộng số chấm ở hai đầu dãy. Quân đôi nằm ở đầu dãy tính cả hai nửa. Quân đầu tiên tính tổng hai nửa. Tổng chia hết cho 5 thì người vừa đánh được ngay số điểm đó. Hết ván vẫn cộng điểm thắng ván như DM5.
+Nguồn các kiểu dưới đây: bài viết của Hóng Hớt Board Game và pagat.com (trang All Fives, Matador, Bergen, Blind Hughie, Mexican Train, 42), đọc ngày 2026-12-31.
+- **DM9:** Kiểu Tổng 7 và Tính điểm 5 dãy 4 đầu: ván đầu người đi trước đánh quân nào cũng được. Các ván sau người thắng ván trước đi trước.
+- **DM10 (kiểu Tính điểm 5, dãy 4 đầu):** Quân đôi đầu tiên là ngã tư. Hai bên của nó có quân rồi thì mở thêm hai đầu nữa. Đánh xong thì cộng các đầu đang có quân, quân đôi ở đầu tính cả hai nửa. Tổng chia hết cho 5 thì được số điểm đó. Hết ván cộng chấm của người khác, làm tròn tới số chia hết cho 5 gần nhất. Bản gốc chơi tới 250 hoặc 200 điểm, ở đây lấy 100 như bài viết.
+- **DM11 (kiểu Tổng 7):** Hai số chạm nhau phải cộng lại bằng 7. Đầu số 0 chỉ nối được bằng Matador. Bốn quân Matador là 0-0, 1-6, 2-5, 3-4, nối vào đâu cũng được và người đánh chọn số quay ra ngoài. Chỉ còn Matador đi được thì được phép giữ lại và bốc thêm.
+- **DM12 (kiểu Hai đầu giống nhau):** Đánh xong mà hai đầu cùng số thì được 2 điểm, một trong hai đầu là quân đôi thì được 3 điểm. Người có đôi nhỏ nhất đi trước. Hết quân trước, hoặc ít chấm nhất khi tắc, được 2 điểm. Tới 15 điểm thì thắng.
+- **DM13 (kiểu Bịt mắt):** Bài úp thành hàng, chính chủ cũng không được xem. 2 người mỗi người 7 quân, 3-4 người mỗi người 5 quân, quân thừa để riêng. Tới lượt thì lật quân ngoài cùng bên phải. Nối được thì đánh, không thì úp lại và chuyển sang ngoài cùng bên trái. Người đi trước đổi mỗi ván. 2 người chơi tới 100 điểm, 3-4 người tới 61 điểm.
 
 # Mạt chược (ô Cờ, 4 ghế, thiếu người thì thêm bot, điểm ảo)
 - **MC1 Bộ quân:** 3 hoa sắc Vạn, Đồng, Sách, mỗi hoa sắc số 1-9. 4 gió Đông, Nam, Tây, Bắc. 3 rồng Trung, Phát, Bạch. Mỗi quân có 4 lá, tổng 136 quân. Kiểu Quảng Đông thêm 4 Hoa và 4 Mùa, tổng 144 quân.
@@ -506,3 +512,31 @@ Quần đảo tưởng tượng, tên đảo và tên vùng tự đặt.
 - **KG2 Xếp chữ, Nhìn hình đoán chữ:** Ra câu mới liên tục, hết câu thì xáo lại.
 - **KG3 Lật hình:** Hết bàn thì ra bàn mới, số cặp cộng dồn.
 - **KG4:** Chủ phòng bấm Kết thúc ván thì tính điểm như bình thường.
+## Lật hình, kiểu Domino (gốc: Concentration)
+- **LH5:** Úp đủ 28 quân domino thành 4 hàng, mỗi hàng 7 quân. Lật hai quân, tổng số chấm của cả hai bằng 12 thì được lấy và đi tiếp. Các luật khác như LH1-LH4.
+
+## Chuyến tàu (gốc: Mexican Train), 2-4 người
+- **CT1:** Bộ 28 quân. Đầu máy 6-6 đặt giữa bàn. 2 người mỗi người 7 quân, 3-4 người mỗi người 5 quân, còn lại là kho.
+- **CT2:** Mỗi người một đoàn tàu riêng, cộng một tàu chung. Mọi tàu bắt đầu từ số của đầu máy.
+- **CT3:** Mỗi lượt nối một quân vào tàu của mình, tàu chung, hoặc tàu người khác đang mở. Đi được thì phải đi.
+- **CT4:** Không nối được thì bốc một quân, nối được thì phải nối ngay. Vẫn không được thì tàu của mình mở cho mọi người. Tự nối được vào tàu mình thì tàu đóng lại.
+- **CT5:** Đánh quân đôi thì được đánh thêm một quân ở bất kỳ chỗ nào được phép. Không có thì bốc một quân, vẫn không được thì mở tàu.
+- **CT6:** Quân đôi chưa có ai nối thì người sau phải nối vào đó trước, kể cả khi tàu đó đang đóng. Nhiều quân đôi thì theo thứ tự đã đánh.
+- **CT7 (mình tự quyết):** Không còn quân nào nối được vào quân đôi đó nữa thì bỏ qua, chơi tiếp bình thường.
+- **CT8:** Hết quân thì thắng ván, kể cả khi quân cuối là quân đôi. Kho hết mà cả bàn đều bỏ lượt thì ai ít chấm nhất thắng.
+- **CT9 Kiểu bảy ván:** Đầu máy lần lượt từ 6-6 xuống 0-0. Chấm còn trên tay là điểm phạt, sau bảy ván ai ít nhất thì thắng. Bản gốc dùng bộ 91 quân và chơi 13 ván.
+- **CT10:** Bản gốc cho lượt đầu xếp cả một đoàn dài. Bộ 28 quân mỗi người chỉ có 5-7 quân nên theo bài viết, mỗi lượt một quân ngay từ đầu.
+
+## Domino 42 (gốc: Texas 42), 4 người
+- **BH1:** Hai đội, đồng đội ngồi đối diện. Mỗi người 7 quân.
+- **BH2:** Người ngồi sau người chia hô trước. Mỗi ván người chia đổi một ghế.
+- **BH3:** Mỗi người chỉ hô một lần, từ 30 tới 42, phải cao hơn mức trước, hoặc bỏ. Kiểu tính vạch được hô 2 vạch, sau đó mỗi lần thêm 1 vạch.
+- **BH4:** Cả bàn bỏ thì chia lại, người chia đổi ghế.
+- **BH5:** Mỗi lượt ăn được 1 điểm. Quân 5 chấm (0-5, 1-4, 2-3) được 5 điểm. Quân 10 chấm (4-6, 5-5) được 10 điểm. Tổng 42.
+- **BH6:** Người hô cao nhất chọn số làm chủ và đánh trước. Quân có số chủ chỉ thuộc chất chủ. Quân thường dẫn thì chất là số lớn hơn. Ai có quân cùng chất thì phải đánh.
+- **BH7:** Quân chủ thắng quân thường. Cùng chất thì quân đôi mạnh nhất, rồi so số còn lại. Người ăn lượt đánh trước lượt sau.
+- **BH8:** Đội hô lấy đủ điểm thì thắng ván, không đủ thì đội kia thắng. Hô từ 42 trở lên phải ăn cả 7 lượt, mất một lượt là hết ván.
+- **BH9 (luật thêm):** Không chủ. Mọi chất đều so như thường, quân đôi lớn nhất.
+- **BH10 (luật thêm):** Quân đôi làm chủ. Bảy quân đôi là một chất riêng, 6-6 lớn nhất.
+- **BH11 (luật thêm):** Thua sạch, chỉ khi hô từ 42. Người hô phải thua cả 7 lượt, đồng đội ngồi ngoài, không có chủ, quân đôi là chất riêng.
+- **BH12:** Kiểu tính vạch: hô từ 30 tới 42 ăn 1 vạch, hô 2 vạch ăn 2. Đội nào được 7 vạch trước thì thắng. Các kiểu Plunge, Splash, Sevens của bản gốc chưa làm.

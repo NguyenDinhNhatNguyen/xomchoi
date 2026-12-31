@@ -58,8 +58,10 @@ import * as qwixx from '../dice/qwixx.js';
 import * as qwinto from '../dice/qwinto.js';
 import * as rails from '../dice/rails.js';
 import { game as tenzi } from '../dice/tenzi.js';
+import * as train from '../domino/train.js';
+import * as forty from '../domino/forty.js';
 
-export const GAMES = { knuckle, yacht, farkle, deca, qwixx, qwinto, rails, tenzi, guess, memory, oldmaid, gofish, bomb, whomost, twotruths, truthdare, ships, faces, ludo, oanquan, dots, liardice, quiz, jumble, rebus, songs, wall, stack, dash, hop, land, island, conquest, wave, codes, draw, estate, halma, domino, mahjong, tusac, tamcuc, xqmahjong, loto, slap, spot, gold, bluffdeck, bluffpoker, roles, west, case: casefile, gunpoker, greed, ice, tower, croc, pirate };
+export const GAMES = { train, forty, knuckle, yacht, farkle, deca, qwixx, qwinto, rails, tenzi, guess, memory, oldmaid, gofish, bomb, whomost, twotruths, truthdare, ships, faces, ludo, oanquan, dots, liardice, quiz, jumble, rebus, songs, wall, stack, dash, hop, land, island, conquest, wave, codes, draw, estate, halma, domino, mahjong, tusac, tamcuc, xqmahjong, loto, slap, spot, gold, bluffdeck, bluffpoker, roles, west, case: casefile, gunpoker, greed, ice, tower, croc, pirate };
 
 export function createGame({ seats, kind, opts = {}, rng = Math.random }) {
   const v = GAMES[kind];

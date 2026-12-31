@@ -13,6 +13,8 @@ import { N } from './ships.js';
 import { facesBot } from './faces.js';
 import { pick, shuffle } from './util.js';
 import * as dice from '../dice/bot.js';
+import * as bones from '../domino/bot.js';
+import { endSum } from './domino.js';
 import { botPlay as tenziBot } from '../dice/tenzi.js';
 import { allLines, sidesOf, boxesOf } from './dots.js';
 import { legal as legalQ, sow as sowQ } from './oanquan.js';
@@ -53,13 +55,14 @@ function memory(v, _p, me, level, rng) {
   v.faces.forEach((f, i) => { if (f && !v.taken[i]) { m.delete(i); m.set(i, f); } });
   while (m.size > keep) m.delete(m.keys().next().value);
   MEM.set(key, m);
+  const dots = (x) => Number(x[0]) + Number(x[2]), same = (x, y) => (v.dom ? dots(x) + dots(y) === 12 : x === y); // LH5
   const free = v.faces.map((_, i) => i).filter((i) => !v.taken[i] && !v.open.includes(i));
   const known = [...m].filter(([i]) => free.includes(i));
   if (v.open.length) {
-    const f = v.faces[v.open[0]], mate = known.find(([i, x]) => x === f && i !== v.open[0]);
+    const f = v.faces[v.open[0]], mate = known.find(([i, x]) => same(x, f) && i !== v.open[0]);
     if (mate) return { kind: 'flip', i: mate[0] };
   } else {
-    const pair = known.find(([i, f]) => known.some(([j, x]) => j !== i && x === f));
+    const pair = known.find(([i, f]) => known.some(([j, x]) => j !== i && same(x, f)));
     if (pair) return { kind: 'flip', i: pair[0] };
   }
   const unknown = free.filter((i) => !m.has(i));
@@ -233,7 +236,23 @@ function halma(v, _p, me, level, rng) {
   return m ? { kind: 'move', from: m.from, to: m.to } : null;
 }
 
+// The points a tile would score right now (DM8, DM10, DM12)
+function domGain(v, [i, end, out]) {
+  const t = v.hand[i];
+  if (!v.ends) return 0;
+  const val = v.slots.find(([s]) => s === end)[1], o = out ?? (t[0] === val ? t[1] : t[0]), n = t[0] + t[1] - o, g = { line: [...v.line], U: [...v.U], D: [...v.D] };
+  if (end === 'L') g.line.unshift([o, n]); else if (end === 'R') g.line.push([n, o]); else g[end].push([n, o]);
+  if (v.mode === 'bergen') { const L = g.line[0], R = g.line.at(-1); return L[0] !== R[1] ? 0 : L[0] === L[1] || R[0] === R[1] ? 3 : 2; }
+  const s = endSum(g);
+  return ['fives', 'allfives'].includes(v.mode) && s % 5 === 0 ? s : 0;
+}
 function domino(v, _p, _me, level, rng) {
+  if (v.mode === 'blind' && !v.flip) return { kind: 'flip' };
+  if (v.can.length && v.mode !== 'draw' && v.mode !== 'block') {
+    const w = ([i, , out]) => (v.hand ? (v.hand[i][0] + v.hand[i][1]) / 10 - (v.mode === 'matador' && (v.hand[i][0] + v.hand[i][1]) % 7 === 0 ? 5 : 0) - (v.mode === 'matador' && out === 0 ? 0.3 : 0) : 0);
+    const c = level === 'easy' || !v.hand ? pick(v.can, rng) : v.can.reduce((b, x) => (domGain(v, x) + w(x) > domGain(v, b) + w(b) ? x : b));
+    return { kind: 'play', tile: c[0], end: c[1], out: c[2] };
+  }
   if (v.can.length) {
     // hard: shed the heaviest tile first, easy: anything that fits
     const [i, end] = level === 'easy' ? pick(v.can, rng) : v.can.reduce((b, c) => (v.hand[c[0]][0] + v.hand[c[0]][1] > v.hand[b[0]][0] + v.hand[b[0]][1] ? c : b));
@@ -553,7 +572,7 @@ function xqmahjong(v, _p, _me, level, rng) {
 // CH6: solves now and then, so people get time to think
 const solver = (v, _p, _me, level, rng) => (v.key && rng() < (level === 'easy' ? 0.04 : level === 'hard' ? 0.12 : 0.07) ? { kind: 'try', ...v.key } : null);
 
-const DICE = Object.fromEntries(Object.keys(dice).map((k) => [k, (v, _p, me, level, rng) => dice[k](v, me, level, rng)]));
+const DICE = Object.fromEntries(Object.entries({ ...dice, ...bones }).map(([k, f]) => [k, (v, _p, me, level, rng) => f(v, me, level, rng)]));
 const BRAINS = { ...DICE, tenzi: (_v, p, me, level, rng) => tenziBot(p.view, me, level, rng), faces: (v, _p, _me, level, rng) => facesBot(v, level, rng), conquest: (v, _p, me, level, rng) => conquestBot(v, me, level, rng), island: (v, _p, me, level, rng) => islandBot(v, me, level, rng), land: (_v, p, me, level, rng) => landBot(p.view, me, level, rng), wall: (_v, p, me, level, rng) => botPlay(p.view, me, level, rng), stack: (_v, p, me, level, rng) => stackBot(p.view, me, level, rng), dash: (_v, p, me, level, rng) => dashBot(p.view, me, level, rng), hop: (_v, p, me, level, rng) => hopBot(p.view, me, level, rng), jumble: solver, rebus: solver, west, case: caseBot, ice, tower, croc: pickFree, pirate: pickFree, greed, gunpoker, roles, bluffpoker, bluffdeck, guess, memory, oldmaid, gofish, bomb, whomost, ships, liardice, dots, oanquan, ludo, quiz, estate, halma, domino, loto, mahjong, tusac, tamcuc, xqmahjong, slap, spot, gold };
 export function think(kind, view, pub, me, level, rng = Math.random) {
   return view && BRAINS[kind] ? BRAINS[kind](view, pub, me, level, rng) : null;

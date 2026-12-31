@@ -2204,6 +2204,63 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 **Kiểu chơi thêm**
 - Không bốc: không nối được thì bỏ lượt.
 - Tính điểm 5: tổng hai đầu dãy chia hết cho 5 thì được cộng điểm ngay.
+- Tính điểm 5, dãy 4 đầu (All Fives): quân đôi đầu tiên là ngã tư, có thể nối cả bốn phía. Cộng mọi đầu đang có quân, chia hết cho 5 thì được điểm.
+- Tổng 7 (Matador): hai số chạm nhau phải cộng bằng 7. Quân 0-0, 1-6, 2-5, 3-4 nối vào đâu cũng được.
+- Hai đầu giống nhau (Bergen): làm hai đầu dãy cùng số thì được 2 điểm, có quân đôi ở đầu thì 3 điểm. Tới 15 điểm thì thắng.
+- Bịt mắt (Blind Hughie): bài úp, bạn cũng không biết mình có gì. Mỗi lượt lật quân ngoài cùng bên phải, không nối được thì úp lại sang bên trái.
+
+## Chuyến tàu
+
+**Mục tiêu**
+- Hết quân trên tay trước mọi người.
+
+**Một lượt**
+- Mỗi người có một đoàn tàu riêng, thêm một tàu chung. Tàu nào cũng bắt đầu từ số của đầu máy.
+- Mỗi lượt nối một quân vào tàu của mình, tàu chung, hoặc tàu người khác đang mở. Hai đầu chạm nhau phải cùng số.
+- Không nối được thì bốc một quân. Vẫn không được thì tàu của bạn mở cho mọi người, tới khi bạn tự nối được vào đó.
+
+**Thắng thua**
+- Ai hết quân trước thì thắng ván. Kho hết mà không ai đi được thì người ít chấm nhất thắng.
+- Kiểu bảy ván: chấm còn trên tay là điểm phạt, sau bảy ván ai ít nhất thì thắng.
+
+**Quân đôi**
+- Đánh quân đôi thì được đánh thêm một quân.
+- Quân đôi chưa có ai nối thì người sau phải nối vào đó trước, kể cả khi tàu đó đang đóng.
+- Quân cuối cùng là quân đôi vẫn được đánh và thắng.
+
+**Cần biết**
+- Trò gốc: Mexican Train, bản rút gọn cho bộ 28 quân.
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+## Domino 42
+
+**Mục tiêu**
+- Đội bạn lấy đủ số điểm đã hô, hoặc chặn đội kia lấy đủ.
+
+**Một lượt**
+- Bốn người, hai đội, đồng đội ngồi đối diện. Mỗi người 7 quân.
+- Lần lượt mỗi người hô một lần, từ 30 tới 42, phải cao hơn mức trước, hoặc bỏ.
+- Người hô cao nhất chọn một số làm chủ rồi đánh trước.
+- Quân đầu tiên quyết định chất: số chủ nếu là quân chủ, không thì số lớn hơn trên quân. Có quân cùng chất thì phải đánh.
+
+**Thắng thua**
+- Quân chủ thắng quân thường. Cùng chất thì quân đôi lớn nhất, rồi so số còn lại.
+- Sau 7 lượt, đội hô lấy đủ điểm thì thắng ván. Không đủ thì đội kia thắng.
+- Hô 42 thì phải ăn cả 7 lượt.
+
+**Điểm**
+- Mỗi lượt ăn được 1 điểm.
+- Quân 0-5, 1-4, 2-3: 5 điểm. Quân 4-6, 5-5: 10 điểm. Tổng cả ván là 42.
+
+**Luật thêm, chủ phòng tick để bật**
+- Không chủ: không có chất nào hơn chất nào.
+- Quân đôi làm chủ: bảy quân đôi là một chất riêng, 6-6 lớn nhất.
+- Thua sạch: hô từ 42, người hô phải thua cả 7 lượt, đồng đội ngồi ngoài.
+
+**Cần biết**
+- Cả bàn bỏ hô thì chia lại.
+- Trò gốc: Texas 42.
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
 
 # Nhanh tay, hên xui
 
@@ -2411,6 +2468,7 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
 
 **Kiểu chơi thêm**
+- Domino (Concentration): 28 quân úp, lật hai quân có tổng chấm bằng 12 thì được lấy.
 - Không giới hạn: chủ phòng tick ở sảnh, chơi tới khi chủ phòng bấm Kết thúc ván.
 
 ## Chuyền bom
