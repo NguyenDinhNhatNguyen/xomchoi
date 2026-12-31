@@ -712,3 +712,16 @@ Nguồn luật của chín trò dưới đây: tờ luật trên rulespal.com, r
 - **XS8:** Không đánh thì rút một và hết lượt. Hết giờ cũng rút một, không phạt 3 (mình tự quyết).
 - **XS9:** Hết quân để rút và cả bàn bỏ lượt thì ít điểm nhất thắng. **XS10:** Người thắng được tổng của người khác, joker 30.
 - **XS11:** Chơi một ván bài, hoặc mỗi người mở đầu một ván.
+
+## Nhân chứng kiệm lời (gốc: Here Lies, Jasper Beatrix, Jakob Maier, Bobby West), 2-5 người
+Nguồn: rulespal.com/here-lies/rulebook, punchboard.co.uk/here-lies-game-review. Vụ án, tên lá và lời trên lá là tự viết.
+- **NC1:** Một nhân chứng biết hết, những người còn lại điều tra. Ván sau đổi nhân chứng. **NC2:** 3 vòng, đầu vòng nhân chứng mở một vật chứng.
+- **NC3:** 8 lá ngửa dùng chung (gốc: chia mỗi người 3 tới 6 lá, tổng 12, nhưng ai cũng dùng được lá của nhau). Từ vòng 2 được đổi lá rồi bù cho đủ 8.
+- **NC4:** Quá nửa nhóm đồng ý thì dùng lá (gốc: cả nhóm thống nhất miệng). **NC5:** Lá tốn 1-3 giờ. Mỗi vòng 5 giờ, dễ 6, khó 4, 2 người thêm 1 giờ (mình tự quyết, gốc ghi theo từng vụ).
+- **NC6:** Nhân chứng không được viết hay vẽ đáp án, từ gần nghĩa cũng không. Máy chặn từ có chữ của đáp án, còn hình vẽ thì tùy nhân chứng trung thực.
+- **NC7:** Mỗi lá trả lời một kiểu: vẽ, một từ, chữ đầu, nguyên âm, chọn hình, thước, có hoặc không, sàng lọc, nối manh mối, chỉ lên người, chọn ý, mở vật chứng, diễn.
+- **NC8:** Ghi câu đoán lúc nào cũng được. **NC9:** Máy so không cần dấu và nhận các cách nói gần nghĩa đã soạn. Nhân chứng quyết định cuối.
+- **NC10:** Cuối vòng 1 và 2 chấm Đúng, Gần đúng, Sai theo mọi điều đã ghi. **NC11:** Bảng đúng hết mọi mục cùng lúc thì thắng ngay, điểm tối đa.
+- **NC12:** Lời giải cuối: Đúng 2 điểm, Gần đúng 1. Cần 10/12. Vụ 4 mục cần 7/8 (cùng tỉ lệ, mình tự quyết). **NC13:** Lá diễn bằng hành động là ô tick.
+- **NC14 (mình tự quyết):** Nhân chứng có 150 giây mỗi việc, quá thì lá bị bỏ trống hoặc máy chấm. Hết giờ bàn thì khép vòng.
+- **NC15:** Chưa làm Đồng minh, năng lực riêng của thám tử và điểm thưởng diễn hay. **NC16:** Không có bot, vì nhân chứng phải hiểu câu chuyện.

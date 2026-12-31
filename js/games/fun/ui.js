@@ -47,6 +47,8 @@ import { tay2Screens } from '../tay/screens2.js';
 import { caseScreen } from './case-ui.js';
 import { shipsScreen } from './ships-ui.js';
 import { facesScreen } from './faces-ui.js';
+import { witnessScreen } from './witness-ui.js';
+import { CASES as WCASES, LEVELS as WLEVELS } from './witness-cases.js';
 import { isBot, botControls, botRunner } from '../../bots.js';
 
 const TURN_SECONDS = [15, 30, 45, 60, 90, 120];
@@ -120,6 +122,7 @@ const INTRO = {
   wall: ['Gạch rơi xuống tường của bạn. Xoay, đẩy cho khớp.', 'Kín một hàng thì hàng đó mất và bạn có điểm. Xóa nhiều hàng một lúc thì điểm cao hơn.', 'Trụ lại cuối cùng: Xóa 2 hàng trở lên thì đẩy gạch vụn sang tường người khác.', 'Máy tính: mũi tên trái phải để đẩy, mũi tên lên để xoay, mũi tên xuống để rơi nhanh, phím cách để thả thẳng.', 'Điện thoại: 5 nút dưới tường, giữ nút để đẩy liên tục.'],
   jumble: ['Các chữ của một từ, hoặc các tiếng của một câu, bị xáo lên.', 'Chạm từng ô để xếp lại cho đúng.', 'Đúng được 10 điểm, ba người nhanh nhất thêm 5, 3, 1.'],
   songs: ['DJ mở nhạc từ máy mình hoặc ngân nga, rồi ra đề. Trang không phát nhạc.', 'Mọi người nghe tại chỗ hoặc qua Discord, rồi gõ tên bài, tên ca sĩ hoặc từ còn thiếu.', 'Đúng được 10 điểm, ba người nhanh nhất thêm 5, 3, 1.'],
+  witness: ['Một người làm nhân chứng, biết hết sự thật nhưng chỉ được trả lời theo cách mỗi lá quy định: vẽ, một từ, chọn hình, kéo thước.', 'Những người còn lại bàn nhau, chọn lá để hỏi. Mỗi lá tốn 1 tới 3 giờ của cả nhóm.', 'Sau 3 vòng thì nộp lời giải. Cả nhóm cùng thắng hoặc cùng thua.', 'Nên gọi thoại hoặc ngồi chung để bàn.'],
   rebus: ['Vài hình vẽ gợi ý một câu tục ngữ, thành ngữ hay ca dao.', 'Gõ đáp án, không cần dấu.', 'Đúng được 10 điểm, ba người nhanh nhất thêm 5, 3, 1.'],
   quiz: ['Mọi người cùng trả lời một câu hỏi bốn đáp án.', 'Đúng được 10 điểm, người đúng nhanh nhất thêm 5.', 'Chủ phòng thêm được câu hỏi riêng của nhóm.'],
   wave: ['Mỗi lượt một người thấy vị trí bí mật trên thang giữa hai đầu.', 'Người đó gõ một gợi ý, cả nhóm kéo thanh để đoán vị trí.', 'Đoán càng gần càng nhiều điểm. Người gợi ý được điểm trung bình của nhóm.'],
@@ -129,6 +132,8 @@ const INTRO = {
   ships: ['Mỗi bên giấu 5 tàu trên biển 10x10.', 'Lần lượt bắn một ô. Trúng thì được bắn tiếp.', 'Đánh chìm hết tàu đối thủ thì thắng.'],
 };
 const parse = (v) => { try { return typeof v === 'string' ? JSON.parse(v) : null; } catch { return null; } };
+// Nhân chứng kiệm lời: a case is only fun once, so this device remembers which ones it has hosted.
+const solved = () => { try { return JSON.parse(localStorage.getItem('xc-witness')) ?? []; } catch { return []; } };
 const lines = (s) => String(s ?? '').split('\n').map((x) => x.trim()).filter(Boolean);
 
 // One screen module for all these games; the room says which one through ctx.initial.
@@ -206,10 +211,11 @@ export function mount(root, ctx) {
     const v = GAMES[setup.kind];
     const seats = seatsFor(`${ctx.code}:${setup.kind}`, seatOrder(ctx.players()).filter((u) => !(v.noBots && isBot(u))).slice(0, v.MAX), game?.kind === setup.kind ? game.seats : null);
     const rules = Object.fromEntries((v.RULES ?? []).map(([k, , on]) => [k, setup.rules?.[k] ?? on]));
-    const opts = { rules, host: ctx.uid, mode: setup.mode ?? v.MODES?.[0]?.[0], sec: setup.turnSec, max: setup.max, rounds: setup.rounds, turns: setup.turns, truths: lines(setup.truths), dares: lines(setup.dares), questions: lines(setup.questions) };
+    const opts = { rules, host: ctx.uid, mode: setup.mode ?? v.MODES?.[0]?.[0], sec: setup.turnSec, max: setup.max, rounds: setup.rounds, turns: setup.turns, caseNo: setup.caseNo ?? 'auto', skip: setup.kind === 'witness' ? solved() : undefined, truths: lines(setup.truths), dares: lines(setup.dares), questions: lines(setup.questions) };
     try { game = createGame({ seats, kind: setup.kind, opts }); } catch (e) { return toast(e.message); }
     Object.assign(game, { round: (pub?.round || 0) + 1, turnSec: setup.turnSec, seen: {}, clockFor: null });
     saveSetup(ctx.code, setup.kind, setup);
+    if (setup.kind === 'witness') { setup.caseNo = 'auto'; try { localStorage.setItem('xc-witness', JSON.stringify([...new Set([...solved(), game.g.case])])); } catch { /* private mode: cases may repeat */ } }
     askTo = askRank = null;
     for (const o of [heard, botAt]) for (const u in o) delete o[u];
     await net.remove(`${base}/inbox`);
@@ -269,10 +275,11 @@ export function mount(root, ctx) {
         setup.kind === 'truthdare' && select('Số lượt', TURNS.map((x) => [x, `${x} lượt`]), setup.turns, (x) => { setup.turns = Number(x); }),
         setup.kind === 'truthdare' && h('label', {}, 'Câu Thật riêng của nhóm (mỗi dòng một câu)', h('textarea', { rows: 3, maxlength: 2000, oninput: (e) => { setup.truths = e.target.value; } }, setup.truths)),
         setup.kind === 'truthdare' && h('label', {}, 'Câu Thách riêng của nhóm (mỗi dòng một câu)', h('textarea', { rows: 3, maxlength: 2000, oninput: (e) => { setup.dares = e.target.value; } }, setup.dares)),
+        setup.kind === 'witness' && select('Vụ án', [['auto', 'Vụ tiếp theo chưa chơi'], ...WCASES.map((c, i) => [i, `${i + 1}. ${c.name} (${WLEVELS[c.level]})${solved().includes(i) ? ', đã chơi' : ''}`])], setup.caseNo ?? 'auto', opt('caseNo')),
         v.QUESTIONS && select('Số câu hỏi', v.QUESTIONS.map((x) => [x, `${x} câu`]), setup.rounds, (x) => { setup.rounds = Number(x); }),
         setup.kind === 'jumble' && h('label', {}, 'Câu riêng của nhóm, mỗi dòng: đáp án | gợi ý', h('textarea', { rows: 3, maxlength: 2000, oninput: (e) => { setup.questions = e.target.value; } }, setup.questions)),
         setup.kind === 'quiz' && h('label', {}, 'Câu hỏi riêng của nhóm, mỗi dòng: câu hỏi | đáp án đúng | sai | sai | sai', h('textarea', { rows: 3, maxlength: 4000, oninput: (e) => { setup.questions = e.target.value; } }, setup.questions)),
-        !v.hidden && select(v.pace ? 'Thời gian cả ván' : v.roundClock ? 'Mỗi câu hoặc mỗi lượt' : 'Mỗi lượt', (v.SECONDS ?? TURN_SECONDS).map((s) => [s, `${s} giây`]), setup.turnSec, (x) => { setup.turnSec = Number(x); }),
+        !v.hidden && select(v.pace ? 'Thời gian cả ván' : setup.kind === 'witness' ? 'Thời gian bàn cho mỗi lá' : v.roundClock ? 'Mỗi câu hoặc mỗi lượt' : 'Mỗi lượt', (v.SECONDS ?? TURN_SECONDS).map((s) => [s, `${s} giây`]), setup.turnSec, (x) => { setup.turnSec = Number(x); }),
         !v.noBots && botControls(ctx)),
       intro,
       v.noBots && h('p', { class: 'muted' }, 'Trò này không có bot. Bot trong phòng sẽ ngồi xem.'),
@@ -1047,6 +1054,7 @@ export function mount(root, ctx) {
     quiz: 'Chọn đáp án đúng thật nhanh.',
     jumble: 'Chạm các ô theo đúng thứ tự để xếp lại.',
     songs: (v) => (v.q ? 'Nghe nhạc rồi gõ câu bạn đoán.' : 'Bạn làm DJ: chọn bài, gõ đáp án rồi bấm Ra đề.'),
+    witness: null, // the screen has its own coach line
     rebus: 'Các hình này là câu tục ngữ, thành ngữ hay ca dao nào?',
     loto: (v) => (v.auto ? 'Máy tự dò số cho bạn. Ngồi nghe xướng và chờ kinh.' : 'Nghe số được xướng, chạm số đó trên tờ dò. Đủ một hàng ngang thì bấm Kinh!'),
     slap: (v) => `Bấm ĐẬP! khi lá mới là bàn tay, hoặc hai lá giống nhau${v.ten ? ', hoặc hai lá cộng lại bằng 10' : ''}. Không có lượt, ai nhanh thì được.`,
@@ -1063,6 +1071,7 @@ export function mount(root, ctx) {
   const casefile = caseScreen({ you, name, send: (a) => send(a), render: () => render(), uid: ctx.uid });
   const ships = shipsScreen({ you, name, send: (a) => send(a), render: () => render(), uid: ctx.uid, seats: () => pub.seats });
   const faces = facesScreen({ you, send: (a) => send(a), render: () => render(), uid: ctx.uid, round: () => pub.round });
+  const witness = witnessScreen({ you, send: (a) => send(a), render: () => render(), uid: ctx.uid, round: () => pub.round });
   const west = westScreen({ you, send: (a) => send(a), render: () => render(), uid: ctx.uid });
   const WORDS = wordScreens({ you, send: (a) => send(a), render: () => render(), uid: ctx.uid, round: () => pub.round });
   const songs = songScreen({ you, send: (a) => send(a), render: () => render(), uid: ctx.uid, round: () => pub.round });
@@ -1077,7 +1086,7 @@ export function mount(root, ctx) {
   const DICE = diceScreens({ you, name, send: (a) => send(a), render: () => render(), uid: ctx.uid });
   const LIVE = { wall, tenzi, stack: arcadeUi, dash: arcadeUi, hop: arcadeUi }; // each device runs its own game and draws it by itself
   const TOYS = toyScreens({ you, send: (a) => send(a), render: () => render() });
-  const RENDER = { ...TAY, ...BONES, ...DICE, faces, songs, conquest, island, land, ...BAR, ...TOYS, ...WORDS, greed, tusac, tamcuc, xqmahjong, west, case: casefile, guess, memory, oldmaid, gofish, bomb, whomost, twotruths, truthdare, ships, liardice, dots, oanquan, ludo, quiz, wave, codes, draw, estate, halma, mahjong, loto, slap, spot, gold };
+  const RENDER = { ...TAY, ...BONES, ...DICE, faces, songs, conquest, island, land, ...BAR, ...TOYS, ...WORDS, witness, greed, tusac, tamcuc, xqmahjong, west, case: casefile, guess, memory, oldmaid, gofish, bomb, whomost, twotruths, truthdare, ships, liardice, dots, oanquan, ludo, quiz, wave, codes, draw, estate, halma, mahjong, loto, slap, spot, gold };
 
   function summary(v) {
     if (pub.kind === 'whomost') return (v.results ?? []).map((r) => {
@@ -1085,6 +1094,7 @@ export function mount(root, ctx) {
       return h('div', { class: 'row' }, h('span', {}, r.q), h('strong', {}, `${name(best[0])} (${best[1]})`));
     });
     if (['ice', 'tower', 'croc', 'pirate', 'ships', 'faces', 'west', 'case', 'tusac', 'tamcuc', 'xqmahjong', 'oanquan', 'land', 'island', 'conquest', ...Object.keys(DICE), ...Object.keys(BONES), ...Object.keys(TAY)].includes(pub.kind)) return RENDER[pub.kind](v, null, true); // the last picture is the fun part
+    if (pub.kind === 'witness') return witness(v, null, true);
     if (['jumble', 'rebus', 'songs'].includes(pub.kind)) return RENDER[pub.kind](v, null);
     if (LIVE[pub.kind]) return LIVE[pub.kind].summary(v, pub.kind, pub.seats);
     if (pub.kind === 'guess') return [h('p', {}, `Số bí mật: ${v.secret}`)];
@@ -1101,17 +1111,17 @@ export function mount(root, ctx) {
     const log = logBox(pub.lines.slice(-20).map((l) => h('li', {}, `${l.uid ? `${name(l.uid)}: ` : ''}${l.text.replace(/\{([^{}]+)\}/g, (m, u) => (pub.seats.includes(u) ? you(u) : m))}`)));
     if (pub.phase === 'over' && !(pub.kind === 'oanquan' && oaqBusy(v))) { // let the last sowing finish first
       const r = pub.result, won = r.winners.includes(ctx.uid), lost = r.losers.includes(ctx.uid);
-      const title = v.boom ? `Bom nổ trong tay ${you(r.losers[0])}!` : !r.winners.length ? r.text
+      const title = v.boom ? `Bom nổ trong tay ${you(r.losers[0])}!` : !r.winners.length || GAMES[pub.kind].coop ? r.text
         : r.winners.length === pub.seats.length && pub.seats.length > 1 ? 'Hòa cả nhóm!' : `${r.winners.map(you).join(', ')} thắng`;
       return show(root,
         h('div', { class: 'card ' + (won ? 'win' : lost ? 'lose' : '') }, h('h2', {}, title), title !== r.text && h('p', { class: 'muted' }, r.text)),
-        !['stack', 'dash', 'hop', 'tenzi', 'train', 'forty'].includes(pub.kind) && !TAY[pub.kind] && players(v), ...summary(v),
+        !['stack', 'dash', 'hop', 'tenzi', 'train', 'forty', 'witness'].includes(pub.kind) && !TAY[pub.kind] && players(v), ...summary(v),
         log,
         ctx.isHost && h('div', { class: 'row' }, h('button', { class: 'primary', onclick: start }, 'Chơi ván mới'), h('button', { onclick: backToLobby }, icon('home'), 'Về sảnh')));
     }
     if (LIVE[pub.kind]) return LIVE[pub.kind].draw(root, pub, log);
     const hidden = GAMES[pub.kind].hidden;
-    return show(root, h('p', { class: 'game-title' }, GAMES[pub.kind].name), !DICE[pub.kind] && !TAY[pub.kind] && !['land', 'island', 'conquest', 'tamcuc', 'xqmahjong', 'train', 'forty'].includes(pub.kind) && players(v),
+    return show(root, h('p', { class: 'game-title' }, GAMES[pub.kind].name), !DICE[pub.kind] && !TAY[pub.kind] && !['land', 'island', 'conquest', 'tamcuc', 'xqmahjong', 'train', 'forty', 'witness'].includes(pub.kind) && players(v),
       !me && h('p', { class: 'muted' }, 'Bạn đang xem ván này.'),
       me && !hidden && !['loto', 'slap', 'spot'].includes(pub.kind) && h('p', { class: me.waiting ? 'your-turn' : 'muted' }, me.waiting ? 'Tới lượt bạn. ' : 'Chờ người khác... ', timer),
       me && !hidden && TURN_TIP[pub.kind] && coach(me.waiting || ['loto', 'slap', 'spot'].includes(pub.kind) ? [TURN_TIP[pub.kind]].map((x) => (typeof x === 'function' ? x(v) : x))[0] : 'Chờ người khác làm xong lượt...', me.waiting),

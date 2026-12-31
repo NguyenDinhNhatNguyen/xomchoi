@@ -129,6 +129,7 @@ const ART = {
   hop: '<path d="M9.500 21v-7M15.500 21v-7M7 15.500h11M7 18.500h11"/><path class="a" d="M2.500 18C4 8 8 4.500 12.500 4.500S20 8 21.500 14M21.500 14l-3-1.500M21.500 14l.5-3.500"/>',
   wall: '<path d="M3 21V12h12v4.500h6V21zM3 16.500h12M9 12v4.500M6 16.500V21M12 16.500V21"/><path class="a" d="M12 2.500h9v4h-4.500V9H12z"/>',
   jumble: '<path d="M3 9h7v7H3zM14 5l6.500 2-2 6.500-6.500-2z"/><path class="a" d="M5 14.500l1.500-4 1.500 4M5.500 13.300h2M13 17.500h7v4h-7z"/>',
+  witness: '<path d="M3 4.500h7l2 2.500h9v12.500H3z"/><circle class="a" cx="11" cy="13" r="3.500"/><path class="a" d="M13.600 15.600l3.400 3.400"/>',
   songs: '<circle cx="11" cy="13" r="8.500"/><circle cx="11" cy="13" r="5.500"/><circle class="a" cx="11" cy="13" r="2.500"/><path class="a" d="M20.500 3.500v8l-5 4.500"/>',
   rebus: `<rect x="3" y="4" width="18" height="11" rx="1"/><path d="M4 19.500h3.500M10 19.500h4M16.500 19.500H20"/><path class="a" d="m5.500 13 4-5 3 3.500 2-2 4 3.500"/>${dot(16.5, 7.4)}`,
   quiz: `<rect x="5" y="3" width="14" height="18" rx="1"/><path class="a" d="M10 9.5a2 2 0 1 1 3 1.7c-.6.4-1 .8-1 1.6"/>${dot(12, 16)}`,

@@ -3064,6 +3064,44 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 
 # Đoán và tám chuyện
 
+## Nhân chứng kiệm lời
+
+**Mục tiêu**
+- Cả nhóm cùng tìm ra sự thật của một vụ án lạ, trước khi hết 3 vòng. Cùng thắng hoặc cùng thua.
+
+**Một lượt**
+- Một người làm nhân chứng, đọc hồ sơ mật và biết hết đáp án. Ván sau tới người khác.
+- Đầu mỗi vòng, nhân chứng mở một vật chứng.
+- Nhóm điều tra bàn nhau rồi chọn một lá trên bàn. Quá nửa nhóm đồng ý thì lá được dùng, tốn 1 tới 3 giờ của vòng đó.
+- Nhân chứng trả lời đúng theo cách lá quy định: vẽ hình, nói một từ, chọn hình, kéo thước, trả lời có hoặc không...
+- Ghi câu đoán vào bảng bất cứ lúc nào, sửa bao nhiêu lần cũng được.
+- Hết giờ hoặc bàn xong thì bấm Xong vòng này. Nhân chứng chấm từng mục: Đúng, Gần đúng, Sai.
+
+**Thắng thua**
+- Sau vòng 3, nhóm nộp lời giải cuối. Đúng được 2 điểm, gần đúng 1 điểm.
+- Vụ 6 mục cần 10/12 điểm. Vụ dễ 4 mục cần 7/8 điểm.
+- Đang chơi mà bảng ghi đúng hết mọi mục thì thắng ngay.
+
+**Khi làm nhân chứng**
+- Bạn cùng phe với cả nhóm, nên hãy giúp hết sức.
+- Không nói, không viết, không vẽ thẳng đáp án hay từ cùng nghĩa. Đáp án là con ngựa thì vẽ yên ngựa hay cỏ khô, đừng vẽ con ngựa.
+- Không nhắn tin và không gật đầu khi nhóm đoán. Chỉ trả lời qua lá.
+- Bí quá thì bấm bỏ trống, nhưng nhóm vẫn mất giờ.
+
+**Khi điều tra**
+- Mỗi lá chỉ hỏi được một điều, nên chọn mục nhóm còn mù mờ nhất.
+- Từ vòng 2, trong lúc chờ vật chứng, chạm các lá nhóm muốn đổi lấy lá mới.
+- Dấu Đúng ở cuối vòng tính cả câu đã nói trước đó, nên hãy nhớ mình từng ghi gì.
+
+**Tùy chọn**
+- Mức Dễ có 6 giờ mỗi vòng, Vừa 5 giờ, Khó 4 giờ. Chỉ có 2 người thì thêm 1 giờ.
+- Tick ô Ngồi chung hoặc gọi video thì có thêm lá diễn bằng hành động.
+- Có 12 vụ án. Máy của chủ phòng nhớ vụ nào đã chơi.
+
+**Cần biết**
+- Dựa trên Here Lies của Jasper Beatrix, Jakob Maier và Bobby West. Vụ án, lá hỏi và hình trên web là tự làm.
+- Trò này cần người thật nên không có bot. Hợp nhất từ 3 người, vừa chơi vừa gọi thoại.
+
 ## Đố vui
 
 **Mục tiêu**

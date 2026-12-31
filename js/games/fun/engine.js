@@ -18,6 +18,7 @@ import * as quiz from './quiz.js';
 import * as jumble from './jumble.js';
 import * as rebus from './rebus.js';
 import * as songs from './songs.js';
+import * as witness from './witness.js';
 import * as wall from './wall.js';
 import { game as stack } from './stack.js';
 import { game as dash } from './dash.js';
@@ -77,7 +78,7 @@ import * as haggis from '../tay/haggis.js';
 import * as tichu from '../tay/tichu.js';
 import * as rummi from '../tay/rummi.js';
 
-export const GAMES = { trio, skull, wine, spy, rats, cuttle, regicide, fox, parade, safari, second, ninety, flags, haggis, tichu, rummi, train, forty, knuckle, yacht, farkle, deca, qwixx, qwinto, rails, tenzi, guess, memory, oldmaid, gofish, bomb, whomost, twotruths, truthdare, ships, faces, ludo, oanquan, dots, liardice, quiz, jumble, rebus, songs, wall, stack, dash, hop, land, island, conquest, wave, codes, draw, estate, halma, domino, mahjong, tusac, tamcuc, xqmahjong, loto, slap, spot, gold, bluffdeck, bluffpoker, roles, west, case: casefile, gunpoker, greed, ice, tower, croc, pirate };
+export const GAMES = { trio, skull, wine, spy, rats, cuttle, regicide, fox, parade, safari, second, ninety, flags, haggis, tichu, rummi, train, forty, knuckle, yacht, farkle, deca, qwixx, qwinto, rails, tenzi, guess, memory, oldmaid, gofish, bomb, whomost, twotruths, truthdare, ships, faces, ludo, oanquan, dots, liardice, quiz, jumble, rebus, songs, witness, wall, stack, dash, hop, land, island, conquest, wave, codes, draw, estate, halma, domino, mahjong, tusac, tamcuc, xqmahjong, loto, slap, spot, gold, bluffdeck, bluffpoker, roles, west, case: casefile, gunpoker, greed, ice, tower, croc, pirate };
 
 export function createGame({ seats, kind, opts = {}, rng = Math.random }) {
   const v = GAMES[kind];
