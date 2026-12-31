@@ -10,9 +10,9 @@ import { SOLO } from './solo/engine.js';
 
 export const GROUPS = [
   { id: 'hidden-side', name: 'Phe ẩn, lừa nhau', color: '#8b6cff', games: ['wolf', 'liar', 'west', 'case', 'gold', 'bluffdeck', 'gunpoker', 'roles', 'skull', 'wine'] },
-  { id: 'cards', name: 'Đánh bài', color: '#e5484d', games: ['card', 'egg', 'tienlen', 'sam', 'phom', 'maubinh', 'tusac', 'tamcuc', 'xidach', 'poker', 'baicao', 'hearts', 'letter', 'feast', 'oldmaid', 'gofish', 'greed', 'trio', 'spy', 'rats', 'cuttle', 'regicide'] },
+  { id: 'cards', name: 'Đánh bài', color: '#e5484d', games: ['card', 'egg', 'tienlen', 'sam', 'phom', 'maubinh', 'tusac', 'tamcuc', 'xidach', 'poker', 'baicao', 'hearts', 'letter', 'feast', 'oldmaid', 'gofish', 'greed', 'trio', 'spy', 'rats', 'cuttle', 'regicide', 'fox', 'parade', 'safari', 'second', 'ninety', 'flags', 'haggis', 'tichu'] },
   { id: 'duel', name: 'Cờ hai người', color: '#e0b040', games: ['xiangqi', 'janggi', 'chess', 'caro', 'drop', 'go', 'draughts', 'breakthrough', 'lines', 'shobu', 'ganh', 'jungle', 'beasts', 'banqi', 'triarmy', 'army', 'hideout', 'shogi', 'morris', 'hex', 'walls', 'oanquan', 'ships', 'dandelion', 'chain', 'grapes', 'sticks', 'blackhole', 'triangle', 'bridges', 'lasso'] },
-  { id: 'table', name: 'Cả nhà quanh bàn', color: '#2fb37a', games: ['conquest', 'island', 'land', 'ludo', 'estate', 'halma', 'mahjong', 'xqmahjong', 'dots', 'loto', 'baucua'] },
+  { id: 'table', name: 'Cả nhà quanh bàn', color: '#2fb37a', games: ['conquest', 'island', 'land', 'rummi', 'ludo', 'estate', 'halma', 'mahjong', 'xqmahjong', 'dots', 'loto', 'baucua'] },
   { id: 'dice', name: 'Xúc xắc và domino', color: '#f08a3c', games: ['yacht', 'farkle', 'knuckle', 'qwixx', 'qwinto', 'rails', 'deca', 'tenzi', 'liardice', 'domino', 'train', 'forty'] },
   { id: 'luck', name: 'Nhanh tay, hên xui', color: '#22b8cf', games: ['stack', 'dash', 'hop', 'wall', 'ice', 'tower', 'croc', 'pirate', 'slap', 'spot', 'memory', 'bomb'] },
   { id: 'talk', name: 'Đoán và tám chuyện', color: '#e86fa3', games: ['quiz', 'faces', 'jumble', 'rebus', 'songs', 'wave', 'codes', 'draw', 'twotruths', 'truthdare'] },

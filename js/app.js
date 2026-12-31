@@ -38,7 +38,7 @@ const joinUrl = (code) => `${location.origin}${location.pathname}?r=${code}${net
 let lastErr = '';
 window.addEventListener('error', (e) => { lastErr = `${e.message} @ ${e.filename?.split('/').pop()}:${e.lineno}`; });
 window.addEventListener('unhandledrejection', (e) => { lastErr = String(e.reason?.message ?? e.reason); });
-const report = (where) => reportBox((t) => net.set(`reports/${Date.now()}${Math.random().toString(36).slice(2, 6)}`,
+const report = (where) => reportBox(async (t) => (await online(), net.set)(`reports/${Date.now()}${Math.random().toString(36).slice(2, 6)}`,
   { t, at: Date.now(), where: where.slice(0, 40), ua: navigator.userAgent.slice(0, 250), ...(lastErr && { err: lastErr.slice(0, 300) }) }));
 
 async function newCode() {
@@ -77,6 +77,7 @@ function home(prefill = '') {
   async function create(game) {
     if (!needName()) return;
     try {
+      await online();
       const code = await newCode();
       await net.set(`rooms/${code}/host`, net.uid());
       await net.set(`rooms/${code}/meta`, { game, createdAt: Date.now() });
@@ -87,6 +88,7 @@ function home(prefill = '') {
     const code = cleanCode(codeIn.value);
     if (!needName()) return;
     if (code.length !== 4) return toast('Mã phòng có 4 chữ cái');
+    try { await online(); } catch (e) { return toast(e.message); }
     if (!(await net.get(`rooms/${code}/host`))) return toast('Không thấy phòng ' + code);
     enter(code);
   }
@@ -374,6 +376,12 @@ async function enter(code) {
 }
 
 const soloId = new URLSearchParams(location.search).get('solo');
-await net.init().catch((e) => show(app, h('p', {}, 'Không kết nối được: ' + e.message)));
+// The home page and the games for one open at once; only a room has to wait for the connection.
+const ready = net.init();
+ready.catch(() => toast('Chưa kết nối được. Trò chơi một mình vẫn mở được, muốn vào phòng thì tải lại trang.'));
+async function online() {
+  const slow = setTimeout(() => toast('Đang kết nối...'), 500);
+  try { await ready; } catch (e) { throw new Error('Không kết nối được: ' + e.message); } finally { clearTimeout(slow); }
+}
 if (entry(soloId)?.screen === 'solo') alone(soloId);
 else home(cleanCode(new URLSearchParams(location.search).get('r') || ''));

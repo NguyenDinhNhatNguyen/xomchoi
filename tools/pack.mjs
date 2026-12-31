@@ -4,7 +4,7 @@ import { cpSync, readdirSync, rmSync } from 'node:fs';
 import { firebaseConfig } from '../js/config.js';
 
 if (!firebaseConfig?.databaseURL) { console.error('Chưa dán cấu hình Firebase vào js/config.js, hoặc thiếu databaseURL.'); process.exit(1); }
-const files = ['index.html', '.nojekyll', ...['css', 'js'].flatMap((d) =>
+const files = ['index.html', 'icon.svg', '.nojekyll', ...['css', 'js'].flatMap((d) =>
   readdirSync(d, { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => `${e.parentPath}/${e.name}`.replaceAll('\\', '/')))];
 rmSync('dang-web', { recursive: true, force: true });
 const MAX = 90;

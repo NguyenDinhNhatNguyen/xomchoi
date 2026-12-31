@@ -632,3 +632,83 @@ Nguồn: tờ luật chính thức trên regicidegame.com.
 - **HB11:** J, Q, K trên tay là 10, 15, 20. A là 1, Joker là 0.
 - **HB12:** Một mình: hai lần bỏ hết bài rút lại 8 lá, lúc sắp đánh hoặc sắp chịu đòn. Dùng 0, 1, 2 lần là vàng, bạc, đồng.
 - **HB13:** Không được nói mình cầm lá gì. Bot cũng không biết bài người khác.
+
+## Cáo trong rừng (gốc: The Fox in the Forest, Joshua Buergel), 2 người
+Nguồn luật của chín trò dưới đây: tờ luật trên rulespal.com, riêng Chín mươi chín là pagat.com/exact/99.html.
+- **CR1:** 33 lá, ba chất, số 1 tới 11. Mỗi người 13 lá. Người không chia đánh trước, mỗi vòng đổi người chia.
+- **CR2:** Một lá ngửa là lá chủ, 6 lá còn lại là chồng rút.
+- **CR3:** Phải theo chất lá đầu. Không có thì ra lá nào cũng được.
+- **CR4:** Đáp lại số 11 thì phải ra số 1 hoặc lá lớn nhất cùng chất.
+- **CR5:** Chất chủ thắng, rồi tới lá lớn nhất cùng chất lá đầu. Chỉ có một số 9 thì nó tính là chất chủ.
+- **CR6:** 1 thua lượt thì đánh trước. 3 đổi lá chủ. 5 rút một, úp một xuống đáy. 7 cho người thắng 1 điểm.
+- **CR7:** Lượt thắng 0-3, 4, 5, 6, 7-9, 10 trở lên được 6, 1, 2, 3, 6, 0 điểm.
+- **CR8:** Tới 21 điểm thì cao hơn thắng, bằng nhau xét vòng cuối. Kiểu 16 và 35 điểm có trong tờ luật.
+- **CR9 (mình tự quyết):** Bằng cả vòng cuối thì hòa.
+
+## Đoàn diễu hành (gốc: Parade, Naoki Homma), 2-6 người
+- **DH1:** 66 lá, 6 màu, số 0 tới 10. **DH2:** Mỗi người 5 lá, 6 lá thành đoàn.
+- **DH3:** Lá đánh xuống cuối đoàn. Số trên lá là số lá ngay trước nó được an toàn.
+- **DH4:** Trong các lá còn lại, lấy lá cùng màu và lá có số nhỏ hơn hoặc bằng.
+- **DH5:** Có người đủ 6 màu, hoặc hết chồng rút, thì mỗi người đánh thêm một lượt và không rút. **DH6:** Còn 4 lá, bỏ 2, cộng 2.
+- **DH7:** Nhiều lá nhất một màu thì mỗi lá màu đó tính 1 điểm. **DH8:** Hai người thì phải hơn 2 lá.
+- **DH9:** Ít điểm nhất thắng, bằng nhau thì ít lá hơn, vẫn bằng thì cùng thắng.
+
+## Đi săn ảnh (gốc: Botswana, Reiner Knizia), 2-5 người
+- **SA1:** 5 loài, lá 0 tới 5, 5 con mỗi loài. **SA2:** 2, 3, 4, 5 người thì để riêng 2, 3, 2, 0 lá.
+- **SA3:** Đặt một lá, rồi lấy một con bất kỳ. **SA4:** Loài đủ 6 lá thì hết vòng, người vừa đặt vẫn được lấy thú.
+- **SA5:** Lá trên cùng là giá. Loài chưa có lá nào thì giá 0 (mình tự quyết). **SA6:** Cộng điểm qua các vòng.
+- **SA7:** Số vòng bằng số người. Bằng điểm thì thêm một vòng, vẫn bằng thì cùng thắng.
+
+## Về nhì mới thắng (gốc: Schadenfreude, ctr), 3-5 người
+- **VN1:** 4 màu, số -3 tới -1 và 1 tới 9, thêm Hề 0 và 10. **VN2:** Ba người bỏ -2, -1, 9. Chia 12, 12, 10 lá cho 3, 4, 5 người.
+- **VN3:** Lá lớn thứ hai cùng màu thắng, một lá thì lá đó thắng. **VN4:** Hề luôn cùng màu với lượt, ra lúc nào cũng được.
+- **VN5:** Người thắng lấy lá của mình và các lá khác màu, trừ Hề. **VN6:** Trùng số thì bỏ từng cặp.
+- **VN7:** Người ít điểm nhất đánh trước vòng sau, bằng nhau thì xét người kế. Điểm không dưới 0.
+- **VN8:** Có người vượt 40 thì hết ván, người vượt không thắng. **VN9:** Bằng điểm cao nhất thì cùng mất phần. Mọi người đều vượt thì cao nhất thắng.
+- **VN10 (mình tự quyết):** Thêm kiểu ngắn ngưỡng 25 điểm.
+
+## Chín mươi chín (gốc: Ninety-Nine, David Parlett), 3-4 người
+- **CC1:** 3 người dùng 36 lá, 6 tới A, chia 12. 4 người dùng 52 lá, chia 13.
+- **CC2:** Úp 3 lá cược: chuồn 3, cơ 2, bích 1, rô 0. **CC3:** Theo chất, chất chủ lớn nhất ăn.
+- **CC4:** Một người được ngửa cược (30) hoặc ngửa cả bài (60). Ngửa cả bài ưu tiên hơn, rồi tới gần bên trái người chia. Mọi người chọn cùng lúc (mình tự quyết).
+- **CC5:** Ván đầu không chủ. Sau đó 0, 1, 2, 3 người đúng thì chủ là rô, bích, cơ, chuồn. 4 người đúng thì không chủ.
+- **CC6:** 1 điểm mỗi lượt. **CC7:** Đúng cược thêm 30, 20, 10 khi có 1, 2, 3 người đúng. **CC8:** Ngửa mà trật thì mỗi đối thủ được số thưởng.
+- **CC9:** 4 người: ba lá rô là 0 hoặc 10 lượt, cả 4 cùng đúng thì không thưởng.
+- **CC10:** Tới 100 điểm. Bằng nhau ở trên cùng thì chơi tiếp (mình tự quyết). Chưa làm bàn 2 và 5 người.
+
+## Chín lá cờ (gốc: Battle Line / Schotten Totten, Reiner Knizia), 2 người
+- **LC1:** 60 lá quân, 6 màu, 1 tới 10. **LC2:** Mỗi người 7 lá. **LC3:** Đặt một lá rồi rút một lá. **LC4:** 3 cờ liền nhau hoặc 5 cờ thì thắng.
+- **LC5:** Dãy cùng màu, cùng số, cùng màu, dãy số, rời. **LC6:** Cùng loại so tổng.
+- **LC7:** Chiếm cờ khi đủ lá và chứng minh được đối thủ không thắng nổi, chỉ dựa vào lá ngửa. Máy tự chiếm giúp (mình tự quyết).
+- **LC8:** Bằng nhau thì người đủ lá trước được cờ.
+- **LC9:** Số mưu kế đã dùng không quá đối thủ một lá. **LC10:** Tác dụng 10 lá theo tờ luật. Mỗi bên một tướng. Sương mù và Bùn lầy không dời được.
+- **LC11:** Đủ điều kiện thắng thì dừng ngay. **LC12 (luật thêm):** Chỉ chiếm cờ đầu lượt.
+- **LC13 (mình tự quyết):** Hai bên liên tiếp bỏ lượt thì so số cờ.
+
+## Bom hoàng gia (gốc: Haggis, Sean Ross), 2-3 người
+- **BH1:** 2 người 36 lá bốn màu, 3 người 45 lá năm màu, số 2 tới 10. **BH2:** Mỗi người 14 lá và J, Q, K ngửa. Để riêng 8 hoặc 3 lá.
+- **BH3:** Cược 5, 15, 30, một lần, trước lá đầu tiên. Chỉ cược khi tới lượt (mình tự quyết).
+- **BH4:** Lá lẻ, bộ cùng số, dãy cùng màu từ 3 lá, nhiều dãy song song từ 2 số. **BH5:** J, Q, K thay lá số 2 tới 10 khi đi với ít nhất một lá số (mình hiểu là không thay J, Q trong dãy).
+- **BH6:** Sáu bậc bom. **BH7:** Bom chặn mọi bộ, chỉ thua bom lớn hơn. **BH8:** Thắng bằng bom thì bài về đối thủ, 3 người thì chọn người nhận.
+- **BH9:** 2 người: một người hết bài là hết vòng. 3 người: hai người hết bài. **BH10:** Ghi số lá của người còn nhiều nhất lúc mình hết.
+- **BH11:** 5 điểm mỗi lá đã ghi. **BH12:** 3, 5, 7, 9 là 1, J 2, Q 3, K 5. Người hết đầu lấy bài thừa và lá để riêng.
+- **BH13:** Cược trật: điểm cho người hết đầu và các đối thủ không cược. **BH14:** Ít điểm nhất mở vòng sau. Chưa làm biến thể Haggis and Tatties.
+
+## Rồng Phượng (gốc: Tichu, Urs Hostettler), 4 người
+- **RP1:** 56 lá, hai đội ngồi xen kẽ. **RP2:** Thấy 8 lá thì quyết định Tichu lớn, rồi nhận đủ 14. **RP3:** Đưa mỗi người khác một lá.
+- **RP4:** Tichu nhỏ hô được tới trước lá đầu tiên của mình.
+- **RP5:** Lẻ, đôi, đôi liền, ba lá, cù lũ, sảnh từ 5. **RP6:** Chim Sẻ là số 1, giữ nó thì đánh trước. **RP7:** Chó chỉ mở lượt, nhường đồng đội, đồng đội hết bài thì người kế.
+- **RP8:** Phượng thay một lá, không làm bom. Đánh lẻ thì hơn nửa bậc, mở lượt là 1.5, thua Rồng. **RP9:** Bom bốn lá hoặc sảnh cùng chất từ 5, đánh ngoài lượt được khi lượt đang mở. Dài hơn thì thắng.
+- **RP10:** Điều ước: tới lượt mà có và đánh được thì phải đánh, treo tới khi có người đánh số đó.
+- **RP11:** Rồng thắng lượt thì tặng bài cho một đối thủ.
+- **RP12:** Hết vòng khi còn một người. **RP13:** Người đó đưa bài tay cho đội kia, lượt đã ăn cho người nhất. K, 10 là 10, 5 là 5, Rồng 25, Phượng -25.
+- **RP14:** Nhất nhì cùng đội được 200. **RP15:** Tichu 100, Tichu lớn 200, cộng hoặc trừ. **RP16:** Tới 1000, bằng nhau thì chơi tiếp.
+- **RP17 (mình tự quyết):** Người thứ ba vừa bỏ là lượt đóng ngay, muốn bom thì phải chen trước đó. **RP18:** Chưa làm bàn 3 và 6 người.
+
+## Xếp số (gốc: Rummikub, Ephraim Hertzano), 2-4 người
+- **XS1:** 106 quân, mỗi người 14. **XS2:** Nhóm 3-4 quân cùng số khác màu. **XS3:** Dãy từ 3 số cùng màu, 1 không đi sau 13.
+- **XS4:** Lần đầu từ 30 điểm, chỉ quân trên tay. Joker tính bằng quân nó thay, đặt ở chỗ lớn nhất.
+- **XS5:** Sau đó được xếp lại bàn. **XS6:** Cuối lượt bộ nào cũng hợp lệ, không quân nào rời bàn. **XS7:** Phải đánh ít nhất một quân tay.
+- **XS8:** Không đánh thì rút một và hết lượt. Hết giờ cũng rút một, không phạt 3 (mình tự quyết).
+- **XS9:** Hết quân để rút và cả bàn bỏ lượt thì ít điểm nhất thắng. **XS10:** Người thắng được tổng của người khác, joker 30.
+- **XS11:** Chơi một ván bài, hoặc mỗi người mở đầu một ván.

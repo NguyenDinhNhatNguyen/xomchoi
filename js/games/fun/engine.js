@@ -67,8 +67,17 @@ import * as spy from '../tay/spy.js';
 import * as rats from '../tay/rats.js';
 import * as cuttle from '../tay/cuttle.js';
 import * as regicide from '../tay/regicide.js';
+import * as fox from '../tay/fox.js';
+import * as parade from '../tay/parade.js';
+import * as safari from '../tay/safari.js';
+import * as second from '../tay/second.js';
+import * as ninety from '../tay/ninety.js';
+import * as flags from '../tay/flags.js';
+import * as haggis from '../tay/haggis.js';
+import * as tichu from '../tay/tichu.js';
+import * as rummi from '../tay/rummi.js';
 
-export const GAMES = { trio, skull, wine, spy, rats, cuttle, regicide, train, forty, knuckle, yacht, farkle, deca, qwixx, qwinto, rails, tenzi, guess, memory, oldmaid, gofish, bomb, whomost, twotruths, truthdare, ships, faces, ludo, oanquan, dots, liardice, quiz, jumble, rebus, songs, wall, stack, dash, hop, land, island, conquest, wave, codes, draw, estate, halma, domino, mahjong, tusac, tamcuc, xqmahjong, loto, slap, spot, gold, bluffdeck, bluffpoker, roles, west, case: casefile, gunpoker, greed, ice, tower, croc, pirate };
+export const GAMES = { trio, skull, wine, spy, rats, cuttle, regicide, fox, parade, safari, second, ninety, flags, haggis, tichu, rummi, train, forty, knuckle, yacht, farkle, deca, qwixx, qwinto, rails, tenzi, guess, memory, oldmaid, gofish, bomb, whomost, twotruths, truthdare, ships, faces, ludo, oanquan, dots, liardice, quiz, jumble, rebus, songs, wall, stack, dash, hop, land, island, conquest, wave, codes, draw, estate, halma, domino, mahjong, tusac, tamcuc, xqmahjong, loto, slap, spot, gold, bluffdeck, bluffpoker, roles, west, case: casefile, gunpoker, greed, ice, tower, croc, pirate };
 
 export function createGame({ seats, kind, opts = {}, rng = Math.random }) {
   const v = GAMES[kind];

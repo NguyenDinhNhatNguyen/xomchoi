@@ -81,6 +81,15 @@ const ART = {
   bluffdeck: '<rect x="3" y="6" width="9" height="13" rx="1.2"/><rect x="9" y="4" width="9" height="13" rx="1.2"/><path class="a" d="M15 19h6v2h-6zM16 19v-2.5M20 19v-2.5"/>', // cards and the trap
   bluffpoker: '<rect x="3" y="5" width="9" height="13" rx="1.2"/><rect x="8" y="7" width="9" height="13" rx="1.2"/><path class="a" d="M19 6v8M19 17v1.5"/>', // cards and a bold claim mark
   roles: '<rect x="4" y="4" width="9" height="14" rx="1.2"/><rect x="11" y="6" width="9" height="14" rx="1.2"/><path class="a" d="M13 12q2.5-2 5 0-1 3-2.5 2-1.5 1-2.5-2z"/>', // role cards with a mask
+  fox: '<path d="M3 4l5 3h8l5-3-1 9-8 8-8-8z"/><path class="a" d="M8.500 12h.01M15.500 12h.01M10.500 17h3L12 18.500z"/>',
+  parade: '<path d="M3 21V9h5v12M10 21V7h5v14M17 21V10h4v11"/><path class="a" d="M3 5l2.500-2L8 5M10 3.500 12.500 2 15 3.500M17 6l2-1.500L21 6"/>',
+  safari: '<path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle class="a" cx="12" cy="13" r="3.600"/>', // a camera
+  second: '<path d="M2.500 21v-6h6v6M8.500 21V9h7v12M15.500 21v-4h6v4z"/><path class="a" d="M4.500 6.500 6 5v6M4.500 11h3"/>', // a podium
+  ninety: '<circle cx="7.500" cy="8" r="4"/><path d="M11.500 8c0 6-2 10-6 11"/><circle class="a" cx="17" cy="8" r="4"/><path class="a" d="M21 8c0 6-2 10-6 11"/>',
+  flags: '<path d="M4 21V4M12 21V4M20 21V4"/><path class="a" d="M4 4.500h5L7.500 7 9 9.500H4M12 4.500h5L15.500 7 17 9.500h-5"/>',
+  haggis: '<circle cx="11" cy="14" r="7"/><path class="a" d="M15.500 8.500 18 6M18 6l1-3M18 6l3-1"/><path d="M8 16v-4l2 1.500 1-2.500 1 2.500 2-1.500v4z"/>', // a crowned bomb
+  tichu: '<path d="M4 19c-1-5 2-8 6-8 3 0 4-1 4-3l-3-1 4-4 5 2-1 3 2 2-4 1c0 5-3 7-7 7-2 0-3 0-6 1z"/><path class="a" d="M16.500 6h.01M8 11 6 7.500"/>',
+  rummi: '<rect x="2.500" y="6" width="6" height="12" rx="1"/><rect x="9" y="6" width="6" height="12" rx="1"/><rect class="a" x="15.500" y="6" width="6" height="12" rx="1"/><path d="M5.500 10v4M11 10.500h2v1.500h-2v1.500h2"/><path class="a" d="M17.500 10.500h2v3h-2M18 12h1.500"/>',
   trio: '<rect x="2.500" y="7" width="7" height="11" rx="1"/><rect x="8.500" y="5" width="7" height="11" rx="1"/><rect x="14.500" y="7" width="7" height="11" rx="1"/><path class="a" d="M10 8h4l-2.500 5.500"/>', // three of a kind, a 7 on top
   skull: '<path d="M5 11a7 7 0 0 1 14 0c0 2.500-1 3.500-2 4.500V19H7v-3.500C6 14.500 5 13.500 5 11z"/><path d="M10 19v-2M14 19v-2"/><circle class="a" cx="9.300" cy="11.500" r="1.600"/><circle class="a" cx="14.700" cy="11.500" r="1.600"/>',
   wine: '<path d="M7 3h10c0 6-1.500 9-5 9.500S7 9 7 3zM12 12.500V20M8 20.500h8"/><path class="a" d="M7.500 7h9"/>',

@@ -8,9 +8,7 @@ export const isLocal = !firebaseConfig || new URLSearchParams(location.search).h
 let impl;
 
 async function initFirebase() {
-  const { initializeApp } = await import(SDK + 'firebase-app.js');
-  const auth = await import(SDK + 'firebase-auth.js');
-  const db = await import(SDK + 'firebase-database.js');
+  const [{ initializeApp }, auth, db] = await Promise.all(['app', 'auth', 'database'].map((m) => import(`${SDK}firebase-${m}.js`)));
   const app = initializeApp(firebaseConfig);
   const a = auth.getAuth(app);
   const cred = await auth.signInAnonymously(a);

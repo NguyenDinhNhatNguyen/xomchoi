@@ -43,6 +43,7 @@ import { diceScreens } from '../dice/screens.js';
 import { tenziScreen } from '../dice/tenzi-ui.js';
 import { bonesScreens, tile as boneTile } from '../domino/screens.js';
 import { tayScreens } from '../tay/screens.js';
+import { tay2Screens } from '../tay/screens2.js';
 import { caseScreen } from './case-ui.js';
 import { shipsScreen } from './ships-ui.js';
 import { facesScreen } from './faces-ui.js';
@@ -50,6 +51,15 @@ import { isBot, botControls, botRunner } from '../../bots.js';
 
 const TURN_SECONDS = [15, 30, 45, 60, 90, 120];
 const INTRO = {
+  fox: ['Hai người, mỗi người 13 lá, một lá ngửa làm chất chủ.', 'Mỗi lượt hai bên ra một lá, phải theo chất. Lá số lẻ nào cũng có năng lực.', 'Thắng 7 tới 9 lượt là đẹp nhất. Thắng quá nhiều thì mất hết điểm.'],
+  parade: ['Mỗi lượt xếp một lá vào cuối đoàn diễu hành.', 'Lá số nhỏ dễ làm bạn phải lấy bài trong đoàn về.', 'Lá lấy về là điểm phạt. Ít điểm nhất thì thắng.'],
+  safari: ['Mỗi lượt đặt một lá lên một con thú rồi lấy một con thú bất kỳ.', 'Lá trên cùng là giá của con thú đó.', 'Con nào đủ 6 lá thì hết vòng, ai có bộ thú đáng giá nhất được nhiều điểm nhất.'],
+  second: ['Mỗi lượt cả bàn ra một lá cùng màu. Lá lớn thứ hai thắng.', 'Lá thắng được để trước mặt làm điểm. Trùng số thì bỏ cả hai.', 'Cố gần 40 điểm nhất. Vượt 40 thì hết cơ hội thắng.'],
+  ninety: ['Úp 3 lá để đặt cược số lượt bạn sẽ ăn.', 'Đánh các lá còn lại, phải theo chất.', 'Ăn đúng số đã cược thì được thưởng. Càng ít người đúng, thưởng càng lớn.'],
+  flags: ['Hai bên giành 9 lá cờ nằm giữa bàn.', 'Mỗi lượt đặt một lá cạnh một cờ rồi rút một lá. Đủ 3 lá thì so đội hình.', 'Chiếm 3 cờ liền nhau hoặc 5 cờ bất kỳ là thắng.'],
+  haggis: ['Mỗi người 14 lá và ba lá J, Q, K ngửa trước mặt.', 'Đánh lá lẻ, bộ cùng số hoặc dãy cùng màu, người sau phải lớn hơn. J, Q, K thay được lá khác hoặc ghép thành bom.', 'Hết bài sớm và ăn nhiều lá điểm. Tới 250 điểm là thắng.'],
+  tichu: ['4 người, 2 đội, đồng đội ngồi đối diện.', 'Mỗi người 14 lá, đưa cho mỗi người khác một lá, rồi thi nhau đánh hết bài.', 'Có 4 lá đặc biệt: Chim Sẻ, Chó, Phượng, Rồng. Hô Tichu nếu tin mình hết bài đầu tiên.'],
+  rummi: ['Mỗi người 14 quân số từ 1 tới 13, bốn màu.', 'Đặt nhóm cùng số khác màu, hoặc dãy cùng màu, từ 3 quân. Lần đầu phải đủ 30 điểm.', 'Sau đó được xếp lại các bộ trên bàn. Hết quân trước thì thắng.'],
   trio: ['Có 36 lá mang số 1 tới 12, mỗi số ba lá.', 'Tới lượt thì lật từng lá: một lá giữa bàn, hoặc hỏi lá nhỏ nhất, lớn nhất của ai đó. Lật khác số thì úp lại và mất lượt.', 'Gom 3 bộ ba, hoặc bộ ba số 7, thì thắng.'],
   skull: ['Mỗi người có 3 bông hoa và 1 đầu lâu, úp từng lá xuống bàn.', 'Hô số lá bạn dám lật mà không gặp đầu lâu. Ai hô cao nhất phải lật, bắt đầu từ chồng của mình.', 'Gặp đầu lâu thì mất một lá. Thắng 2 thử thách thì thắng ván.'],
   wine: ['Mỗi vòng một người bí mật rót rượu hoặc thuốc độc cho cả bàn.', 'Tới lượt thì uống ly của mình, hoặc đổi ly với người khác.', 'Uống trúng độc thì bị loại. Người cuối cùng còn sống thắng.'],
@@ -1062,7 +1072,7 @@ export function mount(root, ctx) {
   const wall = wallScreen({ you, name, uid: ctx.uid, timer, send: (a) => { if (mine?.round === pub.round) send(a); }, rerender: () => render() });
   const arcadeUi = arcadeScreen({ you, name, uid: ctx.uid, send: (a) => { if (mine?.round === pub.round) send(a); }, rerender: () => render() });
   const tenzi = tenziScreen({ you, uid: ctx.uid, send: (a) => { if (mine?.round === pub.round) send(a); } });
-  const TAY = tayScreens({ you, name, send: (a) => send(a), render: () => render(), uid: ctx.uid });
+  const tayBox = { you, name, send: (a) => send(a), render: () => render(), uid: ctx.uid }, TAY = { ...tayScreens(tayBox), ...tay2Screens(tayBox) };
   const BONES = bonesScreens({ you, name, send: (a) => send(a), render: () => render(), uid: ctx.uid });
   const DICE = diceScreens({ you, name, send: (a) => send(a), render: () => render(), uid: ctx.uid });
   const LIVE = { wall, tenzi, stack: arcadeUi, dash: arcadeUi, hop: arcadeUi }; // each device runs its own game and draws it by itself

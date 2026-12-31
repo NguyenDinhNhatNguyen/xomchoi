@@ -4,17 +4,284 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#14131a">
+  <meta name="description" content="Game cho cả nhà và bạn bè, mỗi người một điện thoại, không cần tài khoản.">
   <title>Xóm Chơi</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    /* the first picture while everything loads; kept here so it needs no other file */
+    .splash { min-height: 82vh; display: grid; place-content: center; justify-items: center; gap: 6px; text-align: center; color: #f1eef7; font-family: system-ui, "Segoe UI", Roboto, sans-serif; }
+    .splash svg { width: min(300px, 74vw); } .splash strong { font-size: 1.9rem; letter-spacing: .01em; } .splash span { color: #a59fb4; }
+    .splash .lit { fill: #ffd76a; animation: lamp 2.4s infinite; } .splash .l2 { animation-delay: .3s; } .splash .l3 { animation-delay: .6s; } .splash .l4 { animation-delay: .9s; } .splash .l5 { animation-delay: 1.2s; } .splash .l6 { animation-delay: 1.5s; }
+    .splash a { visibility: hidden; margin-top: 14px; padding: 12px 20px; background: #f0b429; color: #1b1608; font-weight: 700; text-decoration: none; border-radius: 3px; animation: late 0s 12s forwards; }
+    @keyframes lamp { 0%, 12% { fill: #2c2a38; } 30%, 80% { fill: #ffd76a; } 100% { fill: #2c2a38; } } @keyframes late { to { visibility: visible; } }
+    @media (prefers-reduced-motion: reduce) { .splash .lit { animation: none; } }
+  </style>
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/bar.css">
   <link rel="stylesheet" href="css/dice.css">
   <link rel="stylesheet" href="css/domino.css">
   <link rel="stylesheet" href="css/tay.css">
+  <link rel="stylesheet" href="css/tay2.css">
   <link rel="stylesheet" href="css/solo.css">
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <!-- preload -->
+  <link rel="modulepreload" href="js/art.js">
+  <link rel="modulepreload" href="js/bots.js">
+  <link rel="modulepreload" href="js/chat.js">
+  <link rel="modulepreload" href="js/chatrules.js">
+  <link rel="modulepreload" href="js/clock.js">
+  <link rel="modulepreload" href="js/config.js">
+  <link rel="modulepreload" href="js/cues.js">
+  <link rel="modulepreload" href="js/fx.js">
+  <link rel="modulepreload" href="js/games/adultwords.js">
+  <link rel="modulepreload" href="js/games/bar/screens.js">
+  <link rel="modulepreload" href="js/games/board/army.js">
+  <link rel="modulepreload" href="js/games/board/banqi.js">
+  <link rel="modulepreload" href="js/games/board/beasts.js">
+  <link rel="modulepreload" href="js/games/board/bot.js">
+  <link rel="modulepreload" href="js/games/board/breakthrough.js">
+  <link rel="modulepreload" href="js/games/board/caro.js">
+  <link rel="modulepreload" href="js/games/board/chess.js">
+  <link rel="modulepreload" href="js/games/board/coords.js">
+  <link rel="modulepreload" href="js/games/board/draughts.js">
+  <link rel="modulepreload" href="js/games/board/drop.js">
+  <link rel="modulepreload" href="js/games/board/engine.js">
+  <link rel="modulepreload" href="js/games/board/flip.js">
+  <link rel="modulepreload" href="js/games/board/ganh.js">
+  <link rel="modulepreload" href="js/games/board/go.js">
+  <link rel="modulepreload" href="js/games/board/hex.js">
+  <link rel="modulepreload" href="js/games/board/hideout-art.js">
+  <link rel="modulepreload" href="js/games/board/hideout.js">
+  <link rel="modulepreload" href="js/games/board/howto-ui.js">
+  <link rel="modulepreload" href="js/games/board/howto.js">
+  <link rel="modulepreload" href="js/games/board/janggi.js">
+  <link rel="modulepreload" href="js/games/board/jungle.js">
+  <link rel="modulepreload" href="js/games/board/lines.js">
+  <link rel="modulepreload" href="js/games/board/morris.js">
+  <link rel="modulepreload" href="js/games/board/paper-ui.js">
+  <link rel="modulepreload" href="js/games/board/paper/blackhole.js">
+  <link rel="modulepreload" href="js/games/board/paper/bridges.js">
+  <link rel="modulepreload" href="js/games/board/paper/callrow.js">
+  <link rel="modulepreload" href="js/games/board/paper/chain.js">
+  <link rel="modulepreload" href="js/games/board/paper/dandelion.js">
+  <link rel="modulepreload" href="js/games/board/paper/grapes.js">
+  <link rel="modulepreload" href="js/games/board/paper/knights.js">
+  <link rel="modulepreload" href="js/games/board/paper/lasso.js">
+  <link rel="modulepreload" href="js/games/board/paper/order.js">
+  <link rel="modulepreload" href="js/games/board/paper/sticks.js">
+  <link rel="modulepreload" href="js/games/board/paper/superxo.js">
+  <link rel="modulepreload" href="js/games/board/paper/triangle.js">
+  <link rel="modulepreload" href="js/games/board/shobu.js">
+  <link rel="modulepreload" href="js/games/board/shogi.js">
+  <link rel="modulepreload" href="js/games/board/triarmy-art.js">
+  <link rel="modulepreload" href="js/games/board/triarmy.js">
+  <link rel="modulepreload" href="js/games/board/ui.js">
+  <link rel="modulepreload" href="js/games/board/walls.js">
+  <link rel="modulepreload" href="js/games/board/xiangqi.js">
+  <link rel="modulepreload" href="js/games/card/bot.js">
+  <link rel="modulepreload" href="js/games/card/deck.js">
+  <link rel="modulepreload" href="js/games/card/engine.js">
+  <link rel="modulepreload" href="js/games/card/ui.js">
+  <link rel="modulepreload" href="js/games/catalog.js">
+  <link rel="modulepreload" href="js/games/deck/baicao.js">
+  <link rel="modulepreload" href="js/games/deck/baucua.js">
+  <link rel="modulepreload" href="js/games/deck/bot.js">
+  <link rel="modulepreload" href="js/games/deck/cards.js">
+  <link rel="modulepreload" href="js/games/deck/casino.js">
+  <link rel="modulepreload" href="js/games/deck/cheat.js">
+  <link rel="modulepreload" href="js/games/deck/court.js">
+  <link rel="modulepreload" href="js/games/deck/engine.js">
+  <link rel="modulepreload" href="js/games/deck/feast.js">
+  <link rel="modulepreload" href="js/games/deck/hearts.js">
+  <link rel="modulepreload" href="js/games/deck/letter.js">
+  <link rel="modulepreload" href="js/games/deck/maubinh.js">
+  <link rel="modulepreload" href="js/games/deck/odds.js">
+  <link rel="modulepreload" href="js/games/deck/phom.js">
+  <link rel="modulepreload" href="js/games/deck/poker-help.js">
+  <link rel="modulepreload" href="js/games/deck/poker.js">
+  <link rel="modulepreload" href="js/games/deck/sam.js">
+  <link rel="modulepreload" href="js/games/deck/tienlen.js">
+  <link rel="modulepreload" href="js/games/deck/ui.js">
+  <link rel="modulepreload" href="js/games/deck/xidach.js">
+  <link rel="modulepreload" href="js/games/dice/bot.js">
+  <link rel="modulepreload" href="js/games/dice/deca.js">
+  <link rel="modulepreload" href="js/games/dice/farkle.js">
+  <link rel="modulepreload" href="js/games/dice/knuckle.js">
+  <link rel="modulepreload" href="js/games/dice/lib.js">
+  <link rel="modulepreload" href="js/games/dice/qwinto.js">
+  <link rel="modulepreload" href="js/games/dice/qwixx.js">
+  <link rel="modulepreload" href="js/games/dice/rails-ui.js">
+  <link rel="modulepreload" href="js/games/dice/rails.js">
+  <link rel="modulepreload" href="js/games/dice/screens.js">
+  <link rel="modulepreload" href="js/games/dice/tenzi-ui.js">
+  <link rel="modulepreload" href="js/games/dice/tenzi.js">
+  <link rel="modulepreload" href="js/games/dice/yacht.js">
+  <link rel="modulepreload" href="js/games/domino/bot.js">
+  <link rel="modulepreload" href="js/games/domino/forty.js">
+  <link rel="modulepreload" href="js/games/domino/screens.js">
+  <link rel="modulepreload" href="js/games/domino/train.js">
+  <link rel="modulepreload" href="js/games/egg/bot.js">
+  <link rel="modulepreload" href="js/games/egg/cards.js">
+  <link rel="modulepreload" href="js/games/egg/engine.js">
+  <link rel="modulepreload" href="js/games/egg/ui.js">
+  <link rel="modulepreload" href="js/games/fun/arcade-art.js">
+  <link rel="modulepreload" href="js/games/fun/arcade-ui.js">
+  <link rel="modulepreload" href="js/games/fun/arcade.js">
+  <link rel="modulepreload" href="js/games/fun/bluffdeck.js">
+  <link rel="modulepreload" href="js/games/fun/bluffpoker.js">
+  <link rel="modulepreload" href="js/games/fun/bomb.js">
+  <link rel="modulepreload" href="js/games/fun/bot.js">
+  <link rel="modulepreload" href="js/games/fun/case-bot.js">
+  <link rel="modulepreload" href="js/games/fun/case-ui.js">
+  <link rel="modulepreload" href="js/games/fun/case.js">
+  <link rel="modulepreload" href="js/games/fun/codes.js">
+  <link rel="modulepreload" href="js/games/fun/conquest-bot.js">
+  <link rel="modulepreload" href="js/games/fun/conquest-map.js">
+  <link rel="modulepreload" href="js/games/fun/conquest-ui.js">
+  <link rel="modulepreload" href="js/games/fun/conquest.js">
+  <link rel="modulepreload" href="js/games/fun/content.js">
+  <link rel="modulepreload" href="js/games/fun/croc.js">
+  <link rel="modulepreload" href="js/games/fun/dash.js">
+  <link rel="modulepreload" href="js/games/fun/domino.js">
+  <link rel="modulepreload" href="js/games/fun/dots.js">
+  <link rel="modulepreload" href="js/games/fun/draw.js">
+  <link rel="modulepreload" href="js/games/fun/engine.js">
+  <link rel="modulepreload" href="js/games/fun/estate.js">
+  <link rel="modulepreload" href="js/games/fun/faces-ui.js">
+  <link rel="modulepreload" href="js/games/fun/faces.js">
+  <link rel="modulepreload" href="js/games/fun/gofish.js">
+  <link rel="modulepreload" href="js/games/fun/gold.js">
+  <link rel="modulepreload" href="js/games/fun/greed-ui.js">
+  <link rel="modulepreload" href="js/games/fun/greed.js">
+  <link rel="modulepreload" href="js/games/fun/guess.js">
+  <link rel="modulepreload" href="js/games/fun/gunpoker.js">
+  <link rel="modulepreload" href="js/games/fun/halma.js">
+  <link rel="modulepreload" href="js/games/fun/hidden-pick.js">
+  <link rel="modulepreload" href="js/games/fun/hop.js">
+  <link rel="modulepreload" href="js/games/fun/ice.js">
+  <link rel="modulepreload" href="js/games/fun/island-bot.js">
+  <link rel="modulepreload" href="js/games/fun/island-map.js">
+  <link rel="modulepreload" href="js/games/fun/island-ui.js">
+  <link rel="modulepreload" href="js/games/fun/island.js">
+  <link rel="modulepreload" href="js/games/fun/jumble.js">
+  <link rel="modulepreload" href="js/games/fun/land-bot.js">
+  <link rel="modulepreload" href="js/games/fun/land-ui.js">
+  <link rel="modulepreload" href="js/games/fun/land.js">
+  <link rel="modulepreload" href="js/games/fun/liardice.js">
+  <link rel="modulepreload" href="js/games/fun/loto.js">
+  <link rel="modulepreload" href="js/games/fun/ludo.js">
+  <link rel="modulepreload" href="js/games/fun/mahjong.js">
+  <link rel="modulepreload" href="js/games/fun/memory.js">
+  <link rel="modulepreload" href="js/games/fun/oanquan.js">
+  <link rel="modulepreload" href="js/games/fun/oldmaid.js">
+  <link rel="modulepreload" href="js/games/fun/pirate.js">
+  <link rel="modulepreload" href="js/games/fun/puzzles.js">
+  <link rel="modulepreload" href="js/games/fun/quiz.js">
+  <link rel="modulepreload" href="js/games/fun/rebus.js">
+  <link rel="modulepreload" href="js/games/fun/roles.js">
+  <link rel="modulepreload" href="js/games/fun/ships-ui.js">
+  <link rel="modulepreload" href="js/games/fun/ships.js">
+  <link rel="modulepreload" href="js/games/fun/slap.js">
+  <link rel="modulepreload" href="js/games/fun/songs-ui.js">
+  <link rel="modulepreload" href="js/games/fun/songs.js">
+  <link rel="modulepreload" href="js/games/fun/spot.js">
+  <link rel="modulepreload" href="js/games/fun/stack.js">
+  <link rel="modulepreload" href="js/games/fun/tamcuc.js">
+  <link rel="modulepreload" href="js/games/fun/tower.js">
+  <link rel="modulepreload" href="js/games/fun/toys-ui.js">
+  <link rel="modulepreload" href="js/games/fun/trap.js">
+  <link rel="modulepreload" href="js/games/fun/truthdare.js">
+  <link rel="modulepreload" href="js/games/fun/tusac-ui.js">
+  <link rel="modulepreload" href="js/games/fun/tusac.js">
+  <link rel="modulepreload" href="js/games/fun/twotruths.js">
+  <link rel="modulepreload" href="js/games/fun/ui.js">
+  <link rel="modulepreload" href="js/games/fun/util.js">
+  <link rel="modulepreload" href="js/games/fun/wall-core.js">
+  <link rel="modulepreload" href="js/games/fun/wall-ui.js">
+  <link rel="modulepreload" href="js/games/fun/wall.js">
+  <link rel="modulepreload" href="js/games/fun/wave.js">
+  <link rel="modulepreload" href="js/games/fun/west-bot.js">
+  <link rel="modulepreload" href="js/games/fun/west-ui.js">
+  <link rel="modulepreload" href="js/games/fun/west.js">
+  <link rel="modulepreload" href="js/games/fun/whomost.js">
+  <link rel="modulepreload" href="js/games/fun/wordbank.js">
+  <link rel="modulepreload" href="js/games/fun/wordrace-ui.js">
+  <link rel="modulepreload" href="js/games/fun/wordrace.js">
+  <link rel="modulepreload" href="js/games/fun/xqcards-ui.js">
+  <link rel="modulepreload" href="js/games/fun/xqmahjong.js">
+  <link rel="modulepreload" href="js/games/liar/liar.js">
+  <link rel="modulepreload" href="js/games/liar/ui.js">
+  <link rel="modulepreload" href="js/games/liar/words.js">
+  <link rel="modulepreload" href="js/games/solo/cards.js">
+  <link rel="modulepreload" href="js/games/solo/dominocell.js">
+  <link rel="modulepreload" href="js/games/solo/dungeon.js">
+  <link rel="modulepreload" href="js/games/solo/engine.js">
+  <link rel="modulepreload" href="js/games/solo/freecell.js">
+  <link rel="modulepreload" href="js/games/solo/klondike.js">
+  <link rel="modulepreload" href="js/games/solo/merge.js">
+  <link rel="modulepreload" href="js/games/solo/mines.js">
+  <link rel="modulepreload" href="js/games/solo/pairs.js">
+  <link rel="modulepreload" href="js/games/solo/sudoku.js">
+  <link rel="modulepreload" href="js/games/tay/bot.js">
+  <link rel="modulepreload" href="js/games/tay/bot2.js">
+  <link rel="modulepreload" href="js/games/tay/cuttle.js">
+  <link rel="modulepreload" href="js/games/tay/flags.js">
+  <link rel="modulepreload" href="js/games/tay/fox.js">
+  <link rel="modulepreload" href="js/games/tay/haggis.js">
+  <link rel="modulepreload" href="js/games/tay/lib.js">
+  <link rel="modulepreload" href="js/games/tay/ninety.js">
+  <link rel="modulepreload" href="js/games/tay/parade.js">
+  <link rel="modulepreload" href="js/games/tay/rats.js">
+  <link rel="modulepreload" href="js/games/tay/regicide.js">
+  <link rel="modulepreload" href="js/games/tay/rummi.js">
+  <link rel="modulepreload" href="js/games/tay/safari.js">
+  <link rel="modulepreload" href="js/games/tay/screens.js">
+  <link rel="modulepreload" href="js/games/tay/screens2.js">
+  <link rel="modulepreload" href="js/games/tay/second.js">
+  <link rel="modulepreload" href="js/games/tay/skull.js">
+  <link rel="modulepreload" href="js/games/tay/spy.js">
+  <link rel="modulepreload" href="js/games/tay/tichu.js">
+  <link rel="modulepreload" href="js/games/tay/trio.js">
+  <link rel="modulepreload" href="js/games/tay/wine.js">
+  <link rel="modulepreload" href="js/games/wolf/balance.js">
+  <link rel="modulepreload" href="js/games/wolf/bot.js">
+  <link rel="modulepreload" href="js/games/wolf/engine.js">
+  <link rel="modulepreload" href="js/games/wolf/events.js">
+  <link rel="modulepreload" href="js/games/wolf/onenight.js">
+  <link rel="modulepreload" href="js/games/wolf/roles.js">
+  <link rel="modulepreload" href="js/games/wolf/setup.js">
+  <link rel="modulepreload" href="js/games/wolf/ui.js">
+  <link rel="modulepreload" href="js/games/wolf/village-ui.js">
+  <link rel="modulepreload" href="js/games/wolf/village.js">
+  <link rel="modulepreload" href="js/help.js">
+  <link rel="modulepreload" href="js/net.js">
+  <link rel="modulepreload" href="js/news.js">
+  <link rel="modulepreload" href="js/pics.js">
+  <link rel="modulepreload" href="js/piles.js">
+  <link rel="modulepreload" href="js/seats.js">
+  <link rel="modulepreload" href="js/series.js">
+  <link rel="modulepreload" href="js/ui.js">
+  <!-- /preload -->
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/dist/qrcode.js" integrity="sha384-e9EFD6BGC90bkW9aDV5xbbBfzwN7G8YImHao2lfLVKV/hPB0E0go+H3I64h7oHtA" crossorigin="anonymous" defer></script>
   <script type="module" src="js/app.js"></script>
 </head>
 <body>
-  <main id="app"><p class="muted">Đang tải...</p></main>
+  <main id="app">
+    <div class="splash" role="status">
+      <svg viewBox="0 0 300 150" aria-hidden="true">
+        <circle cx="246" cy="28" r="13" fill="#f4e7bd"/><circle cx="240" cy="24" r="12" fill="#14131a"/>
+        <path d="M22 134V84l29-27 29 27v50z" fill="#3f5f7f"/><path d="M14 88 51 55l37 33-6 7-31-28-31 28z" fill="#2c455f"/>
+        <path d="M212 134V78l32-29 32 29v56z" fill="#47765a"/><path d="M204 82 244 47l40 35-6 7-34-30-34 30z" fill="#2f5440"/>
+        <path d="M98 134V62l47-43 47 43v72z" fill="#d9573e"/><path d="M86 70 145 17l59 53-8 9-51-46-51 46z" fill="#9c3527"/>
+        <path d="M133 134v-32h24v32z" fill="#5f241b"/><circle cx="152" cy="119" r="1.800" fill="#ffd76a"/>
+        <path class="lit" d="M34 98h14v14H34z"/><path class="lit l2" d="M56 98h14v14H56z"/><path class="lit l3" d="M110 74h17v17h-17z"/><path class="lit l4" d="M163 74h17v17h-17z"/><path class="lit l5" d="M224 93h14v14h-14z"/><path class="lit l6" d="M250 93h14v14h-14z"/>
+        <path d="M4 134h292" stroke="#4a4658" stroke-width="3"/>
+      </svg>
+      <strong>Xóm Chơi</strong>
+      <span>Đang mở trò chơi...</span>
+      <a href="">Mạng chậm quá, thử tải lại</a>
+    </div>
+  </main>
 </body>
 </html>
