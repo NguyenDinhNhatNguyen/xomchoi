@@ -89,3 +89,12 @@ test('Hết giờ ở pha nào cũng đi tiếp tới hết ván', () => {
 test('Chọn vụ: vụ chưa chơi, vụ chỉ định, chơi hết thì bốc lại', () => {
   const at = (o) => start(undefined, { caseNo: 'auto', ...o }).g.case; assert.equal(at({}), 0); assert.equal(at({ skip: [0, 1] }), 2); assert.equal(at({ caseNo: 7, skip: [7] }), 7); assert.ok(at({ skip: [...CASES.keys()] }) < 12);
 });
+test('Hình vẽ dày nhất vẫn lọt giới hạn 8000 ký tự của inbox trong database.rules.json', () => {
+  const strokes = Array.from({ length: W.MAX_STROKES }, (_, k) => ({ c: k % 5, pts: Array.from({ length: W.MAX_POINTS }, (_, i) => [Math.round(500 + 480 * Math.sin(i / 3 + k)), Math.round(500 + 480 * Math.cos(i / 2 + k))]) }));
+  const ink = W.pack(strokes), act = { kind: 'answer', ink };
+  assert.ok(JSON.stringify({ round: 99, n: 1798694452495, act }).length <= 8000, `${ink.length}`);
+  const s = submit(run(start(undefined, {}, ['free']), EV, ...both('free')), 'w', act), got = s.g.clues[0].strokes;
+  assert.equal(got.length, W.MAX_STROKES); assert.deepEqual(got.map((x) => x.c), strokes.map((x) => x.c)); got.forEach((x, i) => { assert.deepEqual(x.pts[0], strokes[i].pts[0]); assert.deepEqual(x.pts.at(-1), strokes[i].pts.at(-1)); });
+  const small = [{ c: 2, pts: [[0, 0], [1000, 7], [35, 999]] }, { c: 0, pts: [[5, 5]] }]; assert.deepEqual(W.unpack(W.pack(small)), small, 'hình thưa thì giữ nguyên từng điểm');
+  for (const bad of ['', 'zzz', '0a', 5]) assert.throws(() => submit(run(start(undefined, {}, ['free']), EV, ...both('free')), 'w', { kind: 'answer', ink: bad }), Error, String(bad));
+});

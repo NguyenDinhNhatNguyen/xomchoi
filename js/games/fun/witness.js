@@ -8,6 +8,15 @@ export const MODES = [['normal', 'Vừa: 5 giờ mỗi vòng'], ['easy', 'Dễ: 
 export const RULES = [['live', 'Ngồi chung hoặc gọi video: thêm lá diễn bằng hành động', false]];
 export const SECONDS = [180, 300, 480, 120], ROUNDS = 3, HAND = 8;
 export const MAX_STROKES = 40, MAX_POINTS = 120, COLORS = ['#1b1b1f', '#c8322b', '#2558b8', '#2b8a4b', '#d08a1a'];
+// A drawing travels as one short text, because database.rules.json takes at most 8000 characters per message: colour, then 4 characters a point.
+const INK = 7000, two = (v) => v.toString(36).padStart(2, '0');
+export function pack(strokes) {
+  for (let keep = MAX_POINTS; ; keep = Math.floor(keep * 0.8)) { // too long: thin out every stroke evenly, both ends stay
+    const ink = strokes.map(({ c, pts }) => c + (pts.length <= keep ? pts : Array.from({ length: keep }, (_, i) => pts[Math.round((i * (pts.length - 1)) / (keep - 1))])).map(([x, y]) => two(x) + two(y)).join('')).join(',');
+    if (ink.length <= INK) return ink;
+  }
+}
+export const unpack = (ink) => String(ink).split(',').map((s) => ({ c: Number(s[0]), pts: /^\d(?:[0-9a-z]{4})+$/.test(s) ? s.slice(1).match(/.{4}/g).map((p) => [parseInt(p.slice(0, 2), 36), parseInt(p.slice(2), 36)]) : [] }));
 const HOURS = { easy: 6, normal: 5, hard: 4 }, WITNESS_SECONDS = 150;
 
 // NC5: type says how the witness answers. need: what the detectives fill in when they ask.
@@ -128,7 +137,7 @@ function answer(g, act) {
   if (act.kind === 'pass') return pinned(g, { none: true });
   if (act.kind !== 'answer') fail('Trả lời lá đang hỏi');
   if (t === 'draw') {
-    const s = Array.isArray(act.strokes) ? act.strokes : [];
+    const s = act.ink != null ? unpack(act.ink) : Array.isArray(act.strokes) ? act.strokes : [];
     if (!s.length || s.length > (x.max ?? MAX_STROKES)) fail(x.max ? `Vẽ từ 1 tới ${x.max} nét` : 'Vẽ một hình trước');
     const strokes = s.map((k) => ({ c: COLORS[Number(k?.c)] ? Number(k.c) : 0, pts: Array.isArray(k?.pts) ? k.pts.slice(0, MAX_POINTS) : [] }));
     if (strokes.some((k) => !k.pts.length || k.pts.some((p) => !Array.isArray(p) || p.length !== 2 || p.some((v) => !Number.isInteger(v) || v < 0 || v > 1000)))) fail('Nét vẽ không hợp lệ');
