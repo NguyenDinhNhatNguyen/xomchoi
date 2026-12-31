@@ -15,7 +15,7 @@ const VALUE = {
 const DEPTH = { easy: 1, medium: 2, hard: 3 };
 const WIN = 1e6;
 // Checking for mate means generating every reply: in these games only do it after a checking move.
-const MATE_BY_CHECK = ['chess', 'xiangqi', 'shogi', 'janggi'];
+const MATE_BY_CHECK = ['chess', 'xiangqi', 'shogi', 'janggi', 'dongson'];
 const hidden = (s) => s.kind === 'banqi' || s.kind === 'army' || ['dark', 'fog'].includes(s.opts?.mode);
 const pickRandom = (list, rng) => list[Math.floor(rng() * list.length)];
 
@@ -51,10 +51,10 @@ function material(kind, g, side) {
 
 function searchMove(v, s, side, list, level, rng, budgetMs) {
   if (level === 'easy' && rng() < 0.35) return pickRandom(list, rng).key;
-  const deadline = Date.now() + budgetMs;
+  const deadline = Date.now() + budgetMs, root = v.known?.(s.g, side) ?? s.g;
   const order = (ms) => [...ms].sort((a, b) => (b.cap ? 1 : 0) - (a.cap ? 1 : 0));
   let timeUp = false;
-  const lazy = MATE_BY_CHECK.includes(s.kind) && !['anti', 'atomic', 'hill', 'three', 'race'].includes(s.g.mode); // those can be won without a check
+  const lazy = MATE_BY_CHECK.includes(s.kind) && !['anti', 'atomic', 'hill', 'keep', 'three', 'race'].includes(s.g.mode); // those can be won without a check
   const score = (g, me, depth, alpha, beta, chk = true) => {
     const e = !lazy || chk ? v.end(g) : null; // shortcut: misses draws by repetition or stalemate after a quiet move, fine for a casual bot
     if (e) return e.winner == null ? 0 : (e.winner === me ? WIN + depth : -WIN - depth);
@@ -66,7 +66,7 @@ function searchMove(v, s, side, list, level, rng, budgetMs) {
     for (const m of order((v.quick ?? v.moves)(g, me))) {
       if (Date.now() > deadline) { timeUp = true; break; }
       const r = v.apply(g, me, m.key);
-      const val = -score(r.g, 1 - me, depth - 1, -beta, -alpha, r.check);
+      const val = -score(r.g, 1 - me, depth - 1, -beta, -alpha, r.check || r.done);
       if (val > best) best = val;
       if (best > alpha) alpha = best;
       if (alpha >= beta) break;
@@ -78,8 +78,8 @@ function searchMove(v, s, side, list, level, rng, budgetMs) {
     let top = -Infinity, pick = [];
     for (const m of order(list)) {
       if (pick.length && Date.now() > deadline) { timeUp = true; break; }
-      const r = v.apply(s.g, side, m.key);
-      const val = -score(r.g, 1 - side, d - 1, -Infinity, Infinity, r.check);
+      const r = v.apply(root, side, m.key);
+      const val = -score(r.g, 1 - side, d - 1, -Infinity, Infinity, r.check || r.done);
       if (timeUp && d > 1) break;
       if (val > top + 1e-9) { top = val; pick = [m.key]; } else if (Math.abs(val - top) < 1e-9) pick.push(m.key);
     }

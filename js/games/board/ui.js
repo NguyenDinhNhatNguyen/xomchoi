@@ -4,6 +4,7 @@ import { saveSetup, loadSetup } from '../../series.js';
 import { paperPiece, paperLines, paperTop, paperShape, paperCell, trace, setSince, compass, windName, rowHeads, matchTable } from './paper-ui.js';
 import { triPiece, triMap, triZone } from './triarmy-art.js';
 import { hidePiece } from './hideout-art.js';
+import { vietPiece, vietBoard } from './viet-art.js';
 import { now as roomNow } from '../../clock.js';
 import * as net from '../../net.js';
 import { h, show, toast, coach, confirmBox, logBox, callout, icon } from '../../ui.js';
@@ -20,6 +21,7 @@ import { isBot, botControls, botRunner } from '../../bots.js';
 
 const CLOCKS = [[5, '5 phút'], [10, '10 phút'], [15, '15 phút'], [30, '30 phút'], [0, 'Không giới hạn']];
 const REASON = {
+  zero: 'bắt được quân 0', enough: 'ăn đủ điểm', count: 'hết số nước, tính điểm', repeatCount: 'lặp thế 3 lần, tính điểm', sun: 'ăn được Mặt Trời', palace: 'Tiến Cung thành công', bareGod: 'một bên chỉ còn Thần', fiftySoldier: 'mỗi bên 50 nước không ăn quân, không đi Bộ hay Đinh', keep: 'Vua giữ cao điểm qua 2 lượt',
   general: 'bắt được Tư lệnh', noair: 'diệt hết Không quân', nonavy: 'diệt hết Hải quân', noland: 'diệt hết quân bộ chủ lực', warpoints: '100 lượt không ăn quân, so điểm',
   five: 'đủ 5 quân liền', full: 'bàn đã đầy', mate: 'bên kia hết nước đi', perpetual: 'chiếu mãi',
   repeat: 'lặp thế cờ', quiet: 'quá lâu không có quân nào bị ăn', time: 'hết giờ', resign: 'đầu hàng', agreed: 'hai bên đồng ý hòa',
@@ -66,7 +68,8 @@ export function pieceEl(kind, c, cx, cy, S, at) {
   const txt = (t, cls, extra = {}) => svg('text', { x: cx, y: cy, class: `ptext ${cls}`, ...extra }, t);
   if (c.k === 'knight') return [txt('♞\uFE0E', `chessman p${c.s}`)];
   if (c.k) return paperPiece(c, cx, cy, S, kind, at);
-  if (kind === 'chess') return [txt((SOLID[c.t] ?? c.t) + '\uFE0E', `chessman p${c.s}`)];
+  if (kind === 'chess') return [txt((SOLID[c.t] ?? c.t) + '\uFE0E', `chessman p${c.s}`), c.shield && svg('circle', { cx, cy, r: S * 0.44, class: 'shielded' })].filter(Boolean);
+  if (['maths', 'sun', 'dongson'].includes(kind)) return vietPiece(kind, c, cx, cy, S);
   if (kind === 'shogi') {
     const k = KOMA_SIZE[c.t] ?? 0.9, w = S * 0.8 * k, hh = S * 0.9 * k;
     const pts = [[0, -hh / 2], [w * 0.38, -hh * 0.32], [w / 2, hh / 2], [-w / 2, hh / 2], [-w * 0.38, -hh * 0.32]].map(([x, y]) => `${cx + x},${cy + y}`).join(' ');
@@ -118,6 +121,7 @@ export function mount(root, ctx) {
   const base = `rooms/${ctx.code}`;
   let pub = null, mine = null, game = null, sel = null, trail = [], choice = null, zones = false, zoom = false, scroll = [0, 0];
   let paper = null, fall = { id: null, at: 0 };
+  let useCard = false; // Giữ cao điểm: showing the moves of the secret card
   let aim = null, picked = null, shown = { id: null, at: 0 }; // wind or line pointed at, matches picked up, when the last move arrived. Above: endless caro: box and last mark already shown; Thả quân: the chip still falling
   const kind0 = VARIANTS[ctx.initial] ? ctx.initial : 'xiangqi';
   const setup = { kind: kind0, mode: VARIANTS[kind0].MODES?.[0]?.[0] ?? 'standard', clock: 10, block: true, a: null, b: null };
@@ -198,7 +202,7 @@ export function mount(root, ctx) {
   const backToLobby = () => { setup.a = setup.b = null; return net.set(`${base}/public`, JSON.stringify({ phase: 'lobby', round: pub?.round || 0 })); };
 
   // ---------- player ----------
-  const send = (act) => { sel = null; trail = []; choice = null; aim = picked = null; net.set(`${base}/inbox/${ctx.uid}`, JSON.stringify({ round: mine.round, n: Date.now(), act })); };
+  const send = (act) => { sel = null; trail = []; choice = null; useCard = false; aim = picked = null; net.set(`${base}/inbox/${ctx.uid}`, JSON.stringify({ round: mine.round, n: Date.now(), act })); };
 
   function renderLobby() {
     const online = Object.entries(ctx.players()).filter(([, p]) => p.online).sort((a, b) => a[1].joinedAt - b[1].joinedAt).map(([u]) => u);
@@ -352,6 +356,7 @@ export function mount(root, ctx) {
     } else if (b.grid === 'wall') {
       // nothing: the grooves are drawn as cells
     } else {
+      g.append(...vietBoard(kind, b, pos, S));
       for (let i = 0; i <= b.w; i++) g.append(svg('line', { x1: pad + i * S, y1: pad, x2: pad + i * S, y2: pad + b.h * S, class: 'bline' }));
       for (let i = 0; i <= b.h; i++) g.append(svg('line', { x1: pad, y1: pad + i * S, x2: pad + b.w * S, y2: pad + i * S, class: 'bline' }));
     }
@@ -487,6 +492,7 @@ export function mount(root, ctx) {
 
   // Say what a tap does: placing games only drop stones, others move pieces, some do both.
   function moveHint(ms) {
+    if (useCard) return ms[0].from == null ? 'Bấm nút bên dưới bàn để bật lá.' : ms[0].card === 'B' ? 'Chạm Tượng, rồi chạm ô cuối của đường chéo.' : 'Chạm Mã, rồi chạm Tốt muốn đổi chỗ.';
     const said = (mine?.board ?? pub.board).hint;
     if (said) return said;
     const drops = ms.some((m) => m.from == null && m.to != null), walks = ms.some((m) => m.from != null);
@@ -527,7 +533,11 @@ export function mount(root, ctx) {
   function draw() {
     updateClocks();
     if (!pub || pub.phase === 'lobby') return renderLobby();
-    const me = mine && pub.seats.includes(ctx.uid) ? mine : null;
+    const got = mine && pub.seats.includes(ctx.uid) ? mine : null, card = got?.board.card, cardMoves = card ? got.moves.filter((m) => m.card) : [];
+    if (!cardMoves.length) useCard = false;
+    const me = card ? { ...got, moves: useCard ? cardMoves : got.moves.filter((m) => !m.card) } : got;
+    const cardBox = card && h('div', { class: `secret${card.used ? ' spent' : ''}` }, h('strong', {}, `Lá bí mật của bạn: ${card.name}`), h('span', {}, card.used ? 'Đã dùng.' : card.text),
+      !card.used && pub.toMove.includes(me.side) && h('button', { disabled: !cardMoves.length, 'aria-pressed': String(useCard), onclick: () => { useCard = !useCard; sel = null; choice = null; render(); } }, useCard ? 'Thôi, đi quân thường' : cardMoves.length ? 'Dùng lá này (mất lượt)' : 'Chưa dùng được lúc này'));
     let { b, moves: free } = sheet(me?.board ?? pub.board, me && pub.phase === 'play' && pub.toMove.includes(me.side));
     if (b.swap) free = b.swap.flatMap((from) => (b.cells[from] ? b.swap.filter((to) => to !== from).map((to) => ({ key: `${from}-${to}`, from, to })) : []));
     const step = `${pub.round}:${pub.step}:${pub.phase}`;
@@ -556,7 +566,7 @@ export function mount(root, ctx) {
     return show(root, players(),
       !me && h('p', { class: 'muted' }, 'Bạn đang xem ván này.'),
       me && coach(myTurn ? `Tới lượt bạn. ${moveHint(me.moves ?? [])}${b.cells.some((c) => c?.s === 'h') ? ' Chạm quân úp để lật.' : ''}` : 'Chờ bên kia đi...', myTurn),
-      offerBox, b.note && h('p', { class: 'box' }, b.note), ...board, choiceBox,
+      offerBox, b.note && h('p', { class: 'box' }, b.note), cardBox, ...board, choiceBox,
       me && !b.heads && !b.wind && !b.land && me.moves.some(isButton) && h('div', { class: 'row' },
         me.moves.filter(isButton).map((m) => h('button', { class: m.key === 'agree' || m.key === 'end' || m.key === 'ready' ? 'primary' : '', onclick: () => send({ kind: 'move', key: m.key }) }, m.label))),
       me && h('div', { class: 'row' },

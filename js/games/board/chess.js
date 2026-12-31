@@ -5,7 +5,7 @@ export const id = 'chess';
 export const name = 'Cờ vua';
 export const SIDES = ['Trắng', 'Đen'];
 export const MODES = [['standard', 'Cổ điển'], ['960', 'Cờ vua 960'], ['fog', 'Sương mù'],
-  ['anti', 'Cờ vua ngược: mất hết quân thì thắng'], ['atomic', 'Cờ vua nổ: ăn quân thì nổ'], ['hill', 'Vua lên đồi: đưa Vua vào giữa bàn'], ['three', 'Chiếu ba lần là thắng'], ['race', 'Đua Vua về hàng 8']];
+  ['anti', 'Cờ vua ngược: mất hết quân thì thắng'], ['atomic', 'Cờ vua nổ: ăn quân thì nổ'], ['hill', 'Vua lên đồi: đưa Vua vào giữa bàn'], ['keep', 'Giữ cao điểm: Vua trụ ở giữa 2 lượt, mỗi bên một lá bí mật'], ['three', 'Chiếu ba lần là thắng'], ['race', 'Đua Vua về hàng 8']];
 const HILL = [27, 28, 35, 36]; // V15: d5 e5 d4 e4 // a list: numeric object keys would sort first
 // White uses outline shapes, Black solid ones: ♟ can draw as an emoji that ignores CSS fill, so colour can't tell sides apart.
 const GLYPH = [{ K: '♔', Q: '♕', R: '♖', B: '♗', N: '♘', P: '♙' }, { K: '♚', Q: '♛', R: '♜', B: '♝', N: '♞', P: '♟' }];
@@ -56,6 +56,13 @@ function back960(rng) {
   return row.join('');
 }
 
+// V18-V21 Giữ cao điểm: each side draws one secret card, used once, and using it takes the turn.
+export const CARDS = {
+  B: ['Tượng hi sinh', 'Một con Tượng của bạn chạy hết một đường chéo. Quân nào trên đường cũng mất, kể cả quân mình, rồi Tượng cũng mất.'],
+  R: ['Xe bất tử', 'Chỉ dùng khi bạn còn đúng một Xe. Quân đầu tiên ăn Xe đó sẽ bị diệt, Xe còn nguyên.'],
+  N: ['Mã ẩn mình', 'Một con Mã đổi chỗ với một Tốt bất kỳ của bạn.'],
+};
+export const RULES = [['killKing', 'Giữ cao điểm: Tượng hi sinh diệt được cả Vua đối thủ', false]];
 // V12: odds for the stronger player (White) in the standard start: [value, text, White's back row, castling].
 export const OPTIONS = [['odds', 'Chấp quân (Trắng bỏ bớt quân)', [['none', 'Không chấp'], ['n', 'Chấp Mã'], ['r', 'Chấp Xe'], ['q', 'Chấp Hậu']]]];
 const ODDS = { n: ['R1BQKBNR', 'KQkq'], r: ['1NBQKBNR', 'Kkq'], q: ['RNB1KBNR', 'KQkq'] };
@@ -63,13 +70,17 @@ export function create(opts = {}, rng = Math.random) {
   const mode = opts.mode ?? 'standard';
   if (mode === 'race') return parse('8/8/8/8/8/8/krbnNBRK/qrbnNBRQ w - -', { mode }); // V17
   if (mode === 'anti') return parse('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w - -', { mode });
+  if (mode === 'keep') {
+    const g = parse('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -', { mode });
+    return { ...g, cards: [0, 1].map(() => 'BRN'[Math.floor(rng() * 3)]), used: [false, false], held: [0, 0], killKing: !!opts.rules?.killKing };
+  }
   const o = ['standard', 'fog'].includes(mode) ? ODDS[opts.opt?.odds] : null;
   if (mode !== '960') return parse(`rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/${o?.[0] ?? 'RNBQKBNR'} w ${o?.[1] ?? 'KQkq'} -`, { mode });
   const b = back960(rng);
   return parse(`${b.toLowerCase()}/pppppppp/8/8/8/8/PPPPPPPP/${b} w KQkq -`, { mode });
 }
 
-const posKey = (g) => g.turn + g.cells.map((c) => (c ? (c.s ? c.p.toLowerCase() : c.p) : '.')).join('') + JSON.stringify(g.castle) + g.ep + (g.checks ?? '');
+const posKey = (g) => g.turn + g.cells.map((c) => (c ? (c.s ? c.p.toLowerCase() : c.p) : '.')).join('') + JSON.stringify(g.castle) + g.ep + (g.checks ?? '') + (g.used ? `${g.used}${g.cells.findIndex((c) => c?.sh)}` : '');
 
 const KN = [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]];
 const KG = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
@@ -167,8 +178,26 @@ function pseudo(g, s) {
   return out;
 }
 
+// V19-V21: what the secret card allows now.
+function cardMoves(g, s) {
+  const out = [], card = g.cards[s], { cells } = g, mine = (p) => cells.flatMap((c, i) => (c?.s === s && c.p === p ? [i] : []));
+  if (card === 'R') { const r = mine('R'); if (r.length === 1) out.push({ card, from: null, to: null, rook: r[0] }); }
+  if (card === 'N') for (const from of mine('N')) if (rowOf(from) % 7) for (const to of mine('P')) out.push({ card, from, to }); // a pawn never lands on the first or last row
+  if (card === 'B') for (const from of mine('B')) for (const [a, b] of BISHOP) {
+    const path = [];
+    for (let f = fileOf(from) + a, r = rowOf(from) + b; on(f, r); f += a, r += b) path.push(r * 8 + f);
+    if (path.length && !path.some((i) => cells[i]?.p === 'K' && (cells[i].s === s || !g.killKing))) out.push({ card, from, to: path.at(-1), path });
+  }
+  return out;
+}
+
 function make(g, m) {
-  const cells = [...g.cells], s = cells[m.from].s;
+  const cells = [...g.cells];
+  if (m.card === 'R') { cells[m.rook] = { ...cells[m.rook], sh: true }; return { cells, taken: null }; }
+  if (m.card === 'N') { [cells[m.from], cells[m.to]] = [cells[m.to], cells[m.from]]; return { cells, taken: null }; }
+  if (m.card) { const dead = m.path.filter((i) => cells[i]); for (const i of [m.from, ...m.path]) cells[i] = null; return { cells, taken: dead.length ? { p: dead.some((i) => g.cells[i].p === 'K') ? 'K' : 'x' } : null, dead: dead.length }; }
+  if (cells[m.to]?.sh && m.castle == null) { cells[m.from] = null; const { sh, ...rook } = cells[m.to]; cells[m.to] = rook; return { cells, taken: { p: 'x' }, repelled: true }; } // V20
+  const s = cells[m.from].s;
   let taken = cells[m.to];
   if (m.castle != null) {
     const king = cells[m.from], rook = cells[m.rook];
@@ -185,40 +214,48 @@ function make(g, m) {
   return { cells, taken, boom: boom && boom + 1 };
 }
 
-const keyOf = (m) => (m.castle != null ? (m.castle === 0 ? 'O-O' : 'O-O-O') : sqName(m.from) + sqName(m.to) + (m.promo ?? ''));
+const keyOf = (m) => (m.card ? `${m.card}:${m.from == null ? '' : sqName(m.from) + sqName(m.to)}` : m.castle != null ? (m.castle === 0 ? 'O-O' : 'O-O-O') : sqName(m.from) + sqName(m.to) + (m.promo ?? ''));
 
 export const toMove = (g) => (g.kingTaken != null ? [] : [g.turn]);
 
 export function moves(g, side) {
   if (side !== g.turn || g.kingTaken != null) return [];
   let list = pseudo(g, side);
+  if (g.cards && !g.used[side]) list = [...list, ...cardMoves(g, side)];
   if (anti(g)) { if (list.some((m) => m.cap)) list = list.filter((m) => m.cap); } // V13
   else if (!fog(g)) list = list.filter((m) => {
     const { cells } = make(g, m);
     if (atomic(g)) { if (kingSq(cells, side) < 0) return false; if (kingSq(cells, 1 - side) < 0) return true; }
+    if (g.cards && kingSq(cells, side) < 0) return false; // the king may not run into the shielded rook
     return !inCheck(g, cells, side) && !(g.mode === 'race' && inCheck(g, cells, 1 - side));
   });
-  return list.map((m) => ({ ...m, key: keyOf(m), label: m.promo ? PROMO[m.promo] : m.castle != null ? (m.castle === 0 ? 'Nhập thành cánh Vua' : 'Nhập thành cánh Hậu') : undefined }));
+  return list.map((m) => ({ ...m, key: keyOf(m), label: m.card === 'R' ? 'Bật Xe bất tử' : m.promo ? PROMO[m.promo] : m.castle != null ? (m.castle === 0 ? 'Nhập thành cánh Vua' : 'Nhập thành cánh Hậu') : undefined }));
 }
 
 export function apply(g, side, key) {
   const m = moves(g, side).find((x) => x.key === key);
   if (!m) throw new Error('Nước đi không hợp lệ');
-  const piece = g.cells[m.from];
-  const { cells, taken, boom } = make(g, m);
+  const piece = g.cells[m.from ?? m.rook];
+  const { cells, taken, boom, dead, repelled } = make(g, m);
   const castle = g.castle.map((c) => [...c]);
+  if (g.cards) for (const s of [0, 1]) for (const w of [0, 1]) if (castle[s][w] != null && (cells[castle[s][w]]?.p !== 'R' || cells[castle[s][w]].s !== s)) castle[s][w] = null;
   if (piece.p === 'K') castle[side] = [null, null];
   for (const s of [0, 1]) for (const w of [0, 1]) if (castle[s][w] === m.from || castle[s][w] === m.to) castle[s][w] = null;
   if (boom) for (const s of [0, 1]) for (const w of [0, 1]) if (castle[s][w] != null && cells[castle[s][w]]?.p !== 'R') castle[s][w] = null;
   const check = !fog(g) && inCheck(g, cells, 1 - side);
   const s = {
     ...g, cells, castle, turn: 1 - side, ep: m.double ? (m.from + m.to) / 2 : null,
-    half: piece.p === 'P' || taken ? 0 : g.half + 1, last: { from: m.from, to: m.castle != null ? m.kTo : m.to }, lastSide: side,
+    half: piece.p === 'P' || taken ? 0 : g.half + 1, last: { from: m.from ?? m.rook, to: m.castle != null ? m.kTo : m.to ?? m.rook }, lastSide: side,
     kingTaken: atomic(g) ? (kingSq(cells, 1 - side) < 0 ? side : null) : taken?.p === 'K' && !anti(g) ? side : null,
   };
   if (g.checks && check) s.checks = g.checks.map((n, k) => n + (k === side ? 1 : 0)); // V16
+  if (g.cards) { // V18: how many turns of the other side each king has stood through
+    s.used = g.used.map((x, k) => x || (k === side && !!m.card));
+    s.held = g.held.map((n, k) => (!HILL.includes(kingSq(cells, k)) ? 0 : k !== side ? n + 1 : HILL.includes(kingSq(g.cells, k)) ? n : 0));
+  }
   s.hist = [...g.hist, posKey(s)];
-  const text = m.castle != null ? m.label : `${NAME[piece.p]} ${sqName(m.from)}-${sqName(m.to)}${m.promo ? ` phong ${PROMO[m.promo]}` : ''}${boom ? `, nổ mất ${boom} quân` : ''}`;
+  const text = m.card ? `dùng lá ${CARDS[m.card][0]}: ${m.card === 'R' ? `Xe ở ${sqName(m.rook)}` : m.card === 'N' ? `Mã ${sqName(m.from)} đổi chỗ với Tốt ${sqName(m.to)}` : `Tượng chạy từ ${sqName(m.from)} tới ${sqName(m.to)}, ${dead ? `diệt ${dead} quân` : 'không trúng quân nào'}`}`
+    : repelled ? `${NAME[piece.p]} ${sqName(m.from)}-${sqName(m.to)}, gặp Xe bất tử nên bị diệt` : m.castle != null ? m.label : `${NAME[piece.p]} ${sqName(m.from)}-${sqName(m.to)}${m.promo ? ` phong ${PROMO[m.promo]}` : ''}${boom ? `, nổ mất ${boom} quân` : ''}`;
   return { g: s, cap: !!taken, check, text: fog(g) ? 'đã đi một nước' : text };
 }
 
@@ -232,6 +269,7 @@ function noMaterial(cells) {
 export function end(g) {
   if (g.kingTaken != null) return { winner: g.kingTaken, reason: atomic(g) ? 'boom' : 'king' }; // V9, V14
   if (g.mode === 'hill') { const s = [0, 1].find((x) => HILL.includes(kingSq(g.cells, x))); if (s != null) return { winner: s, reason: 'hill' }; }
+  if (g.held) { const s = [0, 1].find((x) => g.held[x] >= 2 && !inCheck(g, g.cells, x)); if (s != null) return { winner: s, reason: 'keep' }; } // V18
   if (g.checks) { const s = g.checks.findIndex((n) => n >= 3); if (s >= 0) return { winner: s, reason: 'checks' }; }
   if (g.mode === 'race') { // V17: when White arrives first, Black has one more move to arrive too
     const [w, b] = [0, 1].map((s) => rowOf(kingSq(g.cells, s)) === 0);
@@ -242,6 +280,7 @@ export function end(g) {
   if (!moves(g, g.turn).length) {
     if (anti(g)) return { winner: g.turn, reason: g.cells.some((c) => c?.s === g.turn) ? 'stuck' : 'lostAll' }; // V13
     if (fog(g)) return { winner: null, reason: 'stalemate' };
+    if (g.held && !inCheck(g, g.cells, g.turn)) return { winner: 1 - g.turn, reason: 'nomoves' }; // V18
     return inCheck(g, g.cells, g.turn) ? { winner: 1 - g.turn, reason: 'mate' } : { winner: null, reason: 'stalemate' };
   }
   if (g.hist.filter((k) => k === g.hist.at(-1)).length >= 3) return { winner: null, reason: 'repeat' };
@@ -254,6 +293,7 @@ const NOTE = {
   anti: 'Mất hết quân thì thắng. Ăn được quân thì bắt buộc phải ăn. Vua là quân thường, bị ăn cũng không sao.',
   atomic: 'Ăn quân thì nổ cả 8 ô quanh đó, trừ tốt đứng cạnh. Làm nổ Vua bên kia là thắng. Vua không được ăn quân.',
   hill: 'Đưa Vua vào một trong 4 ô vàng giữa bàn là thắng. Chiếu hết cũng thắng.',
+  keep: 'Đưa Vua vào 4 ô vàng rồi trụ qua 2 lượt của đối thủ là thắng. Chiếu hết, hoặc làm bên kia hết nước đi, cũng thắng.',
   three: 'Chiếu Vua bên kia đủ 3 lần là thắng. Chiếu hết cũng thắng.',
   race: 'Đưa Vua lên hàng 8 trước là thắng. Không ai được chiếu Vua bên kia. Trắng tới trước thì Đen còn một lượt.',
 };
@@ -263,10 +303,14 @@ export function aim(g, side, sum) {
   if (anti(g)) return -sum;
   const far = (s) => { const k = kingSq(g.cells, s); return k < 0 ? 9 : Math.max(Math.abs(fileOf(k) - 3.5), Math.abs(rowOf(k) - 3.5)); };
   if (g.mode === 'hill') return sum + 0.4 * (far(1 - side) - far(side));
+  if (g.held) return sum + 0.25 * (far(1 - side) - far(side)) + 3 * (g.held[side] - g.held[1 - side]);
   if (g.checks) return sum + 2.5 * (g.checks[side] ** 2 - g.checks[1 - side] ** 2);
   if (g.mode === 'race') return sum * 0.4 + 2 * (rowOf(kingSq(g.cells, 1 - side)) - rowOf(kingSq(g.cells, side)));
   return sum;
 }
+
+// For the bot: the position without what this side cannot know.
+export const known = (g, side) => (g.cards ? { ...g, used: g.used.map((x, k) => x || k !== side) } : g);
 
 // V8: squares a side sees in fog mode: its own pieces and everywhere they can move.
 function sight(g, s) {
@@ -277,11 +321,13 @@ function sight(g, s) {
 }
 
 export function view(g, side) {
-  const cell = (c) => (c ? { t: GLYPH[c.s][c.p], s: c.s } : null);
+  const cell = (c) => (c ? { t: GLYPH[c.s][c.p], s: c.s, ...(c.sh && { shield: true }) } : null);
   if (!fog(g)) {
     return {
       w: 8, h: 8, grid: 'checker', cells: g.cells.map(cell), last: g.last, check: inCheck(g, g.cells, g.turn) ? kingSq(g.cells, g.turn) : null,
-      ...(g.mode === 'hill' && { terrain: g.cells.map((_, i) => (HILL.includes(i) ? 'goal' : null)) }),
+      ...(g.held && { sideNames: SIDES.map((x, s) => `${x}${g.held[s] || HILL.includes(kingSq(g.cells, s)) ? `, giữ cao điểm ${Math.min(2, g.held[s])}/2` : ''}, ${g.used[s] ? 'đã dùng lá' : 'còn lá bí mật'}`),
+        ...(side != null && { card: { name: CARDS[g.cards[side]][0], text: CARDS[g.cards[side]][1], used: g.used[side] } }) }), // V18: only its owner sees the card
+      ...(['hill', 'keep'].includes(g.mode) && { terrain: g.cells.map((_, i) => (HILL.includes(i) ? 'goal' : null)) }),
       ...(g.mode === 'race' && { terrain: g.cells.map((_, i) => (i < 8 ? 'goal' : null)), noflip: true }),
       ...(g.checks && { sideNames: SIDES.map((x, s) => `${x}, đã chiếu ${g.checks[s]}/3`) }),
       ...(NOTE[g.mode] && { note: NOTE[g.mode] }),

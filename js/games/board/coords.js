@@ -20,6 +20,7 @@ export function coordsFor(kind, b) {
     case 'shogi': return [['x', 'top', (k) => String(b.w - k)], ['y', 'right', (k) => JP_NUM[k]]];
     case 'caro': if (b.box) return [['x', 'bottom', sheetX], ['x', 'top', sheetX], ['y', 'left', sheetY], ['y', 'right', sheetY]]; // falls through
     case 'go': return [['x', 'bottom', (k) => LETTERS[k]], ['x', 'top', (k) => LETTERS[k]], ['y', 'left', fromBottom], ['y', 'right', fromBottom]];
+    case 'dongson': return [['x', 'bottom', (k) => 'abcdefghk'[k]], ['y', 'left', fromBottom]]; // this game writes k, not i
     case 'hex': return [['x', 'top', abc], ['y', 'left', (k) => String(k + 1)]];
     case 'walls': return [['x', 'bottom', (k) => (k % 2 ? '' : abc(k / 2))], ['y', 'left', (k) => (k % 2 ? '' : String((b.h + 1) / 2 - k / 2))]];
     case 'sticks': return [['x', 'bottom', () => ''], ['y', 'left', (k) => `hàng ${k + 1}`]]; // rows are named, matches are not

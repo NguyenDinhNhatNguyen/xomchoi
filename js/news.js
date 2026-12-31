@@ -110,6 +110,8 @@ export function eggNews(prev, next, uid, you, lineText) {
 export function boardNews(prev, next, uid, you) {
   const out = same(prev, next) ? newLines(prev.lines, next.lines).filter((l) => l.check).map(() => say('Chiếu!', 'bad')) : [];
   if (next.kind === 'chess' && same(prev, next) && newLines(prev.lines, next.lines).some((l) => /nổ mất/.test(l.text))) out.push(say('Nổ!', 'bad'));
+  if (next.kind === 'chess' && same(prev, next)) for (const l of newLines(prev.lines, next.lines)) if (/^dùng lá|bất tử nên/.test(l.text)) out.push(say(cap(l.text), 'bad')); // Giữ cao điểm
+  if (next.kind === 'maths' && same(prev, next)) for (const l of newLines(prev.lines, next.lines)) if (l.cap) out.push(say(l.text.split('. ').at(-1)));
   if (next.kind === 'beasts' && same(prev, next)) for (const l of newLines(prev.lines, next.lines)) for (const m of l.text.matchAll(/, ([^,]+) sập bẫy/g)) out.push(say(`${m[1]} sập bẫy!`, 'bad'));
   if (next.kind === 'grapes' && same(prev, next) && prev.lines.length < 2 && next.lines.length === 2) out.push(say(`${you(next.seats[next.lines[1].side])} chọn sau nên đi trước`));
   if (next.kind === 'hideout' && same(prev, next)) for (const l of newLines(prev.lines, next.lines)) { const [, fight] = l.text.split(': '); if (fight) out.push(say(cap(fight))); }

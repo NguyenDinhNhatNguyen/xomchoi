@@ -1420,6 +1420,10 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Cờ vua ngược: mất hết quân, hoặc tới lượt mà hết nước đi, thì thắng. Ăn được thì phải ăn. Vua là quân thường, tốt phong được thành Vua, không có nhập thành.
 - Cờ vua nổ: ăn quân thì mất cả quân ăn, quân bị ăn và mọi quân ở 8 ô quanh đó, trừ tốt đứng cạnh. Vua không được ăn quân. Làm nổ Vua bên kia hoặc chiếu hết là thắng.
 - Vua lên đồi: đưa Vua vào một trong 4 ô d4, e4, d5, e5 cũng thắng.
+- Giữ cao điểm: đưa Vua vào một trong 4 ô d4, e4, d5, e5 và ở lại đó qua 2 lượt của đối thủ là thắng. Đang bị chiếu thì phải gỡ xong mới tính. Chiếu hết, hoặc làm bên kia hết nước đi, cũng thắng. Mỗi bên có một lá bí mật ngẫu nhiên, dùng một lần, dùng thì mất lượt.
+- Lá Tượng hi sinh: Tượng chạy hết một đường chéo, diệt mọi quân trên đường kể cả quân mình, rồi tự mất. Không chạy qua Vua. Chủ phòng tick thì diệt được cả Vua đối thủ.
+- Lá Xe bất tử: chỉ dùng khi còn đúng một Xe. Quân đầu tiên ăn Xe đó sẽ bị diệt, Xe còn nguyên.
+- Lá Mã ẩn mình: Mã đổi chỗ với một Tốt của mình.
 - Chiếu ba lần: chiếu đủ 3 lần cũng thắng. Hai quân cùng chiếu vẫn tính 1 lần.
 - Đua Vua: không có tốt, hai bên cùng xuất phát phía dưới. Không ai được chiếu Vua bên kia. Vua tới hàng 8 trước thì thắng. Trắng tới trước thì Đen còn một lượt, cũng tới thì hòa.
 - Truy đuổi quân mã: mỗi bên chỉ có một quân mã. Ô vừa rời đi bị gạch, không ai vào lại được. Bắt được mã kia, hoặc làm nó hết đường đi, là thắng.
@@ -1704,6 +1708,120 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Không ăn được quân còn úp.
 
 **Cần biết**
+- Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
+- Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
+
+## Cờ Toán Việt Nam
+
+**Mục tiêu**
+- Bắt quân 0 của đối thủ. Quân 0 đứng yên cả ván.
+
+**Một lượt**
+- Bàn 9 cột, 11 hàng. Mỗi bên có quân 1 tới 9 ở hàng cuối, quân 0 đứng trước quân 5. Đỏ đi trước.
+- Mỗi lượt đi một quân, hoặc ăn một quân.
+- Muốn ăn phải có hai quân của mình đứng sát nhau trên một đường thẳng hoặc chéo. Lấy số quân sau và số quân trước cộng, trừ, nhân hoặc chia. Kết quả là số ô tính từ quân trước tới quân bị ăn.
+- Đường từ quân trước tới quân bị ăn phải trống. Quân sau bay tới chỗ quân bị ăn, quân trước đứng yên.
+
+**Thắng thua**
+- Bắt được quân 0 là thắng ngay.
+- Hết nước đi thì thua.
+- Sau 300 nước, hoặc lặp thế 3 lần, thì cộng số trên các quân đã ăn, ai cao hơn thắng.
+
+**Cách đi từng quân**
+- Đi quân: Quân mang số mấy thì đi được tối đa bấy nhiêu ô, ngang, dọc hoặc chéo. Không nhảy qua quân khác. Trong hình là quân 2.
+- Ăn bằng phép cộng: Quân 8 đứng sát sau quân 5. 8 + 5 = 13, lấy số 3, nên quân 8 bay qua đầu quân 5 tới ăn quân địch cách quân 5 đúng 3 ô.
+- Ăn bằng phép chia: 7 : 5 = 1 dư 2, nên ăn được quân cách 1 ô hoặc cách 2 ô. Trong hình là quân cách 2 ô.
+- Bị cản: Có quân nào đứng giữa quân 5 và quân địch thì không ăn được.
+- Quân 0: Đứng yên cả ván, nhưng vẫn làm bạn để tính: 6 + 0 = 6. Mất quân 0 là thua.
+
+**Tính sao cho đúng**
+- Kết quả từ 10 trở lên thì lấy hàng đơn vị: 7 x 5 = 35 thì lấy 5. Hàng đơn vị là 0 thì không dùng được.
+- Trừ thì lấy quân sau trừ quân trước, phải lớn hơn 0.
+- Chia thì lấy được thương hoặc số dư: 8 : 5 = 1 dư 3, ăn được quân cách 1 ô hoặc 3 ô.
+- Bạn chỉ cần chọn quân, máy tự tính và làm sáng các chỗ đi được, ăn được.
+
+**Các kiểu chơi**
+- Bắt quân 0.
+- Thêm cách thắng: ăn đủ 10, 15 hoặc 20 điểm trước.
+
+**Luật thêm, chủ phòng tick để bật hoặc tắt**
+- Lấy hàng đơn vị khi kết quả từ 10 trở lên. Mặc định bật.
+- Phép chia lấy được cả số dư. Mặc định bật.
+- Số nhỏ chia số lớn cũng được: 2 : 4 = 0 dư 2, lấy 2.
+
+**Cần biết**
+- Tác giả: Ông Vũ Văn Bảy, Bắc Ninh.
+- Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
+- Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
+
+## Cờ Đông Sơn
+
+**Mục tiêu**
+- Chiếu hết Thần của đối thủ, hoặc đưa Thần của mình Tiến Cung.
+
+**Một lượt**
+- Bàn 9 x 9, giữa bàn là Cung gồm 9 ô có hình trống đồng. Bên Thủy đi trước, bên Sơn đi sau.
+- Mỗi lượt đi một quân. Không được để Thần của mình bị chiếu.
+
+**Thắng thua**
+- Chiếu hết: Thần đối thủ bị chiếu và không còn nước nào gỡ được.
+- Tiến Cung: Thần của bạn đứng ở ô giữa Cung, đồng thời trong Cung có Voi, Ngựa hoặc Gà của bạn mà đối thủ không ăn được ngay.
+- Hòa khi lặp thế 3 lần, mỗi bên 50 nước không ăn quân và không đi Bộ, Đinh, hoặc hết nước đi mà không bị chiếu.
+
+**Cách đi từng quân**
+- Thần: Đi ngang, dọc hoặc chéo bao xa cũng được, không nhảy qua quân. Không vào ô bị địch kiểm soát. Hai Thần không được nhìn thấy nhau.
+- Lạc: Đi ngang hoặc dọc bao xa cũng được, không nhảy qua quân.
+- Bộ: Tiến 1 ô, ăn chéo lên 1 ô.
+- Đinh: Tiến 1 ô, ăn cũng thẳng lên 1 ô.
+- Voi: Đi chéo 1 hoặc 2 ô, nhảy qua được quân khác.
+- Ngựa: Đi chữ L như Mã cờ vua, nhảy qua được quân khác.
+- Gà: Đi đúng 2 ô ngang hoặc dọc, nhảy qua được quân khác.
+- Sính lễ trong Cung: Voi, Ngựa, Gà đã vào 9 ô trống đồng thì không ra nữa, và chỉ ăn được quân trong đó. Ngựa hoặc Gà vào ô giữa là đứng yên luôn.
+- Hoán quân: Thần đổi chỗ với Voi. Cần: cả hai chưa đi lần nào, giữa hai quân trống, 4 ô đó không bị địch kiểm soát.
+
+**Sính lễ và phong cấp**
+- Voi, Ngựa, Gà gọi là Sính lễ. Vào Cung rồi thì không ra được nữa.
+- Bộ hoặc Đinh tới hàng cuối thì đổi thành Voi, Ngựa hoặc Gà.
+
+**Mẹo**
+- Muốn chặn Tiến Cung thì giữ một quân nhắm vào ô giữa, hoặc sẵn sàng ăn Sính lễ trong Cung.
+
+**Luật thêm, chủ phòng tick để bật hoặc tắt**
+- Một bên chỉ còn Thần thì hòa. Mặc định bật, đúng như luật gốc.
+
+**Cần biết**
+- Luật theo trang codongson.vn. Hình quân trên web là hình mình tự vẽ.
+- Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
+- Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
+
+## Cờ Mặt Trời
+
+**Mục tiêu**
+- Ăn quân Mặt Trời của đối thủ.
+
+**Một lượt**
+- Bàn 7 x 7, mỗi bên 14 quân. Đỏ đi trước.
+- Quân có mấy chấm thì đi đúng bấy nhiêu ô, không hơn không kém. Đi ngang, dọc hoặc chéo.
+- Quân nào cũng nhảy qua đầu quân khác được. Dừng đúng ô có quân địch thì ăn quân đó.
+
+**Thắng thua**
+- Mất Mặt Trời là thua.
+- Sau 200 nước mà cả hai Mặt Trời còn thì đếm chấm trên các quân còn lại, ai nhiều hơn thắng.
+- Lặp thế 3 lần thì hòa.
+
+**Cách đi từng quân**
+- Mặt Trời: Đi 1 ô theo mọi hướng. Mất Mặt Trời là thua.
+- Quân 1 chấm: Đi đúng 1 ô, thẳng hoặc chéo.
+- Quân 2 chấm: Đi đúng 2 ô, không được dừng ở ô thứ nhất. Nhảy qua đầu mọi quân.
+- Quân 3 chấm: Đi đúng 3 ô, nhảy qua đầu mọi quân.
+- Quân 4 chấm: Đi đúng 4 ô. Đứng giữa bàn thì không đi đâu được, vì bàn chỉ có 7 ô.
+
+**Mẹo**
+- Khi có báo Chiếu, Mặt Trời của người sắp đi đang bị nhắm tới. Máy không bắt phải tránh, nhưng không tránh thì mất.
+- Che chắn không có tác dụng, vì quân nào cũng nhảy qua được.
+
+**Cần biết**
+- Tác giả: Đạo diễn Ninh Quang Trường.
 - Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
 - Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
 

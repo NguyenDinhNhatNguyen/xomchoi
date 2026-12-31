@@ -2,6 +2,7 @@
 import { h } from '../../ui.js';
 import { svg, pieceEl } from './ui.js';
 import { triMap } from './triarmy-art.js';
+import { vietBoard } from './viet-art.js';
 import { HOWTO, howtoBoard } from './howto.js';
 
 const S = 40;
@@ -20,8 +21,9 @@ function picture(kind, card) {
     for (let y = 0; y < H; y++) line(0, y, w - 1, y);
     for (let x = 0; x < w; x++) line(x, 0, x, H - 1);
     line(3, 7, 5, 9); line(5, 7, 3, 9); line(3, 0, 5, 2); line(5, 0, 3, 2);
-  } else for (let y = y0; y < y0 + ch; y++) for (let x = x0; x < x0 + cw; x++) {
-    out.push(svg('rect', { x: (x - x0) * S, y: (y - y0) * S, width: S, height: S, class: `cell${kind === 'chess' && (x + y) % 2 ? ' dark' : ''} ${view.terrain?.[y * w + x] ?? ''}`, ...(kind === 'chess' ? {} : { stroke: '#3d2a10', 'stroke-width': 1 }) }));
+  } else {
+   out.push(...vietBoard(kind, view, (i) => [px(i % w), py(Math.floor(i / w))], S));
+   for (let y = y0; y < y0 + ch; y++) for (let x = x0; x < x0 + cw; x++) out.push(svg('rect', { x: (x - x0) * S, y: (y - y0) * S, width: S, height: S, class: `cell${kind === 'chess' && (x + y) % 2 ? ' dark' : ''} ${view.terrain?.[y * w + x] ?? ''}`, ...(kind === 'chess' ? {} : { stroke: '#3d2a10', 'stroke-width': 1 }) }));
   }
   for (let y = y0; y < y0 + ch; y++) for (let x = x0; x < x0 + cw; x++) {
     const i = y * w + x, c = view.cells[i];

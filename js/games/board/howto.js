@@ -5,12 +5,41 @@ import * as shogi from './shogi.js';
 import * as jungle from './jungle.js';
 import * as triarmy from './triarmy.js';
 import * as janggi from './janggi.js';
+import * as maths from './maths.js';
+import * as sun from './sun.js';
+import * as dongson from './dongson.js';
 
 // { name, say, at: { 'x,y': piece }, who: the pieces explained, crop: [x, y, w, h] }. Upper case is my side, which moves up.
 const mid = (p) => ({ at: { '2,2': p }, who: ['2,2'], crop: [0, 0, 5, 5] });
 const koma = (p) => ({ at: { '4,5': p }, who: ['4,5'], crop: [2, 3, 5, 5] });
 const tri = (p, crop = [4, 6, 5, 5]) => ({ at: { [`${crop[0] + 2},${crop[1] + 2}`]: p }, who: [`${crop[0] + 2},${crop[1] + 2}`], crop });
+const dong = (p, crop = [0, 4, 5, 5], more = {}) => { const k = `${crop[0] + 2},${crop[1] + 2}`; return { at: { [k]: p, ...more }, who: [k], crop }; };
 export const HOWTO = {
+  maths: [
+    { name: 'Đi quân', say: 'Quân mang số mấy thì đi được tối đa bấy nhiêu ô, ngang, dọc hoặc chéo. Không nhảy qua quân khác. Trong hình là quân 2.', at: { '3,5': 'C' }, who: ['3,5'], crop: [1, 3, 5, 5] },
+    { name: 'Ăn bằng phép cộng', say: 'Quân 8 đứng sát sau quân 5. 8 + 5 = 13, lấy số 3, nên quân 8 bay qua đầu quân 5 tới ăn quân địch cách quân 5 đúng 3 ô.', at: { '1,5': 'I', '2,5': 'F', '5,5': 'd' }, who: ['1,5'], crop: [0, 4, 7, 3], takes: true },
+    { name: 'Ăn bằng phép chia', say: '7 : 5 = 1 dư 2, nên ăn được quân cách 1 ô hoặc cách 2 ô. Trong hình là quân cách 2 ô.', at: { '1,5': 'H', '2,5': 'F', '4,5': 'g' }, who: ['1,5'], crop: [0, 4, 7, 3], takes: true },
+    { name: 'Bị cản', say: 'Có quân nào đứng giữa quân 5 và quân địch thì không ăn được.', at: { '1,5': 'I', '2,5': 'F', '4,5': 'b', '5,5': 'd' }, who: ['1,5'], crop: [0, 4, 7, 3], takes: true },
+    { name: 'Quân 0', say: 'Đứng yên cả ván, nhưng vẫn làm bạn để tính: 6 + 0 = 6. Mất quân 0 là thua.', at: { '3,5': 'A' }, who: ['3,5'], crop: [1, 4, 5, 3] },
+  ],
+  sun: [
+    { name: 'Mặt Trời', say: 'Đi 1 ô theo mọi hướng. Mất Mặt Trời là thua.', ...mid('S') },
+    { name: 'Quân 1 chấm', say: 'Đi đúng 1 ô, thẳng hoặc chéo.', ...mid('A') },
+    { name: 'Quân 2 chấm', say: 'Đi đúng 2 ô, không được dừng ở ô thứ nhất. Nhảy qua đầu mọi quân.', at: { '2,2': 'B', '2,1': 'A', '3,2': 'a', '2,0': 'c' }, who: ['2,2'], crop: [0, 0, 5, 5] },
+    { name: 'Quân 3 chấm', say: 'Đi đúng 3 ô, nhảy qua đầu mọi quân.', at: { '3,3': 'C' }, who: ['3,3'], crop: [0, 0, 7, 7] },
+    { name: 'Quân 4 chấm', say: 'Đi đúng 4 ô. Đứng giữa bàn thì không đi đâu được, vì bàn chỉ có 7 ô.', at: { '0,6': 'D' }, who: ['0,6'], crop: [0, 0, 7, 7] },
+  ],
+  dongson: [
+    { name: 'Thần', say: 'Đi ngang, dọc hoặc chéo bao xa cũng được, không nhảy qua quân. Không vào ô bị địch kiểm soát. Hai Thần không được nhìn thấy nhau.', ...dong('T') },
+    { name: 'Lạc', say: 'Đi ngang hoặc dọc bao xa cũng được, không nhảy qua quân.', ...dong('L') },
+    { name: 'Bộ', say: 'Tiến 1 ô, ăn chéo lên 1 ô.', ...dong('B', [0, 4, 5, 4], { '1,5': 'd', '3,5': 'd' }) },
+    { name: 'Đinh', say: 'Tiến 1 ô, ăn cũng thẳng lên 1 ô.', ...dong('D', [0, 4, 5, 4]) },
+    { name: 'Voi', say: 'Đi chéo 1 hoặc 2 ô, nhảy qua được quân khác.', ...dong('V', [0, 4, 5, 5], { '1,5': 'B' }) },
+    { name: 'Ngựa', say: 'Đi chữ L như Mã cờ vua, nhảy qua được quân khác.', ...dong('N') },
+    { name: 'Gà', say: 'Đi đúng 2 ô ngang hoặc dọc, nhảy qua được quân khác.', ...dong('G', [0, 4, 5, 5], { '2,5': 'B' }) },
+    { name: 'Sính lễ trong Cung', say: 'Voi, Ngựa, Gà đã vào 9 ô trống đồng thì không ra nữa, và chỉ ăn được quân trong đó. Ngựa hoặc Gà vào ô giữa là đứng yên luôn.', at: { '3,5': 'N' }, who: ['3,5'], crop: [2, 2, 5, 5] },
+    { name: 'Hoán quân', say: 'Thần đổi chỗ với Voi. Cần: cả hai chưa đi lần nào, giữa hai quân trống, 4 ô đó không bị địch kiểm soát.', at: { '4,8': 'T', '7,8': 'V' }, who: ['4,8'], crop: [3, 7, 6, 2], swap: true },
+  ],
   xiangqi: [
     { name: 'Tướng', say: 'Đi 1 bước ngang hoặc dọc, không ra khỏi cung (ô vuông có gạch chéo).', at: { '4,8': 'K' }, who: ['4,8'], crop: [2, 6, 5, 4] },
     { name: 'Sĩ', say: 'Đi chéo 1 bước, không ra khỏi cung.', at: { '4,8': 'A' }, who: ['4,8'], crop: [2, 6, 5, 4] },
@@ -72,18 +101,19 @@ export const HOWTO = {
   ],
 };
 
-const SIZE = { xiangqi: [9, 10], chess: [8, 8], shogi: [9, 9], jungle: [7, 9], triarmy: [11, 12], janggi: [9, 10] };
+const SIZE = { xiangqi: [9, 10], chess: [8, 8], shogi: [9, 9], jungle: [7, 9], triarmy: [11, 12], janggi: [9, 10], maths: [9, 11], sun: [7, 7], dongson: [9, 9] };
 // Kings the engine needs, kept outside every picture (a black pawn stops the two generals facing each other).
-const HIDDEN = { xiangqi: { K: '8,9', k: '3,0', p: '3,1' }, chess: { K: '7,7', k: '7,0' }, shogi: { K: '8,8', k: '8,0' }, jungle: {}, triarmy: {}, janggi: { K: '8,9', k: '8,0' } };
+const HIDDEN = { xiangqi: { K: '8,9', k: '3,0', p: '3,1' }, chess: { K: '7,7', k: '7,0' }, shogi: { K: '8,8', k: '8,0' }, jungle: {}, triarmy: {}, janggi: { K: '8,9', k: '8,0' }, maths: {}, sun: {}, dongson: {} };
 
 export function howtoBoard(kind, card) {
   const [w, h] = SIZE[kind], at = { ...card.at };
   for (const [p, sq] of Object.entries(HIDDEN[kind])) if (p !== 'K' || !Object.values(at).includes('K')) at[sq] ??= p;
   const rows = Array.from({ length: h }, (_, y) => Array.from({ length: w }, (_, x) => at[`${x},${y}`] ?? '1').join(''));
-  const g = kind === 'xiangqi' ? xiangqi.parse(rows) : kind === 'janggi' ? janggi.parse(rows) : kind === 'jungle' ? jungle.parse(rows) : kind === 'triarmy' ? triarmy.parse(rows) : kind === 'shogi' ? shogi.parse(`${rows.join('/')} b - 1`) : chess.parse(`${rows.join('/')} w ${card.cas ?? '-'} ${card.ep ?? '-'}`);
-  const E = { xiangqi, chess, shogi, jungle, triarmy, janggi }[kind], from = card.who.map((s) => { const [x, y] = s.split(',').map(Number); return y * w + x; });
+  const own = { maths, sun, dongson }[kind];
+  const g = own ? own.parse(rows, 0, card.swap ? { fresh: [[0, 1], [0, 0]] } : {}) : kind === 'xiangqi' ? xiangqi.parse(rows) : kind === 'janggi' ? janggi.parse(rows) : kind === 'jungle' ? jungle.parse(rows) : kind === 'triarmy' ? triarmy.parse(rows) : kind === 'shogi' ? shogi.parse(`${rows.join('/')} b - 1`) : chess.parse(`${rows.join('/')} w ${card.cas ?? '-'} ${card.ep ?? '-'}`);
+  const E = own ?? { xiangqi, chess, shogi, jungle, triarmy, janggi }[kind], from = card.who.map((s) => { const [x, y] = s.split(',').map(Number); return y * w + x; });
   if (card.hero) g.cells[from[0]].hero = true;
   const marks = new Map();
-  for (const m of E.moves(g, 0)) if (from.includes(m.from) && (!card.castle || m.castle != null)) marks.set(m.to, !!g.cells[m.to]);
+  for (const m of (own ? E.list : E.moves)(g, 0)) if (from.includes(m.from) && (!card.castle || m.castle != null) && (!card.swap || m.swap) && (!card.takes || m.cap)) marks.set(m.to, own ? !!m.cap : !!g.cells[m.to]);
   return { w, h, view: E.view(g, 0), marks }; // marks: square -> does it take a piece
 }

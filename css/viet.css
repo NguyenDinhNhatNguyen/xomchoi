@@ -1,0 +1,12 @@
+/* Cờ Toán, Cờ Mặt Trời, Cờ Đông Sơn */
+:is(.v-maths, .v-sun, .v-dongson) .cell { fill: transparent; } :is(.v-maths, .v-sun, .v-dongson) .cell.last { fill: #ffd34d73; } :is(.v-maths, .v-sun, .v-dongson) .cell.sel { fill: #4c8cf573; } :is(.v-maths, .v-sun, .v-dongson) .cell.checked { fill: #e0262f80; }
+.vdisc { stroke-width: 1.6; } .vsign, .vsun, .vdot, .vtag, .home-x, .field, .drum-bed, .drum-ring, .drum-line, .drum-dot, .drum-star { pointer-events: none; } .bsvg .ptext:is(.vnum, .vtag-t) { font-weight: 800; } .bsvg .ptext.vtag-t { font-size: 9px; font-family: system-ui, sans-serif; } .bsvg .ptext.vnum { font-size: 17px; }
+.v-maths .bboard { fill: #6d4a26; } .v-maths .coord { fill: #f6e6c6; } .v-maths .field { fill: #f1ddb3; } .v-maths .bline { stroke: #7a5a30; } .home-x { stroke: #a88752; stroke-width: 1.4; fill: none; }
+.v-maths .vdisc.p0 { fill: #c1272d; stroke: #6d0f14; } .v-maths .vdisc.p1 { fill: #1b5fa8; stroke: #0c2f59; } .v-maths .vdot { fill: #ffe9b8; } .bsvg .ptext.vnum { fill: #fff; }
+.v-sun .bboard { fill: #35203f; } .v-sun .coord { fill: #f7dfb0; } .v-sun .field { fill: #f4cf86; } .v-sun .bline { stroke: #8a5a1c; }
+.v-sun .vdisc.p0 { fill: #c9302c; stroke: #6d0f14; } .v-sun .vdisc.p1 { fill: #26222c; stroke: #000; } .v-sun .vdot { fill: #fff6df; } .vsun { fill: #ffd23f; }
+.v-dongson .bboard { fill: #4a2a16; } .v-dongson .coord { fill: #ecd9b4; } .v-dongson .field { fill: #f3ead6; } .v-dongson .bline { stroke: #6e5a42; } .drum-bed { fill: #6a3f22; } .drum-ring { fill: none; stroke: #d9b36c; stroke-width: 2; } .drum-line { fill: none; stroke: #c79d57; stroke-width: 1; } .drum-dot { fill: #d9b36c; } .drum-star { fill: #e6c27a; }
+.v-dongson .vdisc.p0 { fill: #eaf3fb; stroke: #1f5c8f; stroke-width: 2.4; } .v-dongson .vdisc.p1 { fill: #1f4d2b; stroke: #9fce7a; stroke-width: 2.4; } .vsign.p0 { fill: #14456f; } .vsign.p1 { fill: #d5efb9; }
+.vtag.p0 { fill: #14456f; } .vtag.p1 { fill: #d5efb9; } .bsvg .ptext.vtag-t.p0 { fill: #fff; } .bsvg .ptext.vtag-t.p1 { fill: #16351d; }
+.bsvg .shielded { fill: none; stroke: #ffd23f; stroke-width: 3; stroke-dasharray: 5 2.5; pointer-events: none; }
+.secret { background: #2a2233; border-left: 5px solid #d9ae35; padding: 10px 12px; display: grid; gap: 6px; margin: 8px 0; } .secret.spent { opacity: .7; } .secret button[aria-pressed="true"] { background: #d9ae35; color: #1b1608; }

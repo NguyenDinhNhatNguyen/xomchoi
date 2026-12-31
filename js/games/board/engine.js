@@ -22,6 +22,9 @@ import * as drop from './drop.js';
 import * as janggi from './janggi.js';
 import * as shobu from './shobu.js';
 import * as hideout from './hideout.js';
+import * as maths from './maths.js';
+import * as sun from './sun.js';
+import * as dongson from './dongson.js';
 import * as superxo from './paper/superxo.js';
 import * as order from './paper/order.js';
 import * as callrow from './paper/callrow.js';
@@ -35,7 +38,7 @@ import * as triangle from './paper/triangle.js';
 import * as bridges from './paper/bridges.js';
 import * as lasso from './paper/lasso.js';
 
-export const VARIANTS = { caro, xiangqi, chess, shogi, banqi, jungle, go, army, draughts, ganh, morris, hex, walls, triarmy, breakthrough, lines, beasts, drop, janggi, shobu, hideout, superxo, order, callrow, dandelion, knights, chain, grapes, sticks, blackhole, triangle, bridges, lasso };
+export const VARIANTS = { caro, xiangqi, chess, shogi, banqi, jungle, go, army, draughts, ganh, morris, hex, walls, triarmy, breakthrough, lines, beasts, drop, janggi, shobu, hideout, maths, sun, dongson, superxo, order, callrow, dandelion, knights, chain, grapes, sticks, blackhole, triangle, bridges, lasso };
 
 // Whole games offered as a way to play another one: in the lobby they are modes, once started they run under their own name.
 export const EXTRA = {

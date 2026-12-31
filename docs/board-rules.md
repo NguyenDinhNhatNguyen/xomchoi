@@ -317,3 +317,36 @@ Chỗ xếp quân lấy theo hình trong tờ luật AncientChess. RulesPal ghi 
 - **BQ19:** Tư lệnh đang ngồi trong xe tăng, máy bay hoặc tàu thì không tính là nhìn thẳng (RulesPal). Đang ở Sở chỉ huy thì vẫn tính.
 - **BQ20:** Máy bay ăn tàu ngoài biển thì luôn bay về, vì không đậu trên biển được. Máy bay chỉ đậu trên đất, bờ, hoặc trên tàu nhà.
 - **BQ21:** Công binh đang cõng chỉ được đi đúng bước qua sông.
+
+## Cờ Toán Việt Nam (tác giả Vũ Văn Bảy)
+Nguồn: vi.wikipedia.org/wiki/Cờ_toán_Việt_Nam, vietchess.net/2026/06/29/co-toan-maths-chess, cotoan.github.io.
+- **CT1:** Bàn 9 cột, 11 hàng. **CT2:** Hàng cuối xếp 1 tới 9 từ trái sang theo mắt người chơi. Quân 0 ở e2 và e10, trước quân 5.
+- **CT3:** Quân n đi tối đa n ô theo 8 hướng, không nhảy. Quân 0 không đi.
+- **CT4:** Ăn: quân A đứng sát quân bạn B, tính A với B ra n, quân địch cách B đúng n ô trên cùng đường, ở giữa trống. A tới chỗ quân địch, B đứng yên. Ba nguồn khớp nhau.
+- **CT5:** Cộng, trừ (A lớn hơn B), nhân, chia lấy thương hoặc số dư (A lớn hơn B, B khác 0). **CT6:** Từ 10 trở lên lấy hàng đơn vị, 0 thì bỏ. Ba chỗ các nguồn viết khác hoặc để ngỏ là ô tick.
+- **CT7:** Mất quân 0 là thua. **CT8:** Kiểu 10, 15, 20 điểm theo vietchess.net.
+- **CT9:** 300 nước thì so điểm (cotoan.github.io). Lặp thế 3 lần cũng so điểm (mình tự quyết). **CT10:** Hết nước đi thì thua.
+
+## Cờ Mặt Trời (tác giả Ninh Quang Trường)
+Nguồn: origin.vietales.vn, bài Cờ Mặt Trời phần 1.
+- **MT1:** Bàn 7 x 7, mỗi bên 14 quân. **MT2:** Hàng trên 1-2-3-4-3-2-1, hàng dưới 4-3-2-Mặt Trời-2-3-4.
+- **MT3:** Đi đúng số ô bằng số chấm, ngang dọc chéo, nhảy qua đầu mọi quân. Mặt Trời đi 1 ô.
+- **MT4:** Mất Mặt Trời là thua. **MT5:** Hết giờ thì so tổng chấm. Trên web tính sau 200 nước (mình tự quyết con số).
+- **MT6 (mình tự quyết):** Lặp thế 3 lần thì hòa. **MT7:** Hết nước đi thì thua. Đỏ đi trước.
+- Ô Thiên Thời và năm bộ quân là đề xuất của người viết bài, chưa có luật đủ, nên chưa làm.
+
+## Cờ Đông Sơn (codongson.vn)
+Nguồn: codongson.vn/luat-choi-co-ban và codongson.vn/luat-choi-co-dong-son. Bàn ghi cột a tới h rồi k.
+- **DS1:** 18 quân mỗi bên. Hàng cuối: Lạc, Voi, Ngựa, Gà, Thần, Gà, Ngựa, Voi, Lạc. Hàng 2: 5 Bộ ở a, c, e, g, k. Hàng 3: 4 Đinh ở b, d, f, h. Thủy đi trước.
+- **DS2:** Thần đi như Hậu, không vào ô bị kiểm soát. **DS3:** Hai Thần không nhìn thấy nhau. **DS4:** Lạc đi như Xe. **DS5:** Bộ tiến 1 ăn chéo, Đinh tiến 1 ăn thẳng.
+- **DS6:** Voi chéo 1-2 ô, Gà thẳng 2 ô, Ngựa chữ L, đều nhảy qua quân. Vào Cung thì không ra. **DS7:** Trong Cung không ăn, không chiếu ra ngoài.
+- **DS8:** Bộ, Đinh tới hàng cuối thành Voi, Ngựa hoặc Gà. **DS9:** Hoán quân: cả hai chưa đi, giữa trống, 4 ô không bị kiểm soát.
+- **DS10:** Tiến Cung: Thần ở e5, có ít nhất một Sính lễ trong Cung mà bên kia không ăn được ngay.
+- **DS11:** Chiếu hết thì thắng. Hết nước đi mà không bị chiếu thì hòa (mình tự quyết, theo cờ vua).
+- **DS12:** Một bên chỉ còn Thần thì hòa, theo đúng chữ của luật. Là ô tick. **DS13:** Lặp thế 3 lần thì hòa. **DS14:** Mỗi bên 50 nước không ăn, không đi Bộ, Đinh thì hòa.
+
+## Cờ vua, kiểu Giữ cao điểm (luật của chị Ngọc, 1996-1997)
+- **V18:** Vua vào d4, e4, d5, e5 rồi trụ qua 2 lượt của đối thủ thì thắng. Đi giữa 4 ô đó vẫn tính tiếp. Đang bị chiếu thì phải gỡ xong (mình tự quyết). Chiếu hết, hoặc bên kia hết nước đi, cũng thắng. Mỗi bên một lá ngẫu nhiên, chỉ mình thấy, dùng một lần, tốn một lượt. Bot cũng không biết lá của bạn.
+- **V19 Tượng hi sinh:** Chạy hết đường chéo, diệt mọi quân trên đường, rồi mất. Không chạy qua Vua nào (mình tự quyết với Vua địch, để ván không kết thúc ở nước thứ ba). Ô tick cho diệt cả Vua địch.
+- **V20 Xe bất tử:** Còn đúng một Xe. Ai dùng lá thì cả hai bên thấy. Quân đầu tiên ăn Xe bị diệt, sau đó Xe trở lại bình thường. Vua không được ăn Xe đang bất tử.
+- **V21 Mã ẩn mình:** Mã đổi chỗ với một Tốt. Tốt không được rơi vào hàng 1 hoặc hàng 8 (mình tự quyết).
