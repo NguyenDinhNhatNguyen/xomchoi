@@ -1250,3 +1250,4 @@ body:has(.ar:not(.done)) .callout { top: 64px; }
 .pk-ranks .eat-pic { width: 48px; height: 48px; flex: none; } .pk-ranks.wrap li:has(> .eat-pic) { flex-wrap: nowrap; } .pk-ranks.wrap li:has(> .eat-pic) > span { flex: 1 1 0; }
 .eat-ring { margin: 8px auto 4px; max-width: 320px; } .eat-ring > svg { display: block; width: 100%; height: auto; } .eat-ring > svg > path { fill: none; stroke: #c9c4d6; stroke-width: 3; } .eat-ring > svg > path.tip { fill: #c9c4d6; stroke: none; } .eat-ring > svg > path.back { stroke: var(--accent); stroke-width: 4; } .eat-ring > svg > path.tip.back { fill: var(--accent); stroke: none; } .eat-ring > svg > text { fill: var(--accent); font-weight: 700; font-size: 17px; text-anchor: middle; } .eat-ring figcaption { font-size: .85rem; text-align: center; }
 .eat-pic { overflow: visible; }
+.hstar::before, .hstar::after { left: max(-5%, -16px); right: max(-5%, -16px); }

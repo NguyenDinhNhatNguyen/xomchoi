@@ -159,8 +159,8 @@ Cập nhật: 23/12/2026. Mỗi game sẽ được chốt luật và lập kế 
 - [x] Gộp Bài vai ẩn và Triều đình thành Mạo danh, bộ vai Triều đình là ô tick.
 - [x] Đợt 1: Chơi liên tiếp nhiều ván, kiểu không giới hạn, 8 trò một người.
 - [x] Đợt 2: 8 trò xúc xắc: Knucklebones, Yahtzee, Farkle, Decathlon, Qwixx, Qwinto, 30 Rails, Tenzi.
-- [ ] Đợt 3: Domino: Matador, Bergen, Blind Hughie, All Five 4 đầu, Concentration, Mexican Train, Domino 42.
-- [ ] Đợt 4: Trio, Skull, In Vino Morte, Phản Gián, BraveRats, Cuttle, Regicide.
-- [ ] Đợt 5: Fox in the Forest, Haggis, Ninety-Nine, Parade, Battle Line, Schadenfreude, Botswana, Tichu, Rummikub.
-- [ ] Đợt 6: Cờ Toán Việt Nam, Cờ Mặt Trời, Cờ Đông Sơn, cờ vua Giữ cao điểm của chị Ngọc.
-- [ ] Đợt 7: Trò phá án hợp tác.
+- [x] Đợt 3: Domino: Matador, Bergen, Blind Hughie, All Five 4 đầu, Concentration, Mexican Train, Domino 42.
+- [x] Đợt 4: Trio, Skull, In Vino Morte, Phản Gián, BraveRats, Cuttle, Regicide.
+- [x] Đợt 5: Fox in the Forest, Haggis, Ninety-Nine, Parade, Battle Line, Schadenfreude, Botswana, Tichu, Rummikub.
+- [x] Đợt 6: Cờ Toán Việt Nam, Cờ Mặt Trời, Cờ Đông Sơn, cờ vua Giữ cao điểm của chị Ngọc.
+- [x] Đợt 7: Trò phá án hợp tác.

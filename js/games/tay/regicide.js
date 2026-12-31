@@ -3,7 +3,7 @@ import { shuffle, fail } from '../fun/util.js';
 import { suit, label } from '../deck/cards.js';
 import { mk, val, S, C, D, H } from './lib.js';
 
-export const id = 'regicide', name = 'Hạ bệ hoàng gia', MIN = 1, MAX = 4;
+export const id = 'regicide', name = 'Hạ bệ hoàng gia', MIN = 1, MAX = 4, coop = true;
 const JESTERS = [52, 53], isJester = (c) => c > 51;
 export const power = (c) => (isJester(c) ? 0 : { 11: 10, 12: 15, 13: 20 }[val(c)] ?? val(c)); // HB11
 export const HP = { 11: 20, 12: 30, 13: 40 };

@@ -537,6 +537,7 @@ export function mount(root, ctx) {
     const [r, c, dr, dc] = LANE[k], s = p - 52;
     return [r + dr * s, c + dc * s];
   };
+  const ldBusy = (v) => v.order.some((u) => v.horses[u].some((p, x) => { const s = ldShown[`${u}:${x}`]; return s >= 0 && p > s && p - s <= 12; })); // a horse is still walking
   function ludo(v, me) {
     const my = me?.waiting, can = new Set(my && v.die != null ? [0, 1, 2, 3].filter((x) => movableLudo(v, ctx.uid, x)) : []);
     // CN8: a horse walks one cell at a time; a kicked horse or a new horse just appears.
@@ -1109,7 +1110,7 @@ export function mount(root, ctx) {
     const me = mine && pub.seats.includes(ctx.uid) ? mine : null;
     const v = GAMES[pub.kind].shared ? pub.view : me?.view ?? pub.view;
     const log = logBox(pub.lines.slice(-20).map((l) => h('li', {}, `${l.uid ? `${name(l.uid)}: ` : ''}${l.text.replace(/\{([^{}]+)\}/g, (m, u) => (pub.seats.includes(u) ? you(u) : m))}`)));
-    if (pub.phase === 'over' && !(pub.kind === 'oanquan' && oaqBusy(v))) { // let the last sowing finish first
+    if (pub.phase === 'over' && !(pub.kind === 'oanquan' && oaqBusy(v)) && !(pub.kind === 'ludo' && ldBusy(v))) { // let the last sowing or walk finish first
       const r = pub.result, won = r.winners.includes(ctx.uid), lost = r.losers.includes(ctx.uid);
       const title = v.boom ? `Bom nổ trong tay ${you(r.losers[0])}!` : !r.winners.length || GAMES[pub.kind].coop ? r.text
         : r.winners.length === pub.seats.length && pub.seats.length > 1 ? 'Hòa cả nhóm!' : `${r.winners.map(you).join(', ')} thắng`;
@@ -1139,6 +1140,6 @@ export function mount(root, ctx) {
     unsubs.push(net.watch(`${base}/inbox`, onInbox));
   }
   render();
-  return { rerender: render, again: start, busy: () => !!oaqNow || oaqQueue.length > 0, // still playing the last move back
+  return { rerender: render, again: start, busy: () => !!oaqNow || oaqQueue.length > 0 || (pub?.kind === 'ludo' && ldBusy(pub.view)), // still playing the last move back
     kind: () => (pub?.kind && pub.phase !== 'lobby' ? pub.kind : setup.kind), unmount: () => { wall.stop(); arcadeUi.stop(); tenzi.stop(); clearInterval(tick); bots.stop(); unsubs.forEach((f) => f()); } };
 }
