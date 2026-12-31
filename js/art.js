@@ -81,6 +81,13 @@ const ART = {
   bluffdeck: '<rect x="3" y="6" width="9" height="13" rx="1.2"/><rect x="9" y="4" width="9" height="13" rx="1.2"/><path class="a" d="M15 19h6v2h-6zM16 19v-2.5M20 19v-2.5"/>', // cards and the trap
   bluffpoker: '<rect x="3" y="5" width="9" height="13" rx="1.2"/><rect x="8" y="7" width="9" height="13" rx="1.2"/><path class="a" d="M19 6v8M19 17v1.5"/>', // cards and a bold claim mark
   roles: '<rect x="4" y="4" width="9" height="14" rx="1.2"/><rect x="11" y="6" width="9" height="14" rx="1.2"/><path class="a" d="M13 12q2.5-2 5 0-1 3-2.5 2-1.5 1-2.5-2z"/>', // role cards with a mask
+  trio: '<rect x="2.500" y="7" width="7" height="11" rx="1"/><rect x="8.500" y="5" width="7" height="11" rx="1"/><rect x="14.500" y="7" width="7" height="11" rx="1"/><path class="a" d="M10 8h4l-2.500 5.500"/>', // three of a kind, a 7 on top
+  skull: '<path d="M5 11a7 7 0 0 1 14 0c0 2.500-1 3.500-2 4.500V19H7v-3.500C6 14.500 5 13.500 5 11z"/><path d="M10 19v-2M14 19v-2"/><circle class="a" cx="9.300" cy="11.500" r="1.600"/><circle class="a" cx="14.700" cy="11.500" r="1.600"/>',
+  wine: '<path d="M7 3h10c0 6-1.500 9-5 9.500S7 9 7 3zM12 12.500V20M8 20.500h8"/><path class="a" d="M7.500 7h9"/>',
+  spy: '<path d="M6 10h12l-1.500-5.500q-4.500-2-9 0z"/><path d="M3 10.500h18"/><circle class="a" cx="8.500" cy="15" r="2.700"/><circle class="a" cx="15.500" cy="15" r="2.700"/><path class="a" d="M11.200 15h1.600"/>', // a hat and glasses
+  rats: '<path d="M4 4l11 11M20 4 9 15"/><path class="a" d="M12.500 17.500l5-5M11.500 17.500l-5-5M16.500 16.500 20 20M7.500 16.500 4 20"/>', // two swords
+  cuttle: '<rect x="3" y="5" width="9" height="13" rx="1.200"/><path d="M14 6l5.500 1.200-2.300 11.600-4.700-1"/><path class="a" d="M5.500 9.500q2-2 4 0 0 1.500-4 4.500h4"/>',
+  regicide: '<path d="M4 18 3 8l5 4 4-7 4 7 5-4-1 10z"/><path class="a" d="M5 21 19 3"/>', // a crown struck through
   train: '<path d="M3 7h7v9H3zM10 9.500h7a3 3 0 0 1 3 3V16H10zM14 9.500V6h3v3.500"/><path class="a" d="M20 16l2 3H3"/><circle cx="6.500" cy="18.500" r="2"/><circle cx="15" cy="18.500" r="2"/>', // a small engine
   forty: `<path d="M9 2.500h6v8H9zM9 13.500h6v8H9z"/><path class="a" d="M2.500 9h5v6h-5zM16.500 9h5v6h-5z"/>${dot(12, 5)}${dot(12, 17.500)}`, // four tiles around a table
   yacht: `<rect x="3" y="11" width="9" height="9" rx="1.500"/>${dot(7.500, 15.500)}<path d="M15 4h6v16h-6z"/><path class="a" d="M16.500 8l1 1.200L20 7M16.500 12.500l1 1.200 2.500-2.200M16.500 17h3"/><path d="M4 8.500l4-5 4 3.500"/>`, // a die and a score card

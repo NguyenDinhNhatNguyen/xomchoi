@@ -42,6 +42,7 @@ import { westScreen } from './west-ui.js';
 import { diceScreens } from '../dice/screens.js';
 import { tenziScreen } from '../dice/tenzi-ui.js';
 import { bonesScreens, tile as boneTile } from '../domino/screens.js';
+import { tayScreens } from '../tay/screens.js';
 import { caseScreen } from './case-ui.js';
 import { shipsScreen } from './ships-ui.js';
 import { facesScreen } from './faces-ui.js';
@@ -49,6 +50,13 @@ import { isBot, botControls, botRunner } from '../../bots.js';
 
 const TURN_SECONDS = [15, 30, 45, 60, 90, 120];
 const INTRO = {
+  trio: ['Có 36 lá mang số 1 tới 12, mỗi số ba lá.', 'Tới lượt thì lật từng lá: một lá giữa bàn, hoặc hỏi lá nhỏ nhất, lớn nhất của ai đó. Lật khác số thì úp lại và mất lượt.', 'Gom 3 bộ ba, hoặc bộ ba số 7, thì thắng.'],
+  skull: ['Mỗi người có 3 bông hoa và 1 đầu lâu, úp từng lá xuống bàn.', 'Hô số lá bạn dám lật mà không gặp đầu lâu. Ai hô cao nhất phải lật, bắt đầu từ chồng của mình.', 'Gặp đầu lâu thì mất một lá. Thắng 2 thử thách thì thắng ván.'],
+  wine: ['Mỗi vòng một người bí mật rót rượu hoặc thuốc độc cho cả bàn.', 'Tới lượt thì uống ly của mình, hoặc đổi ly với người khác.', 'Uống trúng độc thì bị loại. Người cuối cùng còn sống thắng.'],
+  spy: ['15 lá, một lá úp giữa bàn là gián điệp.', 'Mỗi lượt đưa đối thủ một lá kèm một thông tin thật về bài của bạn, hoặc đoán gián điệp.', 'Đoán đúng được 2 điểm, đoán sai thì đối thủ được 1. Tới 3 điểm là thắng.'],
+  rats: ['Mỗi bên 8 chiến binh, số 0 tới 7, mỗi người một năng lực.', 'Hai bên cùng chọn rồi cùng lật. Số lớn thắng, trừ khi năng lực làm khác đi.', 'Thắng 4 trận trước thì thắng ván.'],
+  cuttle: ['Mỗi lượt rút một lá hoặc đánh một lá.', 'Lá số đặt lên bàn để lấy điểm, hoặc dùng năng lực rồi bỏ. J cướp lá điểm, Q che chở, K giảm số điểm cần có.', 'Đủ 21 điểm trên bàn trước thì thắng.'],
+  regicide: ['Cả đội cùng hạ 12 người hoàng gia: 4 J, 4 Q rồi 4 K.', 'Đánh một lá để gây sát thương, mỗi chất có một năng lực. Địch chưa gục thì bạn phải bỏ bài để chịu đòn.', 'Ai không đủ bài chịu đòn thì cả đội thua. Không được nói mình đang cầm lá gì.'],
   train: ['Mỗi người có một đoàn tàu riêng chạy từ đầu máy 6-6, thêm một tàu chung cho cả bàn.', 'Mỗi lượt nối một quân. Không nối được thì bốc một quân, vẫn không được thì tàu của bạn mở cho mọi người.', 'Đánh quân đôi thì được đánh thêm. Hết quân trước thì thắng.'],
   forty: ['Bốn người, hai đội. Đồng đội ngồi đối diện.', 'Hô số điểm đội mình sẽ lấy được, từ 30 tới 42. Ai hô cao nhất thì chọn số làm chủ.', 'Phải đánh theo chất dẫn. Lấy đủ số điểm đã hô thì thắng, không đủ thì đội kia thắng.'],
   knuckle: ['Mỗi bên có 3 cột, mỗi cột 3 viên. Đổ 1 viên rồi đặt vào một cột của mình.', 'Viên giống nhau trong một cột được nhân điểm: hai viên 5 là 20, ba viên 5 là 45.', 'Đặt trúng số đối thủ có ở cột đối diện thì phá hết các viên đó.'],
@@ -1054,18 +1062,19 @@ export function mount(root, ctx) {
   const wall = wallScreen({ you, name, uid: ctx.uid, timer, send: (a) => { if (mine?.round === pub.round) send(a); }, rerender: () => render() });
   const arcadeUi = arcadeScreen({ you, name, uid: ctx.uid, send: (a) => { if (mine?.round === pub.round) send(a); }, rerender: () => render() });
   const tenzi = tenziScreen({ you, uid: ctx.uid, send: (a) => { if (mine?.round === pub.round) send(a); } });
+  const TAY = tayScreens({ you, name, send: (a) => send(a), render: () => render(), uid: ctx.uid });
   const BONES = bonesScreens({ you, name, send: (a) => send(a), render: () => render(), uid: ctx.uid });
   const DICE = diceScreens({ you, name, send: (a) => send(a), render: () => render(), uid: ctx.uid });
   const LIVE = { wall, tenzi, stack: arcadeUi, dash: arcadeUi, hop: arcadeUi }; // each device runs its own game and draws it by itself
   const TOYS = toyScreens({ you, send: (a) => send(a), render: () => render() });
-  const RENDER = { ...BONES, ...DICE, faces, songs, conquest, island, land, ...BAR, ...TOYS, ...WORDS, greed, tusac, tamcuc, xqmahjong, west, case: casefile, guess, memory, oldmaid, gofish, bomb, whomost, twotruths, truthdare, ships, liardice, dots, oanquan, ludo, quiz, wave, codes, draw, estate, halma, mahjong, loto, slap, spot, gold };
+  const RENDER = { ...TAY, ...BONES, ...DICE, faces, songs, conquest, island, land, ...BAR, ...TOYS, ...WORDS, greed, tusac, tamcuc, xqmahjong, west, case: casefile, guess, memory, oldmaid, gofish, bomb, whomost, twotruths, truthdare, ships, liardice, dots, oanquan, ludo, quiz, wave, codes, draw, estate, halma, mahjong, loto, slap, spot, gold };
 
   function summary(v) {
     if (pub.kind === 'whomost') return (v.results ?? []).map((r) => {
       const best = Object.entries(r.counts).sort((a, b) => b[1] - a[1])[0];
       return h('div', { class: 'row' }, h('span', {}, r.q), h('strong', {}, `${name(best[0])} (${best[1]})`));
     });
-    if (['ice', 'tower', 'croc', 'pirate', 'ships', 'faces', 'west', 'case', 'tusac', 'tamcuc', 'xqmahjong', 'oanquan', 'land', 'island', 'conquest', ...Object.keys(DICE), ...Object.keys(BONES)].includes(pub.kind)) return RENDER[pub.kind](v, null, true); // the last picture is the fun part
+    if (['ice', 'tower', 'croc', 'pirate', 'ships', 'faces', 'west', 'case', 'tusac', 'tamcuc', 'xqmahjong', 'oanquan', 'land', 'island', 'conquest', ...Object.keys(DICE), ...Object.keys(BONES), ...Object.keys(TAY)].includes(pub.kind)) return RENDER[pub.kind](v, null, true); // the last picture is the fun part
     if (['jumble', 'rebus', 'songs'].includes(pub.kind)) return RENDER[pub.kind](v, null);
     if (LIVE[pub.kind]) return LIVE[pub.kind].summary(v, pub.kind, pub.seats);
     if (pub.kind === 'guess') return [h('p', {}, `Số bí mật: ${v.secret}`)];
@@ -1086,13 +1095,13 @@ export function mount(root, ctx) {
         : r.winners.length === pub.seats.length && pub.seats.length > 1 ? 'Hòa cả nhóm!' : `${r.winners.map(you).join(', ')} thắng`;
       return show(root,
         h('div', { class: 'card ' + (won ? 'win' : lost ? 'lose' : '') }, h('h2', {}, title), title !== r.text && h('p', { class: 'muted' }, r.text)),
-        !['stack', 'dash', 'hop', 'tenzi', 'train', 'forty'].includes(pub.kind) && players(v), ...summary(v),
+        !['stack', 'dash', 'hop', 'tenzi', 'train', 'forty'].includes(pub.kind) && !TAY[pub.kind] && players(v), ...summary(v),
         log,
         ctx.isHost && h('div', { class: 'row' }, h('button', { class: 'primary', onclick: start }, 'Chơi ván mới'), h('button', { onclick: backToLobby }, icon('home'), 'Về sảnh')));
     }
     if (LIVE[pub.kind]) return LIVE[pub.kind].draw(root, pub, log);
     const hidden = GAMES[pub.kind].hidden;
-    return show(root, h('p', { class: 'game-title' }, GAMES[pub.kind].name), !DICE[pub.kind] && !['land', 'island', 'conquest', 'tamcuc', 'xqmahjong', 'train', 'forty'].includes(pub.kind) && players(v),
+    return show(root, h('p', { class: 'game-title' }, GAMES[pub.kind].name), !DICE[pub.kind] && !TAY[pub.kind] && !['land', 'island', 'conquest', 'tamcuc', 'xqmahjong', 'train', 'forty'].includes(pub.kind) && players(v),
       !me && h('p', { class: 'muted' }, 'Bạn đang xem ván này.'),
       me && !hidden && !['loto', 'slap', 'spot'].includes(pub.kind) && h('p', { class: me.waiting ? 'your-turn' : 'muted' }, me.waiting ? 'Tới lượt bạn. ' : 'Chờ người khác... ', timer),
       me && !hidden && TURN_TIP[pub.kind] && coach(me.waiting || ['loto', 'slap', 'spot'].includes(pub.kind) ? [TURN_TIP[pub.kind]].map((x) => (typeof x === 'function' ? x(v) : x))[0] : 'Chờ người khác làm xong lượt...', me.waiting),

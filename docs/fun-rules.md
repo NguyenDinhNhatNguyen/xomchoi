@@ -540,3 +540,95 @@ Quần đảo tưởng tượng, tên đảo và tên vùng tự đặt.
 - **BH10 (luật thêm):** Quân đôi làm chủ. Bảy quân đôi là một chất riêng, 6-6 lớn nhất.
 - **BH11 (luật thêm):** Thua sạch, chỉ khi hô từ 42. Người hô phải thua cả 7 lượt, đồng đội ngồi ngoài, không có chủ, quân đôi là chất riêng.
 - **BH12:** Kiểu tính vạch: hô từ 30 tới 42 ăn 1 vạch, hô 2 vạch ăn 2. Đội nào được 7 vạch trước thì thắng. Các kiểu Plunge, Splash, Sevens của bản gốc chưa làm.
+
+## Bộ ba (gốc: Nana / Trio, Kaya Miyano), 3-6 người
+Nguồn: tờ luật Trio trên rulespal.com/trio/rulebook.
+- **BB1:** 36 lá, số 1 tới 12, mỗi số ba lá. Vẽ thành lá số riêng thay cho A tới Q của ba chất.
+- **BB2:** 3, 4, 5, 6 người thì mỗi người 9, 7, 6, 5 lá. Còn lại úp giữa bàn. Bài trên tay xếp từ nhỏ tới lớn.
+- **BB3:** Mỗi lần lật một lá giữa bàn, hoặc lá nhỏ nhất hay lớn nhất còn lại trên tay một người, kể cả mình. Hỏi cùng một người nhiều lần được.
+- **BB4:** Lá khác số với lá đầu thì trả hết về chỗ cũ, hết lượt.
+- **BB5:** Đủ ba lá cùng số thì lấy bộ đó, hết lượt.
+- **BB6:** Kiểu dễ thắng khi có 3 bộ. Bộ số 7 luôn thắng ngay.
+- **BB7:** Kiểu khó thắng khi có 2 bộ mà tổng hoặc hiệu bằng 7.
+- **BB8 (luật thêm):** Đội, 4 hoặc 6 người. Chia hết bài. Đầu ván hai đồng đội được đổi nhau một lá, một người từ chối thì không đổi. Đội nào gom được bộ thì các đội khác được đổi lại.
+- **BB9 (mình tự quyết):** Không còn số nào lật ra đủ ba lá được nữa thì ai nhiều bộ nhất thắng, bằng nhau thì cùng thắng. Bàn chia ra đã bế tắc thì chia lại.
+
+## Hoa và đầu lâu (gốc: Skull, Hervé Marly), 3-6 người
+Nguồn: tờ luật Skull & Roses và phần trợ giúp của Board Game Arena.
+- **HD1:** Mỗi người 3 hoa, 1 đầu lâu.
+- **HD2:** Đầu vòng mọi người cùng úp một lá.
+- **HD3:** Lần lượt úp thêm một lá hoặc hô. Hết bài trên tay thì phải hô.
+- **HD4:** Đã có người hô thì phải hô cao hơn hoặc bỏ. Bỏ rồi không hô lại trong vòng đó.
+- **HD5:** Hô bằng số lá trên bàn thì lật ngay.
+- **HD6:** Người hô cao nhất lật hết chồng của mình trước, rồi từng lá trên cùng của chồng khác. Đủ số đã hô mà toàn hoa thì thắng thử thách.
+- **HD7:** Gặp đầu lâu của người khác thì mất một lá ngẫu nhiên. Gặp đầu lâu của mình thì tự chọn lá bỏ. Không ai biết lá đó là gì.
+- **HD8:** Người vừa thách đi trước vòng sau. Người đó bị loại thì chủ của đầu lâu đi trước, tự loại mình thì người kế tiếp.
+- **HD9:** Thắng 2 thử thách, hoặc là người cuối cùng còn bài, thì thắng ván.
+
+## Rượu hay độc (gốc: In Vino Morte, Chris Anderson), 3-8 người
+Nguồn: rulespal.com/in-vino-morte/rulebook.
+- **RD1:** Mỗi vòng một người rót.
+- **RD2:** Người rót đặt trước mỗi người, kể cả mình, một ly rượu hoặc độc. Ít nhất một ly mỗi loại. Không ai khác được xem.
+- **RD3:** Từ người bên trái người rót, mỗi người chọn uống hoặc đổi ly với người chưa uống. Đổi với người rót cũng được.
+- **RD4:** Uống trúng độc thì bị loại.
+- **RD5:** Tới người rót thì mọi ly còn lại ngửa ra. Ai có độc thì bị loại.
+- **RD6:** Người sống ngồi bên phải người rót cũ rót vòng sau.
+- **RD7:** Người cuối cùng còn sống thắng.
+- **RD8 (luật thêm):** Phô mai. Còn 3-4 người thì tối đa 1 miếng, 5-6 người 2, từ 7 người 3. Có phô mai thì kết quả ly đảo ngược. Tới lượt được lấy phô mai của người chưa uống nếu mình chưa có. Cả bàn cùng trúng thì không ai bị loại (mình tự quyết).
+
+## Phản Gián (Nguyễn Thiện Toàn, Trần Ngọc Tuệ Mẫn), 2 người
+Nguồn: phần giới thiệu tiếng Anh trên tarsasjatekok.com/tarsasjatek/phan-gian-2023. Chưa tìm được tờ luật đầy đủ của nhà phát hành.
+- **PG1:** 15 lá: cơ, rô, chuồn từ A tới 4 và bích 5, 6, 7.
+- **PG2:** Một lá úp là gián điệp, một lá ngửa. Người đi trước 7 lá, người sau 6 lá.
+- **PG3:** Mỗi lượt đưa đối thủ một lá kèm một thông tin về lá đó. Lá nằm ngửa trước mặt người nhận.
+- **PG4:** Ba loại thông tin: 2-4 lá cùng chất, 2-3 lá cùng số, dãy từ 3 số liên tiếp. Thông tin phải đúng và đủ, tính mọi lá trên tay và trước mặt người đưa.
+- **PG5:** Không đưa được hoặc không muốn đưa thì phải đoán gián điệp.
+- **PG6:** Đoán đúng được 2 điểm, sai thì đối thủ được 1. Tới 3 điểm trước thì thắng.
+- **PG7 (mình tự quyết):** Sau mỗi lần đoán thì chia lại, đổi người đi trước.
+- **PG8:** Bảng ghi chép chỉ làm mờ lá đã thấy, không tự suy luận thay người chơi.
+
+## Tám chiến binh (gốc: BraveRats, Seiji Kanai), 2 người
+Nguồn: rulespal.com/braverats/rulebook, có bảng kết quả 8 x 8.
+- **CB1:** Mỗi bên có 8 lá, số 0 tới 7.
+- **CB2:** Kiểu chia ngẫu nhiên: xáo 16 lá chia đôi. Kiểu công chúa: một bên đổi số 1 lấy số 7 của bên kia.
+- **CB3:** Cùng chọn, cùng lật. Trận hòa để dành cho người thắng trận sau.
+- **CB4:** 7 thắng mọi lá trừ 1 và 0. 1 gặp 7 thì thắng cả ván. 0 làm trận này để dành.
+- **CB5:** 3 làm số nhỏ hơn thắng, trừ khi gặp 7. 5 xóa năng lực lá đối thủ, chỉ so số.
+- **CB6:** 6 cho lá trận sau +2. 2 bắt đối thủ ngửa trước ở trận sau. Cả hai cùng ra 2 thì hết tác dụng.
+- **CB7 (mình tự quyết):** 0 chỉ hủy kết quả trận, năng lực cho trận sau của 2 và 6 vẫn còn.
+- **CB8:** 4 thắng thì tính 2 trận, kể cả khi trận của nó đang để dành.
+- **CB9:** +2 của 6 tính cả khi 7 gặp 7 (9 thắng 7) và 3 gặp 3 (3 thắng 5).
+- **CB10:** Đủ 4 trận thắng thì thắng ván. Hết bài mà chưa ai đủ thì chia lại, sau 5 lần thì hòa.
+- **CB11 (luật thêm):** Đánh nhanh cần 3 trận. Kẻ phản bội đổi nhau một lá ngẫu nhiên. Chỉ cầm 3 lá. Kiểu Draft của bản gốc chưa làm.
+
+## Đấu bài 21 (gốc: Cuttle), 2 người
+Nguồn: pagat.com/combat/cuttle.html.
+- **DB1:** 52 lá. Người đi trước 5 lá, người kia 6 lá.
+- **DB2:** Đủ 21 điểm trên bàn thì thắng. Có 1, 2, 3, 4 lá K thì cần 14, 10, 7, 5.
+- **DB3:** Mỗi lượt đúng một việc: rút, đặt điểm, phá, dùng rồi bỏ, đặt hiệu ứng.
+- **DB4:** Phá lá điểm bằng lá lớn hơn, hoặc bằng số mà chất cao hơn. Thứ tự chuồn, rô, cơ, bích. Cả hai lá bị bỏ.
+- **DB5:** Dùng rồi bỏ: A, 2, 3, 4, 5, 6, 7, 9. Hiệu ứng lâu dài: 8, J, Q, K.
+- **DB6:** Lá 2 chặn được lá dùng rồi bỏ của đối thủ, và chặn được cả lá 2. Máy luôn hỏi đối thủ có chặn không, để không lộ việc họ có lá 2 hay không.
+- **DB7:** A bỏ mọi lá điểm. 3 nhặt một lá đã bỏ. 4 đối thủ bỏ 2 lá. 5 rút 2. 7 rút một lá phải đánh ngay, không đánh được thì bỏ. 9 trả một lá hiệu ứng về tay.
+- **DB8:** J đặt lên lá điểm thì đổi chủ, bỏ J thì đổi lại. 6 bỏ mọi lá hiệu ứng, gồm cả J.
+- **DB9:** Q che các lá khác khỏi 2, 9, J, không che chính nó hay Q khác, không cản A, 6 và phá. Đang có Q thì đối thủ không dùng lá 2 để chặn lá 2 của mình.
+- **DB10:** 8 đặt làm hiệu ứng thì đối thủ phải ngửa bài trên tay.
+- **DB11:** Hết chồng rút thì được bỏ lượt. Ba lần liên tiếp thì hòa.
+- **DB12 (luật thêm):** Lá 4 bỏ hai lá ngẫu nhiên. Lá bị 9 trả về phải chờ một lượt.
+- **DB13 (mình tự quyết):** 2 và 9 chỉ nhắm vào bài đối thủ.
+
+## Hạ bệ hoàng gia (gốc: Regicide, Abrahams, Badger, Richdale), 1-4 người
+Nguồn: tờ luật chính thức trên regicidegame.com.
+- **HB1:** Cùng thắng hoặc cùng thua.
+- **HB2:** Chồng địch: 4 J trên, 4 Q giữa, 4 K dưới, mỗi nhóm xáo riêng. Chồng rút: A tới 10 và Joker.
+- **HB3:** 1, 2, 3, 4 người: 0, 0, 1, 2 Joker, tối đa 8, 7, 6, 5 lá trên tay.
+- **HB4:** Cơ hồi lá đã bỏ xuống đáy chồng rút. Rô rút lần lượt từ người đánh. Chuồn gấp đôi sát thương. Bích giảm sức đánh, cộng dồn. Địch miễn nhiễm năng lực cùng chất. Có cả cơ và rô thì cơ trước.
+- **HB5:** J, Q, K có 20, 30, 40 máu, đánh 10, 15, 20. Hạ vừa khít thì lên đầu chồng rút. Người hạ đánh tiếp, không chịu đòn.
+- **HB6:** A ghép với một lá khác, trừ Joker.
+- **HB7:** Ghép 2-4 lá cùng số, tổng không quá 10, không có A.
+- **HB8:** Chưa hạ được thì bỏ bài có tổng ít nhất bằng sức đánh, không đủ là thua. Được nhường lượt, trừ khi mọi người khác vừa nhường. Chơi một mình thì không được nhường hai lượt liền (mình tự quyết).
+- **HB9:** Joker đánh một mình: xóa miễn nhiễm, bỏ qua sát thương và chịu đòn, chọn người đi tiếp.
+- **HB10:** Địch bích bị Joker xóa miễn nhiễm thì bích đánh trước đó có tác dụng. Chuồn đánh trước thì không.
+- **HB11:** J, Q, K trên tay là 10, 15, 20. A là 1, Joker là 0.
+- **HB12:** Một mình: hai lần bỏ hết bài rút lại 8 lá, lúc sắp đánh hoặc sắp chịu đòn. Dùng 0, 1, 2 lần là vàng, bạc, đồng.
+- **HB13:** Không được nói mình cầm lá gì. Bot cũng không biết bài người khác.

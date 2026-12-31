@@ -417,6 +417,51 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Thích khách: trả 3 xu, một người mất 1 lá.
 - Thái y: xem trộm một lá của một người, chặn được ám sát.
 
+## Hoa và đầu lâu
+
+**Mục tiêu**
+- Thắng 2 thử thách, hoặc là người cuối cùng còn bài.
+
+**Một lượt**
+- Mỗi người có 3 bông hoa và 1 đầu lâu. Đầu vòng ai cũng úp một lá.
+- Tới lượt thì úp thêm một lá, hoặc hô số lá bạn dám lật mà không gặp đầu lâu.
+- Có người hô rồi thì những người sau phải hô cao hơn hoặc bỏ. Hô bằng số lá trên bàn thì lật luôn.
+- Người hô cao nhất lật hết chồng của mình trước, rồi chọn chồng của người khác, mỗi lần một lá trên cùng.
+
+**Thắng thua**
+- Lật đủ hoa thì thắng thử thách. Thắng 2 lần là thắng ván.
+- Gặp đầu lâu của người khác thì mất một lá ngẫu nhiên. Gặp đầu lâu của mình thì được tự chọn lá để bỏ.
+- Mất lá cuối cùng thì bị loại.
+
+**Cần biết**
+- Bạn được úp đầu lâu rồi hô để gài người khác.
+- Người vừa thách đi trước ở vòng sau.
+- Trò gốc: Skull của Hervé Marly.
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+## Rượu hay độc
+
+**Mục tiêu**
+- Là người cuối cùng còn sống.
+
+**Một lượt**
+- Mỗi vòng có một người rót: bí mật chọn rượu hoặc độc cho từng người, kể cả mình. Phải có ít nhất một ly mỗi loại.
+- Lần lượt mỗi người chọn uống ly trước mặt mình, hoặc đổi ly với bất kỳ ai chưa uống. Không ai được xem ly.
+- Khi quay lại người rót, mọi ly còn lại đều ngửa ra.
+
+**Thắng thua**
+- Ai có ly độc thì bị loại, những người còn lại chơi vòng mới. Người sống ngồi bên phải người rót cũ sẽ rót tiếp.
+- Còn một người thì người đó thắng.
+
+**Luật thêm, chủ phòng tick để bật**
+- Phô mai: người rót được đưa phô mai cho vài người. Có phô mai thì ngược lại, rượu chết còn độc sống.
+- Tới lượt được lấy phô mai của người khác thay vì uống hay đổi ly. Mỗi người chỉ giữ một miếng.
+- Cả bàn cùng trúng độc thì không ai bị loại, rót lại.
+
+**Cần biết**
+- Trò gốc: In Vino Morte của Chris Anderson.
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
 # Đánh bài
 
 ## Một Lá
@@ -879,6 +924,165 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 **Cần biết**
 - Lá số n có n lá, nên số lớn dễ trùng hơn.
 - Bùa hộ mệnh cứu một lần rút trùng. Mỗi người giữ tối đa 1 bùa.
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+## Bộ ba
+
+**Mục tiêu**
+- Gom đủ 3 bộ ba, hoặc gom được bộ ba số 7.
+
+**Một lượt**
+- Có 36 lá mang số 1 tới 12, mỗi số ba lá. Bài trên tay xếp sẵn từ nhỏ tới lớn, phần còn lại úp giữa bàn.
+- Tới lượt thì lật từng lá một: một lá giữa bàn, hoặc bảo ai đó đưa ra lá nhỏ nhất hay lớn nhất trên tay. Hỏi chính mình cũng được.
+- Lá sau cùng số với lá trước thì lật tiếp. Khác số thì mọi lá trở về chỗ cũ và hết lượt. Cố nhớ những lá đã lật.
+- Đủ ba lá cùng số thì được bộ đó và hết lượt.
+
+**Thắng thua**
+- Bộ ba số 7 thắng ngay.
+- Kiểu dễ: 3 bộ bất kỳ. Kiểu khó: 2 bộ có tổng hoặc hiệu bằng 7, ví dụ 4 và 11, hoặc 1 và 6.
+- Không còn bộ nào lật được nữa thì ai nhiều bộ nhất thắng.
+
+**Luật thêm, chủ phòng tick để bật**
+- Chơi theo đội, 4 hoặc 6 người: chia hết bài, đồng đội ngồi xen kẽ và gom chung bộ.
+- Đầu ván, và mỗi khi đội khác vừa gom được bộ, hai đồng đội được đổi cho nhau một lá.
+
+**Cần biết**
+- Trò gốc: Nana, tên khác là Trio, của Kaya Miyano.
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+## Phản Gián
+
+**Mục tiêu**
+- Tìm ra lá gián điệp trước đối thủ, được 3 điểm thì thắng.
+
+**Một lượt**
+- 15 lá: cơ, rô, chuồn từ A tới 4, thêm bích 5, 6, 7. Một lá úp là gián điệp, một lá ngửa cho cả hai thấy. Người đi trước 7 lá, người kia 6 lá.
+- Mỗi lượt đưa đối thủ một lá, kèm một thông tin: lá đó nằm trong mấy lá cùng chất, mấy lá cùng số, hoặc dãy mấy số liên tiếp.
+- Thông tin tính cả bài trên tay lẫn các lá đang ngửa trước mặt người đưa. Máy tự tính nên luôn đúng.
+- Hoặc đoán gián điệp là lá nào. Không còn lá nào đưa được thì phải đoán.
+
+**Thắng thua**
+- Đoán đúng được 2 điểm. Đoán sai thì đối thủ được 1 điểm. Sau đó chia ván mới.
+- Ai được 3 điểm trước thì thắng.
+
+**Ghi chép**
+- Bảng 15 lá làm mờ sẵn những lá bạn đã thấy. Chạm một lá để gạch bỏ, chỉ mình bạn thấy.
+
+**Cần biết**
+- Trò của Nguyễn Thiện Toàn và Trần Ngọc Tuệ Mẫn, nhà phát hành Ngũ Hành Games.
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+## Tám chiến binh
+
+**Mục tiêu**
+- Thắng 4 trận trước đối thủ.
+
+**Một lượt**
+- Mỗi bên có 8 lá, số 0 tới 7. Hai bên bí mật chọn một lá rồi cùng lật.
+- Số lớn hơn thắng trận, trừ khi năng lực làm khác đi. Bằng nhau thì để dành trận đó, ai thắng trận sau được luôn trận để dành.
+- Lá đã đánh thì bỏ ra.
+
+**Thắng thua**
+- Đủ 4 trận thắng thì thắng ván. Công chúa gặp Hoàng tử thì bên có Công chúa thắng luôn.
+- Hết bài mà chưa ai đủ thì chia lại.
+
+**Tám năng lực**
+- 0 Nhạc công: hủy trận này, để dành cho trận sau.
+- 1 Công chúa: gặp Hoàng tử thì thắng cả ván.
+- 2 Gián điệp: trận sau đối thủ phải ngửa lá trước.
+- 3 Sát thủ: số nhỏ hơn thắng, nhưng vẫn thua Hoàng tử.
+- 4 Sứ giả: thắng thì tính 2 trận.
+- 5 Phù thủy: xóa năng lực của lá đối thủ, chỉ so số.
+- 6 Tướng quân: lá trận sau của bạn được +2.
+- 7 Hoàng tử: thắng mọi lá, trừ Công chúa và Nhạc công.
+
+**Kiểu chơi và luật thêm**
+- Chia ngẫu nhiên: xáo cả 16 lá rồi chia đôi.
+- Hai hoàng tử đấu hai công chúa: một bên có hai số 7, bên kia có hai số 1.
+- Đánh nhanh: chỉ cần 3 trận.
+- Kẻ phản bội: đầu ván đổi nhau một lá ngẫu nhiên.
+- Chỉ cầm 3 lá: đánh một lá thì rút một lá.
+
+**Cần biết**
+- Trò gốc: BraveRats của Seiji Kanai.
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+## Đấu bài 21
+
+**Mục tiêu**
+- Có đủ 21 điểm trên bàn trước đối thủ.
+
+**Một lượt**
+- Bộ bài 52 lá. Người đi trước cầm 5 lá, người kia 6 lá.
+- Mỗi lượt làm đúng một việc: rút một lá, đặt một lá lấy điểm, phá một lá điểm, dùng một lá rồi bỏ, hoặc đặt một lá có hiệu ứng lâu dài.
+- Lá A tới 10 đặt lên bàn được số điểm bằng số trên lá.
+- Phá: dùng lá lớn hơn để bỏ một lá điểm của đối thủ, cả hai lá cùng bị bỏ. Bằng số thì so chất: chuồn, rô, cơ, bích.
+
+**Thắng thua**
+- Đủ 21 điểm là thắng ngay. Có 1, 2, 3, 4 lá K thì chỉ cần 14, 10, 7, 5 điểm.
+- Hết chồng rút thì được bỏ lượt. Ba lần bỏ lượt liên tiếp thì hòa.
+
+**Dùng rồi bỏ**
+- A: bỏ mọi lá điểm trên bàn, của cả hai.
+- 2: bỏ một lá hiệu ứng của đối thủ. Hoặc chặn lá dùng rồi bỏ mà đối thủ vừa đánh, kể cả một lá 2 khác.
+- 3: nhặt lại một lá đã bỏ.
+- 4: đối thủ phải bỏ 2 lá trên tay.
+- 5: rút 2 lá.
+- 6: bỏ mọi lá hiệu ứng trên bàn, của cả hai.
+- 7: rút một lá và phải đánh ngay.
+- 9: trả một lá hiệu ứng của đối thủ về tay họ.
+
+**Hiệu ứng lâu dài**
+- 8: đối thủ phải cho bạn xem bài trên tay.
+- J: đặt lên một lá điểm của đối thủ để cướp nó. Bỏ lá J thì lá điểm về chủ cũ.
+- Q: che chở mọi lá khác của bạn khỏi 2, 9 và J. Không che được chính nó, không cản được phá lá điểm.
+- K: giảm số điểm cần để thắng.
+
+**Luật thêm, chủ phòng tick để bật**
+- Lá 4 bỏ hai lá ngẫu nhiên thay vì tự chọn.
+- Lá bị số 9 trả về phải chờ một lượt mới được đánh lại.
+
+**Cần biết**
+- Trò gốc: Cuttle, có từ thập niên 1970, không rõ tác giả.
+- Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
+
+## Hạ bệ hoàng gia
+
+**Mục tiêu**
+- Cả đội cùng hạ 12 người hoàng gia: 4 J, rồi 4 Q, rồi 4 K. Chơi một mình cũng được.
+
+**Một lượt**
+- Đánh một lá: số trên lá là sát thương, và chất của lá có năng lực.
+- Địch hết máu thì bạn đánh tiếp người kế. Chưa hết thì địch đánh lại, bạn phải bỏ bài trên tay có tổng ít nhất bằng sức đánh của địch.
+- Rồi tới người kế tiếp. Không muốn đánh thì được nhường, nhưng vẫn phải chịu đòn. Mọi người khác vừa nhường thì bạn không được nhường. Chơi một mình thì không nhường hai lượt liền.
+
+**Thắng thua**
+- Hạ hết 12 người thì cả đội thắng.
+- Ai không đủ bài chịu đòn, hoặc không còn lá để đánh mà không được nhường, thì cả đội thua.
+
+**Bốn chất**
+- Cơ: trộn chồng đã bỏ, lấy số lá bằng điểm vừa đánh đặt xuống đáy chồng rút.
+- Rô: cả đội lần lượt rút, tổng số lá bằng điểm vừa đánh, không ai quá số lá tối đa.
+- Chuồn: sát thương gấp đôi.
+- Bích: giảm sức đánh của địch này tới khi nó gục.
+- Địch miễn nhiễm với năng lực cùng chất với nó, sát thương vẫn tính.
+
+**Hoàng gia**
+- J: 20 máu, đánh 10. Q: 30 máu, đánh 15. K: 40 máu, đánh 20.
+- Hạ vừa khít số máu thì lá đó lên đầu chồng rút để đội dùng lại. Trên tay, J, Q, K là 10, 15, 20.
+
+**Ghép bài**
+- Lá A ghép được với một lá khác, dùng năng lực của cả hai chất.
+- Ghép 2, 3 hoặc 4 lá cùng số nếu tổng không quá 10.
+
+**Joker**
+- 3 người có 1 lá, 4 người có 2 lá. Đánh Joker thì địch hết miễn nhiễm, không ai chịu đòn, và bạn chọn người đi tiếp.
+- Chơi một mình: hai lần được bỏ hết bài và rút lại 8 lá. Càng ít dùng thì huy chương càng cao.
+
+**Cần biết**
+- Không được nói mình đang cầm lá gì.
+- Trò rất khó, thua nhiều lần là bình thường.
+- Trò gốc: Regicide của Paul Abrahams, Luke Badger và Andy Richdale.
 - Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
 
 # Cờ hai người

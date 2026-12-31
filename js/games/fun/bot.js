@@ -14,6 +14,7 @@ import { facesBot } from './faces.js';
 import { pick, shuffle } from './util.js';
 import * as dice from '../dice/bot.js';
 import * as bones from '../domino/bot.js';
+import * as tay from '../tay/bot.js';
 import { endSum } from './domino.js';
 import { botPlay as tenziBot } from '../dice/tenzi.js';
 import { allLines, sidesOf, boxesOf } from './dots.js';
@@ -572,7 +573,7 @@ function xqmahjong(v, _p, _me, level, rng) {
 // CH6: solves now and then, so people get time to think
 const solver = (v, _p, _me, level, rng) => (v.key && rng() < (level === 'easy' ? 0.04 : level === 'hard' ? 0.12 : 0.07) ? { kind: 'try', ...v.key } : null);
 
-const DICE = Object.fromEntries(Object.entries({ ...dice, ...bones }).map(([k, f]) => [k, (v, _p, me, level, rng) => f(v, me, level, rng)]));
+const DICE = Object.fromEntries(Object.entries({ ...dice, ...bones, trio: tay.trio, skull: tay.skull, wine: tay.wine, spy: tay.spy, rats: tay.rats, cuttle: tay.cuttle, regicide: tay.regicide }).map(([k, f]) => [k, (v, _p, me, level, rng) => f(v, me, level, rng)]));
 const BRAINS = { ...DICE, tenzi: (_v, p, me, level, rng) => tenziBot(p.view, me, level, rng), faces: (v, _p, _me, level, rng) => facesBot(v, level, rng), conquest: (v, _p, me, level, rng) => conquestBot(v, me, level, rng), island: (v, _p, me, level, rng) => islandBot(v, me, level, rng), land: (_v, p, me, level, rng) => landBot(p.view, me, level, rng), wall: (_v, p, me, level, rng) => botPlay(p.view, me, level, rng), stack: (_v, p, me, level, rng) => stackBot(p.view, me, level, rng), dash: (_v, p, me, level, rng) => dashBot(p.view, me, level, rng), hop: (_v, p, me, level, rng) => hopBot(p.view, me, level, rng), jumble: solver, rebus: solver, west, case: caseBot, ice, tower, croc: pickFree, pirate: pickFree, greed, gunpoker, roles, bluffpoker, bluffdeck, guess, memory, oldmaid, gofish, bomb, whomost, ships, liardice, dots, oanquan, ludo, quiz, estate, halma, domino, loto, mahjong, tusac, tamcuc, xqmahjong, slap, spot, gold };
 export function think(kind, view, pub, me, level, rng = Math.random) {
   return view && BRAINS[kind] ? BRAINS[kind](view, pub, me, level, rng) : null;
