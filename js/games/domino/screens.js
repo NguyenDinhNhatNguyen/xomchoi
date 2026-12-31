@@ -52,7 +52,8 @@ export function layout(v) {
   return { tiles, ends };
 }
 const LETTER = { L: 'A', R: 'B', U: 'C', D: 'D' };
-function lineSvg(v, lit, last) {
+export function lineSvg(room, lit) {
+  const v = { ...room, slots: room.slots.map(([k, n]) => [k, Number(n) || 0]) }; // room data comes from another device: only numbers go into the markup
   const { tiles, ends } = layout(v), all = [...tiles, ...Object.values(ends)];
   const x0 = Math.min(-6, ...all.map((p) => p.x - 1.2)), x1 = Math.max(6, ...all.map((p) => p.x + 1.2)), y0 = Math.min(-2, ...all.map((p) => p.y - 1.2)), y1 = Math.max(2, ...all.map((p) => p.y + 1.2));
   const s = tiles.map((p) => `<g transform="translate(${p.x * 20} ${p.y * 20}) rotate(${p.a})">${flat(p.t)}</g>`).join('')
@@ -70,7 +71,7 @@ export function bonesScreens({ you, name, send, render, uid }) {
   const say = (t, sub) => [h('p', { class: 'xd-say', 'aria-live': 'polite' }, t), sub && h('p', { class: 'xd-note' }, sub)];
   const btn = (t, f, cls = '') => h('button', { class: cls, onclick: f }, t);
 
-  function domino(v, me) {
+  function domino(v, me, over) {
     const my = !!me?.waiting, can = my ? v.can ?? [] : [], blind = v.mode === 'blind';
     fresh(`${v.roundNo}:${v.line.length}:${v.U.length}:${v.D.length}:${v.turn}:${v.pile}`);
     const pickd = v.flip && my ? can[0]?.[0] : sel;
@@ -89,7 +90,7 @@ export function bonesScreens({ you, name, send, render, uid }) {
     } else board.append(h('p', { class: 'xd-note' }, v.must ? `Mở đầu bằng quân ${v.must[0]}-${v.must[1]}.` : 'Bàn còn trống, đánh quân nào mở đầu cũng được.'));
     const onlyMat = v.mode === 'matador' && can.length > 0 && v.pile > 0 && v.line.length > 0 && can.every(([i]) => isMatador(v.hand[i]));
     const head = `Ván ${v.roundNo}, tới ${v.goal} điểm.${['block', 'blind'].includes(v.mode) ? '' : ` Kho còn ${v.pile} quân.`}`;
-    const hint = !my ? `Chờ ${name(v.turn)} đi...` : blind && !v.flip ? 'Tới lượt bạn: lật quân ngoài cùng bên phải.'
+    const hint = over ? 'Hết ván.' : !my ? `Chờ ${name(v.turn)} đi...` : blind && !v.flip ? 'Tới lượt bạn: lật quân ngoài cùng bên phải.'
       : opts.length > 1 ? 'Chọn đầu muốn nối: chạm ô sáng trên bàn hoặc bấm nút.' : can.length ? 'Tới lượt bạn: chạm một quân sáng.' : v.pile ? 'Không quân nào nối được, bốc thêm.' : 'Không nối được và kho đã hết.';
     return [h('div', { class: 'xd-table' },
       h('div', { class: 'dl-top' }, h('span', {}, head), v.sum != null && h('strong', {}, `Tổng các đầu: ${v.sum}`)),
@@ -109,7 +110,7 @@ export function bonesScreens({ you, name, send, render, uid }) {
       blind && uid in v.counts && h('div', { class: 'dl-hand', 'aria-label': `Hàng úp của bạn, còn ${v.counts[uid]} quân` }, Array.from({ length: v.counts[uid] - (v.flip && my ? 1 : 0) }, (_, i, a) => tile(null, { cls: my && !v.flip && i === v.counts[uid] - 1 ? 'next' : '' }))))];
   }
 
-  function train(v, me) {
+  function train(v, me, over) {
     const my = !!me?.waiting, can = my ? v.can : [], ids = Object.keys(v.trains);
     fresh(`${v.round}:${v.turn}:${v.pile}:${v.counts[uid]}`);
     const order = [...ids.filter((u) => u === uid), 'mex', ...ids.filter((u) => u !== uid)];
@@ -118,12 +119,12 @@ export function bonesScreens({ you, name, send, render, uid }) {
     const must = v.pend.length && !(v.chain);
     const row = (k) => {
       const t = k === 'mex' ? v.mex : v.trains[k].t, open = k === 'mex' || v.trains[k].open, o = opts.find(([, to]) => to === k), c = k === 'mex' ? MEX : COL[ids.indexOf(k) % 4];
-      return h('div', { class: 'tr-row' + (v.turn === k && !v.last?.done ? ' turn' : '') + (v.pend.includes(k) ? ' pend' : ''), style: `--c:${c}` },
+      return h('div', { class: 'tr-row' + (v.turn === k && !over ? ' turn' : '') + (v.pend.includes(k) ? ' pend' : ''), style: `--c:${c}` },
         h('div', { class: 'tr-name' }, h('strong', {}, title(k)), open && h('span', { class: 'tr-coin' }, k === 'mex' ? 'ai cũng nối được' : 'đang mở'), k !== 'mex' && h('span', { class: 'xd-note' }, `${v.counts[k]} quân${v.mode === 'seven' ? `, phạt ${v.pen[k]}` : ''}`)),
         h('div', { class: 'tr-track' }, raw('tr-loco', LOCO(c)), t.map((x) => tile(x, { up: x[0] === x[1] })),
           o ? h('button', { class: 'tr-slot', onclick: () => play(o), 'aria-label': `Nối vào ${title(k)}` }, 'Nối') : h('span', { class: 'tr-end' }, `cần ${t.at(-1)?.[1] ?? v.hub}`)));
     };
-    const hint = !my ? `Chờ ${name(v.turn)} đi...` : opts.length > 1 ? 'Chọn đoàn tàu muốn nối.' : can.length ? (v.chain ? 'Bạn vừa đánh quân đôi, đánh thêm một quân.' : 'Tới lượt bạn: chạm một quân sáng.') : v.pile ? 'Không quân nào nối được, bốc một quân.' : 'Không nối được và kho đã hết.';
+    const hint = over ? 'Hết ván.' : !my ? `Chờ ${name(v.turn)} đi...` : opts.length > 1 ? 'Chọn đoàn tàu muốn nối.' : can.length ? (v.chain ? 'Bạn vừa đánh quân đôi, đánh thêm một quân.' : 'Tới lượt bạn: chạm một quân sáng.') : v.pile ? 'Không quân nào nối được, bốc một quân.' : 'Không nối được và kho đã hết.';
     return [h('div', { class: 'xd-table' },
       h('div', { class: 'dl-top' }, h('span', { class: 'tr-hub' }, 'Đầu máy ', tile([v.hub, v.hub], { up: false })), h('span', {}, `${v.mode === 'seven' ? `Ván ${v.round}/7. ` : ''}Kho còn ${v.pile} quân`)),
       v.last && h('p', { class: 'xd-note' }, `Ván ${v.last.round}: ${v.last.how}. Chấm phạt: ${ids.map((u) => `${you(u)} ${v.last.got[u]}`).join(', ')}.`),
@@ -136,13 +137,13 @@ export function bonesScreens({ you, name, send, render, uid }) {
       h('div', { class: 'tr-yard' }, order.map(row)))];
   }
 
-  function forty(v, me) {
+  function forty(v, me, over) {
     const my = !!me?.waiting, S = v.seats, at = Math.max(0, S.indexOf(uid)), seat = (k) => S[(at + k) % 4], mine = at % 2;
     const shown = v.trick.length ? v.trick : v.lastTrick?.tiles ?? [], old = !v.trick.length && v.lastTrick;
     const of = (u) => shown.find((x) => x.u === u)?.t;
     const place = (k) => {
       const u = seat(k), t = of(u), b = v.bids[u];
-      return h('div', { class: `f4-seat s${k}${v.turn === u && me !== null ? ' turn' : ''}` },
+      return h('div', { class: `f4-seat s${k}${v.turn === u && !over ? ' turn' : ''}` },
         h('strong', {}, you(u)), h('span', { class: 'xd-note' }, v.high?.u === u && v.phase !== 'bid' ? `hô ${bidName(v.high.n)}` : v.phase === 'bid' && b != null ? (b ? `hô ${bidName(b)}` : 'bỏ hô') : k === 2 ? 'cùng đội' : `${v.counts[u]} quân`),
         h('div', { class: 'f4-spot' + (old && v.lastTrick.w === u ? ' won' : '') + (old ? ' old' : '') }, t ? tile(t) : null));
     };
@@ -150,7 +151,7 @@ export function bonesScreens({ you, name, send, render, uid }) {
       h('strong', {}, t === mine ? 'Đội bạn' : 'Đội kia'), h('b', {}, String(v.pts[t])), h('span', { class: 'xd-note' }, `${v.tricks[t]} lượt${v.mode === 'marks' ? `, ${v.marks[t]}/7 vạch` : ''}`));
     const tr = v.trump, order = (v.hand ?? []).map((t, i) => [t, i]).sort(([a], [b]) => isTrump(b, tr) - isTrump(a, tr) || Math.max(...b) - Math.max(...a) || b[0] + b[1] - a[0] - a[1]);
     const need = v.high && Math.min(42, v.high.n);
-    const hint = !me ? 'Hết ván.' : !my ? `Chờ ${name(v.turn)}...` : v.phase === 'bid' ? 'Tới lượt bạn hô: đội bạn sẽ lấy được bao nhiêu điểm?' : v.phase === 'trump' ? 'Bạn hô cao nhất. Chọn số làm chủ.' : v.trick.length ? 'Tới lượt bạn: chạm một quân sáng.' : 'Bạn dẫn lượt này, đánh quân nào cũng được.';
+    const hint = over ? 'Hết ván.' : !my ? `Chờ ${name(v.turn)}...` : v.phase === 'bid' ? 'Tới lượt bạn hô: đội bạn sẽ lấy được bao nhiêu điểm?' : v.phase === 'trump' ? 'Bạn hô cao nhất. Chọn số làm chủ.' : v.trick.length ? 'Tới lượt bạn: chạm một quân sáng.' : 'Bạn dẫn lượt này, đánh quân nào cũng được.';
     return [h('div', { class: 'xd-table f4' + (v.phase === 'play' ? '' : ' bidding') },
       h('div', { class: 'f4-top' }, side(mine), h('div', { class: 'f4-mid' }, v.mode === 'marks' && h('span', { class: 'xd-note' }, `Ván ${v.no}`), tr !== null ? h('strong', {}, trumpName(tr)) : h('span', {}, 'đang hô'), v.high && h('span', { class: 'xd-note' }, `${you(v.high.u)} cần ${tr === 'N' ? 'thua cả 7 lượt' : need}`)), side(1 - mine)),
       v.last && v.mode === 'marks' && h('p', { class: 'xd-note' }, `Ván trước: ${you(v.last.u)} hô ${bidName(v.last.n)}, ${v.last.ok ? 'giữ được' : 'không giữ được'} (${v.last.got} điểm).`),

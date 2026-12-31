@@ -219,3 +219,10 @@ test('Bot khó thắng bot dễ nhiều hơn', () => {
   console.log('hard win rate', r);
   assert.ok(r.allfives > 0.5 && r.train > 0.5 && r.forty > 0.5, JSON.stringify(r));
 });
+test('Dữ liệu phòng bị sửa bậy không chèn được mã vào hình vẽ bàn domino', async () => {
+  const { lineSvg } = await import('../js/games/domino/screens.js');
+  const v = { mode: 'draw', line: [[1, 2]], U: [], D: [], start: 0, spin: null, slots: [['L', 1], ['R', 2]] };
+  assert.match(lineSvg(v, new Set()).html, /số 2/);
+  const bad = lineSvg({ ...v, slots: [['L', '</title><img src=x onerror=alert(1)>'], ['R', 2]] }, new Set()).html;
+  assert.ok(!bad.includes('<img'));
+});
