@@ -1,8 +1,8 @@
-// Cờ úp lật bài, rules L1-L8 in docs/board-rules.md.
+// Cờ lật, rules L1-L8 in docs/board-rules.md.
 import { makeFlip } from './flip.js';
 
 export const id = 'banqi';
-export const name = 'Cờ úp lật bài';
+export const name = 'Cờ lật';
 export const SIDES = ['Đi trước', 'Đi sau'];
 export const CHAR = [{ K: '帥', A: '仕', E: '相', H: '傌', R: '俥', C: '炮', P: '兵' }, { K: '將', A: '士', E: '象', H: '馬', R: '車', C: '砲', P: '卒' }];
 export const NAME = { K: 'Tướng', A: 'Sĩ', E: 'Tượng', H: 'Mã', R: 'Xe', C: 'Pháo', P: 'Tốt' };

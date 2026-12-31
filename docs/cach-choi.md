@@ -1690,7 +1690,7 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
 - Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
 
-## Cờ úp lật bài
+## Cờ lật
 
 **Mục tiêu**
 - Ăn hết quân đối thủ.

@@ -128,7 +128,7 @@ const GUIDES = {
     ['Bên tới lượt mà hết nước đi thì thua.', 'Một thế lặp lại lần thứ 4 thì hòa. Bên chiếu liên tục trong vòng lặp thì thua.', 'Quá 400 lượt đi thì hòa.'],
     PIECES('shogi'),
     ['Cần biết', ['Quân ăn được về tay mình và mất cấp.', 'Không thả Tốt để chiếu hết. Không có hai Tốt chưa phong cấp của mình trên một cột.', ...CLOCK_BOARD]]),
-  banqi: G('Cờ úp lật bài', ['Ăn hết quân đối thủ.'], ['Lật một quân úp, hoặc đi một quân ngửa của mình một ô ngang hay dọc.', 'Quân lật đầu tiên quyết định màu của người đi trước.'],
+  banqi: G('Cờ lật', ['Ăn hết quân đối thủ.'], ['Lật một quân úp, hoặc đi một quân ngửa của mình một ô ngang hay dọc.', 'Quân lật đầu tiên quyết định màu của người đi trước.'],
     ['Bị ăn hết quân, hoặc tới lượt mà không còn nước đi, thì thua.', '50 lượt không lật và không ăn quân thì hòa.'],
     ['Cách ăn', ['Cấp từ cao xuống thấp: Tướng, Sĩ, Tượng, Xe, Mã, Pháo, Tốt. Ăn được quân cùng cấp hoặc thấp hơn.', 'Tướng không ăn được Tốt, Tốt ăn được Tướng.', 'Pháo ăn bằng cách nhảy qua đúng một quân, ăn được mọi cấp.', 'Không ăn được quân còn úp.']],
     ['Cần biết', CLOCK_BOARD]),

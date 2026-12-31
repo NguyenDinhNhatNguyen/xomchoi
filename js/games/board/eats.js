@@ -32,10 +32,29 @@ export const turnRows = () => Object.keys(TURN).map((p) => ({ p, name: KOMA[p], 
 const turnHelp = (b, draw, side) => helpBox(['eats', 'Quân lật thành gì, đang giữ quân nào', h('div', {}, h('small', {}, 'Vào vùng của đối thủ thì được lật. Ăn quân nào thì giữ quân đó, tới lượt được thả lại thành quân của mình, luôn ở mặt chưa lật.'),
   h('ol', { class: 'pk-ranks wrap' }, turnRows().map((r) => { const n = (b.hands?.[side] ?? []).find((x) => x.t === r.t)?.n; return h('li', { class: n ? 'now' : '' }, h('span', {}, h('strong', {}, r.name), h('small', {}, r.note), n && h('small', { class: 'mine' }, `bạn đang giữ ${n}`)), draw({ t: r.t }), r.pro && draw({ t: r.pro, pro: true })); })))]);
 export const hasEats = (kind) => kind in SETUP || kind === 'shogi';
+// Ranks that close into a ring: the weakest takes the strongest, and the strongest may not take it back.
+export function ringOf(kind, b) {
+  const { all, still, fight } = SETUP[kind](b), l = all.filter((p) => !still.includes(p)), top = l[0], low = l.at(-1);
+  return fight(low, top) === 'a' && fight(top, low) !== 'a' ? l : null;
+}
+function ringEl(kind, b, draw, svg) {
+  const l = ringOf(kind, b);
+  if (!l) return null;
+  const { face, name } = SETUP[kind](b), step = (2 * Math.PI) / l.length, R = 112, at = (a, r = R) => [150 + r * Math.sin(a), 150 - r * Math.cos(a)].map((n) => n.toFixed(1));
+  const out = l.flatMap((p, i) => {
+    const a = i * step, from = a + 0.27, to = a + step - 0.31, last = i === l.length - 1, [x, y] = at(a), pic = draw({ t: face[p] ?? p });
+    for (const [k, v] of [['x', x - 27], ['y', y - 27], ['width', 54], ['height', 54]]) pic.setAttribute(k, v);
+    return [svg('path', { d: `M${at(from)}A${R} ${R} 0 0 1 ${at(to)}`, class: last ? 'back' : '' }), svg('path', { d: `M${at(to + 0.07)}L${at(to - 0.04, R + 8)}L${at(to - 0.04, R - 8)}Z`, class: last ? 'tip back' : 'tip' }), pic];
+  });
+  const say = `${name[l.at(-1)]} ăn ngược ${name[l[0]]}`;
+  return h('figure', { class: 'eat-ring' }, svg('svg', { viewBox: '0 0 300 300', role: 'img', 'aria-label': `Vòng ăn quân: ${l.map((p) => name[p]).join(', ')}, rồi ${say}` }, ...out,
+    svg('text', { x: 150, y: 146 }, name[l.at(-1)]), svg('text', { x: 150, y: 168 }, `ăn ngược ${name[l[0]]}`)),
+  h('figcaption', {}, `Theo mũi tên: quân trước ăn được mọi quân phía sau, trừ ${name[l[0]]} không ăn được ${name[l.at(-1)]}.`));
+}
 // draw(t) is the piece as it looks on the board; on: the one picked up now
-export function eatHelp(kind, b, draw, on, side) {
+export function eatHelp(kind, b, draw, on, side, svg) {
   if (kind === 'shogi') return turnHelp(b, draw, side);
   const { note, title = 'Quân nào ăn quân nào', verb = 'Ăn', tag } = SETUP[kind](b);
-  return helpBox(['eats', title, h('div', {}, h('small', {}, note), h('ol', { class: 'pk-ranks wrap' }, eatRows(kind, b).map((r) => h('li', { class: r.t === on ? 'now' : '' }, h('span', {}, h('strong', {}, r.name),
+  return helpBox(['eats', title, h('div', {}, h('small', {}, note), ringEl(kind, b, draw, svg), h('ol', { class: 'pk-ranks wrap' }, eatRows(kind, b).map((r) => h('li', { class: r.t === on ? 'now' : '' }, h('span', {}, h('strong', {}, r.name),
   r.eats && h('small', {}, `${verb}: ${r.eats}`), r.trade && h('small', {}, `Cùng mất với: ${r.trade}`), r.t === on && h('small', { class: 'mine' }, 'đang chọn')), draw(tag ? { t: r.t, tag: r.name } : { t: r.t })))))]);
 }

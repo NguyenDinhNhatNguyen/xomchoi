@@ -1,4 +1,4 @@
-// Shared engine for flip games (cờ úp lật bài L1-L8, cờ thú úp JU1-JU3 in docs/board-rules.md).
+// Shared engine for flip games (cờ lật L1-L8, cờ thú úp JU1-JU3 in docs/board-rules.md).
 // Every piece starts face down. cell = { s: colour 0|1, p, up }. Seats are 0 and 1; g.color[seat] is that seat's colour.
 // cfg: { w, h, set: { p: count }, char: [{p: glyph}, {p: glyph}], name: {p: text}, colors: [name, name], canCap(a, b), cannon }
 import { cellName } from './coords.js';

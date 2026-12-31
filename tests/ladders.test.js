@@ -9,7 +9,7 @@ import { xiOdds, casinoOdds, bustChance } from '../js/games/deck/xi-odds.js';
 import { SINGLES, TRIOS, power } from '../js/games/fun/tamcuc.js';
 import * as HG from '../js/games/tay/haggis.js';
 import * as TI from '../js/games/tay/tichu.js';
-import { eatRows, turnRows } from '../js/games/board/eats.js';
+import { eatRows, ringOf, turnRows } from '../js/games/board/eats.js';
 
 const seeded = (a) => () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 const C = (r, s) => (r === 2 ? 12 : r - 3) * 4 + s;
@@ -112,4 +112,11 @@ test('Bảng của Cờ úp lật bài, Đại chiến muông thú, Shogi', () =
   const S = turnRows();
   assert.equal(S.find((r) => r.p === 'G').pro, null, 'Kim không lật');
   assert.equal(S.filter((r) => r.pro).length, 6);
+});
+
+test('Vòng ăn quân chỉ có ở trò mà con yếu nhất ăn ngược con mạnh nhất', () => {
+  assert.equal(ringOf('jungle', {}).join(''), 'ELTPWDCR');
+  assert.equal(ringOf('jungle', { dark: true }).at(-1), 'R');
+  assert.equal(ringOf('banqi', {}).join(''), 'KAERHCP');
+  for (const [k, b] of [['beasts', {}], ['army', { gap: 6 }], ['hideout', { w: 10 }]]) assert.equal(ringOf(k, b), null, k);
 });

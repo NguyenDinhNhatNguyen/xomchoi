@@ -574,7 +574,7 @@ export function mount(root, ctx) {
         myTurn && pub.offer == null && h('button', { onclick: () => send({ kind: 'offer' }) }, 'Xin hòa'),
         pub.offer === me.side && h('span', { class: 'muted' }, 'Đã xin hòa, chờ trả lời.'),
         h('button', { class: 'link', onclick: async () => { if (await confirmBox('Đầu hàng ván này?', 'Đầu hàng')) send({ kind: 'resign' }); } }, 'Đầu hàng')),
-      hasEats(pub.kind) && eatHelp(pub.kind, b, (c) => svg('svg', { viewBox: '0 0 48 48', class: `bsvg v-${pub.kind} g-${b.grid} eat-pic`, 'aria-hidden': 'true' }, ...pieceEl(pub.kind, { ...c, s: me?.side ?? 0 }, 24, 24, 48)), sel != null && b.cells[sel]?.s === me?.side ? b.cells[sel].t : null, me?.side ?? 0), log);
+      hasEats(pub.kind) && eatHelp(pub.kind, b, (c) => svg('svg', { viewBox: '0 0 48 48', class: `bsvg v-${pub.kind} g-${b.grid} eat-pic`, 'aria-hidden': 'true' }, ...pieceEl(pub.kind, { ...c, s: me?.side ?? 0 }, 24, 24, 48)), sel != null && b.cells[sel]?.s === me?.side ? b.cells[sel].t : null, me?.side ?? 0, svg), log);
   }
 
   const unsubs = [

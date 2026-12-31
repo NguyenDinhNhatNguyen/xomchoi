@@ -150,7 +150,7 @@ Cơ chế theo Arimaa của Omar Syed. Tên, hình và lời hướng dẫn là 
 - **U5 (mình tự quyết):** Quân úp bị ăn thì cả bàn được biết nó là quân gì.
 - **U6:** Các luật khác giống cờ tướng: T2 đến T6.
 
-## Cờ úp lật bài
+## Cờ lật
 - **L1:** Bàn 4x8. 32 quân cờ tướng (mỗi màu 1 Tướng, 2 Sĩ, 2 Tượng, 2 Xe, 2 Mã, 2 Pháo, 5 Tốt) được xáo rồi úp kín cả bàn.
 - **L2:** Người đi trước lật một quân. Màu của quân đó là màu của người đi trước, người kia cầm màu còn lại.
 - **L3:** Mỗi lượt được lật một quân úp, hoặc đi một quân ngửa của mình một ô ngang hay dọc.
@@ -179,7 +179,7 @@ Các ô tick, không áp dụng cho Cờ thú úp:
 
 ## Cờ thú úp (mình tự quyết theo kiểu chơi phổ biến)
 - **JU1:** Bàn 4x4. 16 con vật (mỗi bên đủ 8 con) được xáo rồi úp kín cả bàn.
-- **JU2:** Cách lật, cách đi và cách thắng giống cờ úp lật bài (L2, L3, L6, L7, L8).
+- **JU2:** Cách lật, cách đi và cách thắng giống cờ lật (L2, L3, L6, L7, L8).
 - **JU3:** Cách ăn theo cấp của cờ thú, nhưng ăn được cả con cùng cấp, Chuột ăn được Voi, Voi không ăn được Chuột. Không có nước, bẫy hay hang.
 
 ## Cờ vây
