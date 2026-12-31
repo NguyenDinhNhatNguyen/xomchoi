@@ -1,6 +1,7 @@
 // Screens for the second set of card games. All pictures are fixed SVG drawn here; room data only goes in as text.
 import { h } from '../../ui.js';
 import { cardEl } from '../deck/ui.js';
+import { helpBox, ladder } from '../deck/ladders.js';
 import { suit, label } from '../deck/cards.js';
 import * as F from './fox.js';
 import * as P from './parade.js';
@@ -179,7 +180,8 @@ export function tay2Screens({ you, name, send, render, uid }) {
       my && (gift ? h('div', { class: 'dl-acts' }, others(v).map((u) => btn(name(u), () => go({ kind: 'gift', u }), 'primary'))) : h('div', { class: 'dl-acts' }, ways.length ? ways.slice(0, 3).map((w) => btn(`Đánh ${G.comboName(w)}`, () => go({ kind: 'play', cards: cs, as: w }), 'primary')) : btn(cs.length ? 'Chưa đánh được' : 'Chọn lá để đánh', null, 'primary', true), v.top && btn('Bỏ', () => go({ kind: 'pass' })), suggest(G.plays(v.hand, v.top?.c, v.suits)))),
       h('div', { class: 'nc-hand' }, v.hand.map((c) => hc(c, { onclick: gift ? null : flip(c), cls: onOff(c) }))),
       my && !gift && !v.played[uid] && !v.bets[uid] && h('div', { class: 'dl-acts' }, note('Cược mình hết bài đầu tiên, trật thì đối thủ được điểm:'), G.BETS.map((n) => btn(`Cược ${n}`, () => go({ kind: 'bet', n })))),
-      note('Bom từ thấp tới cao: 3-5-7-9 khác màu, J-Q, J-K, Q-K, J-Q-K, 3-5-7-9 cùng màu.'))];
+      helpBox(['haggis', 'Bom nào ăn bom nào', ladder(G.BOMBS.map((s) => { const b = G.read(s, v.suits).find((x) => x.t === 'bomb'); return { name: G.comboName(b), cards: s, now: G.plays(v.hand, null, v.suits).some((p) => p.c.t === 'bomb' && p.c.r === b.r) && 'bạn đang có' }; }), (c) => hc(c, { cls: 'mini' }),
+        'Bom ăn mọi bộ khác. Dòng trên ăn dòng dưới. Bộ thường thì phải cùng kiểu, cùng số lá, lá lớn hơn ăn.')]))];
   }
 
   // ---------- Rồng Phượng ----------
@@ -209,7 +211,9 @@ export function tay2Screens({ you, name, send, render, uid }) {
       my && live && bird && h('label', { class: 'ti-wish' }, 'Chim Sẻ được ước một lá: ', h('select', { onchange: (e) => { wish = Number(e.target.value); } }, h('option', { value: 0 }, 'không ước'), Array.from({ length: 13 }, (_, k) => 14 - k).map((r) => h('option', { value: r, selected: wish === r }, T.rankName(r))))),
       h('div', { class: 'hand' }, v.hand.map((c) => tc(c, { sel: cs.includes(c), onclick: P1 === 'give' ? (my ? flip(c, 3) : null) : live ? flip(c) : null }))),
       v.got && !v.played[uid] && P1 === 'play' && note(`Bạn được đưa: ${v.got.map((e) => `${T.cardName(e.c)} từ ${name(e.u)}`).join(', ')}.`),
-      (live || P1 === 'give') && !v.played[uid] && !v.call[uid] && btn('Hô Tichu: mình sẽ hết bài đầu tiên (100 điểm)', () => send({ kind: 'tichu' })))];
+      (live || P1 === 'give') && !v.played[uid] && !v.call[uid] && btn('Hô Tichu: mình sẽ hết bài đầu tiên (100 điểm)', () => send({ kind: 'tichu' })),
+      helpBox(['tichu', 'Bài nào ăn bài nào', h('div', {}, ladder([['sảnh cùng chất 6 lá', 'bom dài hơn ăn bom ngắn hơn'], ['sảnh cùng chất 5 lá', 'cùng số lá thì so lá lớn nhất'], ['tứ quý', 'bom nhỏ nhất, vẫn ăn mọi bộ thường']].map(([n, t], k) => ({ name: n, note: t, cards: T.BOMBS[k] })), (c) => tc(c), 'Bom: dòng trên ăn dòng dưới, bom ăn mọi bộ khác.'),
+        ladder([{ name: 'một lá', cards: T.SINGLES, note: 'Rồng lớn nhất, rồi Phượng, A, K tới 2, Chim Sẻ nhỏ nhất. Phượng hơn lá đang nằm nửa bậc nên không ăn được Rồng.' }], (c) => tc(c), 'Bộ thường: cùng kiểu, cùng số lá, lá lớn hơn ăn.'))]))];
   }
 
   // ---------- Xếp số ----------

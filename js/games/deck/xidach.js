@@ -132,7 +132,7 @@ export function view(g, u) {
   if (g.casino) return casino.view(g, u);
   const show = g.over;
   return {
-    dealer: g.dealer, held: g.five ? g.held : null, phase: g.phase, turn: g.turn, bets: g.bets, min: minOf(g, u), over24: !!g.over24, check: !!g.check, checked: Object.keys(g.checked ?? {}), players: g.players,
+    dealer: g.dealer, held: g.five ? g.held : null, phase: g.phase, turn: g.turn, bets: g.bets, min: minOf(g, u), dealerMin: minOf(g, g.dealer), playerMin: g.min ?? 16, over24: !!g.over24, check: !!g.check, checked: Object.keys(g.checked ?? {}), players: g.players,
     hand: u && g.hands[u] ? g.hands[u] : null, total: u && g.hands[u] ? total(g.hands[u]) : null,
     counts: Object.fromEntries(Object.entries(g.hands).map(([x, h]) => [x, h.length])),
     reveal: show ? Object.fromEntries(Object.entries(g.hands).map(([x, h]) => [x, h])) : null,

@@ -18,6 +18,9 @@ export function power(cards) {
   const t = cards.map(typeOf).sort().join('');
   return t === '012' ? 2 + (isRed(a) ? 1 : 0) : t === '345' ? (isRed(a) ? 1 : 0) : null;
 }
+// Helper table, strongest first
+export const SINGLES = Array.from({ length: 14 }, (_, k) => k).sort((a, b) => power([b]) - power([a]));
+export const TRIOS = [[0, 1, 2], [7, 8, 9], [3, 4, 5], [10, 11, 12]];
 export function setsOf(hand) { // every proper set in a hand, once each
   const has = (k) => hand.includes(k), kinds = [...new Set(hand)];
   return [...kinds.map((k) => [k]), ...kinds.filter((k) => hand.filter((x) => x === k).length > 1).map((k) => [k, k]),

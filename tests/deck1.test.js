@@ -62,7 +62,7 @@ test('TL8: tới trắng', () => {
   assert.equal(tl.instantWin(cs('3s 4s 5s 6s 7s 8s 9s 10s Js Qs Ks As 2s')), 'dragon');
   assert.equal(tl.instantWin(cs('2s 2c 2d 2h 3s 5d 7h 9c Js Kd As 4c 6d')), 'fourpigs');
   assert.equal(tl.instantWin(cs('3s 3c 5d 5h 7s 7c 9d 9h Js Jc Kd Kh 2s')), 'sixpairs');
-  assert.equal(tl.instantWin(cs('3s 3c 4d 4h 5s 5c 6d 6h 7s 7c 9d Jh 2s')), 'fivepairs');
+  assert.equal(tl.instantWin(cs('3s 3c 4d 4h 5s 5c 6d 6h 7s 7c 9d Jh 2s')), null, '5 đôi thông không tới trắng');
   assert.equal(tl.instantWin(cs('3s 3c 4d 4h 5s 5c 6d 7h 8s 9c 10d Jh 2s')), null);
 });
 

@@ -38,6 +38,8 @@ export function read(cards, suits) {
   return out;
 }
 export const beats = (a, b) => !b || (a.t === 'bomb' ? b.t !== 'bomb' || a.r > b.r : a.t === b.t && a.k === b.k && a.n === b.n && a.r > b.r);
+// Bombs from strongest to weakest, one example each
+export const BOMBS = [[3, 5, 7, 9].map((r) => card(0, r)), [45, 46, 47], [46, 47], [45, 47], [45, 46], [3, 5, 7, 9].map((r, s) => card(s, r))];
 export const same = (a, b) => a.t === b.t && a.k === b.k && a.n === b.n && a.r === b.r;
 export function comboName(c) {
   if (c.t === 'bomb') return `bom ${['', '3-5-7-9 bốn màu', 'J-Q', 'J-K', 'Q-K', 'J-Q-K', '3-5-7-9 cùng màu'][c.r]}`;

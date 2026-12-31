@@ -88,7 +88,7 @@ Các chỗ ghi "(mình tự quyết)" là luật mình chọn khi luật dân gi
 - **OQ2:** Tới lượt thì bốc hết sỏi một ô dân của mình còn sỏi, chọn hướng, rải mỗi ô một viên (kể cả ô quan).
 - **OQ3:** Rải xong, ô kế tiếp có sỏi thì bốc ô đó rải tiếp. Ô kế tiếp là ô quan còn sỏi hoặc còn quan thì dừng.
 - **OQ4:** Ô kế tiếp trống mà ô sau nó có sỏi thì ăn hết ô đó (kể cả quan). Sau đó lại một ô trống rồi một ô có sỏi thì ăn tiếp. Hai ô trống liền thì dừng.
-- **OQ5:** Tới lượt mà 5 ô dân của mình trống hết thì lấy 5 sỏi từ phần đã ăn, rải vào mỗi ô một viên. Không đủ 5 thì ván kết thúc ngay (mình tự quyết).
+- **OQ5:** Tới lượt mà 5 ô dân của mình trống hết thì lấy 5 sỏi từ phần đã ăn, rải vào mỗi ô một viên. Không đủ 5 thì mượn đối thủ phần thiếu, trả lại lúc tính điểm (điểm hiện số âm), ván vẫn tiếp tục. Nguồn: vi.wikipedia.org, mục Ô ăn quan.
 - **OQ6:** Hai ô quan đều hết (không còn quan, không còn sỏi) thì kết thúc. Sỏi còn ở ô dân bên nào thuộc về bên đó. Ai nhiều điểm hơn thắng.
 - **OQ7 (luật thêm Quan non):** Ô quan còn quan mà có ít hơn 5 sỏi thì gọi là quan non, chưa được ăn. Nước rải tới lượt ăn ô quan non thì dừng, không ăn gì (số 5 mình tự quyết theo cách chơi phổ biến).
 

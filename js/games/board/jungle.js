@@ -10,12 +10,15 @@ export const MODES = [['standard', 'Cổ điển'], ['dark', 'Cờ thú úp']];
 export const RULES = [['tie', 'Cùng cấp ăn được nhau, cả hai cùng mất', false], ['trapDie', 'Phá bẫy: con lớn hơn ăn được con đang trú trong bẫy, cả hai cùng mất', false], ['weak', 'Bẫy làm yếu: con địch đứng trong bẫy của bạn thì con nào của bạn cũng ăn được', false], ['dogSwim', 'Chó cũng bơi được', true]]; // J10-J13, classic board only
 const W = 7, H = 9;
 const RANK = { E: 8, L: 7, T: 6, P: 5, W: 4, D: 3, C: 2, R: 1 };
-const GLYPH = { E: '🐘', L: '🦁', T: '🐯', P: '🐆', W: '🐺', D: '🐶', C: '🐱', R: '🐭' };
+export const GLYPH = { E: '🐘', L: '🦁', T: '🐯', P: '🐆', W: '🐺', D: '🐶', C: '🐱', R: '🐭' };
 export const NAME = { E: 'Voi', L: 'Sư tử', T: 'Hổ', P: 'Báo', W: 'Sói', D: 'Chó', C: 'Mèo', R: 'Chuột' };
 const START = ['L5T', '1D3C1', 'R1P1W1E', '7', '7', '7', 'e1w1p1r', '1c3d1', 't5l'].map((r) => r.replace(/[A-Za-z]/g, (c) => (c === c.toUpperCase() ? c.toLowerCase() : c.toUpperCase())));
 
 // JU3: equal or lower rank, the rat beats the elephant, the elephant never takes the rat.
 const beats = (a, b) => (a === 'E' && b === 'R' ? false : a === 'R' && b === 'E' ? true : RANK[a] >= RANK[b]);
+
+// One piece attacking another on open ground: 'a' it takes, 'both' both are lost, null it may not.
+export const clash = (a, b, { dark: flip, tie } = {}) => (a === b && !flip ? (tie ? 'both' : null) : beats(a, b) ? 'a' : null);
 
 const dark = makeFlip({
   w: 4, h: 4, grid: 'jungle',
@@ -100,8 +103,9 @@ export function end(g) {
 }
 
 export function view(g, side) {
-  if (g.flip) return dark.view(g, side);
+  if (g.flip) return { ...dark.view(g, side), dark: true };
   return {
+    tie: !!g.tie, trapDie: !!g.trapDie, weak: !!g.weak,
     w: W, h: H, grid: 'jungle',
     cells: g.cells.map((c) => (c ? { t: GLYPH[c.p], s: c.s } : null)),
     terrain: g.cells.map((_, i) => (water(i % W, Math.floor(i / W)) ? 'water' : DEN.includes(i) ? 'den' : TRAP[0].includes(i) || TRAP[1].includes(i) ? 'trap' : null)),

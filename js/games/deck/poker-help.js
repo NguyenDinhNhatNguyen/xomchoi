@@ -21,8 +21,10 @@ export function pokerHelp({ hand, board = [], foes, shared = 5, cardEl }) {
     fold(openOdds, (o) => { openOdds = o; }, 'Khả năng thắng', h('div', {},
       h('div', { class: 'pk-odds' }, h('strong', {}, `${pct}%`), h('div', { class: 'pk-bar', 'aria-hidden': 'true' }, h('i', { style: `width:${pct}%` }))),
       h('small', {}, `Đang có: ${HAND_NAME[now]}. Tính gần đúng với ${foes} người còn theo, coi bài họ là ngẫu nhiên.`))),
-    fold(openRanks, (o) => { openRanks = o; }, 'Bảng xếp hạng bài', h('div', {},
-      h('small', {}, 'Dòng trên ăn dòng dưới. Cùng loại thì so lá lớn hơn. A lớn nhất.'),
-      h('ol', { class: 'pk-ranks' }, HAND_NAME.map((n, i) => h('li', { class: i === now ? 'now' : '' }, h('span', {}, n.charAt(0).toUpperCase() + n.slice(1), i === now && h('small', {}, 'bạn đang có')),
-        h('div', { class: 'hand small static' }, SAMPLE[i].map((x) => cardEl(x))))).reverse()))));
+    fold(openRanks, (o) => { openRanks = o; }, 'Bảng xếp hạng bài', handLadder({ [now]: 'bạn đang có' }, cardEl)));
 }
+// tags: { hand type: words beside it }
+export const handLadder = (tags, cardEl) => h('div', {},
+      h('small', {}, 'Dòng trên ăn dòng dưới. Cùng loại thì so lá lớn hơn. A lớn nhất.'),
+      h('ol', { class: 'pk-ranks' }, HAND_NAME.map((n, i) => h('li', { class: tags[i] ? 'now' : '' }, h('span', {}, n.charAt(0).toUpperCase() + n.slice(1), tags[i] && h('small', {}, tags[i])),
+        h('div', { class: 'hand small static' }, SAMPLE[i].map((x) => cardEl(x))))).reverse()));

@@ -6,10 +6,11 @@ export const name = 'Tiến lên';
 export const MIN = 2, MAX = 4;
 export const MODES = [['south', 'Miền Nam'], ['north', 'Miền Bắc']];
 // TL12: optional ranking mode (nhất, nhì, ba, bét) instead of ending at the first player out.
-export const RULES = [['rank', 'Đánh tới khi xếp hạng nhất, nhì, ba, bét', false], ['thoi', 'Thối heo: thua mà còn heo thì phạt thêm', false], ['chain', 'Chặt chồng: chặt lại người vừa chặt thì người đó chịu hết', false]]; // TL12-TL14
+export const RULES = [['end3', 'Kết 3 bích: hết bài bằng lá 3 bích thì ăn gấp đôi', false], ['run4', 'Miền Nam: tới trắng khi có 4 đôi thông từ 3 tới 6, có 3 bích, chỉ ván đầu', false], ['rank', 'Đánh tới khi xếp hạng nhất, nhì, ba, bét', false], ['thoi', 'Thối heo: thua mà còn heo thì phạt thêm', false], ['chain', 'Chặt chồng: chặt lại người vừa chặt thì người đó chịu hết', false]]; // TL12-TL16
 // TL14 (mình tự quyết): what each chopping set is worth
 const CHOP_VALUE = (x) => (x.type === 'pairs' ? (x.n >= 4 ? 100 : 60) : x.type === 'quad' ? 80 : 50 * x.n);
 const PIG = 12; // rank of the 2
+const THREE = 0; // 3 of spades
 const TYPE_NAME = { single: 'lẻ', pair: 'đôi', triple: 'ba', quad: 'tứ quý', straight: 'sảnh', pairs: 'đôi thông' };
 
 const runOf = (ranks) => ranks.every((r, i) => i === 0 || r === ranks[i - 1] + 1) && !ranks.includes(PIG);
@@ -54,29 +55,32 @@ export function beats(a, b, north = false) {
 }
 
 // TL8: a hand that wins on the deal.
-export function instantWin(hand) {
+// first: four 3s, and the four pairs in a row from the 3 of spades, only win in the first game. run4: that one is optional (TL16).
+export function instantWin(hand, first = false, run4 = false) {
   const count = Array(13).fill(0);
   for (const c of hand) count[rank(c)]++;
   if (count.slice(0, 12).every((n) => n >= 1)) return 'dragon';
   if (count[PIG] === 4) return 'fourpigs';
+  if (first && count[0] === 4) return 'fourthrees';
   if (count.reduce((s, n) => s + Math.floor(n / 2), 0) >= 6) return 'sixpairs';
-  for (let r = 0; r + 5 <= 12; r++) if (count.slice(r, r + 5).every((n) => n >= 2)) return 'fivepairs';
+  if (run4 && first && hand.includes(THREE) && count.slice(0, 4).every((n) => n >= 2)) return 'run4';
   return null;
 }
-const INSTANT = { dragon: 'sảnh rồng', fourpigs: 'tứ quý heo', sixpairs: '6 đôi', fivepairs: '5 đôi thông' };
+const INSTANT = { dragon: 'sảnh rồng', fourpigs: 'tứ quý heo', fourthrees: 'tứ quý 3 ván đầu', sixpairs: '6 đôi', run4: '4 đôi thông có 3 bích' };
 
 // opts: north, first (winner of the last game), hands (tests only).
 export function create(seats, opts = {}, rng = Math.random) {
   const d = deck(rng);
   const hands = opts.hands ?? Object.fromEntries(seats.map((u, i) => [u, d.slice(i * 13, i * 13 + 13).sort((a, b) => a - b)]));
   const g = { seats: [...seats], north: !!(opts.north ?? opts.mode === 'north'), hands, played: {}, lead: null, passed: [], turn: null, mustPlay: null, winner: null, instant: null, chops: [], rank: !!opts.rules?.rank, thoi: !!opts.rules?.thoi, chain: !!opts.rules?.chain, trick: [], out: [] };
-  const instantBy = seats.find((u) => instantWin(hands[u]));
-  if (instantBy) { g.winner = instantBy; g.instant = instantWin(hands[instantBy]); return g; }
+  g.end3 = !!opts.rules?.end3; g.closed = false; // TL15; closed: the winner went out on it
+  const win = (u) => instantWin(hands[u], !opts.first, opts.rules?.run4 && !g.north), instantBy = seats.find(win);
+  if (instantBy) { g.winner = instantBy; g.instant = win(instantBy); return g; }
   if (opts.first && seats.includes(opts.first)) g.turn = opts.first; // TL2
   else {
     const low = Math.min(...seats.flatMap((u) => hands[u]));
     g.turn = seats.find((u) => hands[u].includes(low));
-    g.mustPlay = low;
+    g.mustPlay = g.end3 ? null : low; // it may be kept for the last play
   }
   return g;
 }
@@ -122,8 +126,9 @@ export function apply(g0, u, act) {
   g.played[u] = true;
   g.mustPlay = null;
   g.lead = { ...combo, by: u };
-  const text = `đánh ${TYPE_NAME[combo.type]} ${combo.cards.map(label).join(' ')}`;
+  let text = `đánh ${TYPE_NAME[combo.type]} ${combo.cards.map(label).join(' ')}`;
   if (!g.hands[u].length) {
+    if (g.end3 && cards.length === 1 && cards[0] === THREE && !g.out?.length) { g.closed = true; text += ', kết 3 bích ăn gấp đôi'; }
     if (!g.rank) { g.winner = u; return { g, text: text + ', hết bài' }; }
     g.out.push(u); // TL12
     const left = g.seats.filter((v) => live(g, v));
@@ -157,7 +162,7 @@ export function end(g) {
     const o = g.out, n = o.length;
     for (let k = 0; k < Math.floor(n / 2); k++) {
       const from = o[n - 1 - k];
-      transfers.push([from, o[k], (n / 2 - k >= 1 ? 20 - 10 * k : 10) * (g.played[from] ? 1 : 2)]);
+      transfers.push([from, o[k], (n / 2 - k >= 1 ? 20 - 10 * k : 10) * (g.played[from] ? 1 : 2) * (g.closed && !k ? 2 : 1)]);
     }
     for (const [from, to, n2, amt] of g.chops) transfers.push([from, to, amt ?? 50 * n2]);
     if (g.thoi) { const last = o.at(-1); const v = pigFine(g.hands[last]); if (v && last !== o[0]) transfers.push([last, o[0], v]); } // TL13
@@ -166,7 +171,7 @@ export function end(g) {
   for (const u of g.seats) {
     if (u === w) continue;
     const cards = g.instant ? 13 : g.hands[u].length;
-    transfers.push([u, w, g.instant ? 130 : cards * 10 * (g.played[u] ? 1 : 2)]);
+    transfers.push([u, w, g.instant ? 130 : cards * 10 * (g.played[u] ? 1 : 2) * (g.closed ? 2 : 1)]);
   }
   for (const [from, to, n, amt] of g.chops) transfers.push([from, to, amt ?? 50 * n]);
   if (g.thoi && !g.instant) for (const u of g.seats) if (u !== w && pigFine(g.hands[u])) transfers.push([u, w, pigFine(g.hands[u])]); // TL13

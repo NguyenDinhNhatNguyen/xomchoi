@@ -8,21 +8,22 @@ export const setMuted = (m) => localStorage.setItem(KEY, m ? '1' : '0');
 // Browsers only allow audio after a user gesture, so open the context on the first tap.
 addEventListener('pointerdown', () => { ctx ??= new AudioContext(); ctx.resume(); }, { once: true });
 
-// Each sound: list of [frequency Hz, start s, length s, wave].
+// Each sound: list of [frequency Hz, start s, length s, wave]. Only sine and triangle: square and sawtooth rasp on phone speakers.
 const SOUNDS = {
   card: [[660, 0, 0.06, 'triangle']],
   turn: [[523, 0, 0.1, 'sine'], [784, 0.11, 0.16, 'sine']],
-  alert: [[880, 0, 0.08, 'square'], [880, 0.12, 0.08, 'square']],
-  boom: [[110, 0, 0.4, 'sawtooth'], [70, 0.05, 0.5, 'square']],
+  capture: [[330, 0, 0.05, 'triangle'], [180, 0.02, 0.1, 'sine']], // wood on wood
+  alert: [[740, 0, 0.09, 'sine'], [880, 0.12, 0.12, 'sine']],
+  boom: [[150, 0, 0.35, 'triangle'], [75, 0.04, 0.45, 'sine']],
   save: [[523, 0, 0.08, 'triangle'], [659, 0.09, 0.08, 'triangle'], [784, 0.18, 0.14, 'triangle']],
   night: [[392, 0, 0.3, 'sine'], [294, 0.3, 0.5, 'sine']],
   day: [[440, 0, 0.15, 'sine'], [554, 0.15, 0.15, 'sine'], [659, 0.3, 0.3, 'sine']],
-  win: [[523, 0, 0.12, 'square'], [659, 0.12, 0.12, 'square'], [784, 0.24, 0.12, 'square'], [1047, 0.36, 0.3, 'square']],
+  win: [[523, 0, 0.12, 'triangle'], [659, 0.12, 0.12, 'triangle'], [784, 0.24, 0.12, 'triangle'], [1047, 0.36, 0.3, 'triangle']],
   lose: [[392, 0, 0.2, 'triangle'], [330, 0.2, 0.2, 'triangle'], [262, 0.4, 0.4, 'triangle']],
   join: [[660, 0, 0.08, 'sine'], [990, 0.08, 0.12, 'sine']],
-  dice: [[220, 0, 0.04, 'square'], [260, 0.06, 0.04, 'square'], [200, 0.12, 0.04, 'square'], [300, 0.19, 0.05, 'square']],
-  slap: [[140, 0, 0.12, 'sawtooth'], [90, 0.02, 0.15, 'square']],
-  tick: [[1200, 0, 0.03, 'square']],
+  dice: [[220, 0, 0.04, 'triangle'], [260, 0.06, 0.04, 'triangle'], [200, 0.12, 0.04, 'triangle'], [300, 0.19, 0.05, 'triangle']],
+  slap: [[200, 0, 0.08, 'triangle'], [100, 0.02, 0.13, 'sine']],
+  tick: [[1200, 0, 0.03, 'triangle']],
   flip: [[500, 0, 0.05, 'triangle'], [750, 0.05, 0.05, 'triangle']],
   bell: [[1046, 0, 0.25, 'sine'], [1568, 0, 0.18, 'sine']],
 };
@@ -41,9 +42,9 @@ export function sound(name) {
   }
 }
 
-export function buzz() {
+export function buzz(ms = 40) {
   // Browsers block vibration before the first tap and log an error.
-  if (!isMuted() && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(80);
+  if (!isMuted() && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(ms);
 }
 
 export function confetti() {
@@ -60,8 +61,8 @@ export function confetti() {
   }
 }
 
-// A short one-shot animation on the game area for some cues (see .game.fx-* in app.css).
-const FX = { boom: 'shake', slap: 'flash', dice: 'roll', turn: 'pulse', win: 'glow' };
+// A short one-shot glow on the game area for some cues (see .game.fx-* in app.css). The screen itself never shakes.
+const FX = { slap: 'flash', turn: 'pulse', win: 'glow' };
 function animate(c) {
   const el = document.querySelector('.game');
   if (!FX[c] || !el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -76,7 +77,7 @@ export function play(cues) {
   for (const c of cues) {
     sound(c);
     animate(c);
-    if (c === 'turn' || c === 'boom' || c === 'slap') buzz();
+    if (c === 'boom' || c === 'slap') buzz(); else if (c === 'turn') buzz(25);
     if (c === 'win') confetti();
   }
 }

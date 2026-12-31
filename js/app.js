@@ -266,7 +266,7 @@ async function enter(code) {
   const nextGame = () => { saveSeries({ ...series, nextAt: null }); game.again(); };
   const secs = h('span', {});
   const paintSeries = () => {
-    const phase = pubNow?.phase ?? 'lobby', mineRoom = host === uid;
+    const phase = pubNow?.phase === 'over' && game?.busy?.() ? 'play' : pubNow?.phase ?? 'lobby', mineRoom = host === uid;
     seriesBox.hidden = !game?.again || (series.n === 1 && (phase !== 'lobby' || !mineRoom));
     if (seriesBox.hidden) return;
     const of = series.n ? `/${series.n}` : '', count = (n) => (n ? `${n} ván` : 'Không giới hạn');
@@ -290,7 +290,13 @@ async function enter(code) {
   };
   const onPublic = (p) => {
     pubNow = p;
-    const phase = p?.phase ?? 'lobby';
+    setTimeout(settle); // after the game screen has read the same update
+  };
+  let unsettled = false;
+  const settle = () => {
+    const p = pubNow, phase = p?.phase ?? 'lobby';
+    unsettled = phase === 'over' && !!game?.busy?.(); // the last move is still being shown: count the game when it ends
+    if (unsettled) return;
     if (host === uid && series.n !== 1) {
       if (phase === 'over') { const s = record(series, p, clock.now()); if (s !== series) return saveSeries(s); }
       else if (phase === 'lobby') { if (series.played) return saveSeries(fresh(series.n)); }
@@ -300,6 +306,7 @@ async function enter(code) {
     paintSeries();
   };
   const tickSeries = () => {
+    if (unsettled) return settle();
     if (!series.nextAt || pubNow?.phase !== 'over') return;
     const ms = series.nextAt - clock.now();
     secs.textContent = Math.max(0, Math.ceil(ms / 1000));

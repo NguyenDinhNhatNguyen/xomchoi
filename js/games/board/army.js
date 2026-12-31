@@ -7,7 +7,7 @@ export const name = 'Lục quân kỳ';
 export const SIDES = ['Đỏ', 'Xanh'];
 export const MODES = [['full', 'Lục quân đầy đủ'], ['small', 'Bàn nhỏ dễ chơi']];
 export const NAME = { 9: 'Tư lệnh', 8: 'Quân trưởng', 7: 'Sư trưởng', 6: 'Lữ trưởng', 5: 'Trung đoàn trưởng', 4: 'Tiểu đoàn trưởng', 3: 'Đại đội trưởng', 2: 'Trung đội trưởng', 1: 'Công binh', B: 'Bom', M: 'Mìn', F: 'Cờ hiệu' };
-const GLYPH = { 1: '⛏', B: '💣', M: '💥', F: '🚩' };
+export const GLYPH = { 1: '⛏', B: '💣', M: '💥', F: '🚩' };
 const LEGEND = 'Số to ăn số nhỏ, cùng số thì cả hai cùng mất. ⛏ Công binh gỡ được Mìn 💥. 💣 Bom đụng quân nào thì cả hai cùng mất. Ăn được 🚩 Cờ hiệu là thắng.';
 const W = 5;
 
@@ -148,7 +148,8 @@ export function moves(g, side) {
 }
 
 // Q6: 'a' attacker wins, 'd' defender stays, 'both' both go.
-function fight(a, d) {
+export const piecesOf = (rows) => Object.keys(Object.values(CONFIG).find((c) => c.rows === rows).set);
+export function fight(a, d) {
   if (a === 'B' || d === 'B') return 'both';
   if (d === 'M') return a === '1' ? 'a' : 'd';
   if (d === 'F') return 'a';

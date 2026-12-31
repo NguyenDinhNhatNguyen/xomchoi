@@ -339,7 +339,7 @@ Nguồn: origin.vietales.vn, bài Cờ Mặt Trời phần 1.
 Nguồn: codongson.vn/luat-choi-co-ban và codongson.vn/luat-choi-co-dong-son. Bàn ghi cột a tới h rồi k.
 - **DS1:** 18 quân mỗi bên. Hàng cuối: Lạc, Voi, Ngựa, Gà, Thần, Gà, Ngựa, Voi, Lạc. Hàng 2: 5 Bộ ở a, c, e, g, k. Hàng 3: 4 Đinh ở b, d, f, h. Thủy đi trước.
 - **DS2:** Thần đi như Hậu, không vào ô bị kiểm soát. **DS3:** Hai Thần không nhìn thấy nhau. **DS4:** Lạc đi như Xe. **DS5:** Bộ tiến 1 ăn chéo, Đinh tiến 1 ăn thẳng.
-- **DS6:** Voi chéo 1-2 ô, Gà thẳng 2 ô, Ngựa chữ L, đều nhảy qua quân. Vào Cung thì không ra. **DS7:** Trong Cung không ăn, không chiếu ra ngoài.
+- **DS6:** Voi chín ngà chéo 1-2 ô, Gà chín cựa thẳng 2 ô, Ngựa chín hồng mao chữ L, đều nhảy qua quân. Vào Cung thì không ra. **DS7:** Trong Cung không ăn, không chiếu ra ngoài.
 - **DS8:** Bộ, Đinh tới hàng cuối thành Voi, Ngựa hoặc Gà. **DS9:** Hoán quân: cả hai chưa đi, giữa trống, 4 ô không bị kiểm soát.
 - **DS10:** Tiến Cung: Thần ở e5, có ít nhất một Sính lễ trong Cung mà bên kia không ăn được ngay.
 - **DS11:** Chiếu hết thì thắng. Hết nước đi mà không bị chiếu thì hòa (mình tự quyết, theo cờ vua).

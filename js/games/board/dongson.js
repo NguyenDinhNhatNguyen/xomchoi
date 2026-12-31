@@ -1,7 +1,7 @@
 // Cờ Đông Sơn (codongson.vn), rules DS1-DS14 in docs/board-rules.md. i = y * 9 + x, y = 0 is row 9. Side 0 is Thủy at the bottom and moves first.
 export const id = 'dongson', name = 'Cờ Đông Sơn', SIDES = ['Thủy', 'Sơn'];
 export const RULES = [['bare', 'Một bên chỉ còn Thần thì hòa', true]];
-export const NAME = { T: 'Thần', L: 'Lạc', B: 'Bộ', D: 'Đinh', V: 'Voi', N: 'Ngựa', G: 'Gà' };
+export const NAME = { T: 'Thần', L: 'Lạc', B: 'Bộ', D: 'Đinh', V: 'Voi chín ngà', N: 'Ngựa chín hồng mao', G: 'Gà chín cựa' };
 const W = 9, FILES = 'abcdefghk', CENTRE = 40, HOME = [76, 4];
 const X = (i) => i % W, Y = (i) => Math.floor(i / W), on = (x, y) => x >= 0 && y >= 0 && x < W && y < W;
 export const at = (i) => FILES[X(i)] + (W - Y(i));

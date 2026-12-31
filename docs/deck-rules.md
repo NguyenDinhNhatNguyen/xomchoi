@@ -9,7 +9,7 @@ Bộ 52 lá. Chỉ dùng điểm ảo: mỗi người bắt đầu 1000 điểm,
 
 ## Tiến lên
 - **TL1:** 2-4 người, mỗi người 13 lá. Lá từ nhỏ tới lớn: 3, 4, ..., K, A, 2 (heo). Cùng số thì so chất: bích ♠, chuồn ♣, rô ♦, cơ ♥.
-- **TL2:** Ván đầu, ai có 3 bích đi trước và phải đánh lá 3 bích trong nước đầu. Không ai có 3 bích thì người có lá nhỏ nhất đi trước, phải đánh lá đó. Các ván sau người thắng ván trước đi trước, đánh gì cũng được.
+- **TL2:** Ván đầu, ai có 3 bích đi trước và phải đánh lá 3 bích trong nước đầu. Không ai có 3 bích thì tới 3 chuồn, 3 rô, 3 cơ, 4 bích, cứ thế: người có lá nhỏ nhất đi trước, phải đánh lá đó. Các ván sau người thắng ván trước đi trước, đánh gì cũng được.
 - **TL3:** Bộ được đánh: lẻ, đôi, ba, tứ quý, sảnh (từ 3 lá liền số, không có heo), đôi thông (từ 3 đôi liền số, không có heo).
 - **TL4:** Đè bộ cùng loại, cùng số lá và lá lớn nhất cao hơn. Tứ quý so theo số.
 - **TL5 (miền Nam, chặt):**
@@ -21,7 +21,7 @@ Bộ 52 lá. Chỉ dùng điểm ảo: mỗi người bắt đầu 1000 điểm,
   - Đè lẻ phải cùng chất, đè đôi phải cùng màu, đè sảnh phải cùng chất.
   - Tứ quý chặt được 1 heo hoặc đôi heo.
 - **TL7:** Bỏ lượt thì không được đánh lại cho tới khi vòng mới bắt đầu. Khi mọi người khác đều bỏ lượt, người đánh sau cùng mở vòng mới, đánh gì cũng được.
-- **TL8:** Tới trắng ngay khi chia bài: sảnh rồng (đủ 12 số từ 3 tới A), tứ quý heo, 6 đôi, 5 đôi thông. Người tới trắng thắng ngay, mỗi người khác trả 130 điểm. Nhiều người cùng tới trắng thì người ngồi trước thắng.
+- **TL8:** Tới trắng ngay khi chia bài: sảnh rồng (đủ 12 số từ 3 tới A, 13 lá cùng chất cũng là sảnh rồng), tứ quý heo, 6 đôi. 5 đôi thông không tính. Riêng ván đầu thì đủ bốn lá 3 cũng tới trắng. Người tới trắng thắng ngay, mỗi người khác trả 130 điểm. Nhiều người cùng tới trắng thì người ngồi trước thắng.
 - **TL9:** Ai hết bài trước thì thắng ván.
 - **TL10 (mình tự quyết, tính điểm):**
   - Mỗi người còn lại trả người thắng 10 điểm cho mỗi lá còn trên tay.
@@ -31,6 +31,8 @@ Bộ 52 lá. Chỉ dùng điểm ảo: mỗi người bắt đầu 1000 điểm,
 - **TL12 (luật thêm, tick để bật):** Đánh tới khi xếp hạng. Người hết bài được xếp thứ 1, 2, 3. Những người còn lại đánh tiếp tới khi chỉ còn một người, người đó về bét. Khi người vừa hết bài đang giữ vòng và mọi người bỏ lượt, người ngồi kế sau người đó mở vòng mới. Tính điểm (mình tự quyết): bét trả nhất 20, ba trả nhì 10 (4 người). 3 người thì bét trả nhất 20. Ai chưa đánh lá nào thì trả gấp đôi. Chặt heo vẫn tính như TL10.
 - **TL13 (luật thêm Thối heo):** Hết ván, người thua còn giữ heo trên tay thì trả thêm cho người nhất: mỗi heo đen (♠, ♣) 20 điểm, mỗi heo đỏ (♦, ♥) 40 điểm. Khi bật xếp hạng thì chỉ người về bét bị thối, trả cho người nhất (số điểm mình tự quyết).
 - **TL14 (luật thêm Chặt chồng):** Trong một vòng, ai chặt lại người vừa chặt thì người bị chặt sau cùng chịu hết tiền của các lần chặt trước trong vòng đó, cộng tiền bộ chặt của mình. Tiền mỗi bộ (mình tự quyết): heo 50 mỗi lá, 3 đôi thông 60, tứ quý 80, 4 đôi thông trở lên 100. Người có heo lúc đầu không phải trả nữa.
+- **TL15 (luật thêm Kết 3 bích, mặc định tắt):** Người về nhất hết bài bằng đúng lá 3 bích đánh lẻ thì tiền ăn theo số lá còn lại (hoặc tiền hạng nhất) nhân đôi. Tiền chặt heo, thối heo không nhân. Bật luật này thì nước đầu không bắt đánh 3 bích, để còn giữ được tới cuối (cách ghép hai luật là mình tự quyết).
+- **TL16 (luật thêm, mặc định tắt):** Tới trắng khi có 4 đôi thông 3-4-5-6 mà có 3 bích, chỉ ở ván đầu và chỉ Miền Nam. Cũng trả 130 điểm.
 
 ## Xì dách
 - **XD1:** 2-8 người. Nhà cái xoay vòng theo thứ tự ngồi, mỗi ván một người.

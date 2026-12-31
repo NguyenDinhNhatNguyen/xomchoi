@@ -11,7 +11,7 @@ import { feed, tableNews } from '../../news.js';
 import { GAMES, createGame, submit, timeout, privateFor, publicFor } from './engine.js';
 import { label, red, RANKS, SUITS, rank, suit, JOKER } from './cards.js';
 import { think } from './bot.js';
-import { BETS } from './xidach.js';
+import { BETS, kind as xiKind } from './xidach.js';
 import { ANIMALS } from './baucua.js';
 import { claimLabel } from './cheat.js';
 import { ROLES, ACTS } from './court.js';
@@ -19,7 +19,10 @@ import { CARDS } from './letter.js';
 import { DISHES } from './feast.js';
 import { arrange as mbArrange, split as mbSplit, score as mbScore, isFoul, instant as mbInstant } from './maubinh.js';
 import { HAND_NAME } from './poker.js';
-import { pokerHelp } from './poker-help.js';
+import { pokerHelp, handLadder } from './poker-help.js';
+import { helpBox, ladder, chopHelp, xiRows, caoRows } from './ladders.js';
+import { xiOdds, casinoOdds, bustChance } from './xi-odds.js';
+import { score as caoScore } from './baicao.js';
 import { isBot, botControls, botRunner } from '../../bots.js';
 
 const START_POINTS = 1000;
@@ -222,6 +225,7 @@ export function mount(root, ctx) {
         h('button', { disabled: !myTurn || !lead || lead.by === ctx.uid, onclick: () => send({ kind: 'pass' }) }, 'Bỏ lượt'),
         sel.length > 0 && h('button', { class: 'link', onclick: () => { sel = []; render(); } }, 'Bỏ chọn')),
       me && h('div', { class: 'hand dhand' }, v.hand.map((c) => cardEl(c, { sel: sel.includes(c), onclick: () => toggle(c) }))),
+      me && chopHelp(v.north ? 'north' : 'south', v.hand, cardEl),
     ];
   }
   // ---------- sâm lốc ----------
@@ -231,6 +235,7 @@ export function mount(root, ctx) {
       me && coach(myTurn ? 'Xem bài rồi chọn: Báo sâm nếu tin là không ai đè được bạn tới hết bài.' : 'Đã chọn. Chờ người khác chọn.', myTurn),
       myTurn && h('div', { class: 'row act-row' }, h('button', { class: 'primary', onclick: () => send({ kind: 'call', sam: false }) }, 'Không báo'), h('button', { onclick: () => send({ kind: 'call', sam: true }) }, 'Báo sâm')),
       me && h('div', { class: 'hand dhand' }, v.hand.map((c) => cardEl(c))),
+      me && chopHelp('sam', v.hand, cardEl),
     ];
     const toggle = (c) => { sel = sel.includes(c) ? sel.filter((x) => x !== c) : [...sel, c]; render(); };
     const open = !lead || lead.by === ctx.uid;
@@ -243,6 +248,7 @@ export function mount(root, ctx) {
         h('button', { disabled: !myTurn || open, onclick: () => send({ kind: 'pass' }) }, 'Bỏ lượt'),
         sel.length > 0 && h('button', { class: 'link', onclick: () => { sel = []; render(); } }, 'Bỏ chọn')),
       me && h('div', { class: 'hand dhand' }, v.hand.map((c) => cardEl(c, { sel: sel.includes(c), onclick: () => toggle(c) }))),
+      me && chopHelp('sam', v.hand, cardEl),
     ];
   }
   // ---------- phỏm ----------
@@ -267,6 +273,7 @@ export function mount(root, ctx) {
   // ---------- mậu binh ----------
   let mb = null, mbRound = null, mbSel = null; // my arrangement in progress
   const ROW_NAME = ['Chi đầu', 'Chi giữa', 'Chi cuối'];
+  const rowTags = (cards) => mbSplit(cards).reduce((o, r, i) => { const k = mbScore(r)[0]; return { ...o, [k]: o[k] ? `${o[k]}, ${ROW_NAME[i].toLowerCase()}` : ROW_NAME[i] }; }, {});
   function maubinh(v, me) {
     if (!me) return [h('p', { class: 'muted center' }, `Đã xếp xong: ${v.ready.length}/${pub.seats.length}`)];
     if (mbRound !== mine.round) { mb = [...v.hand]; mbRound = mine.round; mbSel = null; }
@@ -279,9 +286,19 @@ export function mount(root, ctx) {
         h('button', { onclick: () => { mb = mbArrange(v.hand); mbSel = null; render(); } }, 'Xếp giúp')),
       h('div', { class: 'mb-rows' }, mbSplit(cards).map((r, i) => h('div', { class: 'mb-row' }, h('div', { class: 'mb-name' }, h('strong', {}, ROW_NAME[i]), h('small', {}, HAND_NAME[mbScore(r)[0]])),
         h('div', { class: 'hand static' }, r.map((c) => cardEl(c, { sel: mbSel === c, onclick: done ? null : () => tap(c) })))))),
+      helpBox(['mb', 'Bảng xếp hạng bài', handLadder(rowTags(cards), cardEl)]),
     ];
   }
   // ---------- xì dách ----------
+  // Chances are counted once per hand: the screen redraws every second.
+  let xiMemo = { key: '' };
+  const pct = (x) => `${Math.round(x * 100)}%`;
+  function xiHelp(hand, key, count, note, rows) {
+    if (xiMemo.key !== key) xiMemo = { key, o: count(), bust: bustChance(hand) };
+    const { o, bust } = xiMemo, line = (t, x, more) => x && h('div', {}, h('small', {}, `${t}${more}`), h('div', { class: 'pk-odds' }, h('strong', {}, pct(x.win)), h('div', { class: 'pk-bar', 'aria-hidden': 'true' }, h('i', { style: `width:${pct(x.win)}` }))));
+    return helpBox(['xiodds', 'Khả năng thắng', h('div', {}, line('Dằn bây giờ', o.stand, o.stand ? `, hòa ${pct(o.stand.draw)}` : ''), line('Rút thêm một lá rồi dằn', o.hit, o.hit ? `, quắc ngay ${pct(bust)}, hòa ${pct(o.hit.draw)}` : ''), h('small', {}, note)), true],
+      rows && ['xirank', 'Bài nào ăn bài nào', ladder(rows, cardEl, 'Dòng trên ăn dòng dưới.')]);
+  }
   const chips = (v, u) => h('div', { class: 'cz-hands' }, (v.hands[u] ?? []).map((x, i, all) => h('div', { class: 'cz-hand' + (u === ctx.uid && v.options?.hand === i ? ' on' : '') },
     h('div', { class: 'hand small static' }, x.cards.map((c) => cardEl(c))), h('small', {}, `${all.length > 1 ? `Tay ${i + 1}: ` : ''}${x.text} điểm, cược ${x.bet}`))));
   const machine = (v) => v.house.length > 0 && h('div', { class: 'cz-house' }, h('strong', {}, 'Máy'), h('div', { class: 'hand static' }, v.house.map((c) => cardEl(c)), !v.houseText && back()), h('small', {}, v.houseText ? `${v.houseText} điểm` : 'Còn một lá úp'));
@@ -293,6 +310,7 @@ export function mount(root, ctx) {
       me && coach(o ? `Tay của bạn ${v.hands[ctx.uid][o.hand].text} điểm. Máy rút tới 17 thì dừng.` : 'Bạn xong rồi, chờ mọi người.', !!o),
       me && h('div', { class: 'box' }, h('p', {}, 'Bài của bạn'), chips(v, ctx.uid)),
       o && h('div', { class: 'row wrap' }, act('hit', 'Rút thêm', 'primary'), act('stand', 'Dằn'), o.double && act('double', 'Gấp đôi'), o.split && act('split', 'Tách đôi')),
+      o && (() => { const hand = v.hands[ctx.uid][o.hand].cards; return xiHelp(hand, `m${hand}/${v.house[0]}`, () => casinoOdds({ hand, up: v.house[0] }), 'Tính gần đúng từ bài của bạn và lá ngửa của máy.'); })(),
       h('div', { class: 'cz-others' }, pub.seats.filter((u) => u !== ctx.uid).map((u) => h('div', {}, h('strong', {}, name(u)), chips(v, u))))];
   }
   function xidach(v, me) {
@@ -311,6 +329,12 @@ export function mount(root, ctx) {
         h('button', { disabled: v.total < v.min, onclick: () => send({ kind: 'stand' }) }, ctx.uid === v.dealer ? 'Dằn và lật bài' : 'Dằn')),
       me && myTurn && v.check && ctx.uid === v.dealer && v.total >= v.min && h('div', { class: 'row' }, h('span', { class: 'muted' }, 'Xét bài:'),
         v.players.filter((u) => !v.checked.includes(u)).map((u) => h('button', { onclick: () => send({ kind: 'check', target: u }) }, `Xét ${name(u)}`))),
+      me && (() => {
+        const dealer = ctx.uid === v.dealer, counts = v.players.filter((u) => !v.checked.includes(u)).map((u) => v.counts[u]);
+        if (dealer && !myTurn) return helpBox(['xirank', 'Bài nào ăn bài nào', ladder(xiRows(xiKind(v.hand)), cardEl, 'Dòng trên ăn dòng dưới.')]); // the others are still drawing
+        return xiHelp(v.hand, `${v.hand}/${counts}/${dealer}`, () => xiOdds({ hand: v.hand, role: dealer ? 'dealer' : 'player', min: v.min, otherMin: dealer ? v.playerMin : v.dealerMin, counts, over24: v.over24 }),
+          dealer ? 'Trung bình với mỗi tay con. Tính gần đúng, coi như họ rút đủ điểm là dừng.' : 'Tính gần đúng với nhà cái, coi như nhà cái rút đủ điểm là dừng.', xiRows(xiKind(v.hand)));
+      })(),
       v.checked?.length > 0 && h('p', { class: 'muted' }, `Đã xét: ${v.checked.map(name).join(', ')}`),
 
     ];
@@ -529,6 +553,7 @@ export function mount(root, ctx) {
           v.casino && chips(v, u),
           v.reveal?.[u] && h('div', { class: 'hand small' }, v.reveal[u].map((c) => cardEl(c))),
           v.rows?.[u] && h('div', { class: 'end-rows' }, v.rows[u].filter((x) => x.length).map((x) => h('div', { class: 'hand small static' }, x.map((c) => cardEl(c)))))))),
+        pub.kind === 'baicao' && helpBox(['cao', 'Bài nào ăn bài nào', ladder(caoRows(v.reveal[ctx.uid] ? caoScore(v.reveal[ctx.uid]) : -1), cardEl, 'Dòng trên ăn dòng dưới.')]),
         log,
         ctx.isHost && h('div', { class: 'row' }, h('button', { class: 'primary', onclick: () => start(true) }, 'Ván mới, giữ điểm'), h('button', { onclick: backToLobby }, icon('home'), 'Về sảnh')));
     }
@@ -564,5 +589,5 @@ export function mount(root, ctx) {
     unsubs.push(net.watch(`${base}/inbox`, onInbox));
   }
   render();
-  return { rerender: render, again: () => start(true), kind: () => (pub?.kind && pub.phase !== 'lobby' ? pub.kind : setup.kind), unmount: () => { clearInterval(tick); clearTimeout(spinTimer); bots.stop(); unsubs.forEach((f) => f()); } };
+  return { rerender: render, again: () => start(true), busy: spinning, kind: () => (pub?.kind && pub.phase !== 'lobby' ? pub.kind : setup.kind), unmount: () => { clearInterval(tick); clearTimeout(spinTimer); bots.stop(); unsubs.forEach((f) => f()); } };
 }

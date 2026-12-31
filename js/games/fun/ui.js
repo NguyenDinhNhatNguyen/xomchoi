@@ -143,9 +143,9 @@ export function mount(root, ctx) {
   let askTo = null, askRank = null; // Câu cá: what the player is about to ask
   const setup = { kind: GAMES[ctx.initial] ? ctx.initial : 'ice', questions: '', mode: null, turnSec: 60, max: 100, rounds: 8, turns: 10, truths: '', dares: '' };
   Object.assign(setup, loadSetup(ctx.code, setup.kind));
-  const tell = feed((...n) => (pub?.kind === 'oanquan' ? oaqNews.push(n) : callout(...n)));
+  const tell = feed((...n) => (pub?.kind === 'oanquan' ? oaqNews.push(() => callout(...n)) : callout(...n)));
   const oaqNews = []; // Ô ăn quan announces after the stones have been sown, not before
-  const oaqTell = () => { if (!oaqNow) for (const n of oaqNews.splice(0)) callout(...n); };
+  const oaqTell = () => { if (!oaqNow) for (const f of oaqNews.splice(0)) f(); };
   const name = (u) => ctx.players()[u]?.name ?? '???';
   const you = (u) => (u === ctx.uid ? 'Bạn' : name(u));
   const timer = h('span', { class: 'muted' });
@@ -1131,7 +1131,7 @@ export function mount(root, ctx) {
   }
 
   const unsubs = [
-    net.watch(`${base}/public`, (v) => { const old = pub; pub = parse(v); play(funCues(old, pub, ctx.uid)); tell(old, pub, (a, b) => tableNews(a, b, ctx.uid, you, { title: GAMES[b.kind]?.name })); render(); oaqTell(); }),
+    net.watch(`${base}/public`, (v) => { const old = pub; pub = parse(v); const cues = funCues(old, pub, ctx.uid); if (pub?.kind === 'oanquan' && pub.phase === 'over') oaqNews.push(() => play(cues)); else play(cues); tell(old, pub, (a, b) => tableNews(a, b, ctx.uid, you, { title: GAMES[b.kind]?.name })); render(); oaqTell(); }),
     net.watch(`${base}/private/${ctx.uid}`, (v) => { mine = parse(v); render(); }),
   ];
   if (ctx.isHost) {
@@ -1139,5 +1139,6 @@ export function mount(root, ctx) {
     unsubs.push(net.watch(`${base}/inbox`, onInbox));
   }
   render();
-  return { rerender: render, again: start, kind: () => (pub?.kind && pub.phase !== 'lobby' ? pub.kind : setup.kind), unmount: () => { wall.stop(); arcadeUi.stop(); tenzi.stop(); clearInterval(tick); bots.stop(); unsubs.forEach((f) => f()); } };
+  return { rerender: render, again: start, busy: () => !!oaqNow || oaqQueue.length > 0, // still playing the last move back
+    kind: () => (pub?.kind && pub.phase !== 'lobby' ? pub.kind : setup.kind), unmount: () => { wall.stop(); arcadeUi.stop(); tenzi.stop(); clearInterval(tick); bots.stop(); unsubs.forEach((f) => f()); } };
 }

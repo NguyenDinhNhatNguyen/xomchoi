@@ -17,6 +17,7 @@ const CONFIG = {
   quick: { n: 8, rows: 2, lakes: lake(8, [2, 5], [3, 4]), defend: ['.3FB2.3.', '2.6ST.9.'], attack: ['3..BF3.2', '.TS.6.92'] },
 };
 const conf = (g) => CONFIG[g.mode];
+export const piecesOf = (n) => [...new Set(Object.values(CONFIG).find((c) => c.n === n).attack.join(''))].filter((p) => p !== '.');
 const zone = (C, s) => Array.from({ length: C.rows * C.n }, (_, k) => (s === 0 ? C.n * C.n - 1 - k : k));
 
 function deal(C, cells, s, how, rng) {

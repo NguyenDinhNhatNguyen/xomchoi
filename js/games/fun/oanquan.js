@@ -12,25 +12,27 @@ const ring = (i) => ((i % 12) + 12) % 12;
 export function create(seats, opts = {}) {
   const stones = Array(12).fill(5);
   stones[0] = stones[6] = 0;
-  const g = { quanNon: !!opts.rules?.quanNon, seats: [...seats], stones, big: [true, true], score: [0, 0], turn: 0, last: null, over: false };
+  const g = { quanNon: !!opts.rules?.quanNon, seats: [...seats], stones, big: [true, true], score: [0, 0], turn: 0, last: null };
   refill(g);
   return g;
 }
 const empty = (g, i) => g.stones[i] === 0 && !(isQuan(i) && g.big[i === 0 ? 0 : 1]);
 const quanGone = (g) => empty(g, 0) && empty(g, 6);
 
-// OQ5: a player whose five cells are empty puts one stone back in each from their own score; without five, the game ends.
+// OQ5: a player whose five cells are empty puts one stone back in each from their own score. What is missing is borrowed from
+// the other side and paid back when points are counted, so the score just goes below zero. Returns how many were borrowed, null when nothing was sown.
 function refill(g) {
-  if (g.over || quanGone(g)) return;
+  if (quanGone(g)) return null;
   const side = g.turn, cells = own(side);
-  if (cells.some((i) => g.stones[i])) return;
-  if (g.score[side] < 5) { g.over = true; return; }
+  if (cells.some((i) => g.stones[i])) return null;
+  const owed = Math.min(5, Math.max(0, 5 - g.score[side]));
   g.score[side] -= 5;
   for (const i of cells) g.stones[i] = 1;
+  return owed;
 }
 
 export function legal(g, side) {
-  if (g.over || quanGone(g) || side !== g.turn) return [];
+  if (quanGone(g) || side !== g.turn) return [];
   return own(side).filter((i) => g.stones[i]).flatMap((i) => [{ i, dir: 1 }, { i, dir: -1 }]);
 }
 export const waitingOn = (g) => (legal(g, g.turn).length ? [g.seats[g.turn]] : []);
@@ -76,8 +78,8 @@ export function apply(g, u, act) {
   const { s, took } = sow(g, i, dir);
   s.turn = 1 - side;
   s.last = { i, dir, no: (g.last?.no ?? 0) + 1, from: { stones: g.stones, big: g.big, score: g.score, turn: g.turn, quanNon: g.quanNon } };
-  refill(s);
-  return { g: s, text: `rải ô ${own(side).indexOf(i) + 1} ${dir === 1 ? 'sang phải' : 'sang trái'}${took ? `, ăn ${took}` : ''}` };
+  const owed = refill(s), more = owed == null ? '' : `. Bên kia hết dân, lấy 5 sỏi rải lại${owed ? `, phải mượn ${owed}` : ''}`;
+  return { g: s, text: `rải ô ${own(side).indexOf(i) + 1} ${dir === 1 ? 'sang phải' : 'sang trái'}${took ? `, ăn ${took}` : ''}${more}` };
 }
 
 // The last move as frames { kind, cell, hand, stones, big, score }, one per stone.
@@ -94,7 +96,7 @@ export function totals(g) {
   return [0, 1].map((side) => g.score[side] + (quanGone(g) ? own(side).reduce((n, i) => n + g.stones[i], 0) : 0));
 }
 export function end(g) {
-  if (!g.over && !quanGone(g)) return null;
+  if (!quanGone(g)) return null;
   const [a, b] = totals(g);
   if (a === b) return { winners: [...g.seats], losers: [], text: `Hòa ${a} - ${b}` };
   const w = a > b ? 0 : 1;

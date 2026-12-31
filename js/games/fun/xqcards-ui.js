@@ -1,7 +1,8 @@
 // Screens of Tam Cúc and Mạt chược cờ tướng, plugged into fun/ui.js RENDER. Tam Cúc uses long printed slips, the other round wooden pieces.
 import { h, callout, coach } from '../../ui.js';
 import { play } from '../../fx.js';
-import { cardName, isRed, power, typeOf, TYPES } from './tamcuc.js';
+import { helpBox, ladder } from '../deck/ladders.js';
+import { SINGLES, TRIOS, cardName, isRed, power, typeOf, TYPES } from './tamcuc.js';
 
 const GLYPH = [['帥', '仕', '相', '俥', '炮', '傌', '兵'], ['將', '士', '象', '車', '砲', '馬', '卒']];
 const glyph = (k) => GLYPH[isRed(k) ? 0 : 1][typeOf(k)];
@@ -54,6 +55,9 @@ export function tamcucScreen({ you, send, render, uid }) {
       // Above the hand: the row sticks to the bottom of the screen and would cover the cards from below.
       my && !v.sons && h('div', { class: 'row center act-row' }, h('button', { class: 'primary', disabled: !legal, onclick: () => send({ kind: 'play', cards: chosen }) }, label)),
       v.hand && h('div', { class: 'tchand' }, cards.map((k, i) => slip(k, { cls: `${sel.includes(i) ? 'sel' : ''}${i && isRed(cards[i - 1]) !== isRed(k) ? ' gap' : ''}`, onclick: () => { if (my && !v.sons) toggle(i); } }))),
+      v.hand && helpBox(['tamcuc', 'Lá nào ăn lá nào', h('div', {},
+        ladder(TYPES.map((name, i) => ({ name, cards: SINGLES.slice(i * 2, i * 2 + 2), now: cards.some((k) => typeOf(k) === i) && `bạn có ${['đỏ', 'đen'].filter((_, r) => cards.includes(i + r * 7)).join(', ')}` })), (k) => slip(k, { cls: 'sm' }), 'Một lá: dòng trên ăn dòng dưới, cùng quân thì đỏ ăn đen. Đôi là hai lá giống hệt nhau, so như một lá. Tướng không có đôi.'),
+        ladder(TRIOS.map((s) => ({ name: s.map((k) => TYPES[typeOf(k)]).join(' ') + (isRed(s[0]) ? ' đỏ' : ' đen'), cards: s, now: s.every((k) => cards.includes(k)) && 'bạn đang có' })), (k) => slip(k, { cls: 'sm' }), 'Bộ ba: dòng trên ăn dòng dưới.'))]),
     ];
   };
 }

@@ -53,6 +53,9 @@ export function beats(a, b) {
   if (a.t === 'bomb') return b.t !== 'bomb' || a.n > b.n || (a.n === b.n && a.r > b.r);
   return a.t === b.t && a.n === b.n && a.r > b.r;
 }
+// Helper table, strongest first: bombs, then single cards
+export const BOMBS = [[5, 6, 7, 8, 9, 10], [9, 10, 11, 12, 13]].map((l) => l.map((r) => (r - 3) * 4)).concat([[24, 25, 26, 27]]);
+export const SINGLES = [DRG, PHX, 44, 40, 48, BIRD];
 // The Phoenix alone is half a rank above the card on the table (RP8)
 export function onto(cards, top) { const c = read(cards); if (c && cards[0] === PHX && cards.length === 1 && top?.t === 'one' && top.r < 25) return { ...c, r: top.r + 0.5 }; return c; }
 export function comboName(c) {

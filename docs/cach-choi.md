@@ -580,11 +580,11 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 
 **Thắng thua**
 - Hết bài trước thì thắng ván. Người còn bài trả 10 điểm cho mỗi lá, cóng thì gấp đôi.
-- Tới trắng ngay khi chia (sảnh rồng, tứ quý heo, 6 đôi, 5 đôi thông) thì thắng luôn.
+- Tới trắng ngay khi chia (sảnh rồng, tứ quý heo, 6 đôi, riêng ván đầu có thêm bốn lá 3) thì thắng luôn.
 
 **Thứ tự lá**
 - 3 nhỏ nhất, 2 (heo) lớn nhất. Cùng số thì so chất: bích, chuồn, rô, cơ.
-- Ván đầu ai có 3 bích đi trước và phải đánh lá đó.
+- Ván đầu ai có 3 bích đi trước và phải đánh lá đó. Không ai có thì tới 3 chuồn, 3 rô, 3 cơ, rồi 4 bích. Các ván sau người thắng ván trước đi trước.
 
 **Các kiểu chơi**
 - Miền Nam: 3 đôi thông, tứ quý, 4 đôi thông chặt được heo.
@@ -598,6 +598,8 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Hết giờ thì máy làm thay theo luật của trò.
 
 **Kiểu chơi thêm**
+- Tới trắng 4 đôi thông có 3 bích: đôi 3, 4, 5, 6, chỉ ở ván đầu, chỉ Miền Nam.
+- Kết 3 bích: về nhất bằng lá 3 bích đánh lẻ thì ăn gấp đôi. Khi bật, nước đầu của ván đầu không bắt phải đánh 3 bích.
 - Thối heo, thối hàng: hết ván còn heo hay hàng trên tay thì bị phạt điểm.
 - Chặt chồng: chặt lại người vừa chặt thì người bị chặt sau cùng chịu hết.
 
@@ -1773,14 +1775,14 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Lạc: Đi ngang hoặc dọc bao xa cũng được, không nhảy qua quân.
 - Bộ: Tiến 1 ô, ăn chéo lên 1 ô.
 - Đinh: Tiến 1 ô, ăn cũng thẳng lên 1 ô.
-- Voi: Đi chéo 1 hoặc 2 ô, nhảy qua được quân khác.
-- Ngựa: Đi chữ L như Mã cờ vua, nhảy qua được quân khác.
-- Gà: Đi đúng 2 ô ngang hoặc dọc, nhảy qua được quân khác.
+- Voi chín ngà: Đi chéo 1 hoặc 2 ô, nhảy qua được quân khác.
+- Ngựa chín hồng mao: Đi chữ L như Mã cờ vua, nhảy qua được quân khác.
+- Gà chín cựa: Đi đúng 2 ô ngang hoặc dọc, nhảy qua được quân khác.
 - Sính lễ trong Cung: Voi, Ngựa, Gà đã vào 9 ô trống đồng thì không ra nữa, và chỉ ăn được quân trong đó. Ngựa hoặc Gà vào ô giữa là đứng yên luôn.
 - Hoán quân: Thần đổi chỗ với Voi. Cần: cả hai chưa đi lần nào, giữa hai quân trống, 4 ô đó không bị địch kiểm soát.
 
 **Sính lễ và phong cấp**
-- Voi, Ngựa, Gà gọi là Sính lễ. Vào Cung rồi thì không ra được nữa.
+- Voi chín ngà, Ngựa chín hồng mao, Gà chín cựa gọi là Sính lễ. Vào Cung rồi thì không ra được nữa.
 - Bộ hoặc Đinh tới hàng cuối thì đổi thành Voi, Ngựa hoặc Gà.
 
 **Mẹo**
@@ -2048,7 +2050,7 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Hai ô quan đều hết thì kết thúc. Ai nhiều điểm hơn thắng. Mỗi quan tính bằng 10 sỏi.
 
 **Cần biết**
-- Năm ô dân của mình trống hết thì lấy 5 sỏi đã ăn ra rải lại. Không đủ thì ván kết thúc.
+- Năm ô dân của mình trống hết thì lấy 5 sỏi đã ăn ra rải lại. Không đủ thì mượn đối thủ, lúc tính điểm trả lại, nên điểm có thể âm.
 - Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
 
 **Kiểu chơi thêm**

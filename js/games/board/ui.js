@@ -3,6 +3,7 @@ import { seatsFor, lastSeats } from '../../seats.js';
 import { saveSetup, loadSetup } from '../../series.js';
 import { paperPiece, paperLines, paperTop, paperShape, paperCell, trace, setSince, compass, windName, rowHeads, matchTable } from './paper-ui.js';
 import { triPiece, triMap, triZone } from './triarmy-art.js';
+import { eatHelp, hasEats } from './eats.js';
 import { hidePiece } from './hideout-art.js';
 import { vietPiece, vietBoard } from './viet-art.js';
 import { now as roomNow } from '../../clock.js';
@@ -573,11 +574,12 @@ export function mount(root, ctx) {
         myTurn && pub.offer == null && h('button', { onclick: () => send({ kind: 'offer' }) }, 'Xin hòa'),
         pub.offer === me.side && h('span', { class: 'muted' }, 'Đã xin hòa, chờ trả lời.'),
         h('button', { class: 'link', onclick: async () => { if (await confirmBox('Đầu hàng ván này?', 'Đầu hàng')) send({ kind: 'resign' }); } }, 'Đầu hàng')),
-      log);
+      hasEats(pub.kind) && eatHelp(pub.kind, b, (c) => svg('svg', { viewBox: '0 0 48 48', class: `bsvg v-${pub.kind} g-${b.grid} eat-pic`, 'aria-hidden': 'true' }, ...pieceEl(pub.kind, { ...c, s: me?.side ?? 0 }, 24, 24, 48)), sel != null && b.cells[sel]?.s === me?.side ? b.cells[sel].t : null, me?.side ?? 0), log);
   }
 
   const unsubs = [
-    net.watch(`${base}/public`, (v) => { const old = pub; pub = parse(v); play(boardCues(old, pub, ctx.uid)); tell(old, pub, (a, b) => boardNews(a, b, ctx.uid, (u) => (u === ctx.uid ? 'Bạn' : name(u)))); render(); }),
+    net.watch(`${base}/public`, (v) => { const old = pub; pub = parse(v); play(boardCues(old, pub, ctx.uid).map((c) => (c === 'boom' ? 'capture' : c))); // taking a piece is no explosion: a soft knock, no shaking
+      tell(old, pub, (a, b) => boardNews(a, b, ctx.uid, (u) => (u === ctx.uid ? 'Bạn' : name(u)))); render(); }),
     net.watch(`${base}/private/${ctx.uid}`, (v) => { mine = parse(v); render(); }),
   ];
   if (ctx.isHost) {

@@ -2,8 +2,9 @@
 // V Voi, L Lạc đà, N Ngựa, C Chó, M Mèo, T Thỏ. A turn is up to four steps, sent one at a time.
 import { cellName } from './coords.js';
 export const id = 'beasts', name = 'Đại chiến muông thú', SIDES = ['Vàng', 'Bạc'];
-const NAME = { V: 'Voi', L: 'Lạc đà', N: 'Ngựa', C: 'Chó', M: 'Mèo', T: 'Thỏ' }, POWER = { V: 6, L: 5, N: 4, C: 3, M: 2, T: 1 };
-const FACE = { V: '🐘', L: '🐫', N: '🐴', C: '🐶', M: '🐱', T: '🐰' };
+export const NAME = { V: 'Voi', L: 'Lạc đà', N: 'Ngựa', C: 'Chó', M: 'Mèo', T: 'Thỏ' }, POWER = { V: 6, L: 5, N: 4, C: 3, M: 2, T: 1 };
+export const shoves = (a, b) => POWER[a] > POWER[b];
+export const FACE = { V: '🐘', L: '🐫', N: '🐴', C: '🐶', M: '🐱', T: '🐰' };
 const TRAPS = [18, 21, 42, 45], TURNS = 300;
 const NEAR = Array.from({ length: 64 }, (_, i) => { const c = i % 8, out = []; if (i > 7) out.push(i - 8); if (i < 56) out.push(i + 8); if (c) out.push(i - 1); if (c < 7) out.push(i + 1); return out; });
 const nm = (i) => cellName(i, 8, 8);
