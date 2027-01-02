@@ -323,6 +323,7 @@ input.wide { width: 100%; }
 .cw.red { background: #e5484d; color: #fff; } .cw.blue { background: #3e7bfa; color: #fff; } .cw.neutral { background: #b8ab92; } .cw.bomb { background: #111; color: #fff; }
 .team.t0 { color: #ff6b6b; } .team.t1 { color: #6ea2ff; }
 canvas.pad { display: block; width: 100%; max-width: 560px; aspect-ratio: 4 / 3; margin: 0 auto 10px; border-radius: var(--r); background: #fff; touch-action: none; }
+.padbox { width: 100%; max-width: 560px; aspect-ratio: 4 / 3; margin: 0 auto 10px; } .padbox.tall { aspect-ratio: 3 / 4; margin: 0; } .padbox canvas { margin: 0; }
 .tools { flex-wrap: wrap; gap: 6px; } .swatch { width: 36px; min-width: 36px; height: 36px; min-height: 36px; padding: 0; border-radius: 50%; border: 2px solid var(--line); }
 .swatch.on { box-shadow: 0 0 0 3px var(--accent); } .hint { font-size: 1.4rem; letter-spacing: 2px; text-align: center; font-family: monospace; }
 .hint { white-space: pre; }

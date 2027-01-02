@@ -23,6 +23,14 @@ siêu nhân, bác sĩ, phi hành gia, chú hề, ma cà rồng, xác ướp, ph�
 };
 export const DRAW = Object.values(DRAW_THEMES).flat();
 
+// Họa sĩ giả danh, spy mode: two things whose drawings are easy to mix up.
+export const DRAW_PAIRS = [['con mèo', 'con hổ'], ['con chó', 'con sói'], ['con gà', 'con vịt'], ['con thỏ', 'con chuột'], ['con rắn', 'con lươn'], ['con ong', 'con ruồi'], ['con bướm', 'con chuồn chuồn'], ['cá mập', 'cá heo'],
+  ['con cua', 'con nhện'], ['con ngựa', 'con lạc đà'], ['con bò', 'con dê'], ['con rùa', 'con ốc sên'], ['con cú', 'con vẹt'], ['quả táo', 'quả cam'], ['quả chuối', 'quả ớt'], ['quả dưa hấu', 'quả bóng đá'],
+  ['cà rốt', 'củ cải'], ['bánh pizza', 'bánh xèo'], ['bát phở', 'bát cháo'], ['kem ốc quế', 'ngọn đuốc'], ['ly trà sữa', 'lon nước ngọt'], ['xúc xích', 'bánh mì'], ['cái ô', 'cây nấm'], ['cái ghế', 'cái bàn'],
+  ['cái quạt', 'chong chóng'], ['cái nồi', 'cái chảo'], ['cái bút', 'cây nến'], ['đồng hồ treo tường', 'la bàn'], ['điện thoại', 'máy tính bảng'], ['cái tivi', 'lò vi sóng'], ['kính lúp', 'cây vợt'], ['cái xô', 'cái cốc'],
+  ['đàn ghi ta', 'đàn vi ô lông'], ['mặt trời', 'bông hoa hướng dương'], ['mặt trăng', 'quả chuối'], ['đám mây', 'con cừu'], ['núi lửa', 'kim tự tháp'], ['cây dừa', 'pháo hoa'], ['ngôi nhà', 'cái lều'], ['xe đạp', 'xe máy'],
+  ['ô tô', 'xe buýt'], ['máy bay', 'tên lửa'], ['tàu thủy', 'tàu ngầm'], ['khinh khí cầu', 'bóng đèn'], ['người tuyết', 'con lật đật'], ['ma cà rồng', 'phù thủy'], ['hải tặc', 'cao bồi'], ['ông già Noel', 'chú lùn']];
+
 // Mật lệnh: short words with many links.
 export const CODEWORDS = list(`trăng, sao, biển, núi, sông, lửa, nước, gió, mây, mưa, tuyết, sấm, rồng, hổ, rắn, ngựa, khỉ, gà, chó, mèo, chuột, trâu, dê, cá,
 chim, ong, kiến, voi, gấu, cáo, bàn, ghế, cửa, chìa khóa, đèn, gương, sách, bút, giấy, thư, tem, tiền, vàng, bạc, sắt, đá, cát, đất, cỏ, hoa, lá, rễ,

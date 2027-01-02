@@ -1,12 +1,13 @@
 // Tam sao thất bản screen: a sheet to write or draw on, then each chain opened page by page.
 import { h, coach, toast } from '../../ui.js';
 import { play as sound } from '../../fx.js';
+import { padBox } from './pad.js';
 import { pack, unpack, COLORS, WIDTHS, IDEAS, TEXT, MAX_STROKES, MAX_POINTS } from './relay.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const el = (tag, at, ...kids) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(at)) e.setAttribute(k, v); e.append(...kids); return e; };
 const line = (pts) => `M${pts.map(([x, y]) => `${x} ${Math.round(y * 0.75)}`).join('L')}${pts.length === 1 ? 'h.1' : ''}`;
-const picture = (ink, label) => el('svg', { viewBox: '0 0 1000 750', role: 'img', 'aria-label': label }, ...unpack(ink).map((s) => el('path', { d: line(s.pts), stroke: COLORS[s.c], 'stroke-width': WIDTHS[s.w] })));
+export const picture = (ink, label) => el('svg', { viewBox: '0 0 1000 750', role: 'img', 'aria-label': label }, ...unpack(ink).map((s) => el('path', { d: line(s.pts), stroke: COLORS[s.c], 'stroke-width': WIDTHS[s.w] })));
 
 export function relayScreen({ you, uid, send, render, round, left }) {
   let key = '', strokes = [], cur = null, pen = 0, wide = 0, editing = true, sentAuto = false, task = null, step = 0, seen = '';
@@ -57,7 +58,7 @@ export function relayScreen({ you, uid, send, render, round, left }) {
       h('div', { class: 'row' }, h('button', { onclick: () => { input.value = IDEAS[Math.floor(Math.random() * IDEAS.length)]; } }, 'Gợi ý một câu')), roster(v)];
     if (t.type === 'guess') return [head, coach('Nhìn hình, gõ xem người ta vẽ gì.', true), h('div', { class: 'rl-one' }, sheet(t.see, true)), form, roster(v)];
     queueMicrotask(paint);
-    return [head, coach('Vẽ câu này. Đừng viết chữ lên hình.', true), h('p', { class: 'rl-line' }, t.see.text), pad,
+    return [head, coach('Vẽ câu này. Đừng viết chữ lên hình.', true), h('p', { class: 'rl-line' }, t.see.text), padBox(pad),
       h('div', { class: 'row tools' }, COLORS.map((c, i) => h('button', { class: `swatch${pen === i ? ' on' : ''}`, style: `background:${c}`, 'aria-pressed': String(pen === i), 'aria-label': i === COLORS.length - 1 ? 'Tẩy (màu trắng)' : `Màu ${i + 1}`, onclick: () => { pen = i; render(); } })),
         ['Nét mảnh', 'Nét vừa', 'Nét to'].map((n, i) => h('button', { class: `chip-btn${wide === i ? ' on' : ''}`, 'aria-pressed': String(wide === i), onclick: () => { wide = i; render(); } }, n))),
       h('div', { class: 'rl-act' }, h('button', { disabled: !strokes.length, onclick: () => { strokes.pop(); render(); } }, 'Xóa nét cuối'), h('button', { disabled: !strokes.length, onclick: () => { strokes = []; render(); } }, 'Xóa hết'),

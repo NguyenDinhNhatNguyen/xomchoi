@@ -9,7 +9,7 @@ import { MIN as EMIN, MAX as EMAX } from './egg/engine.js';
 import { SOLO } from './solo/engine.js';
 
 export const GROUPS = [
-  { id: 'hidden-side', name: 'Phe ẩn, lừa nhau', color: '#8b6cff', games: ['wolf', 'liar', 'west', 'case', 'gold', 'bluffdeck', 'gunpoker', 'roles', 'skull', 'wine'] },
+  { id: 'hidden-side', name: 'Phe ẩn, lừa nhau', color: '#8b6cff', games: ['wolf', 'liar', 'west', 'case', 'gold', 'forge', 'fakeart', 'bluffdeck', 'gunpoker', 'roles', 'skull', 'wine'] },
   { id: 'cards', name: 'Đánh bài', color: '#e5484d', games: ['card', 'egg', 'tienlen', 'sam', 'phom', 'maubinh', 'tusac', 'tamcuc', 'xidach', 'poker', 'baicao', 'hearts', 'letter', 'feast', 'oldmaid', 'gofish', 'greed', 'trio', 'spy', 'rats', 'cuttle', 'regicide', 'fox', 'parade', 'safari', 'second', 'ninety', 'flags', 'haggis', 'tichu'] },
   { id: 'duel', name: 'Cờ hai người', color: '#e0b040', games: ['xiangqi', 'janggi', 'chess', 'caro', 'drop', 'go', 'draughts', 'breakthrough', 'lines', 'shobu', 'ganh', 'jungle', 'beasts', 'banqi', 'maths', 'dongson', 'sun', 'triarmy', 'army', 'hideout', 'shogi', 'morris', 'hex', 'walls', 'oanquan', 'ships', 'dandelion', 'chain', 'grapes', 'sticks', 'blackhole', 'triangle', 'bridges', 'lasso'] },
   { id: 'table', name: 'Cả nhà quanh bàn', color: '#2fb37a', games: ['conquest', 'island', 'land', 'rummi', 'ludo', 'estate', 'halma', 'mahjong', 'xqmahjong', 'dots', 'loto', 'baucua'] },

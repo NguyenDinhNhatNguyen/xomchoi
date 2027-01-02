@@ -28,6 +28,7 @@ import { isWin as mxWin } from './xqmahjong.js';
 import { arrange as tsArrange, locked as tsLocked, typeOf as tsType } from './tusac.js';
 import { hot as slapHot } from './slap.js';
 import { isTrue as bdTrue } from './bluffdeck.js';
+import { forgeBot } from './forge-bot.js';
 import { exists as bpExists, valid as bpValid, key as bpKey } from './bluffpoker.js';
 import { west } from './west-bot.js';
 import { caseBot } from './case-bot.js';
@@ -575,7 +576,7 @@ function xqmahjong(v, _p, _me, level, rng) {
 const solver = (v, _p, _me, level, rng) => (v.key && rng() < (level === 'easy' ? 0.04 : level === 'hard' ? 0.12 : 0.07) ? { kind: 'try', ...v.key } : null);
 
 const DICE = Object.fromEntries(Object.entries({ ...dice, ...bones, trio: tay.trio, skull: tay.skull, wine: tay.wine, spy: tay.spy, rats: tay.rats, cuttle: tay.cuttle, regicide: tay.regicide, ...tay2 }).map(([k, f]) => [k, (v, _p, me, level, rng) => f(v, me, level, rng)]));
-const BRAINS = { ...DICE, tenzi: (_v, p, me, level, rng) => tenziBot(p.view, me, level, rng), faces: (v, _p, _me, level, rng) => facesBot(v, level, rng), conquest: (v, _p, me, level, rng) => conquestBot(v, me, level, rng), island: (v, _p, me, level, rng) => islandBot(v, me, level, rng), land: (_v, p, me, level, rng) => landBot(p.view, me, level, rng), wall: (_v, p, me, level, rng) => botPlay(p.view, me, level, rng), stack: (_v, p, me, level, rng) => stackBot(p.view, me, level, rng), dash: (_v, p, me, level, rng) => dashBot(p.view, me, level, rng), hop: (_v, p, me, level, rng) => hopBot(p.view, me, level, rng), jumble: solver, rebus: solver, west, case: caseBot, ice, tower, croc: pickFree, pirate: pickFree, greed, gunpoker, roles, bluffpoker, bluffdeck, guess, memory, oldmaid, gofish, bomb, whomost, ships, liardice, dots, oanquan, ludo, quiz, estate, halma, domino, loto, mahjong, tusac, tamcuc, xqmahjong, slap, spot, gold };
+const BRAINS = { ...DICE, forge: (v, _p, me, level, rng) => forgeBot(v, me, level, rng), tenzi: (_v, p, me, level, rng) => tenziBot(p.view, me, level, rng), faces: (v, _p, _me, level, rng) => facesBot(v, level, rng), conquest: (v, _p, me, level, rng) => conquestBot(v, me, level, rng), island: (v, _p, me, level, rng) => islandBot(v, me, level, rng), land: (_v, p, me, level, rng) => landBot(p.view, me, level, rng), wall: (_v, p, me, level, rng) => botPlay(p.view, me, level, rng), stack: (_v, p, me, level, rng) => stackBot(p.view, me, level, rng), dash: (_v, p, me, level, rng) => dashBot(p.view, me, level, rng), hop: (_v, p, me, level, rng) => hopBot(p.view, me, level, rng), jumble: solver, rebus: solver, west, case: caseBot, ice, tower, croc: pickFree, pirate: pickFree, greed, gunpoker, roles, bluffpoker, bluffdeck, guess, memory, oldmaid, gofish, bomb, whomost, ships, liardice, dots, oanquan, ludo, quiz, estate, halma, domino, loto, mahjong, tusac, tamcuc, xqmahjong, slap, spot, gold };
 export function think(kind, view, pub, me, level, rng = Math.random) {
   return view && BRAINS[kind] ? BRAINS[kind](view, pub, me, level, rng) : null;
 }

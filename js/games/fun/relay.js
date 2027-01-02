@@ -12,7 +12,8 @@ export const TEXT = 70, COLORS = ['#1b1b1f', '#e5484d', '#3e7bfa', '#2fb37a', '#
 export const MAX_STROKES = 150, MAX_POINTS = 160;
 
 // One drawing is one short text (the inbox takes 8000 characters): a letter for colour and width, then 4 characters a point.
-const INK = 5000, two = (v) => v.toString(36).padStart(2, '0'), OK = /^[0-9a-n](?:[0-9a-z]{4})+(?:,[0-9a-n](?:[0-9a-z]{4})+)*$/;
+const two = (v) => v.toString(36).padStart(2, '0');
+export const INK = 5000, OK = /^[0-9a-n](?:[0-9a-z]{4})+(?:,[0-9a-n](?:[0-9a-z]{4})+)*$/;
 export function pack(strokes) {
   let list = strokes;
   for (let keep = MAX_POINTS; ; keep = Math.floor(keep * 0.8)) { // too long: thin every stroke evenly, then drop the oldest

@@ -49,7 +49,10 @@ import { caseScreen } from './case-ui.js';
 import { shipsScreen } from './ships-ui.js';
 import { facesScreen } from './faces-ui.js';
 import { witnessScreen } from './witness-ui.js';
+import { padBox } from './pad.js';
 import { relayScreen } from './relay-ui.js';
+import { forgeScreen } from './forge-ui.js';
+import { fakeartScreen } from './fakeart-ui.js';
 import { CASES as WCASES, LEVELS as WLEVELS } from './witness-cases.js';
 import { isBot, botControls, botRunner } from '../../bots.js';
 
@@ -129,6 +132,8 @@ const INTRO = {
   quiz: ['Mọi người cùng trả lời một câu hỏi bốn đáp án.', 'Đúng được 10 điểm, người đúng nhanh nhất thêm 5.', 'Chủ phòng thêm được câu hỏi riêng của nhóm.'],
   wave: ['Mỗi lượt một người thấy vị trí bí mật trên thang giữa hai đầu.', 'Người đó gõ một gợi ý, cả nhóm kéo thanh để đoán vị trí.', 'Đoán càng gần càng nhiều điểm. Người gợi ý được điểm trung bình của nhóm.'],
   codes: ['Hai đội Đỏ và Xanh, mỗi đội có một đội trưởng thấy màu mọi chữ.', 'Đội trưởng gợi ý một từ và một số. Đồng đội chọn chữ của đội mình.', 'Tìm đủ chữ của đội trước thì thắng. Chọn trúng ô bom thì thua ngay.'],
+  forge: ['Mỗi vòng có một số trên bàn. Chọn một lá trên tay, sửa cho giống số đó rồi nộp. Có lá thật thì đánh thật.', 'Mở từng lá, những người còn lại bấm Tin hoặc Bắt.', 'Lá thật, hoặc lá giả mà không ai bắt, thì bỏ được khỏi tay. Bị bắt quả tang thì cầm lá về. Bắt nhầm lá thật thì người bắt rút 1.', 'Hết bài trước là thắng. Còn kiểu Soi từng lá: bị phạt thì mất mạng hoặc bóp cò, trụ lại cuối cùng là thắng.'],
+  fakeart: ['Cả nhóm vẽ chung một bức tranh về một từ bí mật. Có một người không biết từ đó.', 'Lần lượt mỗi người thêm đúng một nét.', 'Vẽ xong thì bầu xem ai giả danh. Bầu trật là kẻ giả danh thắng.', 'Bị bắt thì kẻ giả danh được đoán từ một lần, trúng vẫn thắng.', 'Kiểu Mỗi người một tranh: gần giống Ai là gián điệp. Ai cũng vẽ riêng từ của mình, một người nhận từ gần giống mà không biết mình là gián điệp.'],
   relay: ['Ai cũng viết một câu. Chuyền đi: người kế vẽ câu đó, người kế nữa nhìn hình đoán lại câu, rồi lại vẽ...', 'Cuối ván mở từng chuỗi ra xem câu đầu tiên biến thành gì.', 'Mọi người viết và vẽ cùng lúc nên không ai phải chờ lâu. Không tính điểm.'],
   draw: ['Mỗi người vẽ một lượt, người khác gõ từ để đoán.', 'Đoán đúng càng sớm càng nhiều điểm. Người vẽ được 3 điểm cho mỗi người đoán đúng.', 'Gõ có dấu hay không dấu đều được.'],
   faces: ['Mỗi bên giữ một người bí mật trong 24 gương mặt.', 'Lần lượt hỏi đặc điểm để loại dần: màu tóc, mũ, kính, râu...', 'Đoán đúng người của bên kia trước thì thắng.'],
@@ -282,7 +287,7 @@ export function mount(root, ctx) {
     const opt = (k) => (e) => { setup[k] = e; };
     return show(root,
       h('div', { class: 'box' },
-        v.MODES && select(v.modeLabel ?? 'Kiểu chơi', v.MODES, setup.mode ?? v.MODES[0][0], opt('mode')),
+        v.MODES && select(v.modeLabel ?? 'Kiểu chơi', v.MODES, setup.mode ?? v.MODES[0][0], (e) => { setup.mode = e; if (setup.kind === 'fakeart') renderLobby(); }),
         // Optional house rules: each game lists [key, label, on by default] in RULES; the host ticks them here.
         v.RULES && h('fieldset', { class: 'rules' }, h('legend', {}, 'Luật thêm (tick để bật)'),
           v.RULES.map(([k, label, on]) => h('label', { class: 'check' },
@@ -296,11 +301,12 @@ export function mount(root, ctx) {
         setup.kind === 'truthdare' && h('label', {}, 'Câu Thật riêng của nhóm (mỗi dòng một câu)', h('textarea', { rows: 3, maxlength: 2000, oninput: (e) => { setup.truths = e.target.value; } }, setup.truths)),
         setup.kind === 'truthdare' && h('label', {}, 'Câu Thách riêng của nhóm (mỗi dòng một câu)', h('textarea', { rows: 3, maxlength: 2000, oninput: (e) => { setup.dares = e.target.value; } }, setup.dares)),
         setup.kind === 'witness' && select('Vụ án', [['auto', 'Vụ tiếp theo chưa chơi'], ...WCASES.map((c, i) => [i, `${i + 1}. ${c.name} (${WLEVELS[c.level]})${solved().includes(i) ? ', đã chơi' : ''}`])], setup.caseNo ?? 'auto', opt('caseNo')),
+        setup.kind === 'fakeart' && h('label', {}, setup.mode === 'pair' ? 'Cặp từ riêng, mỗi dòng: từ chung / từ gần giống. Để trống thì dùng cặp có sẵn' : 'Từ riêng của nhóm, cách nhau bằng dấu phẩy. Để trống thì dùng từ có sẵn', h('textarea', { rows: 3, maxlength: 4000, oninput: (e) => { setup.questions = e.target.value; } }, setup.questions)),
         setup.kind === 'draw' && h('label', {}, 'Từ riêng của nhóm, cách nhau bằng dấu phẩy. Từ riêng được dùng trước, thiếu thì lấy thêm từ có sẵn', h('textarea', { rows: 3, maxlength: 4000, placeholder: 'Ví dụ: cô chủ nhiệm, trà sữa, con mèo nhà Lan', oninput: (e) => { setup.questions = e.target.value; } }, setup.questions)),
         v.QUESTIONS && select('Số câu hỏi', v.QUESTIONS.map((x) => [x, `${x} câu`]), setup.rounds, (x) => { setup.rounds = Number(x); }),
         setup.kind === 'jumble' && h('label', {}, 'Câu riêng của nhóm, mỗi dòng: đáp án | gợi ý', h('textarea', { rows: 3, maxlength: 2000, oninput: (e) => { setup.questions = e.target.value; } }, setup.questions)),
         setup.kind === 'quiz' && h('label', {}, 'Câu hỏi riêng của nhóm, mỗi dòng: câu hỏi | đáp án đúng | sai | sai | sai', h('textarea', { rows: 3, maxlength: 4000, oninput: (e) => { setup.questions = e.target.value; } }, setup.questions)),
-        !v.hidden && select(v.pace ? 'Thời gian cả ván' : setup.kind === 'witness' ? 'Thời gian bàn cho mỗi lá' : setup.kind === 'relay' ? 'Thời gian mỗi lượt vẽ' : v.roundClock ? 'Mỗi câu hoặc mỗi lượt' : 'Mỗi lượt', (v.SECONDS ?? TURN_SECONDS).map((s) => [s, `${s} giây`]), setup.turnSec, (x) => { setup.turnSec = Number(x); }),
+        !v.hidden && select(v.pace ? 'Thời gian cả ván' : setup.kind === 'witness' ? 'Thời gian bàn cho mỗi lá' : setup.kind === 'relay' ? 'Thời gian mỗi lượt vẽ' : setup.kind === 'forge' ? 'Thời gian sửa bài mỗi vòng' : setup.kind === 'fakeart' ? (setup.mode === 'pair' ? 'Thời gian vẽ' : 'Thời gian mỗi nét') : v.roundClock ? 'Mỗi câu hoặc mỗi lượt' : 'Mỗi lượt', (v.SECONDS ?? TURN_SECONDS).map((s) => [s, `${s} giây`]), setup.turnSec, (x) => { setup.turnSec = Number(x); }),
         !v.noBots && botControls(ctx)),
       intro,
       v.noBots && h('p', { class: 'muted' }, 'Trò này không có bot. Bot trong phòng sẽ ngồi xem.'),
@@ -1037,7 +1043,7 @@ export function mount(root, ctx) {
       h('p', { class: 'muted' }, `Lượt ${v.round + 1}/${v.total}. ${you(v.drawer)} đang vẽ.`),
       isDrawer ? h('div', { class: 'box center' }, h('p', { class: 'muted' }, 'Vẽ từ này, không viết chữ'), h('h2', { class: 'bigq' }, v.word))
         : h('p', { class: 'hint', 'aria-label': `Từ có ${v.hint} chữ cái` }, v.word ? `Bạn đoán đúng: ${v.word}` : blanks),
-      canvas,
+      padBox(canvas),
       isDrawer && h('div', { class: 'row tools' },
         COLORS.map((c, i) => h('button', { class: 'swatch' + (pen.c === i ? ' on' : ''), style: `background:${c}`, 'aria-label': i === 6 ? 'Tẩy (màu trắng)' : `Màu ${i + 1}`, onclick: () => { pen.c = i; render(); } })),
         [4, 10, 24].map((w) => h('button', { class: 'chip-btn' + (pen.w === w ? ' on' : ''), onclick: () => { pen.w = w; render(); } }, w === 4 ? 'Nét mảnh' : w === 10 ? 'Nét vừa' : 'Nét to'))),
@@ -1076,7 +1082,7 @@ export function mount(root, ctx) {
     quiz: 'Chọn đáp án đúng thật nhanh.',
     jumble: 'Chạm các ô theo đúng thứ tự để xếp lại.',
     songs: (v) => (v.q ? 'Nghe nhạc rồi gõ câu bạn đoán.' : 'Bạn làm DJ: chọn bài, gõ đáp án rồi bấm Ra đề.'),
-    witness: null, relay: null, // these screens have their own coach line
+    witness: null, relay: null, forge: null, fakeart: null, // these screens have their own coach line
     rebus: 'Các hình này là câu tục ngữ, thành ngữ hay ca dao nào?',
     loto: (v) => (v.auto ? 'Máy tự dò số cho bạn. Ngồi nghe xướng và chờ kinh.' : 'Nghe số được xướng, chạm số đó trên tờ dò. Đủ một hàng ngang thì bấm Kinh!'),
     slap: (v) => `Bấm ĐẬP! khi lá mới là bàn tay, hoặc hai lá giống nhau${v.ten ? ', hoặc hai lá cộng lại bằng 10' : ''}. Không có lượt, ai nhanh thì được.`,
@@ -1093,7 +1099,9 @@ export function mount(root, ctx) {
   const casefile = caseScreen({ you, name, send: (a) => send(a), render: () => render(), uid: ctx.uid });
   const ships = shipsScreen({ you, name, send: (a) => send(a), render: () => render(), uid: ctx.uid, seats: () => pub.seats });
   const faces = facesScreen({ you, send: (a) => send(a), render: () => render(), uid: ctx.uid, round: () => pub.round });
-  const relayUi = relayScreen({ you, send: (a) => send(a), render: () => render(), uid: ctx.uid, round: () => pub.round, left: () => (pub?.kind === 'relay' && pub.phase === 'play' && pub.endsAt ? pub.endsAt - roomNow() : null) });
+  const padCtx = (kind) => ({ you, send: (a) => send(a), render: () => render(), uid: ctx.uid, round: () => pub.round, left: () => (pub?.kind === kind && pub.phase === 'play' && pub.endsAt ? pub.endsAt - roomNow() : null) });
+  const relayUi = relayScreen(padCtx('relay')), forgeUi = forgeScreen(padCtx('forge')), fakeartUi = fakeartScreen(padCtx('fakeart'));
+  const forge = (v, _me, over) => forgeUi(v, over), fakeart = (v, _me, over) => fakeartUi(v, over);
   const relay = (v, me, over) => relayUi(v, me, over, ctx.isHost);
   const witness = witnessScreen({ you, send: (a) => send(a), render: () => render(), uid: ctx.uid, round: () => pub.round });
   const west = westScreen({ you, send: (a) => send(a), render: () => render(), uid: ctx.uid });
@@ -1123,7 +1131,7 @@ export function mount(root, ctx) {
   const DICE = diceScreens({ you, name, send: (a) => send(a), render: () => render(), uid: ctx.uid });
   const LIVE = { wall, tenzi, stack: arcadeUi, dash: arcadeUi, hop: arcadeUi }; // each device runs its own game and draws it by itself
   const TOYS = toyScreens({ you, send: (a) => send(a), render: () => render() });
-  const RENDER = { ...TAY, ...BONES, ...DICE, faces, songs, conquest, island, land, ...BAR, ...TOYS, ...WORDS, witness, relay, greed, tusac, tamcuc, xqmahjong, west, case: casefile, guess, memory, oldmaid, gofish, bomb, whomost, twotruths, truthdare, ships, liardice, dots, oanquan, ludo, quiz, wave, codes, draw, estate, halma, mahjong, loto, slap, spot, gold };
+  const RENDER = { ...TAY, ...BONES, ...DICE, faces, songs, conquest, island, land, ...BAR, ...TOYS, ...WORDS, witness, relay, forge, fakeart, greed, tusac, tamcuc, xqmahjong, west, case: casefile, guess, memory, oldmaid, gofish, bomb, whomost, twotruths, truthdare, ships, liardice, dots, oanquan, ludo, quiz, wave, codes, draw, estate, halma, mahjong, loto, slap, spot, gold };
 
   function summary(v) {
     if (pub.kind === 'whomost') return (v.results ?? []).map((r) => {
@@ -1131,7 +1139,7 @@ export function mount(root, ctx) {
       return h('div', { class: 'row' }, h('span', {}, r.q), h('strong', {}, `${name(best[0])} (${best[1]})`));
     });
     if (['ice', 'tower', 'croc', 'pirate', 'ships', 'faces', 'west', 'case', 'tusac', 'tamcuc', 'xqmahjong', 'oanquan', 'land', 'island', 'conquest', ...Object.keys(DICE), ...Object.keys(BONES), ...Object.keys(TAY)].includes(pub.kind)) return RENDER[pub.kind](v, null, true); // the last picture is the fun part
-    if (pub.kind === 'witness' || pub.kind === 'relay') return RENDER[pub.kind](v, null, true);
+    if (['witness', 'relay', 'forge', 'fakeart'].includes(pub.kind)) return RENDER[pub.kind](v, null, true);
     if (['jumble', 'rebus', 'songs'].includes(pub.kind)) return RENDER[pub.kind](v, null);
     if (LIVE[pub.kind]) return LIVE[pub.kind].summary(v, pub.kind, pub.seats);
     if (pub.kind === 'guess') return [h('p', {}, `Số bí mật: ${v.secret}`)];
@@ -1155,14 +1163,14 @@ export function mount(root, ctx) {
         : r.winners.length === pub.seats.length && pub.seats.length > 1 ? 'Hòa cả nhóm!' : `${r.winners.map(you).join(', ')} thắng`;
       return show(root,
         h('div', { class: 'card ' + (won ? 'win' : lost ? 'lose' : '') }, h('h2', {}, title), title !== r.text && h('p', { class: 'muted' }, r.text)),
-        !['stack', 'dash', 'hop', 'tenzi', 'train', 'forty', 'witness', 'relay'].includes(pub.kind) && !TAY[pub.kind] && players(v), ...summary(v),
+        !['stack', 'dash', 'hop', 'tenzi', 'train', 'forty', 'witness', 'relay', 'forge', 'fakeart'].includes(pub.kind) && !TAY[pub.kind] && players(v), ...summary(v),
         log,
         ctx.isHost && h('div', { class: 'row' }, h('button', { class: 'primary', onclick: start }, 'Chơi ván mới'), h('button', { onclick: backToLobby }, icon('home'), 'Về sảnh')));
     }
     if (LIVE[pub.kind] && split()) return drawBoth(log);
     if (LIVE[pub.kind]) return LIVE[pub.kind].draw(root, pub, log);
     const hidden = GAMES[pub.kind].hidden;
-    return show(root, h('p', { class: 'game-title' }, GAMES[pub.kind].name), !DICE[pub.kind] && !TAY[pub.kind] && !['land', 'island', 'conquest', 'tamcuc', 'xqmahjong', 'train', 'forty', 'witness', 'relay'].includes(pub.kind) && players(v),
+    return show(root, h('p', { class: 'game-title' }, GAMES[pub.kind].name), !DICE[pub.kind] && !TAY[pub.kind] && !['land', 'island', 'conquest', 'tamcuc', 'xqmahjong', 'train', 'forty', 'witness', 'relay', 'forge', 'fakeart'].includes(pub.kind) && players(v),
       !me && h('p', { class: 'muted' }, 'Bạn đang xem ván này.'),
       me && !hidden && !['loto', 'slap', 'spot'].includes(pub.kind) && h('p', { class: me.waiting ? 'your-turn' : 'muted' }, me.waiting ? 'Tới lượt bạn. ' : 'Chờ người khác... ', timer),
       me && !hidden && TURN_TIP[pub.kind] && coach(me.waiting || ['loto', 'slap', 'spot'].includes(pub.kind) ? [TURN_TIP[pub.kind]].map((x) => (typeof x === 'function' ? x(v) : x))[0] : 'Chờ người khác làm xong lượt...', me.waiting),

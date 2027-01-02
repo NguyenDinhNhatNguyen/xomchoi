@@ -2,6 +2,7 @@
 import { h, coach, callout, toast } from '../../ui.js';
 import { pic } from '../../pics.js';
 import { play as sound } from '../../fx.js';
+import { padBox } from './pad.js';
 import { card, leaks, pack, COLORS, MAX_POINTS, MAX_STROKES } from './witness.js';
 import { LEVELS } from './witness-cases.js';
 
@@ -104,7 +105,7 @@ export function witnessScreen({ you, uid, send, render, round }) {
     let body;
     if (t === 'draw') {
       most = x.max ?? MAX_STROKES; queueMicrotask(paint);
-      body = [pad, h('div', { class: 'row tools' }, COLORS.map((c, i) => h('button', { class: `swatch${pen === i ? ' on' : ''}`, style: `background:${c}`, 'aria-label': `Màu ${i + 1}`, onclick: () => { pen = i; render(); } })), h('button', { disabled: !tool.strokes?.length, onclick: () => { tool.strokes.pop(); render(); } }, 'Xóa nét cuối')), ok('Đưa hình này', tool.strokes?.length, () => ({ ink: pack(tool.strokes) }))];
+      body = [padBox(pad), h('div', { class: 'row tools' }, COLORS.map((c, i) => h('button', { class: `swatch${pen === i ? ' on' : ''}`, style: `background:${c}`, 'aria-label': `Màu ${i + 1}`, onclick: () => { pen = i; render(); } })), h('button', { disabled: !tool.strokes?.length, onclick: () => { tool.strokes.pop(); render(); } }, 'Xóa nét cuối')), ok('Đưa hình này', tool.strokes?.length, () => ({ ink: pack(tool.strokes) }))];
     } else if (t === 'word') {
       const w = field('word', { maxlength: 24, placeholder: 'Tối đa hai tiếng', 'aria-label': 'Từ của bạn' });
       body = h('form', { class: 'row', onsubmit: (e) => { e.preventDefault(); const text = w.value.trim().toLowerCase().normalize('NFC'); if (!text) return; if (text.split(/\s+/).length > 2) return toast('Chỉ một từ, tối đa hai tiếng'); if (leaks(v, text)) return toast('Từ này nằm trong đáp án, chọn từ khác'); done({ text }); } }, w, h('button', { class: 'primary' }, 'Đưa từ này'));

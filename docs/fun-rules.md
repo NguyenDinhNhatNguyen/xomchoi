@@ -264,6 +264,27 @@ Theo kiểu chuyền tay viết rồi vẽ quen thuộc. Số giây và các m�
 - **TS8:** Mở từng chuỗi, từng trang. Chủ chuỗi hoặc chủ phòng lật, 20 giây không ai lật thì tự lật (*).
 - **TS9:** Mỗi hình tối đa 150 nét và 5000 ký tự khi gửi. Dài hơn thì tự thưa bớt điểm.
 
+## Vẽ bài nói dối
+Ý tưởng sửa lá bài cho giống số trên bàn lấy từ trò Draw a Lie. Ngày 2027-01-02 trò gốc chưa phát hành và chưa công bố luật chi tiết, nên mọi con số dưới đây là mình tự quyết. Người dùng chọn: cả bàn vẽ cùng lúc, hai kiểu phạt, bút xóa thoải mái.
+- **VB1:** 2-6 người, có bot. **VB2:** Bộ 36 lá, số 1-9, mỗi số 4 lá. Mỗi vòng chia lại 5 lá mỗi người, chọn số trên bàn khác vòng trước. Khoảng 47% người chơi có sẵn lá thật.
+- **VB3:** Lá nào cũng hơi lệch như viết tay. Mực của người chơi có cùng độ nhám với mực in.
+- **VB4:** Cả bàn sửa cùng lúc 30-90 giây, mực đen và bút xóa không giới hạn. Nộp rồi vẫn sửa được khi còn người chưa nộp. **VB5:** Máy chủ phòng chỉ gửi hình đã vẽ xong, không gửi số gốc hay nét vẽ.
+- **VB6:** Mở từng lá, người đầu xoay vòng. Mọi người khác chọn kín Tin hoặc Bắt trong 20 giây. **VB7:** Lá giả có người bắt thì người vẽ bị phạt một lần. Lá thật thì mỗi người bắt bị phạt một lần.
+- **VB8:** Phạt là mất 1 trong 3 mạng, hoặc bóp cò theo BC1-BC3. Người bị loại thì lá chưa mở của họ bỏ qua. **VB9:** Còn một người thì người đó thắng. Những người cuối cùng ngã cùng lúc thì cùng thắng.
+- **VB10:** Hết 6 vòng thì so số mạng, rồi tới tổng lá đã lừa và đã bắt trúng. **VB11:** Hết giờ vẽ thì lá đang chọn tự nộp, chưa chọn thì máy nộp lá thật nếu có, không thì lá đầu. Hết giờ soi là Tin.
+- **VB12:** Bot chỉ soi bằng hình, và vẽ bằng nét như người.
+- VB2, VB8-VB10 là của kiểu Soi từng lá. Kiểu mặc định là Đánh hết bài, thêm theo ý người dùng ngày 2027-01-02:
+- **VB13:** Mỗi người 5 lá (7 lá nếu bật Ván dài), giữ suốt ván. Bộ bài có 5 lá mỗi số, từ 5 người thì 8 lá mỗi số. Nọc hết thì xáo lại các lá đã bỏ. **VB14:** Lá thật, hoặc lá giả không ai bắt, thì bỏ khỏi tay. Lá giả bị bắt thì cầm về, bật Phạt nặng thì rút thêm 1. Bắt nhầm thì mỗi người bắt rút 1. Lý do phạt nhẹ: bot đấu bot với mức rút thêm thì phần lớn ván chạm trần 20 vòng, bỏ rút thêm thì còn khoảng 9 vòng.
+- **VB15:** Chỉ xét hết bài khi cả vòng đã soi xong. Cùng hết thì cùng thắng. Quá 20 vòng thì ai ít bài nhất thắng. **VB16:** Kiểu này không ai bị loại giữa chừng.
+
+## Họa sĩ giả danh
+Cách chơi theo A Fake Artist Goes to New York (Jun Sasaki, Oink Games), viết lại theo trí nhớ nên chưa đối chiếu sách luật. Khác bản gốc: máy ra từ nên không có người ra đề, và không tính điểm.
+- **HS1:** 3-10 người, không có bot. **HS2:** Máy chọn chủ đề và từ. Một người ngẫu nhiên chỉ biết chủ đề. **HS3:** Người xem không thấy từ.
+- **HS4:** Lần lượt mỗi người đúng một nét, 1-3 vòng, mặc định 2. Mỗi người một màu. **HS5:** Bầu kín, không tự bầu mình, 90 giây.
+- **HS6:** Chỉ bị bắt khi được nhiều phiếu nhất và không hòa. Không bị bắt thì kẻ giả danh thắng. **HS7:** Bị bắt thì được đoán từ một lần, so bỏ dấu. Trúng thì vẫn thắng.
+- **HS10 (kiểu Mỗi người một tranh, thêm theo ý người dùng ngày 2027-01-02):** Cả nhóm nhận cùng một từ, một người nhận từ gần giống. Không ai được báo ai là gián điệp. **HS11:** Mọi người vẽ riêng cùng lúc, nộp rồi vẫn vẽ tiếp được khi còn người chưa nộp. Hết giờ thì hình dở tự nộp, chưa vẽ thì để trống. **HS12:** Bầu theo HS5-HS6. Bầu trúng thì nhóm thắng ngay, không đoán từ. Cặp từ riêng gõ mỗi dòng một cặp, cách nhau bằng dấu /.
+- **HS8:** Hết giờ vẽ thì nét đang vẽ dở tự gửi, chưa vẽ thì mất nét. Hết giờ bầu thì đếm phiếu đã có. **HS9:** Từ riêng của nhóm thay cho bộ có sẵn.
+
 ## Súng quay (dùng chung cho các trò trong ô)
 - **BC1:** Mỗi người có một khẩu súng quay 6 ổ, đúng 1 ổ có đạn. Chỉ máy chủ phòng biết đạn ở ổ nào. Trước đây là hộp bẫy chuột, đổi theo ý người dùng ngày 2026-12-24.
 - **BC2:** Thua một lần bắt bài thì bóp cò một lần. Ổ đã bắn thì không quay lại, nên lần thứ k trúng đạn với xác suất 1/(7-k). Bóp tới lần thứ 6 thì chắc chắn trúng.

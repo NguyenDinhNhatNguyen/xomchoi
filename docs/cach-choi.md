@@ -341,6 +341,64 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Chỉ mình biết phe mình. Phe được chia lại mỗi vòng.
 - Mỗi lượt có đồng hồ. Hết giờ thì máy làm thay.
 
+## Vẽ bài nói dối
+
+**Mục tiêu**
+- Đánh hết bài trên tay trước mọi người, bằng cả lá thật lẫn lá vẽ giả.
+
+**Một lượt**
+- Mỗi người cầm 5 lá số từ 1 tới 9. Mỗi vòng máy chọn một số trên bàn.
+- Chọn một lá, dùng mực đen và bút xóa sửa cho giống số trên bàn rồi nộp. Có sẵn đúng số thì nộp luôn là lá thật.
+- Cả bàn vẽ cùng lúc.
+- Mở từng lá. Những người còn lại bấm Tin hoặc Bắt, chọn kín rồi mới hiện.
+- Lá gốc lật ra để biết thật hay giả.
+
+**Thắng thua**
+- Lá thật, hoặc lá giả không ai bắt: Bỏ được khỏi tay.
+- Lá giả có người bắt: Cầm lá đó về tay.
+- Lá thật mà bị bắt: Ai bắt người đó rút 1 lá.
+- Soi xong cả vòng mà hết bài thì thắng. Cùng hết thì cùng thắng. Quá 20 vòng thì ai ít bài nhất thắng.
+
+**Kiểu Soi từng lá**
+- Mỗi vòng chia lại 5 lá, không cần đánh hết bài. Bị bắt quả tang hoặc bắt nhầm thì bị phạt.
+- 3 mạng: Mỗi lần phạt mất 1 mạng, hết mạng thì bị loại.
+- Súng quay: Mỗi lần phạt bóp cò một lần, 6 ổ có 1 viên.
+- Trụ lại cuối cùng thì thắng. Hết 6 vòng thì ai còn nhiều mạng hơn thắng, bằng nhau thì tính số lá đã lừa và đã bắt trúng.
+
+**Cần biết**
+- Lá bài viết tay nên lá thật cũng hơi méo. Đừng thấy méo là bắt.
+- Lá thật vẫn được vẽ thêm để dụ người ta bắt nhầm.
+- Chủ phòng bật được Ván dài: Mỗi người 7 lá. Và Phạt nặng: Bị bắt quả tang thì rút thêm 1 lá.
+- Bạn đang giữ nhiều số trên bàn thì người khác dễ là giả.
+- Hết giờ thì lá đang chọn tự nộp. Chưa chọn lá nào thì máy nộp giúp.
+- Ý tưởng sửa lá bài lấy từ trò Draw a Lie. Luật chi tiết, hình và chữ là của Xóm Chơi.
+
+## Họa sĩ giả danh
+
+**Mục tiêu**
+- Nhóm họa sĩ tìm ra kẻ không biết từ bí mật. Kẻ giả danh thì giấu mình tới cuối.
+
+**Một lượt**
+- Ai cũng thấy chủ đề và từ bí mật, trừ một người chỉ thấy chủ đề.
+- Lần lượt mỗi người vẽ đúng một nét vào bức tranh chung, mỗi người một màu.
+- Hết lượt vẽ thì cả nhóm bàn nhau và bầu một người.
+
+**Thắng thua**
+- Người giả danh không phải người bị bầu nhiều nhất, hoặc phiếu hòa: kẻ giả danh thắng.
+- Bầu trúng thì kẻ giả danh được đoán từ một lần. Đoán trúng vẫn thắng, đoán sai thì nhóm họa sĩ thắng.
+
+**Kiểu Mỗi người một tranh**
+- Giống Ai là gián điệp nhưng vẽ thay cho tả. Cả nhóm nhận cùng một từ, một người nhận từ gần giống. Không ai được báo mình là gián điệp.
+- Ai cũng vẽ riêng cùng lúc, rồi các hình hiện ra cạnh nhau.
+- Bàn nhau rồi bầu. Bầu trúng gián điệp thì nhóm thắng, bầu trật hoặc hòa phiếu thì gián điệp thắng. Kiểu này không có phần đoán từ.
+
+**Cần biết**
+- Vẽ rõ quá thì kẻ giả danh đoán ra từ. Vẽ mơ hồ quá thì bị nghi.
+- Nét chưa ưng thì bấm Vẽ lại nét này trước khi bấm Xong.
+- Hết giờ mà chưa vẽ thì mất nét đó.
+- Chủ phòng gõ được từ riêng của nhóm.
+- Trò này không có bot. Cách chơi theo A Fake Artist Goes to New York của Jun Sasaki, Oink Games.
+
 ## Bài nói dối
 
 **Mục tiêu**
