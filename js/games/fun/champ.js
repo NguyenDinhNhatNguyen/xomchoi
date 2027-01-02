@@ -6,7 +6,7 @@ export const id = 'champ', name = 'Nhân vật đấu giải', MIN = 3, MAX = 10
 export const shared = true; // the table is public; view(g, u) holds only this player's own task
 export const MODES = [['duel', 'Thách đấu giấu danh hiệu'], ['cup', 'Đấu loại tới chung kết']];
 export const RULES = [['two', 'Chơi 2 vòng, cộng điểm cả hai vòng', false]];
-export const SECONDS = [90, 60, 120, 180];
+export const SECONDS = [90, 60, 120, 180], START_SEC = 90; // START_SEC: what the lobby shows first
 export const NAME = 28, VOTE = 30, SHOW = 9, POINT = 10, WIN = 20, CUP = 50;
 export const roundClock = true;
 export const clockKey = (g) => `${g.phase}.${g.n}`;

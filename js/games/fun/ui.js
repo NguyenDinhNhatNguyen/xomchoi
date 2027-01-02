@@ -156,6 +156,7 @@ export function mount(root, ctx) {
   let pub = null, mine = null, game = null;
   let askTo = null, askRank = null; // Câu cá: what the player is about to ask
   const setup = { kind: GAMES[ctx.initial] ? ctx.initial : 'ice', questions: '', mode: null, turnSec: 60, max: 100, rounds: 8, turns: 10, truths: '', dares: '' };
+  setup.turnSec = GAMES[setup.kind].START_SEC ?? setup.turnSec;
   Object.assign(setup, loadSetup(ctx.code, setup.kind));
   const tell = feed((...n) => (pub?.kind === 'oanquan' || bar.busy() ? oaqNews.push(() => callout(...n)) : callout(...n)));
   const oaqNews = []; // Ô ăn quan and Quán Nói Dối announce after the move has been played back, not before
