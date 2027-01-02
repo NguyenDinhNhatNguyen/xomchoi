@@ -3371,6 +3371,33 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Đừng viết chữ lên hình.
 - Trò này không có bot.
 
+## Nhân vật đấu giải
+
+**Mục tiêu**
+- Vẽ nhân vật được cả phòng bầu nhiều nhất.
+
+**Một lượt**
+- Mỗi người nhận một danh hiệu bí mật, ví dụ Vua ngủ nướng. Vẽ và đặt tên một nhân vật xứng với danh hiệu đó.
+- Sau đó bạn được xem nhân vật của một người khác, nhưng không biết danh hiệu. Vẽ một đối thủ để hạ nó.
+- Lên sàn: Danh hiệu lộ ra, hai nhân vật đứng cạnh nhau. Cả phòng bầu ai xứng hơn.
+- Hai người đang đấu không được bầu. Bầu xong mới lộ ai vẽ.
+
+**Thắng thua**
+- Mỗi phiếu được 10 điểm. Thắng trận thêm 20 điểm.
+- Hòa phiếu thì mỗi bên thêm 10 điểm.
+- Ai nhiều điểm nhất khi hết ván thì thắng.
+
+**Kiểu Đấu loại tới chung kết**
+- Mỗi người chỉ vẽ một nhân vật, không có danh hiệu trước.
+- Máy bốc cặp. Mỗi trận ra một danh hiệu bất ngờ, ai thua thì dừng. Lẻ người thì có một nhân vật vào thẳng vòng sau.
+- Hòa phiếu thì tung đồng xu. Vô địch được cúp và thêm 50 điểm.
+
+**Mẹo**
+- Vẽ thêm đồ vật gợi ý: Cái gối, cái chổi, đôi dép.
+- Nhân vật của bạn đang đấu thì cứ nói giúp nó vài câu cho vui.
+- Từ 5 người trở lên mới nhiều phiếu, chơi vui hơn.
+- Chưa vẽ gì mà hết giờ thì nhân vật đó thua.
+
 ## Hai thật một giả
 
 **Mục tiêu**

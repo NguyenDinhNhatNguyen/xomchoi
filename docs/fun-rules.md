@@ -768,6 +768,13 @@ Nguồn: rulespal.com/here-lies/rulebook, punchboard.co.uk/here-lies-game-review
 - **NC14 (mình tự quyết):** Nhân chứng có 150 giây mỗi việc, quá thì lá bị bỏ trống hoặc máy chấm. Hết giờ bàn thì khép vòng.
 - **NC15:** Chưa làm Đồng minh, năng lực riêng của thám tử và điểm thưởng diễn hay. **NC16:** Không có bot, vì nhân chứng phải hiểu câu chuyện.
 
+## Nhân vật đấu giải, 3-10 người, không có bot
+Ý tưởng chung vẽ nhân vật rồi bầu lấy từ Champ'd Up (Jackbox Games). Luật, danh hiệu, câu chữ là của mình tự đặt, chưa đối chiếu luật gốc.
+- **NV1:** Hai kiểu: Thách đấu giấu danh hiệu (mặc định) và Đấu loại tới chung kết. Chơi 1 vòng, bật ô tick thì 2 vòng. **NV2:** Mỗi người một danh hiệu riêng, chỉ mình thấy, vẽ và đặt tên nhân vật. Danh hiệu không lặp trong ván. **NV3:** Mỗi người xem nhân vật của một người khác, không được biết danh hiệu, rồi vẽ đối thủ.
+- **NV4:** Mỗi trận cả phòng bầu trong 30 giây. Hai người đang đấu không được bầu. Chưa bầu xong thì không lộ ai vẽ. **NV5:** Mỗi phiếu 10 điểm, thắng thêm 20. Hòa thì mỗi bên thêm 10.
+- **NV6:** Đấu loại: mỗi người vẽ một nhân vật, mỗi trận một danh hiệu mới. Lẻ thì người cuối vào thẳng vòng sau và đấu trận đầu của vòng đó. Hòa thì tung đồng xu, không ai được điểm thắng. **NV7:** Vô địch được 1 cúp và 50 điểm. Xếp theo cúp rồi tới điểm.
+- **NV8:** Hết giờ thì hình dở tự nộp. Chưa vẽ thì để trống và thua, không cần bầu. **NV9:** Nộp rồi vẫn vẽ tiếp được khi còn người chưa xong. **NV10:** Danh hiệu riêng của nhóm được dùng trước.
+
 ## Hai người chung một máy
 - **CM1:** Xây tường, Xây tháp, Đua bấm, Nhảy né. Chủ phòng bấm Mỗi người một máy hoặc Chơi chung máy này ở sảnh. Chơi chung cần màn hình rộng từ 800 px. Người thứ hai tính là một ghế, người ở máy khác và bot vẫn chơi cùng được.
 - **CM2:** Trò một nút: bên trái phím A, bên phải phím L. Xây tường: bên trái A, D đẩy, W xoay, S rơi nhanh, phím cách thả. Bên phải dùng phím mũi tên, Enter thả.
