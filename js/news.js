@@ -27,7 +27,7 @@ export const HOT = {
   fox: /hắng lượt|đổi lá chủ/, parade: /phải lấy|đủ 6 màu|Hết chồng/, safari: /hết vòng/, second: /về nhì/, ninety: /ăn lượt|ngửa|Hết ván bài/, flags: /Chiếm cờ|Đào ngũ|Phản bội|Điều quân|Trinh sát/, haggis: /bom|cược|hết bài|Hết vòng/, tichu: /hô Tichu|bom|Rồng|hết bài|ước|Hết vòng/, rummi: /mở bài|hết quân|thắng ván/,
   knuckle: /phá/, yacht: /ghi (50|40|30|25) điểm/, farkle: /đổ hụt|dừng, ghi/, deca: /phạm quy|hết môn/, qwixx: /khóa hàng|bị phạt/, qwinto: /bị phạt/, rails: null, tenzi: /gom đủ/,
   ships: null, faces: /^(hỏi|đoán|trả lời)/, ice: /rơi thêm/, tower: null, croc: null, pirate: null, greed: /nổ|bắt một người/, bluffdeck: /^úp/, bluffpoker: /^hô/, gunpoker: /^tố/, roles: /./,
-  witness: /^(mở vật chứng|chấm|nộp|chốt dùng)/,
+  relay: null, witness: /^(mở vật chứng|chấm|nộp|chốt dùng)/,
   west: /^(bắn|thách|giam|cướp|phá|thả)|nổ tung|ngồi tù/, case: /nghi |kết án/,
   tienlen: /tứ quý|đôi thông|hết bài|tới trắng/, xidach: /xét bài/, poker: /tố|tất tay|bỏ bài/, baicao: null, baucua: null, cheat: /bắt nói dối/, hearts: /phạt/, court: /khai|bắt|chặn|dâng sớ|mất vai/, letter: /./, feast: null, sam: /tứ quý|sâm|hết bài|tới trắng/, phom: /ăn lá|móm|hạ phỏm|ù!/, maubinh: null,
 };

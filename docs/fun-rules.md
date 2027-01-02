@@ -249,6 +249,21 @@ Nguồn các kiểu dưới đây: bài viết của Hóng Hớt Board Game và 
 # Ô Quán Nói Dối
 
 - **VD7:** Chủ phòng bật "Bộ từ người lớn" thì từ được chọn trong bộ người lớn (không có nội dung khiêu dâm hay từ xúc phạm). Mặc định tắt.
+- **VD8:** Chủ phòng chọn chủ đề từ. Mặc định trộn mọi chủ đề. Bật bộ từ người lớn thì không theo chủ đề.
+- **VD9:** Chủ phòng gõ từ riêng, cách nhau bằng dấu phẩy, mỗi từ tối đa 40 ký tự. Từ riêng dùng trước, thiếu thì lấy thêm. Từ trùng (so bỏ dấu) chỉ tính một lần.
+
+## Tam sao thất bản
+Theo kiểu chuyền tay viết rồi vẽ quen thuộc. Số giây và các mục đánh dấu (*) là mình tự quyết.
+- **TS1:** 4-12 người, không có bot, không tính điểm.
+- **TS2:** Mỗi chuỗi có số trang bằng số người. Ván nhanh (*): tối đa 5 trang.
+- **TS3:** Mỗi trang, mọi chuỗi chuyền sang người kế. Thứ tự ngồi xáo lại mỗi ván. Không ai gặp lại chuỗi của mình.
+- **TS4:** Trang 1 viết câu, trang 2 vẽ, trang 3 đoán, rồi vẽ và đoán luân phiên.
+- **TS5:** Chỉ thấy trang ngay trước. Người xem không thấy gì tới lúc mở chuỗi.
+- **TS6:** Câu tối đa 70 ký tự. Gửi rồi vẫn sửa được khi còn người chưa xong.
+- **TS7 (*):** Viết và đoán 45 giây, vẽ 60-180 giây. Hết giờ thì bài dở tự gửi. Chưa làm gì thì máy điền: câu gợi ý, câu gần nhất của chuỗi, hoặc trang trống, và ghi rõ là máy điền.
+- **TS8:** Mở từng chuỗi, từng trang. Chủ chuỗi hoặc chủ phòng lật, 20 giây không ai lật thì tự lật (*).
+- **TS9:** Mỗi hình tối đa 150 nét và 5000 ký tự khi gửi. Dài hơn thì tự thưa bớt điểm.
+
 ## Súng quay (dùng chung cho các trò trong ô)
 - **BC1:** Mỗi người có một khẩu súng quay 6 ổ, đúng 1 ổ có đạn. Chỉ máy chủ phòng biết đạn ở ổ nào. Trước đây là hộp bẫy chuột, đổi theo ý người dùng ngày 2026-12-24.
 - **BC2:** Thua một lần bắt bài thì bóp cò một lần. Ổ đã bắn thì không quay lại, nên lần thứ k trúng đạn với xác suất 1/(7-k). Bóp tới lần thứ 6 thì chắc chắn trúng.

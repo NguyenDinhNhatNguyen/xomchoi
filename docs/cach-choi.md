@@ -3277,7 +3277,32 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Trò này không có bot.
 
 **Kiểu chơi thêm**
-- Chủ phòng bật được Bộ từ người lớn.
+- Chủ phòng chọn được chủ đề từ: con vật, đồ ăn, đồ vật, thiên nhiên, xe cộ, nhân vật.
+- Chủ phòng gõ được từ riêng của nhóm. Từ riêng dùng trước, thiếu thì lấy thêm từ có sẵn.
+- Chủ phòng bật được Bộ từ người lớn. Bật thì không theo chủ đề.
+
+## Tam sao thất bản
+
+**Mục tiêu**
+- Xem một câu bị hiểu lệch tới đâu sau khi chuyền qua nhiều người. Chơi cho vui, không tính điểm.
+
+**Một lượt**
+- Trang 1: Ai cũng viết một câu. Bí thì bấm Gợi ý một câu.
+- Trang 2: Bạn nhận câu của người khác và vẽ nó ra.
+- Trang 3: Bạn nhận một hình và gõ xem hình đó vẽ gì. Cứ thế vẽ rồi đoán luân phiên.
+- Bạn chỉ thấy trang ngay trước, không thấy câu gốc.
+- Mọi người làm cùng lúc. Ai cũng gửi xong thì sang trang mới.
+
+**Thắng thua**
+- Hết các trang thì mở từng chuỗi. Người viết câu đầu tiên lật trang, chủ phòng lật giúp được.
+- Mở xong thì hiện tất cả chuỗi, kéo ngang để xem lại.
+
+**Cần biết**
+- Gửi rồi vẫn bấm Sửa lại được khi còn người chưa xong.
+- Hết giờ thì bài đang làm dở tự gửi. Chưa làm gì thì máy điền thay và có ghi rõ.
+- Ván nhanh: mỗi chuỗi chỉ qua 5 người, hợp khi đông.
+- Đừng viết chữ lên hình.
+- Trò này không có bot.
 
 ## Hai thật một giả
 

@@ -1,18 +1,27 @@
 // Vẽ đoán, VD1-VD6 in docs/fun-rules.md. One player draws a hidden word, the others type guesses.
 import { fail, shuffle, fold, topOf } from './util.js';
-import { DRAW } from './wordbank.js';
+import { DRAW, DRAW_THEMES } from './wordbank.js';
 import { ADULT_DRAW } from '../adultwords.js';
 export const RULES = [['adult', 'Bộ từ người lớn', false]]; // VD7
 
 export const id = 'draw', name = 'Vẽ đoán', MIN = 3, MAX = 12, noBots = true;
+export const MODES = [['all', 'Trộn mọi chủ đề'], ['animal', 'Con vật'], ['food', 'Đồ ăn'], ['thing', 'Đồ vật'], ['nature', 'Thiên nhiên và nơi chốn'], ['move', 'Xe cộ'], ['who', 'Người và nhân vật']], modeLabel = 'Chủ đề từ'; // VD8
 export const roundClock = true;
 export const clockKey = (g) => g.round;
 export const SECONDS = [60, 90, 120];
 export const MAX_STROKES = 150, MAX_POINTS = 200; // VD3: keeps each saved drawing small
 export const COLORS = ['#111111', '#e5484d', '#3e7bfa', '#2fb37a', '#f0b429', '#8a5cf6', '#ffffff'];
 
+// VD9: the group's own words come first, the chosen list fills the gap.
+function wordsFor(n, opts, rng) {
+  const seen = new Set(), fresh = (w) => { const f = fold(w); return f && w.length <= 40 && !seen.has(f) && seen.add(f); };
+  const own = (opts?.questions ?? []).flatMap((l) => l.split(',')).map((w) => w.normalize('NFC').replace(/\s+/g, ' ').trim()).filter(fresh);
+  const bank = opts?.rules?.adult ? ADULT_DRAW : DRAW_THEMES[opts?.mode] ?? DRAW;
+  return [...shuffle(own, rng), ...shuffle(bank, rng).filter(fresh)].slice(0, n);
+}
+
 export function create(seats, opts, rng) {
-  return { seats: [...seats], words: shuffle(opts?.rules?.adult ? ADULT_DRAW : DRAW, rng).slice(0, seats.length * 2), round: 0, swapped: false, strokes: [], got: [], scores: Object.fromEntries(seats.map((u) => [u, 0])), last: null, misses: [] };
+  return { seats: [...seats], words: wordsFor(seats.length * 2, opts, rng), round: 0, swapped: false, strokes: [], got: [], scores: Object.fromEntries(seats.map((u) => [u, 0])), last: null, misses: [] };
 }
 const done = (g) => g.round >= g.seats.length;
 const drawer = (g) => g.seats[g.round];

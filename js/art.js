@@ -135,6 +135,7 @@ const ART = {
   quiz: `<rect x="5" y="3" width="14" height="18" rx="1"/><path class="a" d="M10 9.5a2 2 0 1 1 3 1.7c-.6.4-1 .8-1 1.6"/>${dot(12, 16)}`,
   wave: '<path d="M3 18a9 9 0 0 1 18 0zM7.5 18a4.5 4.5 0 0 1 9 0"/><path class="a" d="m12 18 4-7"/>',
   codes: '<path d="M4 4h16v16H4zM4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16"/><path class="f a" d="M9.3 9.3h5.4v5.4H9.3z"/>',
+  relay: '<path d="M3 4h11v8H3zM10 13h11v8H10z"/><path d="M5.500 7h6M5.500 9.300h4"/><path class="a" d="M12.500 18.500c1.500-3.500 3 1.500 6-2"/><path class="a" d="M17 5c2.500 0 3.500 1.500 3.500 4.500M18.700 7.800l1.800 1.900 1.600-2"/>',
   draw: '<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="m14 7 3 3"/><path class="a" d="M12.5 20.5c2-2 4 1 7.5-1"/>',
   ludo: '<path d="M4 4h16v16H4zM4 12h16M12 4v16"/><circle class="a" cx="8" cy="8" r="2"/><circle class="a" cx="16" cy="16" r="2"/>',
   oanquan: `<path d="M7 8h10M7 16h10M7 8a4 4 0 0 0 0 8M17 8a4 4 0 0 1 0 8M10.5 8v8M13.5 8v8"/>${dot(5.5, 12)}${dot(18.5, 12)}`,

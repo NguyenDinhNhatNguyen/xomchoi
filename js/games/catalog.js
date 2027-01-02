@@ -15,7 +15,7 @@ export const GROUPS = [
   { id: 'table', name: 'Cả nhà quanh bàn', color: '#2fb37a', games: ['conquest', 'island', 'land', 'rummi', 'ludo', 'estate', 'halma', 'mahjong', 'xqmahjong', 'dots', 'loto', 'baucua'] },
   { id: 'dice', name: 'Xúc xắc và domino', color: '#f08a3c', games: ['yacht', 'farkle', 'knuckle', 'qwixx', 'qwinto', 'rails', 'deca', 'tenzi', 'liardice', 'domino', 'train', 'forty'] },
   { id: 'luck', name: 'Nhanh tay, hên xui', color: '#22b8cf', games: ['stack', 'dash', 'hop', 'wall', 'ice', 'tower', 'croc', 'pirate', 'slap', 'spot', 'memory', 'bomb'] },
-  { id: 'talk', name: 'Đoán và tám chuyện', color: '#e86fa3', games: ['witness', 'quiz', 'faces', 'jumble', 'rebus', 'songs', 'wave', 'codes', 'draw', 'twotruths', 'truthdare'] },
+  { id: 'talk', name: 'Đoán và tám chuyện', color: '#e86fa3', games: ['witness', 'quiz', 'faces', 'jumble', 'rebus', 'songs', 'wave', 'codes', 'draw', 'relay', 'twotruths', 'truthdare'] },
   { id: 'solo', name: 'Chơi một mình', color: '#7fb4ff', games: ['klondike', 'freecell', 'sudoku', 'mines', 'merge', 'dominocell', 'dungeon', 'pairs'] },
 ];
 // Hidden by the user's choice on 2026-12-24: code kept, move an id into a group to show it again.

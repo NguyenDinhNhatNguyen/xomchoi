@@ -57,7 +57,7 @@ Cập nhật: 23/12/2026. Mỗi game sẽ được chốt luật và lập kế 
 - [x] Tìm hình chung: hai lá luôn có đúng 1 hình giống nhau, ai thấy trước thì lấy lá. Luật TH1-TH6.
 
 **Game đoán từ và vẽ**
-- [x] Vẽ đoán: một người vẽ, cả phòng đoán từ. Có chế độ vẽ rồi đoán chuyền tay (gộp Vẽ chuyền).
+- [x] Vẽ đoán: một người vẽ, cả phòng đoán từ. Vẽ rồi đoán chuyền tay là trò riêng: Tam sao thất bản.
 - [x] Mật lệnh: hai đội, đội trưởng gợi ý một từ để đồng đội đoán đúng các ô.
 - [x] Sóng não: đoán vị trí trên thang giữa hai đầu.
 - [x] Đố vui: câu hỏi nhiều lựa chọn, có thể tự thêm câu.
@@ -118,7 +118,7 @@ Cập nhật: 23/12/2026. Mỗi game sẽ được chốt luật và lập kế 
 | Một Lá: chế độ Úp bài nói dối | Ăn gian nói dối | Cùng kiểu úp bài, bắt nói dối |
 | Một Lá: chế độ Thử thách | Thật hay thách | Cùng kiểu bốc thử thách |
 
-Đã gộp: Nối từ thành một chế độ của Chuyền bom. Vẽ chuyền thành một chế độ của Vẽ đoán.
+Đã gộp: Nối từ thành một chế độ của Chuyền bom. Vẽ chuyền thành trò riêng Tam sao thất bản.
 
 ### 6. Bài mới (chờ chốt luật)
 - [x] Miền Tây: Cảnh sát trưởng công khai, phe ẩn, bắn theo khoảng cách. Bối cảnh cao bồi (đã chốt).

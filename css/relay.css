@@ -1,0 +1,31 @@
+/* Tam sao thất bản: sheets of white paper held by a strip of tape */
+.rl-step { font-weight: 700; margin: 0 0 6px; }
+.rl-line { background: #fff7d6; color: #1b1b1f; font-size: 1.2rem; font-weight: 700; text-align: center; padding: 12px; margin: 0 auto 10px; max-width: 560px; overflow-wrap: anywhere; }
+.rl-page { position: relative; width: 100%; aspect-ratio: 4 / 3; background: #fff; color: #1b1b1f; display: grid; place-items: center; overflow: hidden; box-shadow: 0 2px 6px #0006; }
+.rl-page svg { width: 100%; height: 100%; display: block; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.rl-page.txt { background: #fff repeating-linear-gradient(#0000 0 27px, #bcd3ee 27px 28px); }
+.rl-page p { margin: 0; padding: 14px; text-align: center; font-size: 1.15rem; font-weight: 700; overflow-wrap: anywhere; }
+.rl-page p.muted { color: #6a6a72; font-weight: 400; }
+.rl-page.big.txt p { font-size: 1.45rem; }
+.rl-one { max-width: 560px; margin: 0 auto 12px; }
+.rl-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 8px; }
+.rl-head strong { font-size: 1.25rem; }
+.rl-pair { display: grid; gap: 12px; justify-items: center; align-content: start; }
+.rl-pair figure { width: 100%; max-width: 400px; margin: 0; }
+.rl-pair figcaption, .rl-strip figcaption { margin-bottom: 4px; font-size: .95rem; }
+@media (min-width: 700px) { .rl-pair { grid-template-columns: 1fr 1fr; } .rl-pair figure:first-child.rl-new, .rl-next { grid-column: 1 / -1; } }
+/* phones: the new page on top, the button right under it, the page before it smaller below, so nothing moves when a page turns */
+@media (max-width: 699px) { .rl-pair .rl-new { max-width: 340px; order: -2; } .rl-pair .rl-next { order: -1; margin-top: 2px; } .rl-pair figure { max-width: 220px; } }
+.rl-new { animation: rl-in .45s ease-out; }
+@keyframes rl-in { from { opacity: 0; transform: translateY(14px) rotate(-2deg); } }
+@media (prefers-reduced-motion: reduce) { .rl-new { animation: none; } }
+.rl-next { display: block; margin: 14px auto 0; text-align: center; min-height: 48px; min-width: 200px; }
+.rl-who { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 12px 0; color: var(--muted); }
+.rl-who .on { color: var(--text); font-weight: 700; }
+.rl-chain h3 { margin: 16px 0 6px; }
+.rl-strip { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 10px; }
+.rl-strip figure { flex: 0 0 230px; margin: 0; }
+.rl-form { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-bottom: 10px; } .rl-form input { min-width: 0; } .rl-form button { min-width: 96px; }
+@media (max-width: 499px) { .rl-form { grid-template-columns: 1fr; } }
+.rl-act { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 8px; max-width: 560px; margin: 0 auto; }
+@media (max-width: 499px) { .rl-act { grid-template-columns: 1fr 1fr; } .rl-act .primary { grid-column: 1 / -1; } }

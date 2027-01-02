@@ -1,24 +1,27 @@
 // Word banks for the Đoán chữ games. Written for this site; read them through and change freely.
 const list = (s) => s.split(',').map((x) => x.trim()).filter(Boolean);
 
-// Vẽ đoán: things that can be drawn in a minute.
-export const DRAW = list(`con mèo, con chó, con gà, con vịt, con cá, con voi, con hổ, con khỉ, con rắn, con rùa, con thỏ, con ngựa, con bò, con heo,
+// Vẽ đoán: things that can be drawn in a minute, by theme (VD8).
+export const DRAW_THEMES = {
+  animal: list(`con mèo, con chó, con gà, con vịt, con cá, con voi, con hổ, con khỉ, con rắn, con rùa, con thỏ, con ngựa, con bò, con heo,
 con cua, con tôm, con bướm, con ong, con kiến, con nhện, con ốc sên, con cá heo, con cá mập, con chim, con cú, con gấu, con sư tử, con hươu cao cổ,
-con ếch, con muỗi, con chuột, con khủng long, con bạch tuộc, con sứa, con công, con chuồn chuồn, con lạc đà, con chim cánh cụt, con cáo, con sóc,
-quả táo, quả chuối, quả dưa hấu, quả dứa, quả cam, chùm nho, quả xoài, quả bơ, bánh chưng, bánh mì, bánh sinh nhật, bát phở, kem ốc quế, quả trứng,
-kẹo mút, củ cà rốt, bắp ngô, quả ớt, cây nấm, hộp sữa, ly trà sữa, cái bánh bao, nồi lẩu, xúc xích, bánh pizza,
-cái ô, cái kéo, cái ghế, cái bàn, cái giường, cái đèn bàn, đồng hồ, điện thoại, máy tính, cái tivi, cái quạt, chìa khóa, ổ khóa, cái cốc, cái thìa,
+con ếch, con muỗi, con chuột, con khủng long, con bạch tuộc, con sứa, con công, con chuồn chuồn, con lạc đà, con chim cánh cụt, con cáo, con sóc`),
+  food: list(`quả táo, quả chuối, quả dưa hấu, quả dứa, quả cam, chùm nho, quả xoài, quả bơ, bánh chưng, bánh mì, bánh sinh nhật, bát phở, kem ốc quế, quả trứng,
+kẹo mút, củ cà rốt, bắp ngô, quả ớt, cây nấm, hộp sữa, ly trà sữa, cái bánh bao, nồi lẩu, xúc xích, bánh pizza`),
+  thing: list(`cái ô, cái kéo, cái ghế, cái bàn, cái giường, cái đèn bàn, đồng hồ, điện thoại, máy tính, cái tivi, cái quạt, chìa khóa, ổ khóa, cái cốc, cái thìa,
 đôi đũa, cái nồi, cái chảo, cái bút, quyển sách, cái thước, cục tẩy, ba lô, đôi giày, cái mũ, cặp kính, đôi tất, cái áo, cái quần, cái váy,
 chiếc nhẫn, vòng cổ, cái lược, bàn chải đánh răng, cái gương, cái thang, cái búa, cái đinh, cái cưa, cái xẻng, cái chổi, cái xô, quả bóng, con diều,
 con quay, búp bê, gấu bông, cái trống, đàn ghi ta, cái kèn, micrô, máy ảnh, tai nghe, cái loa, cục pin, bóng đèn, cây nến, phong bì, con tem,
 bản đồ, la bàn, ống nhòm, kính lúp, cái cân, nam châm, cái phễu, xà phòng, khăn tắm, bồn tắm, vòi sen, tủ lạnh, máy giặt, lò vi sóng, cái ấm,
-bình hoa, chậu cây, hộp quà, bao lì xì, đèn lồng, pháo hoa, cây thông Noel, người tuyết,
-mặt trời, mặt trăng, ngôi sao, đám mây, cầu vồng, tia sét, cơn mưa, bông tuyết, núi lửa, ngọn núi, hòn đảo, thác nước, dòng sông, bãi biển,
-sa mạc, cây dừa, cây xương rồng, bông hoa, chiếc lá, cái cây, ngôi nhà, lâu đài, kim tự tháp, tháp Eiffel, cây cầu, ngọn hải đăng, cái giếng, hàng rào,
-xe đạp, xe máy, ô tô, xe buýt, xe tải, tàu hỏa, máy bay, trực thăng, tàu thủy, thuyền buồm, tên lửa, khinh khí cầu, xe cứu hỏa, xe cứu thương,
-tàu ngầm, ván trượt, xích lô, đèn giao thông,
-con mắt, cái mũi, cái tai, bàn tay, bàn chân, cái răng, trái tim, bộ xương, ông già Noel, nàng tiên cá, người ngoài hành tinh, người máy, hải tặc,
-siêu nhân, bác sĩ, phi hành gia, chú hề, ma cà rồng, xác ướp, phù thủy`);
+bình hoa, chậu cây, hộp quà, bao lì xì, đèn lồng, pháo hoa, cây thông Noel, người tuyết`),
+  nature: list(`mặt trời, mặt trăng, ngôi sao, đám mây, cầu vồng, tia sét, cơn mưa, bông tuyết, núi lửa, ngọn núi, hòn đảo, thác nước, dòng sông, bãi biển,
+sa mạc, cây dừa, cây xương rồng, bông hoa, chiếc lá, cái cây, ngôi nhà, lâu đài, kim tự tháp, tháp Eiffel, cây cầu, ngọn hải đăng, cái giếng, hàng rào`),
+  move: list(`xe đạp, xe máy, ô tô, xe buýt, xe tải, tàu hỏa, máy bay, trực thăng, tàu thủy, thuyền buồm, tên lửa, khinh khí cầu, xe cứu hỏa, xe cứu thương,
+tàu ngầm, ván trượt, xích lô, đèn giao thông, xe lu, máy xúc, máy kéo, cáp treo, tàu lượn siêu tốc, xe trượt tuyết, xe ba gác`),
+  who: list(`con mắt, cái mũi, cái tai, bàn tay, bàn chân, cái răng, trái tim, bộ xương, ông già Noel, nàng tiên cá, người ngoài hành tinh, người máy, hải tặc,
+siêu nhân, bác sĩ, phi hành gia, chú hề, ma cà rồng, xác ướp, phù thủy, cô dâu, đầu bếp, cảnh sát, ninja, vua, cao bồi`),
+};
+export const DRAW = Object.values(DRAW_THEMES).flat();
 
 // Mật lệnh: short words with many links.
 export const CODEWORDS = list(`trăng, sao, biển, núi, sông, lửa, nước, gió, mây, mưa, tuyết, sấm, rồng, hổ, rắn, ngựa, khỉ, gà, chó, mèo, chuột, trâu, dê, cá,
