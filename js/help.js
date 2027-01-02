@@ -202,7 +202,7 @@ const GUIDES = {
     ['Tới lượt mà không còn nước đi thì thua.', '60 nước liền không ăn quân thì hòa.'],
     ['Cần biết', ['Quân thường ăn được cả chéo lên và chéo lùi.', 'Tới hàng cuối bên kia thì thành vua, đi chéo xa bao nhiêu cũng được.', ...CLOCK_BOARD]]),
   ganh: G('Cờ gánh', ['Biến hết quân đối thủ thành quân mình.'], ['Đi một quân một bước theo đường kẻ tới điểm trống. Đỏ đi trước.'],
-    ['Hết quân, hoặc tới lượt mà không còn nước đi, thì thua.', '100 nước liền không ai ăn quân thì hòa.'],
+    ['Hết quân, hoặc tới lượt mà không còn nước đi, thì thua.', '100 nước liền không ai ăn quân thì hòa.', 'Đi đủ 400 nước chưa phân thắng bại cũng hòa.'],
     ['Gánh và vây', ['Gánh: quân vừa đi đứng giữa hai quân địch thẳng hàng thì hai quân đó đổi sang màu mình.', 'Vây: nhóm quân địch không còn điểm trống kề bên thì đổi sang màu mình.']],
     ['Cần biết', CLOCK_BOARD]),
   morris: G('Cờ chín quân', ['Bắt quân đối thủ tới khi họ còn dưới 3 quân.'], ['Đầu ván hai bên lần lượt đặt 9 quân vào điểm trống.', 'Đặt hết thì đi một quân sang điểm trống kề bên. Chỉ còn 3 quân thì được bay tới bất kỳ điểm trống nào.', 'Tạo được hàng 3 mới thì bắt ngay một quân đối thủ.'],

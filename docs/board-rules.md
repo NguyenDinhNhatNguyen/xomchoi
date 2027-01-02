@@ -234,6 +234,7 @@ Các ô tick, không áp dụng cho Cờ thú úp:
 - **G4:** Vây: sau nước đi, nhóm quân địch nào không còn điểm trống kề bên thì đổi sang màu mình.
 - **G5:** Hết quân, hoặc tới lượt mà không còn nước đi, thì thua.
 - **G6:** 100 nước liền không ai ăn quân thì hòa (mình tự quyết).
+- **G7:** Đi đủ 400 nước, tính cả hai bên, mà chưa phân thắng bại thì hòa (mình tự quyết).
 
 ## Cờ chín quân
 - **CQ1:** Bàn có 24 điểm trên 3 hình vuông lồng nhau, trung điểm các cạnh nối với nhau. Mỗi bên 9 quân. Trắng đi trước.

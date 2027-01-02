@@ -1025,7 +1025,7 @@ dialog.pick { width: min(860px, calc(100vw - 20px)); } .pick-head { justify-cont
 
 /* Xây tường */
 .wl { display: grid; gap: 10px; justify-items: center; } .wl-main { display: flex; justify-content: center; align-items: flex-start; gap: 12px; width: 100%; }
-.wl-well { width: min(68%, calc((100dvh - 330px) * .5625)); min-width: 200px; max-width: 400px; display: grid; justify-items: center; background: #1a1613; outline: 6px solid #6d5a48; outline-offset: 0; margin: 6px; } .wl-well canvas { display: block; }
+.wl-well { width: min(68%, calc((100dvh - 330px) * .5625)); min-width: 200px; max-width: 400px; display: grid; justify-items: center; background: #1a1613; outline: 6px solid #6d5a48; outline-offset: 0; margin: 6px; } .wl-well canvas { display: block; max-width: 100%; }
 .wl-side { display: grid; gap: 10px; min-width: 76px; } .wl-side > div { display: grid; gap: 2px; } .wl-side small { color: var(--muted); } .wl-side b { font-size: 1.5rem; font-variant-numeric: tabular-nums; line-height: 1.1; } .wl-next { width: 60px; height: 132px; }
 .wl-warn { color: #ffb38a; font-weight: 700; } .wl-warn:empty, .wl-note:empty { display: none; } .wl p { margin: 0; }
 .wl-pads { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; width: min(100%, 440px); } .wl-pad { min-height: 62px; margin: 0; padding: 4px; display: grid; place-items: center; align-content: center; gap: 0; touch-action: none; user-select: none; -webkit-user-select: none; } .wl-pad svg { width: 26px; height: 26px; } .wl-pad span { font-size: .8rem; } .wl-pad:active { background: var(--accent); color: #1a1408; }

@@ -25,7 +25,7 @@ const REASON = {
   zero: 'bắt được quân 0', enough: 'ăn đủ điểm', count: 'hết số nước, tính điểm', repeatCount: 'lặp thế 3 lần, tính điểm', sun: 'ăn được Mặt Trời', palace: 'Tiến Cung thành công', bareGod: 'một bên chỉ còn Thần', fiftySoldier: 'mỗi bên 50 nước không ăn quân, không đi Bộ hay Đinh', keep: 'Vua giữ cao điểm qua 2 lượt',
   general: 'bắt được Tư lệnh', noair: 'diệt hết Không quân', nonavy: 'diệt hết Hải quân', noland: 'diệt hết quân bộ chủ lực', warpoints: '100 lượt không ăn quân, so điểm',
   five: 'đủ 5 quân liền', full: 'bàn đã đầy', mate: 'bên kia hết nước đi', perpetual: 'chiếu mãi',
-  repeat: 'lặp thế cờ', quiet: 'quá lâu không có quân nào bị ăn', time: 'hết giờ', resign: 'đầu hàng', agreed: 'hai bên đồng ý hòa',
+  repeat: 'lặp thế cờ', quiet: 'quá lâu không có quân nào bị ăn', plies: 'đủ 400 nước chưa phân thắng bại', time: 'hết giờ', resign: 'đầu hàng', agreed: 'hai bên đồng ý hòa',
   score: 'tính điểm', flag: 'ăn được Cờ hiệu', stalemate: 'hết nước đi mà không bị chiếu', king: 'ăn được Vua', material: 'không bên nào đủ quân chiếu hết',
   fifty: '50 nước không ăn quân, không đi tốt', long: 'ván quá 400 lượt đi',
   den: 'vào được hang đối thủ', bothGone: 'hai bên cùng hết quân', nomoves: 'bên kia hết nước đi', allTaken: 'bên kia hết quân', connect: 'nối được hai cạnh', goal: 'tới được hàng đích',

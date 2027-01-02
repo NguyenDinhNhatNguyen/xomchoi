@@ -1669,6 +1669,7 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 **Thắng thua**
 - Hết quân, hoặc tới lượt mà không còn nước đi, thì thua.
 - 100 nước liền không ai ăn quân thì hòa.
+- Đi đủ 400 nước chưa phân thắng bại cũng hòa.
 
 **Gánh và vây**
 - Gánh: quân vừa đi đứng giữa hai quân địch thẳng hàng thì hai quân đó đổi sang màu mình.

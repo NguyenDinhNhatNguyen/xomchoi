@@ -88,6 +88,19 @@ test('G5: hết quân thì thua', () => {
   assert.deepEqual(gn.end(g), { winner: 0, reason: 'allTaken' });
 });
 
+test('G7: Cờ gánh đi đủ 400 nước thì hòa, trừ khi nước cuối đã phân thắng bại', () => {
+  const play = (n) => { let g = gn.create(); for (let k = 0; k < n; k++) g = { ...gn.apply({ ...g, quiet: 0 }, g.turn, gn.moves({ ...g, quiet: 0 }, g.turn)[0].key).g }; return g; };
+  assert.equal(play(3).plies, 3);
+  const g = { ...gn.create(), plies: 399 };
+  assert.equal(gn.end(g), null);
+  const last = gn.apply(g, 0, gn.moves(g, 0)[0].key).g;
+  assert.deepEqual(gn.end(last), { winner: null, reason: 'plies' });
+  assert.deepEqual(gn.moves(last, 1), []);
+  const won = { ...empty(5), plies: 400 };
+  won.cells[at(2, 2, 5)] = 0;
+  assert.deepEqual(gn.end(won), { winner: 0, reason: 'allTaken' });
+});
+
 test('Bot đánh với bot cờ đam và cờ gánh, ván nào cũng kết thúc', () => {
   for (const kind of ['draughts', 'ganh']) {
     for (const level of ['easy', 'medium']) {
