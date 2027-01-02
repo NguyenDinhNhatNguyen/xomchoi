@@ -58,11 +58,17 @@ function back960(rng) {
 
 // V18-V21 Giữ cao điểm: each side draws one secret card, used once, and using it takes the turn.
 export const CARDS = {
-  B: ['Tượng hi sinh', 'Một con Tượng của bạn chạy hết một đường chéo. Quân nào trên đường cũng mất, kể cả quân mình, rồi Tượng cũng mất.'],
-  R: ['Xe bất tử', 'Chỉ dùng khi bạn còn đúng một Xe. Quân đầu tiên ăn Xe đó sẽ bị diệt, Xe còn nguyên.'],
-  N: ['Mã ẩn mình', 'Một con Mã đổi chỗ với một Tốt bất kỳ của bạn.'],
+  B: ['Tượng hi sinh', 'Một con Tượng của bạn chạy hết một đường chéo. Quân nào trên đường cũng mất, kể cả quân mình, rồi Tượng cũng mất.', 'Chạm Tượng, rồi chạm ô cuối của đường chéo.'],
+  R: ['Xe bất tử', 'Chỉ dùng khi bạn còn đúng một Xe. Quân đầu tiên ăn Xe đó sẽ bị diệt, Xe còn nguyên.', 'Bấm nút bên dưới bàn để bật lá.'],
+  N: ['Mã ẩn mình', 'Một con Mã đổi chỗ với một Tốt bất kỳ của bạn.', 'Chạm Mã, rồi chạm Tốt muốn đổi chỗ.'],
+  // V22 (mình tự đặt): dealt only when the host ticks moreCards.
+  P: ['Tốt xung phong', 'Một Tốt tiến thẳng 2 hoặc 3 ô trống, đang đứng ở đâu cũng được. Không ăn quân, không tới hàng cuối.', 'Chạm Tốt, rồi chạm ô muốn tới.'],
+  K: ['Vua cưỡi ngựa', 'Vua nhảy một nước như Mã tới ô trống. Không được nhảy vào cao điểm hay ô sát cao điểm.', 'Chạm Vua, rồi chạm ô muốn nhảy tới.'],
+  Q: ['Hậu thế thân', 'Vua đổi chỗ với Hậu, kể cả lúc đang bị chiếu. Không dùng được nếu Hậu đang đứng ở cao điểm.', 'Chạm Vua, rồi chạm Hậu.'],
+  G: ['Mã phi nước đại', 'Một con Mã nhảy liền hai nước. Ô dừng ở giữa và ô cuối đều phải trống.', 'Chạm Mã, rồi chạm ô cuối.'],
+  J: ['Xe vượt rào', 'Một Xe đi thẳng, nhảy qua đúng một quân rồi dừng ở phía sau. Ăn được quân đối thủ, trừ Vua.', 'Chạm Xe, rồi chạm ô muốn tới.'],
 };
-export const RULES = [['killKing', 'Giữ cao điểm: Tượng hi sinh diệt được cả Vua đối thủ', false]];
+export const RULES = [['killKing', 'Giữ cao điểm: Tượng hi sinh diệt được cả Vua đối thủ', false], ['moreCards', 'Giữ cao điểm: thêm 5 lá bí mật do Xóm Chơi đặt', false]];
 // V12: odds for the stronger player (White) in the standard start: [value, text, White's back row, castling].
 export const OPTIONS = [['odds', 'Chấp quân (Trắng bỏ bớt quân)', [['none', 'Không chấp'], ['n', 'Chấp Mã'], ['r', 'Chấp Xe'], ['q', 'Chấp Hậu']]]];
 const ODDS = { n: ['R1BQKBNR', 'KQkq'], r: ['1NBQKBNR', 'Kkq'], q: ['RNB1KBNR', 'KQkq'] };
@@ -72,7 +78,7 @@ export function create(opts = {}, rng = Math.random) {
   if (mode === 'anti') return parse('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w - -', { mode });
   if (mode === 'keep') {
     const g = parse('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -', { mode });
-    return { ...g, cards: [0, 1].map(() => 'BRN'[Math.floor(rng() * 3)]), used: [false, false], held: [0, 0], killKing: !!opts.rules?.killKing };
+    return { ...g, cards: [0, 1].map(() => { const pool = opts.rules?.moreCards ? 'BRNPKQGJ' : 'BRN'; return pool[Math.floor(rng() * pool.length)]; }), used: [false, false], held: [0, 0], killKing: !!opts.rules?.killKing };
   }
   const o = ['standard', 'fog'].includes(mode) ? ODDS[opts.opt?.odds] : null;
   if (mode !== '960') return parse(`rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/${o?.[0] ?? 'RNBQKBNR'} w ${o?.[1] ?? 'KQkq'} -`, { mode });
@@ -188,14 +194,31 @@ function cardMoves(g, s) {
     for (let f = fileOf(from) + a, r = rowOf(from) + b; on(f, r); f += a, r += b) path.push(r * 8 + f);
     if (path.length && !path.some((i) => cells[i]?.p === 'K' && (cells[i].s === s || !g.killKing))) out.push({ card, from, to: path.at(-1), path });
   }
+  // V22
+  const jump = (i) => KN.map(([a, b]) => [fileOf(i) + a, rowOf(i) + b]).filter(([f, r]) => on(f, r) && !cells[r * 8 + f]).map(([f, r]) => r * 8 + f);
+  if (card === 'P') for (const from of mine('P')) for (let n = 1, to = from; n <= 3; n++) {
+    to += s === 0 ? -8 : 8;
+    if (rowOf(to) % 7 === 0 || cells[to]) break;
+    if (n > 1) out.push({ card, from, to });
+  }
+  if (card === 'K') for (const from of mine('K')) for (const to of jump(from)) if (!HILL.some((h) => touching(h, to))) out.push({ card, from, to });
+  if (card === 'Q') for (const from of mine('K')) for (const to of mine('Q')) if (!HILL.includes(to)) out.push({ card, from, to });
+  if (card === 'G') for (const from of mine('N')) for (const to of new Set(jump(from).flatMap(jump))) out.push({ card, from, to });
+  if (card === 'J') for (const from of mine('R')) for (const [a, b] of ROOK) {
+    for (let f = fileOf(from) + a, r = rowOf(from) + b, over = 0; on(f, r); f += a, r += b) {
+      const to = r * 8 + f, c = cells[to];
+      if (over && (!c || (c.s !== s && c.p !== 'K'))) out.push({ card, from, to, cap: !!c });
+      if (c && ++over > 1) break;
+    }
+  }
   return out;
 }
 
 function make(g, m) {
   const cells = [...g.cells];
   if (m.card === 'R') { cells[m.rook] = { ...cells[m.rook], sh: true }; return { cells, taken: null }; }
-  if (m.card === 'N') { [cells[m.from], cells[m.to]] = [cells[m.to], cells[m.from]]; return { cells, taken: null }; }
-  if (m.card) { const dead = m.path.filter((i) => cells[i]); for (const i of [m.from, ...m.path]) cells[i] = null; return { cells, taken: dead.length ? { p: dead.some((i) => g.cells[i].p === 'K') ? 'K' : 'x' } : null, dead: dead.length }; }
+  if (m.card === 'N' || m.card === 'Q') { [cells[m.from], cells[m.to]] = [cells[m.to], cells[m.from]]; return { cells, taken: null }; }
+  if (m.card === 'B') { const dead = m.path.filter((i) => cells[i]); for (const i of [m.from, ...m.path]) cells[i] = null; return { cells, taken: dead.length ? { p: dead.some((i) => g.cells[i].p === 'K') ? 'K' : 'x' } : null, dead: dead.length }; }
   if (cells[m.to]?.sh && m.castle == null) { cells[m.from] = null; const { sh, ...rook } = cells[m.to]; cells[m.to] = rook; return { cells, taken: { p: 'x' }, repelled: true }; } // V20
   const s = cells[m.from].s;
   let taken = cells[m.to];
@@ -254,7 +277,7 @@ export function apply(g, side, key) {
     s.held = g.held.map((n, k) => (!HILL.includes(kingSq(cells, k)) ? 0 : k !== side ? n + 1 : HILL.includes(kingSq(g.cells, k)) ? n : 0));
   }
   s.hist = [...g.hist, posKey(s)];
-  const text = m.card ? `dùng lá ${CARDS[m.card][0]}: ${m.card === 'R' ? `Xe ở ${sqName(m.rook)}` : m.card === 'N' ? `Mã ${sqName(m.from)} đổi chỗ với Tốt ${sqName(m.to)}` : `Tượng chạy từ ${sqName(m.from)} tới ${sqName(m.to)}, ${dead ? `diệt ${dead} quân` : 'không trúng quân nào'}`}`
+  const text = m.card ? `dùng lá ${CARDS[m.card][0]}: ${m.card === 'R' ? `Xe ở ${sqName(m.rook)}` : m.card === 'N' ? `Mã ${sqName(m.from)} đổi chỗ với Tốt ${sqName(m.to)}` : m.card === 'Q' ? `Vua ${sqName(m.from)} đổi chỗ với Hậu ${sqName(m.to)}` : m.card !== 'B' ? `${NAME[piece.p]} ${sqName(m.from)}-${sqName(m.to)}${repelled ? ', gặp Xe bất tử nên bị diệt' : ''}` : `Tượng chạy từ ${sqName(m.from)} tới ${sqName(m.to)}, ${dead ? `diệt ${dead} quân` : 'không trúng quân nào'}`}`
     : repelled ? `${NAME[piece.p]} ${sqName(m.from)}-${sqName(m.to)}, gặp Xe bất tử nên bị diệt` : m.castle != null ? m.label : `${NAME[piece.p]} ${sqName(m.from)}-${sqName(m.to)}${m.promo ? ` phong ${PROMO[m.promo]}` : ''}${boom ? `, nổ mất ${boom} quân` : ''}`;
   return { g: s, cap: !!taken, check, text: fog(g) ? 'đã đi một nước' : text };
 }
@@ -326,7 +349,7 @@ export function view(g, side) {
     return {
       w: 8, h: 8, grid: 'checker', cells: g.cells.map(cell), last: g.last, check: inCheck(g, g.cells, g.turn) ? kingSq(g.cells, g.turn) : null,
       ...(g.held && { sideNames: SIDES.map((x, s) => `${x}${g.held[s] || HILL.includes(kingSq(g.cells, s)) ? `, giữ cao điểm ${Math.min(2, g.held[s])}/2` : ''}, ${g.used[s] ? 'đã dùng lá' : 'còn lá bí mật'}`),
-        ...(side != null && { card: { name: CARDS[g.cards[side]][0], text: CARDS[g.cards[side]][1], used: g.used[side] } }) }), // V18: only its owner sees the card
+        ...(side != null && { card: { name: CARDS[g.cards[side]][0], text: CARDS[g.cards[side]][1], how: CARDS[g.cards[side]][2], used: g.used[side] } }) }), // V18: only its owner sees the card
       ...(['hill', 'keep'].includes(g.mode) && { terrain: g.cells.map((_, i) => (HILL.includes(i) ? 'goal' : null)) }),
       ...(g.mode === 'race' && { terrain: g.cells.map((_, i) => (i < 8 ? 'goal' : null)), noflip: true }),
       ...(g.checks && { sideNames: SIDES.map((x, s) => `${x}, đã chiếu ${g.checks[s]}/3`) }),

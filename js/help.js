@@ -90,6 +90,8 @@ const GUIDES = {
       'Lá Tượng hi sinh: Tượng chạy hết một đường chéo, diệt mọi quân trên đường kể cả quân mình, rồi tự mất. Không chạy qua Vua. Chủ phòng tick thì diệt được cả Vua đối thủ.',
       'Lá Xe bất tử: chỉ dùng khi còn đúng một Xe. Quân đầu tiên ăn Xe đó sẽ bị diệt, Xe còn nguyên.',
       'Lá Mã ẩn mình: Mã đổi chỗ với một Tốt của mình.',
+      'Chủ phòng tick thêm 5 lá mới thì có thể nhận một trong các lá này. Tốt xung phong: một Tốt tiến thẳng 2 hoặc 3 ô trống, không ăn quân, không tới hàng cuối. Vua cưỡi ngựa: Vua nhảy một nước như Mã tới ô trống, không vào cao điểm hay ô sát cao điểm. Hậu thế thân: Vua đổi chỗ với Hậu, kể cả lúc bị chiếu, trừ khi Hậu đang ở cao điểm.',
+      'Mã phi nước đại: một Mã nhảy liền hai nước, ô giữa và ô cuối đều phải trống. Xe vượt rào: một Xe nhảy qua đúng một quân rồi dừng phía sau, ăn được quân đối thủ trừ Vua.',
       'Chiếu ba lần: chiếu đủ 3 lần cũng thắng. Hai quân cùng chiếu vẫn tính 1 lần.',
       'Đua Vua: không có tốt, hai bên cùng xuất phát phía dưới. Không ai được chiếu Vua bên kia. Vua tới hàng 8 trước thì thắng. Trắng tới trước thì Đen còn một lượt, cũng tới thì hòa.',
       'Truy đuổi quân mã: mỗi bên chỉ có một quân mã. Ô vừa rời đi bị gạch, không ai vào lại được. Bắt được mã kia, hoặc làm nó hết đường đi, là thắng.']],

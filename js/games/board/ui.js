@@ -496,7 +496,7 @@ export function mount(root, ctx) {
 
   // Say what a tap does: placing games only drop stones, others move pieces, some do both.
   function moveHint(ms) {
-    if (useCard) return ms[0].from == null ? 'Bấm nút bên dưới bàn để bật lá.' : ms[0].card === 'B' ? 'Chạm Tượng, rồi chạm ô cuối của đường chéo.' : 'Chạm Mã, rồi chạm Tốt muốn đổi chỗ.';
+    if (useCard) return mine.board.card.how;
     const said = (mine?.board ?? pub.board).hint;
     if (said) return said;
     const drops = ms.some((m) => m.from == null && m.to != null), walks = ms.some((m) => m.from != null);
