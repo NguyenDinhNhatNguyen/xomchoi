@@ -293,6 +293,7 @@ export function mount(root, ctx) {
     return show(root,
       h('div', { class: 'box' },
         v.MODES && select(v.modeLabel ?? 'Kiểu chơi', v.MODES, setup.mode ?? v.MODES[0][0], (e) => { setup.mode = e; if (setup.kind === 'fakeart') renderLobby(); }),
+        !v.hidden && select(v.pace ? 'Thời gian cả ván' : setup.kind === 'witness' ? 'Thời gian bàn cho mỗi lá' : ['relay', 'champ'].includes(setup.kind) ? 'Thời gian mỗi lượt vẽ' : setup.kind === 'forge' ? 'Thời gian sửa bài mỗi lượt' : setup.kind === 'fakeart' ? (setup.mode === 'pair' ? 'Thời gian vẽ' : 'Thời gian mỗi nét') : v.roundClock ? 'Mỗi câu hoặc mỗi lượt' : 'Mỗi lượt', (v.SECONDS ?? TURN_SECONDS).map((s) => [s, `${s} giây`]), setup.turnSec, (x) => { setup.turnSec = Number(x); }),
         // Optional house rules: each game lists [key, label, on by default] in RULES; the host ticks them here.
         v.RULES && h('fieldset', { class: 'rules' }, h('legend', {}, 'Luật thêm (tick để bật)'),
           v.RULES.map(([k, label, on]) => h('label', { class: 'check' },
@@ -312,7 +313,6 @@ export function mount(root, ctx) {
         v.QUESTIONS && select('Số câu hỏi', v.QUESTIONS.map((x) => [x, `${x} câu`]), setup.rounds, (x) => { setup.rounds = Number(x); }),
         setup.kind === 'jumble' && h('label', {}, 'Câu riêng của nhóm, mỗi dòng: đáp án | gợi ý', h('textarea', { rows: 3, maxlength: 2000, oninput: (e) => { setup.questions = e.target.value; } }, setup.questions)),
         setup.kind === 'quiz' && h('label', {}, 'Câu hỏi riêng của nhóm, mỗi dòng: câu hỏi | đáp án đúng | sai | sai | sai', h('textarea', { rows: 3, maxlength: 4000, oninput: (e) => { setup.questions = e.target.value; } }, setup.questions)),
-        !v.hidden && select(v.pace ? 'Thời gian cả ván' : setup.kind === 'witness' ? 'Thời gian bàn cho mỗi lá' : ['relay', 'champ'].includes(setup.kind) ? 'Thời gian mỗi lượt vẽ' : setup.kind === 'forge' ? 'Thời gian sửa bài mỗi lượt' : setup.kind === 'fakeart' ? (setup.mode === 'pair' ? 'Thời gian vẽ' : 'Thời gian mỗi nét') : v.roundClock ? 'Mỗi câu hoặc mỗi lượt' : 'Mỗi lượt', (v.SECONDS ?? TURN_SECONDS).map((s) => [s, `${s} giây`]), setup.turnSec, (x) => { setup.turnSec = Number(x); }),
         !v.noBots && botControls(ctx)),
       intro,
       v.noBots && h('p', { class: 'muted' }, 'Trò này không có bot. Bot trong phòng sẽ ngồi xem.'),

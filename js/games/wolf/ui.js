@@ -260,7 +260,7 @@ export function mount(root, ctx) {
   const backToLobby = () => net.set(`${base}/public`, JSON.stringify({ phase: 'lobby', round: pub?.round || 0 }));
 
   // ---------- player ----------
-  const timeBox = (m) => h('div', { class: 'box' }, h('h2', {}, 'Thời gian'),
+  const timeBox = (m) => h('div', { class: 'box times' }, h('h2', {}, 'Thời gian'),
     Object.entries(timesFor(m)).map(([k, v]) => h('label', {}, m === 'onenight' && k === 'night' ? 'Mỗi lượt đêm' : TIME_LABEL[k],
       h('select', { onchange: (e) => { timesFor(m)[k] = Number(e.target.value); } },
         TIME_CHOICES[k].map((s) => h('option', { value: s, selected: s === v }, clock(s)))))));
@@ -342,15 +342,15 @@ export function mount(root, ctx) {
     if (m === 'village') return villageLobby(root, ctx, { n, intro: null, modeBar, timeBox: timeBox(m), setup, start, render });
     if (!['classic', 'town'].includes(m)) {
       const [lo, hi] = MODE_RANGE[m] || [MIN, MAX];
-      return show(root, intro, modeBar, botControls(ctx), h('p', {}, MODE_INFO[m]),
+      return show(root, intro, modeBar, timeBox(m), botControls(ctx), h('p', {}, MODE_INFO[m]),
         h('p', { class: n < lo || n > hi ? 'warn' : '' }, `Đang có ${n} người. Chế độ này cần ${lo}-${hi} người. Máy tự chia vai khi bắt đầu.`),
-        eventBox, houseBox, timeBox(m),
+        eventBox, houseBox,
         h('button', { class: 'primary', onclick: start, disabled: n < lo || n > hi }, 'Bắt đầu'));
     }
     const roles = Object.entries(setup.counts).flatMap(([r, c]) => Array(c).fill(r));
     const set = (r, c) => { setup.counts[r] = Math.max(0, Math.min(ROLES[r].max, c)); render(); };
     const pts = total(roles);
-    return show(root, intro, modeBar, botControls(ctx), m === 'town' && h('p', {}, MODE_INFO.town),
+    return show(root, intro, modeBar, timeBox(m), botControls(ctx), m === 'town' && h('p', {}, MODE_INFO.town),
       h('p', {}, `Đang có ${n} người, đã chọn ${roles.length} vai.`),
       h('button', { onclick: () => { setup.counts = {}; for (const r of suggest(Math.max(n, MIN), { noPlain: setup.noPlain })) setup.counts[r] = (setup.counts[r] || 0) + 1; render(); } },
         'Gợi ý bộ vai theo số người'),
@@ -367,7 +367,7 @@ export function mount(root, ctx) {
       ['watcher', 'tracker', 'medium'].every((r) => setup.counts[r]) && h('p', { class: 'warn' }, 'C4: Không nên bật chung Lính canh, Kẻ theo dõi và Thầy đồng.'),
       roles.filter((r) => ROLES[r].killer).length > 1 && h('p', { class: 'warn' }, 'C3: Không nên có hai vai giết người phe riêng.'),
       h('p', { class: pts < -2 || pts > 2 ? 'warn' : 'muted' }, `Tổng điểm cân bằng: ${pts > 0 ? '+' : ''}${pts}. Nên nằm trong khoảng -2 đến +2.`),
-      eventBox, houseBox, timeBox(m),
+      eventBox, houseBox,
       h('button', { class: 'primary', onclick: start, disabled: roles.length !== n || n < MIN || !roles.some((r) => ROLES[r].side === 'wolf') }, 'Bắt đầu'));
   }
 
@@ -375,7 +375,7 @@ export function mount(root, ctx) {
   function renderOneLobby(n, intro, modeBar) {
     const deck = Object.entries(setup.oneDeck).flatMap(([r, c]) => Array(c).fill(r));
     const set = (r, c) => { setup.oneDeck[r] = Math.max(0, Math.min(['wolf', 'villager', 'mason'].includes(r) ? 3 : 1, c)); render(); };
-    return show(root, intro, modeBar, botControls(ctx),
+    return show(root, intro, modeBar, timeBox('onenight'), botControls(ctx),
       h('ul', { class: 'intro' }, h('li', {}, 'Mỗi người một lá, 3 lá úp giữa bàn.'), h('li', {}, 'Chỉ có một đêm, các vai xem hoặc đổi bài.'), h('li', {}, 'Sáng ra thảo luận rồi bỏ phiếu một lần.'), h('li', {}, 'Phe của bạn là lá đang trước mặt lúc trời sáng.')),
       h('p', { class: n < ON.MIN || n > ON.MAX ? 'warn' : '' }, `Đang có ${n} người, cần ${ON.MIN}-${ON.MAX}. Bộ bài cần ${n + 3} lá, đã chọn ${deck.length}.`),
       h('button', { onclick: () => { setup.oneDeck = {}; for (const r of ON.suggestSet(Math.min(ON.MAX, Math.max(n, ON.MIN)))) setup.oneDeck[r] = (setup.oneDeck[r] || 0) + 1; render(); } }, 'Gợi ý bộ bài theo số người'),
@@ -387,7 +387,6 @@ export function mount(root, ctx) {
             h('span', { class: 'count' }, c),
             h('button', { 'aria-label': `Thêm ${x.name}`, onclick: () => set(r, c + 1) }, '+')));
       })),
-      timeBox('onenight'),
       h('button', { class: 'primary', onclick: start, disabled: deck.length !== n + 3 || n < ON.MIN || n > ON.MAX }, 'Bắt đầu'));
   }
 

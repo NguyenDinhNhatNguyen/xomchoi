@@ -1273,3 +1273,4 @@ body:has(.ar:not(.done)) .callout { top: 64px; }
 .between-next b { font-size: 1.5rem; color: var(--accent); font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: no-preference) { .between-in { animation: between-in .28s ease-out; } @keyframes between-in { from { transform: translateY(24px); opacity: 0; } } }
 @media (max-width: 600px) { .jk-from .hand { min-height: 170px; align-content: start; } }
+.box.times { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); align-items: end; } .box.times h2 { grid-column: 1 / -1; margin: 0; } .box.times label { margin: 0; min-width: 0; }

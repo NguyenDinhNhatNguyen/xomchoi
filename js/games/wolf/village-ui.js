@@ -54,12 +54,12 @@ export function villageLobby(root, ctx, { n, intro, modeBar, timeBox, setup, sta
   const bad = n < V.MIN || n > V.MAX;
   const box = (title, roles) => h('div', { class: 'box' }, h('h2', {}, title), roles.map((r) => h('label', { class: 'check' },
     h('input', { type: 'checkbox', checked: !!on[r], onchange: (e) => { on[r] = e.target.checked; render(); } }), h('span', {}, h('strong', {}, label(r)), ` - ${V.VROLES[r].desc}`))));
-  show(root, intro, modeBar, botControls(ctx),
+  show(root, intro, modeBar, timeBox, botControls(ctx),
     h('ul', { class: 'intro' }, h('li', {}, 'Mỗi người một căn nhà. Đêm đến, chọn một nhà để ghé hoặc ở nhà. Ghé nhà ai là dùng năng lực lên người đó.'),
       h('li', {}, 'Có một người hoang tưởng: máy báo sai vai cho họ, kết quả họ nhận được cũng sai.'), h('li', {}, 'Ngày đầu chỉ bàn. Từ ngày hai, phải quá nửa số phiếu mới treo cổ được.')),
     h('p', { class: bad ? 'warn' : '' }, `Đang có ${n} người, cần ${V.MIN}-${V.MAX}.`),
     h('p', { class: 'muted' }, `Bộ vai: ${Object.entries(c).map(([r, k]) => label(r) + (k > 1 ? ` x${k}` : '')).join(', ')}.`),
-    box('Vai phe Dân', Object.keys(V.VROLES).filter((r) => V.VROLES[r].side === 'village')), box('Vai phe riêng', V.SOLO), timeBox,
+    box('Vai phe Dân', Object.keys(V.VROLES).filter((r) => V.VROLES[r].side === 'village')), box('Vai phe riêng', V.SOLO),
     h('button', { class: 'primary', onclick: start, disabled: bad }, 'Bắt đầu'));
 }
 

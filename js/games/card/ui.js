@@ -183,6 +183,8 @@ export function mount(root, ctx) {
         h('select', { 'aria-label': 'Chế độ', onchange: (e) => { setup.mode = e.target.value; render(); } },
           MODES.map(([k, label]) => h('option', { value: k, selected: k === setup.mode }, label))),
         h('p', { class: 'muted' }, MODE_TEXT[setup.mode]),
+        h('label', {}, 'Mỗi lượt', h('select', { onchange: (e) => { setup.turnSec = Number(e.target.value); } },
+          TURN_SECONDS.map((s) => h('option', { value: s, selected: s === setup.turnSec }, `${s} giây`)))),
         EXT_MODES.includes(setup.mode) && h('label', { class: 'check' },
           h('input', { type: 'checkbox', checked: setup.ext, onchange: (e) => { setup.ext = e.target.checked; } }),
           'Thêm lá mở rộng: Khiên, Chỉ định +4, Lốc xoáy, Xả màu, Đổi bài')),
@@ -190,9 +192,6 @@ export function mount(root, ctx) {
       h('p', { class: n < lo || n > hi ? 'warn' : '' }, lo === hi ? `Đang có ${n} người, cần đúng ${lo}.` : `Đang có ${n} người, cần ${lo}-${hi}.`),
       h('div', { class: 'box' }, h('h2', {}, 'Luật nhà'), Object.entries(RULE_TEXT).map(([k, label]) => h('label', { class: 'check' },
         h('input', { type: 'checkbox', checked: setup.rules[k], onchange: (e) => { setup.rules[k] = e.target.checked; } }), label))),
-      h('div', { class: 'box' }, h('h2', {}, 'Thời gian'), h('label', {}, 'Mỗi lượt',
-        h('select', { onchange: (e) => { setup.turnSec = Number(e.target.value); } },
-          TURN_SECONDS.map((s) => h('option', { value: s, selected: s === setup.turnSec }, `${s} giây`))))),
       h('button', { class: 'primary', onclick: () => start(false), disabled: n < lo || n > hi }, 'Bắt đầu'));
   }
 
