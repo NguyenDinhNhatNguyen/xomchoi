@@ -276,6 +276,10 @@ Theo kiểu chuyền tay viết rồi vẽ quen thuộc. Số giây và các m�
 - VB2, VB8-VB10 là của kiểu Soi từng lá. Kiểu mặc định là Đánh hết bài, thêm theo ý người dùng ngày 2027-01-02:
 - **VB13:** Mỗi người 5 lá (7 lá nếu bật Ván dài), giữ suốt ván. Bộ bài có 5 lá mỗi số, từ 5 người thì 8 lá mỗi số. Nọc hết thì xáo lại các lá đã bỏ. **VB14:** Lá thật, hoặc lá giả không ai bắt, thì bỏ khỏi tay. Lá giả bị bắt thì cầm về, bật Phạt nặng thì rút thêm 1. Bắt nhầm thì mỗi người bắt rút 1. Lý do phạt nhẹ: bot đấu bot với mức rút thêm thì phần lớn ván chạm trần 20 vòng, bỏ rút thêm thì còn khoảng 9 vòng.
 - **VB15:** Chỉ xét hết bài khi cả vòng đã soi xong. Cùng hết thì cùng thắng. Quá 20 vòng thì ai ít bài nhất thắng. **VB16:** Kiểu này không ai bị loại giữa chừng.
+- Kiểu Tiến lên vẽ bài, luật TV, mình tự quyết trên nền Tiến lên Miền Nam (TL1-TL7 trong deck-rules.md), thêm ngày 2027-01-02:
+- **TV1:** 2-6 người. Tới 4 người thì 13 lá, 5 người 10 lá, 6 người 8 lá. Người có lá nhỏ nhất đi trước, ván nào cũng vậy. Chia trúng bài tới trắng thì chia lại. **TV2:** Mỗi lượt sửa số của tối đa 2 lá, chất giữ nguyên. Lá bắt buộc của nước đầu không được sửa số. **TV3:** Bộ bài xét theo số đã khai. Trong một bộ không có hai lá trùng cả số lẫn chất.
+- **TV4:** Đánh xong thì cả bàn soi 12 giây, bấm Tin hoặc Bắt. **TV5:** Người bấm Bắt đầu tiên được tính, lật bài ngay. Bot đợi khoảng 4 giây để người thật soi trước. **TV6:** Bắt đúng: người vẽ cầm bài về, mất lượt, nhận lá nhỏ nhất của người bắt. Nếu đang mở vòng thì người kế mở vòng. Bắt nhầm: người bắt nhận lá nhỏ nhất của người đánh. Cho đi lá cuối cùng cũng là hết bài.
+- **TV7:** Hết bài bằng lá giả chỉ thắng khi không ai bắt. **TV8:** Hết giờ đánh thì bỏ lượt, đang mở vòng thì máy đánh lá nhỏ nhất. Hết giờ soi là tin. **TV9:** Lá giả lọt qua thì không bao giờ bị lật, kể cả hết ván.
 
 ## Họa sĩ giả danh
 Cách chơi theo A Fake Artist Goes to New York (Jun Sasaki, Oink Games), viết lại theo trí nhớ nên chưa đối chiếu sách luật. Khác bản gốc: máy ra từ nên không có người ra đề, và không tính điểm.

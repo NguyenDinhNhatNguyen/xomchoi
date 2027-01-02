@@ -359,6 +359,15 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Lá thật mà bị bắt: Ai bắt người đó rút 1 lá.
 - Soi xong cả vòng mà hết bài thì thắng. Cùng hết thì cùng thắng. Quá 20 vòng thì ai ít bài nhất thắng.
 
+**Kiểu Tiến lên vẽ bài**
+- Đánh theo luật Tiến lên Miền Nam: Lẻ, đôi, ba, sảnh, đôi thông, tứ quý, heo và chặt. Hết bài trước là thắng.
+- Trước khi đánh, bạn được sửa số của tối đa 2 lá. Chọn lá, bấm Sửa lá, chọn số muốn giả rồi vẽ. Chất không sửa được.
+- Đánh xong, cả bàn có 12 giây để soi. Ai bấm Bắt trước thì lật bài ngay.
+- Bắt đúng: Người vẽ cầm bài về, mất lượt và nhận thêm lá nhỏ nhất của người bắt.
+- Bắt nhầm: Người bắt phải nhận lá nhỏ nhất của người vừa đánh.
+- Mẹo: Trên tay bạn có 8 bích mà người khác đánh 8 bích thì chắc chắn là giả.
+- 2-4 người mỗi người 13 lá, 5 người 10 lá, 6 người 8 lá. Không có tới trắng.
+
 **Kiểu Soi từng lá**
 - Mỗi vòng chia lại 5 lá, không cần đánh hết bài. Bị bắt quả tang hoặc bắt nhầm thì bị phạt.
 - 3 mạng: Mỗi lần phạt mất 1 mạng, hết mạng thì bị loại.

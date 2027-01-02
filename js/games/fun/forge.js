@@ -3,15 +3,16 @@ import { fail, shuffle, topOf } from './util.js';
 import { newTraps, spring, trapView } from './trap.js';
 import { INK, OK } from './relay.js';
 import { raster, toText } from './forge-art.js';
+import * as TL from './forge-tl.js';
 
 export const id = 'forge', name = 'Vẽ bài nói dối', MIN = 2, MAX = 6;
-export const MODES = [['shed', 'Đánh hết bài: hết bài trước là thắng'], ['lives', 'Soi từng lá: 3 mạng, mất hết thì bị loại'], ['gun', 'Soi từng lá: bóp cò súng quay']];
+export const MODES = [['shed', 'Đánh hết bài: hết bài trước là thắng'], ['tl', 'Tiến lên vẽ bài: luật Miền Nam, được sửa lá rồi đánh'], ['lives', 'Soi từng lá: 3 mạng, mất hết thì bị loại'], ['gun', 'Soi từng lá: bóp cò súng quay']];
 export const RULES = [['seven', 'Ván dài: mỗi người 7 lá thay vì 5 (kiểu Đánh hết bài)', false], ['strict', 'Phạt nặng: bị bắt quả tang thì rút thêm 1 lá (kiểu Đánh hết bài)', false]];
 export const SECONDS = [45, 30, 60, 90];
 export const LIVES = 3, HAND = 5, ROUNDS = 6, LONG = 20, JUDGE = 20, SHOW = 7;
 export const roundClock = true;
-export const clockKey = (g) => `${g.round}.${g.phase}.${g.k}`;
-export const clockSec = (g) => ({ judge: JUDGE, show: SHOW })[g.phase] ?? null; // null: the painting time chosen in the lobby
+export const clockKey = (g) => g.tl ? TL.clockKey(g) : `${g.round}.${g.phase}.${g.k}`;
+export const clockSec = (g) => g.tl ? TL.clockSec(g) : ({ judge: JUDGE, show: SHOW })[g.phase] ?? null; // null: the painting time chosen in the lobby
 
 const alive = (g) => g.seats.filter((u) => !g.out.includes(u));
 const judges = (g) => alive(g).filter((u) => u !== g.order[g.k]);
@@ -36,6 +37,7 @@ function deal(g, rng) { // VB2
 }
 
 export function create(seats, opts, rng = Math.random) {
+  if (opts?.mode === 'tl') return TL.create(seats, rng);
   const gun = opts?.mode === 'gun', shed = !gun && opts?.mode !== 'lives';
   const g = { seats: [...seats], out: [], round: 0, target: 0, shed, lives: gun || shed ? null : Object.fromEntries(seats.map((u) => [u, LIVES])), traps: gun ? newTraps(seats, rng) : null, fooled: Object.fromEntries(seats.map((u) => [u, 0])), caught: Object.fromEntries(seats.map((u) => [u, 0])), winners: null };
   if (shed) { // VB13: more people, more copies of each number
@@ -46,7 +48,7 @@ export function create(seats, opts, rng = Math.random) {
   return g;
 }
 
-export const waitingOn = (g) => (g.phase === 'paint' ? alive(g).filter((u) => !g.put[u]) : g.phase === 'judge' ? judges(g).filter((u) => !g.votes[u]) : []);
+export const waitingOn = (g) => g.tl ? TL.waitingOn(g) : (g.phase === 'paint' ? alive(g).filter((u) => !g.put[u]) : g.phase === 'judge' ? judges(g).filter((u) => !g.votes[u]) : []);
 
 function place(g, u, i, ink) {
   const card = g.hands[u][i];
@@ -85,6 +87,7 @@ function next(g, rng) { // after the verdict
 }
 
 export function apply(g, u, act, rng = Math.random) {
+  if (g.tl) return TL.apply(g, u, act);
   if (g.phase === 'done' || g.out.includes(u)) fail('Bạn không còn trong ván');
   if (g.phase === 'paint') {
     const ink = act?.ink ?? '';
@@ -104,6 +107,7 @@ export function apply(g, u, act, rng = Math.random) {
 }
 
 export function timeout(g, rng = Math.random) { // VB11
+  if (g.tl) return TL.timeout(g);
   if (g.phase === 'paint') {
     for (const u of waitingOn(g)) { const real = g.hands[u].findIndex((c) => c.v === g.target); place(g, u, real < 0 ? 0 : real, ''); }
     openCards(g);
@@ -114,9 +118,10 @@ export function timeout(g, rng = Math.random) { // VB11
   return { g, text: null };
 }
 
-export const end = (g) => (g.phase === 'done' ? { winners: g.winners, losers: g.seats.filter((u) => !g.winners.includes(u)), text: g.shed ? (g.hands[g.winners[0]].length ? `Ít bài nhất: còn ${g.hands[g.winners[0]].length} lá` : 'Hết bài trước') : g.winners.length > 1 ? 'Cùng trụ tới cuối' : 'Trụ tới cuối cùng' } : null);
+export const end = (g) => g.tl ? TL.end(g) : (g.phase === 'done' ? { winners: g.winners, losers: g.seats.filter((u) => !g.winners.includes(u)), text: g.shed ? (g.hands[g.winners[0]].length ? `Ít bài nhất: còn ${g.hands[g.winners[0]].length} lá` : 'Hết bài trước') : g.winners.length > 1 ? 'Cùng trụ tới cuối' : 'Trụ tới cuối cùng' } : null);
 
 export function view(g, u) {
+  if (g.tl) return TL.view(g, u);
   const u0 = g.order[g.k], open = g.phase === 'judge' || g.phase === 'show';
   return {
     phase: g.phase, round: g.round, rounds: g.shed ? null : ROUNDS, strict: !!g.strict, counts: g.shed ? Object.fromEntries(g.seats.map((u) => [u, g.hands[u].length])) : null, target: g.target, seats: g.seats, out: g.out, lives: g.lives, traps: g.traps && trapView(g.traps), fooled: g.fooled, caught: g.caught,

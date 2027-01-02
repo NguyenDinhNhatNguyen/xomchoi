@@ -8,13 +8,13 @@ import { W, H, PEN, ERASE, print, line, stroke, fromText } from './forge-art.js'
 import { LIVES } from './forge.js';
 
 const tmp = Object.assign(document.createElement('canvas'), { width: W, height: H });
-function put(canvas, grid) { // black ink on cream card, smoothed up from the small picture
+export function put(canvas, grid, red = false) { // black ink on cream card, smoothed up from the small picture
   const x = tmp.getContext('2d'), im = x.createImageData(W, H);
-  for (let i = 0; i < grid.length; i++) { const c = grid[i] ? [24, 24, 28] : [251, 248, 240]; im.data.set([...c, 255], i * 4); }
+  for (let i = 0; i < grid.length; i++) { const c = grid[i] ? red ? [190, 24, 38] : [24, 24, 28] : [251, 248, 240]; im.data.set([...c, 255], i * 4); }
   x.putImageData(im, 0, 0);
   const y = canvas.getContext('2d'); y.imageSmoothingQuality = 'high'; y.filter = 'blur(1px)'; y.drawImage(tmp, 0, 0, canvas.width, canvas.height); y.filter = 'none';
 }
-const cardPic = (grid, label, cls = '') => { const c = h('canvas', { class: `vb-card ${cls}`, width: W * 3, height: H * 3, role: 'img', 'aria-label': label }); put(c, grid); return c; };
+export const cardPic = (grid, label, cls = '', red = false) => { const c = h('canvas', { class: `vb-card ${cls}`, width: W * 3, height: H * 3, role: 'img', 'aria-label': label }); put(c, grid, red); return c; };
 const heart = (on) => { const s = h('span', { class: `vb-heart${on ? '' : ' off'}`, 'aria-hidden': 'true' }); s.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 20.500C4 14.500 2.500 11 2.500 8.200 2.500 5.500 4.600 3.800 7 3.800c2.200 0 4 1.400 5 3.200 1-1.800 2.800-3.200 5-3.200 2.400 0 4.500 1.700 4.500 4.400 0 2.800-1.500 6.300-9.500 12.300z"/></svg>'; return s; }; // fixed markup
 
 export function forgeScreen({ you, uid, send, render, round, left }) {

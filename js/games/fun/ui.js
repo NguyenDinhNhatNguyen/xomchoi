@@ -52,6 +52,7 @@ import { witnessScreen } from './witness-ui.js';
 import { padBox } from './pad.js';
 import { relayScreen } from './relay-ui.js';
 import { forgeScreen } from './forge-ui.js';
+import { tienlenScreen } from './forge-tl-ui.js';
 import { fakeartScreen } from './fakeart-ui.js';
 import { CASES as WCASES, LEVELS as WLEVELS } from './witness-cases.js';
 import { isBot, botControls, botRunner } from '../../bots.js';
@@ -215,6 +216,7 @@ export function mount(root, ctx) {
     const rest = (game.holdUntil ?? 0) - roomNow();
     if (rest > 0) return void setTimeout(() => bots.now(), rest);
     if (game.kind === 'slap' && game.endsAt - roomNow() > game.turnSec * 1000 - 900) return void setTimeout(() => bots.now(), 900); // people need time to see the card
+    if (game.g.tl && game.g.phase === 'check' && game.endsAt - roomNow() > 7500) return void setTimeout(() => bots.now(), 1000); // TV5: people get the first look
     const p = publicFor(game);
     for (const u of p.waiting) {
       const me = ctx.players()[u];
@@ -306,7 +308,7 @@ export function mount(root, ctx) {
         v.QUESTIONS && select('Số câu hỏi', v.QUESTIONS.map((x) => [x, `${x} câu`]), setup.rounds, (x) => { setup.rounds = Number(x); }),
         setup.kind === 'jumble' && h('label', {}, 'Câu riêng của nhóm, mỗi dòng: đáp án | gợi ý', h('textarea', { rows: 3, maxlength: 2000, oninput: (e) => { setup.questions = e.target.value; } }, setup.questions)),
         setup.kind === 'quiz' && h('label', {}, 'Câu hỏi riêng của nhóm, mỗi dòng: câu hỏi | đáp án đúng | sai | sai | sai', h('textarea', { rows: 3, maxlength: 4000, oninput: (e) => { setup.questions = e.target.value; } }, setup.questions)),
-        !v.hidden && select(v.pace ? 'Thời gian cả ván' : setup.kind === 'witness' ? 'Thời gian bàn cho mỗi lá' : setup.kind === 'relay' ? 'Thời gian mỗi lượt vẽ' : setup.kind === 'forge' ? 'Thời gian sửa bài mỗi vòng' : setup.kind === 'fakeart' ? (setup.mode === 'pair' ? 'Thời gian vẽ' : 'Thời gian mỗi nét') : v.roundClock ? 'Mỗi câu hoặc mỗi lượt' : 'Mỗi lượt', (v.SECONDS ?? TURN_SECONDS).map((s) => [s, `${s} giây`]), setup.turnSec, (x) => { setup.turnSec = Number(x); }),
+        !v.hidden && select(v.pace ? 'Thời gian cả ván' : setup.kind === 'witness' ? 'Thời gian bàn cho mỗi lá' : setup.kind === 'relay' ? 'Thời gian mỗi lượt vẽ' : setup.kind === 'forge' ? 'Thời gian sửa bài mỗi lượt' : setup.kind === 'fakeart' ? (setup.mode === 'pair' ? 'Thời gian vẽ' : 'Thời gian mỗi nét') : v.roundClock ? 'Mỗi câu hoặc mỗi lượt' : 'Mỗi lượt', (v.SECONDS ?? TURN_SECONDS).map((s) => [s, `${s} giây`]), setup.turnSec, (x) => { setup.turnSec = Number(x); }),
         !v.noBots && botControls(ctx)),
       intro,
       v.noBots && h('p', { class: 'muted' }, 'Trò này không có bot. Bot trong phòng sẽ ngồi xem.'),
@@ -1100,8 +1102,8 @@ export function mount(root, ctx) {
   const ships = shipsScreen({ you, name, send: (a) => send(a), render: () => render(), uid: ctx.uid, seats: () => pub.seats });
   const faces = facesScreen({ you, send: (a) => send(a), render: () => render(), uid: ctx.uid, round: () => pub.round });
   const padCtx = (kind) => ({ you, send: (a) => send(a), render: () => render(), uid: ctx.uid, round: () => pub.round, left: () => (pub?.kind === kind && pub.phase === 'play' && pub.endsAt ? pub.endsAt - roomNow() : null) });
-  const relayUi = relayScreen(padCtx('relay')), forgeUi = forgeScreen(padCtx('forge')), fakeartUi = fakeartScreen(padCtx('fakeart'));
-  const forge = (v, _me, over) => forgeUi(v, over), fakeart = (v, _me, over) => fakeartUi(v, over);
+  const relayUi = relayScreen(padCtx('relay')), forgeUi = forgeScreen(padCtx('forge')), forgeTlUi = tienlenScreen(padCtx('forge')), fakeartUi = fakeartScreen(padCtx('fakeart'));
+  const forge = (v, _me, over) => (v.tl ? forgeTlUi : forgeUi)(v, over), fakeart = (v, _me, over) => fakeartUi(v, over);
   const relay = (v, me, over) => relayUi(v, me, over, ctx.isHost);
   const witness = witnessScreen({ you, send: (a) => send(a), render: () => render(), uid: ctx.uid, round: () => pub.round });
   const west = westScreen({ you, send: (a) => send(a), render: () => render(), uid: ctx.uid });
