@@ -3,7 +3,7 @@ import { fail, shuffle, topOf } from './util.js';
 import { HEX, CORNER, EDGE, NEXT, PORT_EDGES } from './island-map.js';
 
 export const id = 'island', name = 'Khai hoang đảo', MIN = 3, MAX = 4;
-export const SECONDS = [90, 60, 120, 180];
+export const SECONDS = [90, 60, 120, 180], START_SEC = 90;
 export const MODES = [['10', 'Đủ 10 điểm'], ['8', 'Ván nhanh, 8 điểm']];
 export const RULES = [['mild', 'Cướp nương tay với người từ 2 điểm trở xuống', false]]; // KH11
 export const GOODS = ['gỗ', 'gạch', 'lúa', 'cừu', 'đá'];

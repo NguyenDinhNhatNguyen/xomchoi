@@ -3,7 +3,7 @@ import { fail, shuffle, topOf } from './util.js';
 import { ISLES, REGIONS } from './conquest-map.js';
 
 export const id = 'conquest', name = 'Chinh phạt bản đồ', MIN = 2, MAX = 6;
-export const SECONDS = [90, 60, 120, 180];
+export const SECONDS = [90, 60, 120, 180], START_SEC = 90;
 export const MODES = [['mission', 'Nhiệm vụ bí mật'], ['rounds', 'Đấu 12 vòng'], ['all', 'Chiếm hết bản đồ']];
 export const RULES = [['cards', 'Có thẻ tiếp tế', true], ['far', 'Dời quân qua nhiều vùng liền nhau', true]];
 export const TROOPS = { 2: 28, 3: 24, 4: 21, 5: 18, 6: 15 };

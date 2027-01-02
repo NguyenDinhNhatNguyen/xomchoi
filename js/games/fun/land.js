@@ -2,7 +2,7 @@
 import { fail, shuffle, topOf } from './util.js';
 
 export const id = 'land', name = 'Ghép đất', MIN = 2, MAX = 5;
-export const SECONDS = [90, 60, 120, 180];
+export const SECONDS = [90, 60, 120, 180], START_SEC = 90;
 export const MODES = [['full', 'Ván đủ 60 ô'], ['short', 'Ván nhanh 36 ô']];
 export const RULES = [['farm', 'Tính điểm nông dân trên đồng', false], ['endless', 'Không giới hạn: Hết ô đất thì xáo thêm, chủ phòng bấm kết thúc', false]]; // GD7, KG1
 export const shared = true; // everything on the table is open; only the order of the stack is hidden
