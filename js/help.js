@@ -161,7 +161,7 @@ const GUIDES = {
     ['Cần biết', ['Bàn nhỏ đã có người thắng hoặc đã đầy thì đóng lại. Bị chỉ tới bàn đó thì được đánh bàn nào còn mở cũng được.', ...CLOCK_BOARD]]),
   order: G('Trật tự và hỗn loạn', ['Trật tự muốn có 5 dấu giống nhau liền nhau. Hỗn loạn muốn ngăn điều đó.'], ['Viết X hoặc O vào một ô trống. Cả hai bên đều dùng được cả hai dấu, mỗi lượt chọn lại. Trật tự đi trước.'],
     ['Có 5 dấu giống nhau liền nhau theo hàng ngang, dọc hoặc chéo thì Trật tự thắng, ai viết cũng tính.', 'Đầy bàn mà chưa có thì Hỗn loạn thắng.'],
-    ['Cần biết', ['Trật tự dễ thắng hơn. Nên chơi hai ván đổi vai cho công bằng.', 'Muốn ván dài: chọn bàn 8x8, Trật tự phải tạo 3 hoặc 4 hàng 5 dấu. 6 dấu liền tính là hai hàng.', ...CLOCK_BOARD]]),
+    ['Cần biết', ['Kiểu Cân bằng: một góc bàn bị chặn sẵn và Hỗn loạn đi trước, hai bên thắng ngang nhau. Các kiểu khác Trật tự đi trước.', 'Muốn ván dài: chọn bàn 8x8, Trật tự phải tạo 3 hoặc 4 hàng 5 dấu. 6 dấu liền tính là hai hàng.', ...CLOCK_BOARD]]),
   callrow: G('Gọi hàng', ['Có 3 dấu của mình liền nhau.'], ['Chọn một hàng ngang hoặc một cột còn ô trống.', 'Đối thủ chọn ô trống nào trong hàng đó để đặt dấu của bạn.', 'Sau đó đổi vai: Đối thủ chọn hàng, bạn chọn ô.'],
     ['Có 3 dấu của mình liền nhau theo hàng ngang hoặc dọc thì thắng.', 'Đầy bàn mà chưa ai có thì hòa.'],
     ['Cần biết', ['Đường chéo không tính.', 'Muốn ván dài: chọn bàn 6x6, cần 4 dấu liền nhau.', ...CLOCK_BOARD]]),
@@ -622,7 +622,7 @@ const MORE = {
   wolf: ['Ô tick Chủ phòng chỉ làm quản trò: chủ phòng không nhận vai, chỉ bấm sang bước và xem diễn biến. Vai mọi người bị che, bấm Xem vai mọi người mới hiện. Hợp khi để một máy giữa bàn hoặc có một người không chơi.', 'Ô tick Ai cũng có chức năng: nút Gợi ý bộ vai không đưa Dân thường vào, máy tự cân bằng điểm.', 'Chat có kênh riêng: Bầy Sói và Ma cà rồng ban đêm, Tình nhân và Anh em kết nghĩa cả ngày lẫn đêm, Gọi hồn ban đêm (Con Ma chỉ trả lời Có hoặc Không), Người đã chết lúc nào cũng mở.', 'Chat bị xóa sạch mỗi lần đổi từ đêm sang ngày và từ ngày sang đêm. Không ai đọc được kênh mình không ở trong, kể cả chủ phòng.', 'Thiếu người thì chủ phòng thêm bot. Bot tự làm việc ban đêm và tự bầu ban ngày, không nói chuyện.'],
   draw: ['Chủ phòng bật được Bộ từ người lớn.'],
   codes: ['Chủ phòng bật được Bộ từ người lớn.'],
-  liar: ['Thiếu người thì chủ phòng thêm bot. Bot không tả từ được, chỉ ngồi đủ chỗ và bỏ phiếu.', 'Kiểu Gián điệp không có từ: gián điệp biết mình là gián điệp.', 'Chủ phòng bật được Bộ từ người lớn: nhậu, hẹn hò, đi làm, tiền nong.', 'Tick Thêm Mũ trắng (từ 5 người, đi với kiểu từ hơi khác): thêm một Mũ trắng không có từ. Mỗi vòng bầu loại 1 người và lật vai. Mũ trắng bị loại được đoán từ, đúng thì thắng một mình. Loại hết gián điệp và Mũ trắng thì dân thắng. Hai vai này còn bằng số dân thì họ thắng.'],
+  liar: ['Thiếu người thì chủ phòng thêm bot. Bot tự tả từ và bầu theo các câu đã gõ. Bạn gõ câu tả của mình thì bot mới đọc được.', 'Kiểu Gián điệp không có từ: gián điệp biết mình là gián điệp.', 'Chủ phòng bật được Bộ từ người lớn: nhậu, hẹn hò, đi làm, tiền nong.', 'Tick Thêm Mũ trắng (từ 5 người, đi với kiểu từ hơi khác): thêm một Mũ trắng không có từ. Mỗi vòng bầu loại 1 người và lật vai. Mũ trắng bị loại được đoán từ, đúng thì thắng một mình. Loại hết gián điệp và Mũ trắng thì dân thắng. Hai vai này còn bằng số dân thì họ thắng.'],
   card: ['Còn 2 lá tới lượt mình thì nút "Một lá!" hiện ra. Đánh xong còn 1 lá thì có 5 giây để bấm.', 'Quá 5 giây chưa bấm thì tự rút 2 lá. Người khác bắt được từ giây thứ 3 tới hết giây thứ 5.'],
   caro: ['Đánh ở giao điểm như trên giấy kẻ ô, hoặc đánh trong ô.', 'Bàn 3x3: 3 quân liền là thắng.', 'Giấy không giới hạn: đánh gần mép thì giấy tự nở thêm, vẫn 5 quân liền là thắng. Kéo để xem chỗ khác, bấm Xem cả tờ giấy để nhìn toàn bộ.', 'Bàn 3x3 dời quân: mỗi bên đánh 3 quân, sau đó mỗi lượt dời một quân của mình sang ô trống bất kỳ. Lặp thế 3 lần thì hòa.'],
   drop: ['Kiểu 4 quân liền, bàn 7 cột 6 hàng: ván nhanh hơn.'],
@@ -649,6 +649,9 @@ const MORE = {
   liardice: ['Kiểu súng: thua lần bắt thì không mất xúc xắc mà bóp cò một lần. Trúng đạn thì bị loại.'],
   slap: ['Kiểu số: lá có số 1-9. Đập khi hai lá liền nhau cộng lại bằng 10, ngoài các trường hợp thường.'],
 };
+(MORE.wolf ??= []).push('Ban ngày có khung Nói với cả làng: chọn một người rồi bấm Tôi nghi hoặc Tôi biết chắc là Sói. Bot nghe khung này khi bỏ phiếu, không đọc chat.');
+for (const k of ['stack', 'dash', 'hop']) (MORE[k] ??= []).push('Hai người chung một máy: chủ phòng bấm Chơi chung máy này ở sảnh. Bên trái bấm phím A, bên phải bấm phím L.');
+(MORE.wall ??= []).push('Hai người chung một máy: chủ phòng bấm Chơi chung máy này ở sảnh. Bên trái dùng A, D, W, S và phím cách. Bên phải dùng phím mũi tên và Enter.');
 for (const k of ['land', 'jumble', 'rebus', 'memory']) (MORE[k] ??= []).push('Không giới hạn: chủ phòng tick ở sảnh, chơi tới khi chủ phòng bấm Kết thúc ván.');
 for (const [k, lines] of Object.entries(MORE)) GUIDES[k]?.sections.push(['Kiểu chơi thêm', lines]);
 

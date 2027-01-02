@@ -14,6 +14,7 @@ Chỗ ghi (tự quyết) là bài gốc không nói rõ.
 - **TT1:** Bàn 6x6. Mỗi lượt viết X hoặc O, bên nào cũng dùng được cả hai. Trật tự đi trước (tự quyết).
 - **TT2:** Có 5 dấu giống nhau liền nhau (ngang, dọc, chéo) thì Trật tự thắng, ai viết cũng tính. Dài hơn 5 vẫn tính (tự quyết).
 - **TT3:** Đầy bàn mà chưa có thì Hỗn loạn thắng.
+- **TT4 Cân bằng (tự quyết, mặc định):** bàn 6x6 có một góc ngẫu nhiên bị chặn ngay từ đầu, Hỗn loạn đi trước. Đo bot khó đấu bot khó 43 ván: Trật tự thắng 21, Hỗn loạn thắng 22. Bản TT1 thì Trật tự thắng gần hết.
 
 ## Gọi hàng
 - **GH1:** Bàn 4x4. Tới lượt thì chọn một hàng ngang hoặc cột còn ô trống.

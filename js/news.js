@@ -21,12 +21,12 @@ export function feed(show) {
 export const HOT = {
   ludo: /đá một|về đích|xuất/, oanquan: /ăn \d/, dots: /khép/, halma: /về đích|loại/, domino: /hết quân|Ván tắc|được \d+ điểm/, train: /hết quân|Ván tắc|mở đoàn tàu/, forty: /cam kết|^hô|^chọn|chia lại/, mahjong: /^(phỗng|kháng|ăn|Ù|Tự bốc|Hết quân)/,
   estate: /phá sản|Kẹt xe|^mua|đấu giá|hội chợ|bay tới|đồng ý đổi|trả nợ|thuê|hội|thưởng|phạt/i, tusac: /^(ăn|làm khạp)/, tamcuc: /^(ăn|trình)/, xqmahjong: /^(ù|Hết quân)/, loto: /kinh/i, slap: /đập/, spot: /tìm ra|chạm sai/,
-  gold: /gãy|sửa|sập|vàng|soi/, bomb: /không hợp lệ|gạch từ/, oldmaid: /đôi/, gofish: /được \d+ lá|trúng lá/, memory: /trúng cặp/, liardice: /cược|bắt nói dối/,
+  gold: /gãy|sửa|sập|vàng|soi/, bomb: /không hợp lệ|gạch từ/, oldmaid: /đôi/, gofish: /được \d+ lá|trúng lá/, memory: /trúng cặp/, liardice: /^cược/,
   wall: /đứng ngoài/, stack: /thả trượt|đứng ngoài/, dash: /về đích|đứng ngoài/, hop: /vấp|đứng ngoài/, land: /^xong/, conquest: /chiếm được|bị loại|đổi thẻ/, island: /đổ ra 7|xây làng|lên phố|dời bọn cướp|dùng lá|đổi hàng với/, quiz: /hết giờ/, jumble: /Đáp án/, rebus: /Đáp án/, songs: /đáp án|ra đề|bỏ lượt/i, wave: /gợi ý|hết giờ/, codes: /gợi ý|:|dừng/, draw: /đoán đúng|hết giờ|bỏ lượt/, truthdare: /quay trúng/, twotruths: /lật câu/, whomost: null, guess: null,
   trio: /gom đủ/, skull: /lật trúng|thắng thử thách|hô/, wine: /uống|Ngửa ly/, spy: /đoán/, rats: /gặp/, cuttle: /đánh|phá|cướp|chặn|phải dùng/, regicide: /Hạ được|Joker|Không đủ/,
   fox: /hắng lượt|đổi lá chủ/, parade: /phải lấy|đủ 6 màu|Hết chồng/, safari: /hết vòng/, second: /về nhì/, ninety: /ăn lượt|ngửa|Hết ván bài/, flags: /Chiếm cờ|Đào ngũ|Phản bội|Điều quân|Trinh sát/, haggis: /bom|cược|hết bài|Hết vòng/, tichu: /hô Tichu|bom|Rồng|hết bài|ước|Hết vòng/, rummi: /mở bài|hết quân|thắng ván/,
   knuckle: /phá/, yacht: /ghi (50|40|30|25) điểm/, farkle: /đổ hụt|dừng, ghi/, deca: /phạm quy|hết môn/, qwixx: /khóa hàng|bị phạt/, qwinto: /bị phạt/, rails: null, tenzi: /gom đủ/,
-  ships: null, faces: /^(hỏi|đoán|trả lời)/, ice: /rơi thêm/, tower: null, croc: null, pirate: null, greed: /nổ|bắt một người/, bluffdeck: /úp/, bluffpoker: /hô/, gunpoker: /tố|bỏ bài/, roles: /./,
+  ships: null, faces: /^(hỏi|đoán|trả lời)/, ice: /rơi thêm/, tower: null, croc: null, pirate: null, greed: /nổ|bắt một người/, bluffdeck: /^úp/, bluffpoker: /^hô/, gunpoker: /^tố/, roles: /./,
   witness: /^(mở vật chứng|chấm|nộp|chốt dùng)/,
   west: /^(bắn|thách|giam|cướp|phá|thả)|nổ tung|ngồi tù/, case: /nghi |kết án/,
   tienlen: /tứ quý|đôi thông|hết bài|tới trắng/, xidach: /xét bài/, poker: /tố|tất tay|bỏ bài/, baicao: null, baucua: null, cheat: /bắt nói dối/, hearts: /phạt/, court: /khai|bắt|chặn|dâng sớ|mất vai/, letter: /./, feast: null, sam: /tứ quý|sâm|hết bài|tới trắng/, phom: /ăn lá|móm|hạ phỏm|ù!/, maubinh: null,
@@ -37,12 +37,12 @@ export function names(list, you) { const n = list.map(you); return n.length < 2 
 
 // Start, my turn and the winner: the same for every game. opt: { title, mine(state) -> is it my move, winners(state) -> uids }
 export function commonNews(prev, next, uid, you, opt) {
-  if (started(prev, next)) return [say(`${opt.title ? `${opt.title}: b` : 'B'}ắt đầu!`)];
+  if (started(prev, next)) return [say(`${opt.title ? `${opt.title}: b` : 'B'}ắt đầu!`, 'start')];
   if (!same(prev, next)) return [];
   if (next.phase === 'over') {
     if (prev.phase === 'over') return [];
     const w = opt.winners(next) ?? [];
-    return [w.length ? say(`${names(w, you)} thắng!`, w.includes(uid) ? 'good' : 'bad') : say('Hết ván!')];
+    return [w.length ? { ...say(`${names(w, you)} thắng!`, w.includes(uid) ? 'good' : 'bad'), art: 'cup' } : say('Hết ván!')];
   }
   return next.seats?.length > 2 && opt.mine(next) && !opt.mine(prev) ? [say('Tới lượt bạn!', 'good')] : [];
 }

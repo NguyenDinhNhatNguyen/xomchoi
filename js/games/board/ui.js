@@ -62,6 +62,9 @@ const mmss = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Ma
 // ---------- piece drawings and coordinates (pure, so they sit outside mount) ----------
 // Army chess: the titles printed on real pieces; the engine's rank or symbol stays as a small corner mark.
 const ARMY_TITLE = { 9: '司令', 8: '军长', 7: '师长', 6: '旅长', 5: '团长', 4: '营长', 3: '连长', 2: '排长', '⛏': '工兵', '💣': '炸弹', '💥': '地雷', '🚩': '军旗' };
+// Real width of a name tag, so the plate fits the letters (.beast-t is 9.5px bold).
+let pen;
+const tagWidth = (t) => { if (!pen) { pen = document.createElement('canvas').getContext('2d'); pen.font = `700 9.5px ${getComputedStyle(document.body).fontFamily}`; } return pen.measureText(t).width; };
 const BEAST = { '🐘': 'Voi 8', '🦁': 'Sư tử 7', '🐯': 'Hổ 6', '🐆': 'Báo 5', '🐺': 'Sói 4', '🐶': 'Chó 3', '🐱': 'Mèo 2', '🐭': 'Chuột 1' };
 const SOLID = { '♔': '♚', '♕': '♛', '♖': '♜', '♗': '♝', '♘': '♞', '♙': '♟' };
 const KOMA_SIZE = { '王': 1, '玉': 1, '飛': 0.97, '角': 0.97, '龍': 0.97, '馬': 0.97, '金': 0.94, '銀': 0.94, '全': 0.94, '桂': 0.91, '圭': 0.91, '香': 0.89, '杏': 0.89, '歩': 0.86, 'と': 0.86 };
@@ -112,7 +115,7 @@ export function pieceEl(kind, c, cx, cy, S, at) {
   }
   if (c.s === 'h') return [svg('circle', { cx, cy, r: S * 0.42, class: 'disc back' })];
   if (c.tag || BEAST[c.t]) { // cờ thú: the faces look alike, so each piece carries its name and rank
-    const tag = c.tag ?? BEAST[c.t], w = 6 + tag.length * 5;
+    const tag = c.tag ?? BEAST[c.t], w = 7 + tagWidth(tag);
     return [svg('circle', { cx, cy, r: S * 0.44, class: `piece p${c.s}` }), picSvg(c.t, cx - S * 0.26, cy - S * 0.38, S * 0.52, `p${c.s}`), svg('rect', { x: cx - w / 2, y: cy + S * 0.14, width: w, height: 12, rx: 2, class: `beast p${c.s}` }), txt(tag, 'beast-t', { y: cy + S * 0.14 + 6 })];
   }
   return [svg('circle', { cx, cy, r: S * 0.42, class: `piece p${c.s}` }), picSvg(c.t, cx - S * 0.3, cy - S * 0.3, S * 0.6, `p${c.s}`) ?? txt(c.t, `p${c.s}`)];
@@ -223,7 +226,7 @@ export function mount(root, ctx) {
         v.MODES && h('label', {}, 'Kiểu chơi', h('select', { onchange: (e) => { setup.mode = e.target.value; setup.size = undefined; renderLobby(); } },
           modes.map(([k, t]) => h('option', { value: k, selected: setup.mode === k }, t)))),
         real !== setup.kind && VARIANTS[real].MODES && h('label', {}, 'Cỡ bàn', h('select', { onchange: (e) => { setup.size = e.target.value; } },
-          VARIANTS[real].MODES.map(([k, t]) => h('option', { value: k, selected: (setup.size ?? 'standard') === k }, t)))),
+          VARIANTS[real].MODES.map(([k, t]) => h('option', { value: k, selected: (setup.size ??= VARIANTS[real].MODES[0][0]) === k }, t)))),
         ...(v.OPTIONS ?? []).map(([k, label, vals]) => h('label', {}, label, h('select', { onchange: (e) => { (setup.opt ??= {})[k] = e.target.value; } },
           vals.map(([val, t]) => h('option', { value: val, selected: (setup.opt?.[k] ?? vals[0][0]) === val }, t))))),
         v.RULES && h('fieldset', { class: 'rules' }, h('legend', {}, 'Luật thêm (tick để bật)'),

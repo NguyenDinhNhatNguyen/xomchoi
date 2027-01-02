@@ -261,6 +261,7 @@ Nguồn các kiểu dưới đây: bài viết của Hóng Hớt Board Game và 
 - **BN4:** Sau mỗi lần bắt thì chia lại bài và chọn lá bàn mới. Người vừa bóp cò đi trước nếu còn trong ván, nếu bị loại thì người kế tiếp đi trước.
 - **BN5:** Người hết bài thì đứng ngoài tới hết vòng. Đánh xong mà không còn ai khác có bài thì người kế tiếp bắt buộc phải bắt (mình tự quyết).
 - **BN6:** Trúng đạn thì bị loại (BC3). Người cuối cùng còn lại thắng. Hết giờ thì máy bắt nếu bắt buộc, không thì úp 1 lá đầu tay.
+- **QD1 (nhịp diễn biến, cả nhóm Quán Nói Dối, mình tự quyết):** Mỗi lần bắt hoặc bóp cò được chiếu từng bước cho cả bàn: ai bắt ai, lật từng lá, kết luận, bóp cò, kết quả, rồi báo vòng mới. Trong lúc chiếu không ai đánh được, đồng hồ không trừ giờ, bot chờ xong mới đi.
 
 ## Poker nói dối (2-6 người)
 - **PN1:** Bộ 52 lá. Mỗi vòng chia 5 lá úp cho mỗi người còn trong ván. Chỉ mình thấy bài của mình.
@@ -506,6 +507,7 @@ Quần đảo tưởng tượng, tên đảo và tên vùng tự đặt.
 - **NV4:** Đủ số ván thì ai thắng nhiều ván nhất thắng trận. Hai người thì dừng sớm khi một bên thắng quá nửa số ván.
 - **NV5:** Người đi trước vẫn xoay vòng theo DT2. Về sảnh thì tỉ số tính lại từ đầu.
 - **NV6:** Chủ phòng đang mở trang khác thì không tự sang ván, để ván không tự chạy khi không ai xem.
+- **NV7:** Hết ván thì một bảng giữa màn hình báo người thắng, tỉ số và đếm ngược. Bấm Ẩn bảng để xem lại bàn. Ván mới mở bằng màn có hình trò chơi và số ván.
 
 ## Kiểu không giới hạn (Ghép đất, Xếp chữ, Nhìn hình đoán chữ, Lật hình)
 - **KG1 Ghép đất:** Hết chồng thì xáo thêm một bộ ô đất nữa.
@@ -725,3 +727,8 @@ Nguồn: rulespal.com/here-lies/rulebook, punchboard.co.uk/here-lies-game-review
 - **NC12:** Lời giải cuối: Đúng 2 điểm, Gần đúng 1. Cần 10/12. Vụ 4 mục cần 7/8 (cùng tỉ lệ, mình tự quyết). **NC13:** Lá diễn bằng hành động là ô tick.
 - **NC14 (mình tự quyết):** Nhân chứng có 150 giây mỗi việc, quá thì lá bị bỏ trống hoặc máy chấm. Hết giờ bàn thì khép vòng.
 - **NC15:** Chưa làm Đồng minh, năng lực riêng của thám tử và điểm thưởng diễn hay. **NC16:** Không có bot, vì nhân chứng phải hiểu câu chuyện.
+
+## Hai người chung một máy
+- **CM1:** Xây tường, Xây tháp, Đua bấm, Nhảy né. Chủ phòng bấm Mỗi người một máy hoặc Chơi chung máy này ở sảnh. Chơi chung cần màn hình rộng từ 800 px. Người thứ hai tính là một ghế, người ở máy khác và bot vẫn chơi cùng được.
+- **CM2:** Trò một nút: bên trái phím A, bên phải phím L. Xây tường: bên trái A, D đẩy, W xoay, S rơi nhanh, phím cách thả. Bên phải dùng phím mũi tên, Enter thả.
+- **CM3:** Phím nhận theo vị trí trên bàn phím nên bật bộ gõ tiếng Việt vẫn chơi được.

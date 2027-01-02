@@ -72,6 +72,14 @@ function animate(c) {
   setTimeout(() => el.classList.remove('fx-' + FX[c]), 700);
 }
 
+// Someone was shot: the edges of the whole screen turn red and fade. Deeper and longer for the player who was hit.
+export function bleed(me) {
+  const el = document.createElement('div');
+  el.className = 'fx-blood' + (me ? ' me' : '');
+  document.body.append(el);
+  setTimeout(() => el.remove(), me ? 2600 : 1700);
+}
+
 // Play the cues a game computed; the turn cue also vibrates, a win also throws confetti.
 export function play(cues) {
   for (const c of cues) {

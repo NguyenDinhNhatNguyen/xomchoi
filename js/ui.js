@@ -15,7 +15,46 @@ export function h(tag, props = {}, ...children) {
   return el;
 }
 
-export const show = (root, ...nodes) => { root.replaceChildren(...nodes.filter((n) => n != null && n !== false)); dealIn(root); };
+export const show = (root, ...nodes) => {
+  const steady = holdView(root);
+  root.replaceChildren(...nodes.filter((n) => n != null && n !== false));
+  steady();
+  dealIn(root);
+};
+
+// A redraw must not move the page under the player's eyes. Before it, note where the block being used (or the first one in view) sits;
+// after it, scroll by however far that block moved, and keep the page long enough so the browser does not pull it up.
+let pressY = null, pressAt = 0;
+globalThis.addEventListener?.('pointerdown', (e) => { pressY = e.clientY; pressAt = performance.now(); }, { passive: true, capture: true });
+const blocksOf = (root) => {
+  const n = {}, out = new Map();
+  // card rows first, counted from the bottom because the player's own hand comes last: it has to stay under the finger
+  for (const el of [...root.querySelectorAll(ROWS)].reverse()) { const k = `row.${el.className}`; n[k] = (n[k] ?? 0) + 1; out.set(`${k}#${n[k]}`, el); }
+  for (const el of root.children) { const k = `${el.tagName}.${el.className}`; n[k] = (n[k] ?? 0) + 1; out.set(`${k}#${n[k]}`, el); }
+  return { n, out };
+};
+function holdView(root) {
+  if (!root.isConnected || !root.firstElementChild || scrollY < 1) return () => { root.style.minHeight = ''; };
+  const old = blocksOf(root), boxes = [...old.out].map(([id, el]) => [id, el.getBoundingClientRect()]).filter(([, b]) => b.height && b.bottom > 0 && b.top < innerHeight);
+  const used = boxes.filter(([, b]) => performance.now() - pressAt < 1500 && b.top <= pressY && b.bottom >= pressY).sort((a, b) => a[1].height - b[1].height), height = root.offsetHeight;
+  return () => {
+    const now = blocksOf(root), kind = (id) => id.slice(0, id.lastIndexOf('#'));
+    const hit = [...used, ...boxes].find(([id]) => now.out.has(id) && (id.startsWith('row.') || now.n[kind(id)] === old.n[kind(id)]));
+    root.style.minHeight = '';
+    if (!hit) return; // another screen: let the browser place it
+    root.style.minHeight = `${height + innerHeight}px`; // room to measure and scroll without being clamped
+    const move = now.out.get(hit[0]).getBoundingClientRect().top - hit[1].top;
+    if (Math.abs(move) >= 1) scrollBy({ top: move, behavior: 'instant' });
+    const need = innerHeight - root.getBoundingClientRect().top - (parseFloat(getComputedStyle(root.parentElement).paddingBottom) || 0);
+    root.style.minHeight = `${Math.max(0, Math.min(Math.ceil(need), height + innerHeight))}px`;
+  };
+}
+
+// Your turn: bring el on screen only when it cannot be seen at all, never nudge a page that already shows it.
+export function reveal(el) {
+  const b = el?.getBoundingClientRect();
+  if (b && (b.top > innerHeight - 60 || b.bottom < 60)) el.scrollIntoView({ block: 'nearest' });
+}
 
 // Card rows: a card that was not in the same row last render flies in (dealing, drawing, a card played to the table).
 // Rows are matched by class and order, cards by their label, so only new cards move.
@@ -194,26 +233,33 @@ const CALL_ART = {
 // Also read out to screen readers through a polite live region.
 const calloutQueue = [];
 let calloutBusy = false;
+let opening = null; // () => [drawing, line above the title] for the banner of a new game, set by the room
+export const setOpening = (f) => { opening = f; };
 export function callout(art, text, tone = '') {
+  if (tone === 'start') clearCallouts(); // a new game: drop what is left from the last one
   calloutQueue.push({ art: CALL_ART[art], text, tone });
-  if (calloutQueue.length > 6) calloutQueue.splice(0, calloutQueue.length - 6); // never fall far behind the game
+  if (calloutQueue.length > 3) calloutQueue.splice(0, calloutQueue.length - 3); // never fall far behind the game
   if (!calloutBusy) nextCallout();
 }
+export const cupArt = () => { const s = h('span', { class: 'callout-art', 'aria-hidden': 'true' }); s.innerHTML = `<svg viewBox="0 0 100 100">${CALL_ART.cup}</svg>`; return s; };
+export function clearCallouts() { calloutQueue.length = 0; document.querySelector('.callout')?.classList.add('out'); } // old news must not cover what happens now
 function nextCallout() {
   const c = calloutQueue.shift();
   if (!c) { calloutBusy = false; return; }
   calloutBusy = true;
-  const el = h('div', { class: `callout ${c.tone}${c.art ? ' big' : ''}`, role: 'status', 'aria-live': 'polite' }, c.art && h('span', { class: 'callout-art', 'aria-hidden': 'true' }), h('span', {}, c.text));
+  const [pic, top] = c.tone === 'start' ? opening?.() ?? [] : [];
+  const el = h('div', { class: `callout ${c.tone}${c.art ? ' big' : ''}`, role: 'status', 'aria-live': 'polite' }, pic, top && h('small', {}, top), c.art && h('span', { class: 'callout-art', 'aria-hidden': 'true' }), h('span', {}, c.text));
   if (c.art) el.querySelector('.callout-art').innerHTML = `<svg viewBox="0 0 100 100">${c.art}</svg>`; // fixed markup above
   document.body.append(el);
   setTimeout(() => { el.classList.add('out'); setTimeout(() => { el.remove(); nextCallout(); }, 250); }, Math.min(4000, Math.max(c.art ? 2200 : 1400, c.text.length * 55))); // longer text stays longer
 }
 
 // Event log ("Diễn biến"): the 3 newest lines stay visible, older ones fold into "Xem hết". items = <li> nodes, oldest first.
+let logOpen = false; // stays as the player left it across redraws
 export function logBox(items, title = 'Diễn biến') {
   if (!items.length) return null;
   const old = items.slice(0, -3);
   return h('section', { class: 'logbox' }, h('h3', {}, title),
-    old.length > 0 && h('details', {}, h('summary', {}, `Xem hết (${items.length} dòng)`), h('ol', { class: 'log' }, old)),
+    old.length > 0 && h('details', { open: logOpen, ontoggle: (e) => { logOpen = e.target.open; } }, h('summary', {}, `Xem hết (${items.length} dòng)`), h('ol', { class: 'log' }, old)),
     h('ol', { class: 'log', start: old.length + 1 }, items.slice(-3)));
 }

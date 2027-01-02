@@ -18,6 +18,7 @@ import { villageLobby, villageScreen, villageLine, villageLog, villageRole } fro
 import { restoreSetup } from './setup.js';
 import { isBot, botControls, botRunner } from '../../bots.js';
 import { botAct } from './bot.js';
+import { speak, expose } from './mind.js';
 import { pic } from '../../pics.js';
 const CL = { submit, advance, ready, privateFor, publicFor, chatAccess, chatEpoch };
 // Một đêm: vote auto-advances once everyone voted; the night only moves on the clock (M3).
@@ -152,7 +153,7 @@ export function mount(root, ctx) {
     await net.set(`${base}/chatRole`, ca.roles ?? null);
     await net.set(`${base}/private`, Object.fromEntries(seats.map((u) =>
       [u, JSON.stringify({ ...E().privateFor(game, u), step: game.step, round: game.round })])));
-    await net.set(`${base}/public`, JSON.stringify({ ...E().publicFor(game), round: game.round, roleSet: game.roleSet, mode: game.mode ?? game.opts.mode, endsAt: game.endsAt, bombEndsAt: game.bombEndsAt ?? null, bombSec: game.times.bomb ?? null,
+    await net.set(`${base}/public`, JSON.stringify({ ...E().publicFor(game), round: game.round, roleSet: game.roleSet, mode: game.mode ?? game.opts.mode, endsAt: game.endsAt, bombEndsAt: game.bombEndsAt ?? null, bombSec: game.times.bomb ?? null, talk: game.talk ?? [],
       extra: talk ? { key, asked, need: Math.floor(living.length / 2) + 1, used: game.extraUsed === key } : null }));
     bots.poke();
   }
@@ -198,6 +199,7 @@ export function mount(root, ctx) {
 
   async function next() {
     game = E().advance(game);
+    game.talk = expose(game.talk ?? [], game.lines);
     game.endsAt = secondsFor(game) ? roomNow() + secondsFor(game) * 1000 : null;
     if (game.phase === 'over') {
       // C7: anonymous stats, no names or ids.
@@ -211,15 +213,36 @@ export function mount(root, ctx) {
   const bots = botRunner(async () => {
     if (!ctx.isHost || !game || game.phase === 'over') return;
     const u = game.seats.find((x) => isBot(x) && !(x in game.acts) && E().privateFor(game, x)?.action);
-    if (!u) return;
-    const act = botAct(E().privateFor(game, u), u);
+    if (!u) return chatter();
+    const act = botAct(E().privateFor(game, u), u, Math.random, { talk: game.talk, level: ctx.players()[u]?.level });
     try { game = E().submit(game, u, act); } catch { try { game = E().submit(game, u, {}); } catch { return; } }
     if ((AUTO.includes(game.phase) || game.mode) && E().ready(game)) return next(); // game.mode: Một đêm, Ngôi làng
     await publish();
   });
 
+  // BT4-BT5: by day the bots speak up one at a time.
+  const isTalk = () => game.phase === (game.mode === 'onenight' ? 'day' : 'discuss');
+  const talkKey = () => `${game.round}:${game.n ?? 0}`;
+  const canTalk = (u) => game.seats.includes(u) && (game.mode === 'onenight' || game.players[u].alive) && !game.lines.slice(Math.max(0, game.lines.findLastIndex((l) => l.t === 'morning'))).some((l) => l.t === 'muted' && l.uid === u);
+  const claim = (u, c) => { game = { ...game, talk: [...(game.talk ?? []).filter((x) => x.u !== u || x.k !== talkKey()), { u, target: c.target, sure: !!c.sure, k: talkKey() }] }; };
+  async function chatter() {
+    if (!isTalk()) return;
+    if (game.spoke?.key !== talkKey()) game.spoke = { key: talkKey(), list: [] };
+    const b = game.seats.find((x) => isBot(x) && canTalk(x) && !game.spoke.list.includes(x));
+    if (!b) return;
+    game.spoke.list.push(b);
+    const c = speak(E().privateFor(game, b), b, game.seats.filter((x) => game.mode === 'onenight' || game.players[x].alive), { talk: game.talk, level: ctx.players()[b]?.level });
+    if (!c) return bots.poke();
+    claim(b, c);
+    await publish();
+  }
+
   async function onInbox(inbox) {
     if (!game || !inbox || game.phase === 'over') return;
+    const heard = Object.entries(inbox).map(([u, raw]) => [u, parse(raw)]).filter(([u, m]) => m?.round === game.round && m.say?.key === talkKey() && isTalk() && canTalk(u) && m.say.target !== u && game.seats.includes(m.say.target)
+      && !(game.talk ?? []).some((c) => c.u === u && c.k === talkKey() && c.target === m.say.target && c.sure === !!m.say.sure));
+    for (const [u, m] of heard) claim(u, m.say);
+    if (heard.length) await publish();
     let g = game;
     for (const [u, raw] of Object.entries(inbox)) {
       const m = parse(raw);
@@ -241,7 +264,21 @@ export function mount(root, ctx) {
     Object.entries(timesFor(m)).map(([k, v]) => h('label', {}, m === 'onenight' && k === 'night' ? 'Mỗi lượt đêm' : TIME_LABEL[k],
       h('select', { onchange: (e) => { timesFor(m)[k] = Number(e.target.value); } },
         TIME_CHOICES[k].map((s) => h('option', { value: s, selected: s === v }, clock(s)))))));
-  const extraBtn = () => {
+  // BT5: what people and bots said today, and a way to say it that bots understand.
+  let sayTo = null;
+  function talkBox() {
+    const key = pub?.extra?.key ?? pub?.talk?.at(-1)?.k, list = (pub?.talk ?? []).filter((c) => c.k === key);
+    const living = pub?.alive ?? pub?.seats ?? [], can = pub?.extra && mine && living.includes(ctx.uid), others = living.filter((u) => u !== ctx.uid);
+    if (!can && (!list.length || !['discuss', 'day', 'vote', 'prompt'].includes(pub.phase))) return null;
+    if (!others.includes(sayTo)) sayTo = others[0];
+    const say = (sure) => net.set(`${base}/inbox/${ctx.uid}`, JSON.stringify({ round: mine.round, say: { key, target: sayTo, sure }, ...(pub.will && { will: willText.value }) }));
+    return h('div', { class: 'box' }, h('h2', {}, 'Nói với cả làng'),
+      list.length > 0 && h('ul', {}, list.map((c) => h('li', {}, h('b', {}, `${name(c.u)}: `), c.sure ? `Tôi biết chắc ${name(c.target)} là Sói.` : `Tôi nghi ${name(c.target)}.`))),
+      can && h('label', {}, 'Nói về', h('select', { onchange: (e) => { sayTo = e.target.value; } }, others.map((u) => h('option', { value: u, selected: u === sayTo }, name(u))))),
+      can && h('div', { class: 'row' }, h('button', { onclick: () => say(false) }, 'Tôi nghi người này'), h('button', { onclick: () => say(true) }, 'Tôi biết chắc là Sói')));
+  }
+  const extraBtn = () => h('div', {}, talkBox(), moreTime());
+  const moreTime = () => {
     const x = pub?.extra;
     const living = pub?.alive ?? pub?.seats ?? [];
     if (!x || !living.includes(ctx.uid)) return null;

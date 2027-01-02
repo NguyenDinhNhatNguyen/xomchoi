@@ -18,7 +18,8 @@ function fit(cv, w, hgt) { // sharp on high-density screens
   return c;
 }
 
-export function arcadeScreen({ you, name, send, uid, rerender }) {
+// key: () => [code, label] when two players share this keyboard, else null; near(u): that player sits at this device too.
+export function arcadeScreen({ you, name, send, uid, rerender, key = () => null, near = () => false }) {
   let kind = null, w = null, round = null, raf = 0, loop = null, last = 0, sentAt = 0, wait = 0, ui = null, view = null, seats = [], fx = {}, seenLight = null;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const push = () => { sentAt = performance.now(); if (w) send(CORE[kind].report(w)); };
@@ -80,8 +81,10 @@ export function arcadeScreen({ you, name, send, uid, rerender }) {
   const glide = (u, to) => { seen[u] = seen[u] == null || calm ? to : seen[u] + (to - seen[u]) * 0.06; return seen[u]; };
 
   const onKey = (e) => {
-    if (e.key !== ' ' || !w || w.out || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input, textarea, select, dialog') || document.querySelector('dialog[open]')) return;
-    if (e.target.closest?.('button, a, summary') && e.target !== ui?.btn) return; // keep other buttons usable from the keyboard
+    const mineKey = key();
+    if (mineKey ? e.code !== mineKey[0] : e.key !== ' ') return;
+    if (!w || w.out || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input, textarea, select, dialog') || document.querySelector('dialog[open]')) return;
+    if (!mineKey && e.target.closest?.('button, a, summary') && e.target !== ui?.btn) return; // keep other buttons usable from the keyboard
     e.preventDefault();
     if (e.type === 'keyup') letGo(); else if (!e.repeat) hit();
   };
@@ -119,7 +122,7 @@ export function arcadeScreen({ you, name, send, uid, rerender }) {
         const run = view.runs[uid], old = run.t > 0;
         if (fresh || !w) { w = CORE[k].make(view.seed, view.mode, old ? run : null, view.limit); w.out = view.outs.includes(uid); wait = w.out ? 0 : 3000; }
         ui.cv = press(h('canvas', { role: 'img', 'aria-label': { stack: 'Tháp của bạn', dash: 'Đường đua', hop: 'Đường chạy của bạn' }[k] }));
-        ui.btn = press(h('button', { type: 'button', class: 'primary ar-btn' }, LABEL[k], h('kbd', { 'aria-hidden': 'true' }, 'Phím cách')));
+        ui.btn = press(h('button', { type: 'button', class: 'primary ar-btn' }, LABEL[k], h('kbd', { 'aria-hidden': 'true' }, key()?.[1] ?? 'Phím cách')));
         ui.btn.addEventListener('click', (e) => { if (e.detail === 0) { hit(); setTimeout(letGo, 150); } }); // screen reader
         ui.stat = h('strong', {}); ui.clock = h('span', { class: 'muted' });
         ui.light = k === 'dash' && view.mode === 'lights' ? h('p', { class: 'ar-light', role: 'status' }) : null;
@@ -135,7 +138,7 @@ export function arcadeScreen({ you, name, send, uid, rerender }) {
       ui.root.classList.toggle('done', w.out);
       listen();
     }
-    const others = seats.filter((u) => u !== uid);
+    const others = seats.filter((u) => u !== uid && !near(u));
     ui.foes.replaceChildren(...(k === 'hop' && others.length ? [strip(view)] : []), ...(others.length ? [foes(view, k, others)] : []));
     ui.log.replaceChildren(...(log ? [log] : []));
   }

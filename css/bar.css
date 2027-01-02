@@ -69,3 +69,19 @@ button.rolecard { cursor: pointer; }
 .va-act { display: grid; gap: 3px; text-align: left; align-content: start; padding: 10px 12px; min-height: 84px; margin: 0; } .va-act span { font-size: .88rem; } .va-act small { color: #ffb59a; } .va-act.real { border-color: #4fcf8a; background: #1d3a2c; } .va-act.real small { color: #7fe0a8; } .va-act:disabled small { color: var(--muted); }
 .va-act:nth-child(-n+2) small { color: var(--muted); }
 @media (max-width: 480px) { .va-acts { grid-template-columns: 1fr 1fr; } .va-act { padding: 8px; } }
+/* a catch, played step by step */
+.stage { min-height: 250px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; background: #17241d; border: 3px solid #6b4423; border-radius: 3px; }
+.stage h2 { margin: 0; font-size: clamp(1.4rem, 5vw, 2rem); } .stage p { margin: 0; font-size: 1.05rem; }
+.stage.lie h2 { color: #ff8f86; } .stage.truth h2, .stage.safe h2 { color: #7fe0a8; }
+.stage.hit { background: #5a0d14; border-color: #ef4444; } .stage.hit h2 { color: #fff; font-size: clamp(2rem, 9vw, 3.2rem); font-weight: 900; }
+.stage-cards { display: flex; justify-content: center; gap: 10px; } .stage-card { display: inline-block; padding: 3px; border-radius: 6px; border: 3px solid transparent; }
+.stage-card.true { border-color: #2fb37a; } .stage-card.false { border-color: #ef4444; }
+.stage-row { justify-content: center; align-items: center; flex-wrap: wrap; } .stage-dice span { opacity: .4; } .stage-dice span.on { opacity: 1; color: var(--accent); }
+.stage-gun .trapbox { width: 132px; height: 132px; opacity: 1; }
+.fx-blood { position: fixed; inset: 0; z-index: 55; pointer-events: none; background: radial-gradient(ellipse at center, #b0101800 30%, #b01018cc 100%); } .fx-blood.me { background: radial-gradient(ellipse at center, #b0101855 0%, #b01018f2 90%); }
+@media (prefers-reduced-motion: no-preference) {
+  .stage { animation: stage-in .25s ease-out; } .stage-card.turn-up { animation: turn-up .35s ease-out; }
+  .stage-gun .spin svg { animation: gun-spin 1.9s cubic-bezier(.1, .7, .3, 1); } .fx-blood { animation: blood 1.7s ease-out forwards; } .fx-blood.me { animation-duration: 2.6s; }
+  @keyframes stage-in { from { opacity: .3; } } @keyframes turn-up { from { transform: rotateY(90deg); } } @keyframes gun-spin { from { transform: rotate(-1440deg); } } @keyframes blood { 0% { opacity: 0; } 8% { opacity: 1; } 45% { opacity: 1; } 100% { opacity: 0; } }
+}
+.stage .dcard, .stage .dcard:disabled { opacity: 1; filter: none; margin: 0; }

@@ -8,7 +8,7 @@ export const MODES = [['odd', 'Gián điệp nhận từ hơi khác'], ['blank',
 export const WHITE_MIN = 5;
 
 // GD3: compare guesses without case, Vietnamese marks or extra spaces.
-const norm = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/\s+/g, ' ').trim();
+export const norm = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/\s+/g, ' ').trim();
 
 // GD4: one pair per line, "common / odd" or "common | odd"; a single word is used for both.
 export function parsePairs(text) {

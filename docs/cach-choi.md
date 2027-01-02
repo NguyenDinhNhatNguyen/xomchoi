@@ -198,6 +198,7 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Chat có kênh riêng: Bầy Sói và Ma cà rồng ban đêm, Tình nhân và Anh em kết nghĩa cả ngày lẫn đêm, Gọi hồn ban đêm (Con Ma chỉ trả lời Có hoặc Không), Người đã chết lúc nào cũng mở.
 - Chat bị xóa sạch mỗi lần đổi từ đêm sang ngày và từ ngày sang đêm. Không ai đọc được kênh mình không ở trong, kể cả chủ phòng.
 - Thiếu người thì chủ phòng thêm bot. Bot tự làm việc ban đêm và tự bầu ban ngày, không nói chuyện.
+- Ban ngày có khung Nói với cả làng: chọn một người rồi bấm Tôi nghi hoặc Tôi biết chắc là Sói. Bot nghe khung này khi bỏ phiếu, không đọc chat.
 
 ## Ai là gián điệp
 
@@ -222,7 +223,7 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Tả bằng một câu, đừng nói thẳng từ.
 
 **Kiểu chơi thêm**
-- Thiếu người thì chủ phòng thêm bot. Bot không tả từ được, chỉ ngồi đủ chỗ và bỏ phiếu.
+- Thiếu người thì chủ phòng thêm bot. Bot tự tả từ và bầu theo các câu đã gõ. Bạn gõ câu tả của mình thì bot mới đọc được.
 - Kiểu Gián điệp không có từ: gián điệp biết mình là gián điệp.
 - Chủ phòng bật được Bộ từ người lớn: nhậu, hẹn hò, đi làm, tiền nong.
 - Tick Thêm Mũ trắng (từ 5 người, đi với kiểu từ hơi khác): thêm một Mũ trắng không có từ. Mỗi vòng bầu loại 1 người và lật vai. Mũ trắng bị loại được đoán từ, đúng thì thắng một mình. Loại hết gián điệp và Mũ trắng thì dân thắng. Hai vai này còn bằng số dân thì họ thắng.
@@ -2860,6 +2861,9 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Mỗi người chơi trên máy mình, có đếm ngược 3 giây trước khi bắt đầu.
 - Rời trang quá 20 giây thì bị cho đứng ngoài.
 
+**Kiểu chơi thêm**
+- Hai người chung một máy: chủ phòng bấm Chơi chung máy này ở sảnh. Bên trái bấm phím A, bên phải bấm phím L.
+
 ## Đua bấm
 
 **Mục tiêu**
@@ -2882,6 +2886,9 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Tối đa 12 bước mỗi giây, bấm nhanh hơn cũng không được thêm.
 - Rời trang quá 20 giây thì bị cho đứng ngoài.
 
+**Kiểu chơi thêm**
+- Hai người chung một máy: chủ phòng bấm Chơi chung máy này ở sảnh. Bên trái bấm phím A, bên phải bấm phím L.
+
 ## Nhảy né
 
 **Mục tiêu**
@@ -2899,6 +2906,9 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 **Cần biết**
 - Đường nhanh dần. Mọi người gặp cùng chướng ngại.
 - Rời trang quá 20 giây thì bị cho đứng ngoài.
+
+**Kiểu chơi thêm**
+- Hai người chung một máy: chủ phòng bấm Chơi chung máy này ở sảnh. Bên trái bấm phím A, bên phải bấm phím L.
 
 ## Xây tường
 
@@ -2920,6 +2930,9 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Viền nét đứt cho biết khối sẽ rơi xuống đâu.
 - Gạch rơi nhanh dần.
 - Rời trang quá 20 giây thì bị cho đứng ngoài.
+
+**Kiểu chơi thêm**
+- Hai người chung một máy: chủ phòng bấm Chơi chung máy này ở sảnh. Bên trái dùng A, D, W, S và phím cách. Bên phải dùng phím mũi tên và Enter.
 
 ## Phá băng
 

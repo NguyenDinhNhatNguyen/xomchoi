@@ -1,5 +1,5 @@
 // Screens of Tam Cúc and Mạt chược cờ tướng, plugged into fun/ui.js RENDER. Tam Cúc uses long printed slips, the other round wooden pieces.
-import { h, callout, coach } from '../../ui.js';
+import { reveal, h, callout, coach } from '../../ui.js';
 import { play } from '../../fx.js';
 import { helpBox, ladder } from '../deck/ladders.js';
 import { SINGLES, TRIOS, cardName, isRed, power, typeOf, TYPES } from './tamcuc.js';
@@ -32,7 +32,7 @@ export function tamcucScreen({ you, send, render, uid }) {
   return function tamcuc(v, me) {
     const my = !!me?.waiting, cards = v.hand ?? [], key = `${v.handNo}:${cards.join()}`;
     if (hand !== key) { hand = key; sel = []; }
-    if (my && !was) setTimeout(() => document.querySelector('.tchand')?.scrollIntoView({ block: 'nearest' })); // your turn: bring the whole hand on screen
+    if (my && !was) setTimeout(() => reveal(document.querySelector('.tchand'))); // your turn: bring the whole hand on screen
     was = my;
     if (seen !== undefined && v.handNo !== seen && v.past) callout('', `Hết ván ${v.handNo}: ${Object.entries(v.past.taken).map(([u, n]) => `${you(u)} ${n}`).join(', ')}`, '');
     const t = v.last && JSON.stringify(v.last); if (trick !== undefined && t !== trick && t) play([v.last.winner === uid ? 'win' : 'card']); trick = t; seen = v.handNo;

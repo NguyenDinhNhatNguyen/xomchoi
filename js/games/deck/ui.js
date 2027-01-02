@@ -1,7 +1,7 @@
 // Bài lá screens. The host device runs engine.js; players send actions; everyone sees only their own cards.
 import { now as roomNow } from '../../clock.js';
 import * as net from '../../net.js';
-import { h, show, toast, coach, confirmBox, logBox, callout, icon } from '../../ui.js';
+import { reveal, h, show, toast, coach, confirmBox, logBox, callout, icon } from '../../ui.js';
 import { seatOrder, seatsFor, spinSeats, nextSeats } from '../../seats.js';
 import { saveSetup, loadSetup } from '../../series.js';
 import { pic } from '../../pics.js';
@@ -564,7 +564,7 @@ export function mount(root, ctx) {
       log);
     if (pub.kind === 'baucua') flyChips();
     // My turn begins: bring the whole hand on screen when its buttons sit right above it.
-    if (me?.waiting && !was) setTimeout(() => root.querySelector('.act-row + :is(.dhand, .ph-mine, .mb-rows)')?.scrollIntoView({ block: 'nearest' }));
+    if (me?.waiting && !was) setTimeout(() => reveal(root.querySelector('.act-row + :is(.dhand, .ph-mine, .mb-rows)')));
     was = !!me?.waiting;
   }
 

@@ -32,7 +32,12 @@ function mini(cv, b) {
   decode(b).forEach((r, y) => r.forEach((v, x) => { if (v) { c.fillStyle = TONE[v]; c.fillRect(x * s, y * s, s - 1, s - 1); } }));
 }
 
-export function wallScreen({ you, name, send, uid, timer, rerender }) {
+// Two players on one keyboard: side() says 'left' or 'right', near(u) is the player at this device who is not me.
+const SIDES = {
+  left: [{ KeyA: 'left', KeyD: 'right', KeyW: 'turn', KeyS: 'down', Space: 'drop' }, { left: 'A', right: 'D', down: 'S', turn: 'W', drop: 'Phím cách' }],
+  right: [{ ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'turn', ArrowDown: 'down', Enter: 'drop' }, { left: '←', right: '→', down: '↓', turn: '↑', drop: 'Enter' }],
+};
+export function wallScreen({ you, name, send, uid, timer, rerender, side = () => null, near = () => false }) {
   let w = null, round = null, loop = null, last = 0, sentAt = 0, dirty = true, flash = 0, ui = null, junk = 0;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -90,7 +95,7 @@ export function wallScreen({ you, name, send, uid, timer, rerender }) {
   const pad = (k, label, d, repeat) => {
     const b = h('button', { type: 'button', class: `wl-pad wl-${k}`, 'aria-label': label });
     b.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true">${d}</svg>`;
-    b.append(h('span', {}, label), h('kbd', { class: 'wl-keys', 'aria-hidden': 'true' }, CAP[k]));
+    b.append(h('span', {}, label), h('kbd', { class: 'wl-keys', 'aria-hidden': 'true' }, (SIDES[side()]?.[1] ?? CAP)[k]));
     const go = (wait) => { did(ACT[k]); if (repeat) hold = setTimeout(() => go(60), wait); };
     b.addEventListener('pointerdown', (e) => { e.preventDefault(); release(); go(190); });
     b.addEventListener('click', (e) => { if (e.detail === 0) did(ACT[k]); }); // keyboard or screen reader
@@ -99,7 +104,7 @@ export function wallScreen({ you, name, send, uid, timer, rerender }) {
   };
   const KEYS = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'turn', ArrowDown: 'down', ' ': 'drop' };
   const onKey = (e) => {
-    const k = KEYS[e.key];
+    const two = SIDES[side()], k = two ? two[0][e.code] : KEYS[e.key];
     if (!k || !w || w.out || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input, textarea, select, dialog') || document.querySelector('dialog[open]')) return;
     e.preventDefault();
     if (e.type === 'keydown' && !(e.repeat && (k === 'turn' || k === 'drop'))) did(ACT[k]);
@@ -152,7 +157,7 @@ export function wallScreen({ you, name, send, uid, timer, rerender }) {
       ui.root.classList.toggle('done', w.out);
       listen();
     }
-    ui.foes.replaceChildren(...pub.seats.filter((u) => u !== uid).sort((a, b) => v.walls[b].score - v.walls[a].score).map((u) => foe(v, u)));
+    ui.foes.replaceChildren(...pub.seats.filter((u) => u !== uid && !near(u)).sort((a, b) => v.walls[b].score - v.walls[a].score).map((u) => foe(v, u)));
     ui.log.replaceChildren(...(log ? [log] : []));
   }
   const summary = (v) => [h('div', { class: 'wl-foes' }, Object.keys(v.walls).sort((a, b) => v.walls[b].score - v.walls[a].score).map((u) => foe({ ...v, outs: [] }, u)))];

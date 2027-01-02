@@ -446,3 +446,11 @@ Bộ máy riêng trong `js/games/wolf/village.js`. 5-12 người, có bot. Chỗ
 - **NL8 Thắng:** Dân thắng khi hết Sói, Sát nhân và Kẻ đặt pháo. Sói thắng khi số Sói bằng hoặc hơn số người còn lại và không còn hai vai kia. Sát nhân, Kẻ đặt pháo thắng khi chỉ còn mình, hoặc còn thêm Kẻ sống sót. Không còn ai thì hòa.
 - **NL9 Bộ vai:** 5-6 người 1 Sói, 7-9 người 2 Sói, 10-12 người 3 Sói. Từ 6 người có 1 Người hoang tưởng. Chủ phòng bật tắt từng vai. Phải còn ít nhất 3 người phe Dân.
 - **NL10 Chat:** Ban đêm chỉ bầy Sói có kênh. Ban ngày người sống chat chung. Người chết có kênh riêng.
+
+## Bot (tự quyết)
+- **BT1:** Bot chỉ dùng điều vai của nó biết và điều đã nói ban ngày. Biết chắc ai là Sói thì bầu người đó, không bầu người đã biết là không phải Sói.
+- **BT2:** Nghe người nói biết chắc thì tin nhiều, nghe lời nghi thì tin ít. Bị tố oan thì nghi ngược lại.
+- **BT3:** Sói không bầu đồng bọn và hay tố lại người vạch mặt đồng bọn. Ban đêm Sói hay cắn người đã nói biết chắc, Bảo Vệ hay che người đó.
+- **BT4:** Ai tố sai một người đã lật vai thì mất tin. Ban ngày bot nói từng con một.
+- **BT5:** Khung Nói với cả làng: người còn sống, không bị câm, chọn một người rồi bấm Tôi nghi hoặc Tôi biết chắc. Mỗi ngày mỗi người một câu, nói lại thì thay câu cũ. Bot không đọc tin nhắn trong chat.
+- Bot dễ bầu đại một nửa số lần.

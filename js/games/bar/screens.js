@@ -1,9 +1,9 @@
 // Quán Nói Dối screens, plugged into the Góc Tiệc screen (fun/ui.js RENDER). Pictures are drawn SVG, no emoji.
-import { h, callout } from '../../ui.js';
-import { play } from '../../fx.js';
+import { h } from '../../ui.js';
+import { showdown } from './showdown.js';
 import { cardEl } from '../deck/ui.js';
 import { JOKER } from '../deck/cards.js';
-import { faceOf } from '../fun/bluffdeck.js';
+import { faceOf, isTrue } from '../fun/bluffdeck.js';
 import { SLOTS } from '../fun/trap.js';
 import { HAND_NAME, valid as bpValid, beats as bpBeats, bidText } from '../fun/bluffpoker.js';
 import { CLAIM, blockers, nameOf } from '../fun/roles.js';
@@ -43,7 +43,7 @@ const roleBack = () => h('span', { class: 'rolecard back', role: 'img', 'aria-la
 const svg = (cls, label, markup) => { const s = h('span', { class: cls, role: 'img', 'aria-label': label }); s.innerHTML = markup; return s; }; // fixed markup, no user text
 
 // Revolver cylinder seen from the back: 6 chambers in a ring, fired ones dark; a hit shows a red flash.
-export function trapBox(left, out) {
+export function trapBox(left, out, spin) {
   const fired = SLOTS - left;
   let ch = '';
   for (let i = 0; i < SLOTS; i++) {
@@ -51,7 +51,7 @@ export function trapBox(left, out) {
     ch += `<circle cx="${(15 + 9 * Math.cos(a)).toFixed(1)}" cy="${(15 + 9 * Math.sin(a)).toFixed(1)}" r="3.6" class="${i < fired ? 'tb-open' : 'tb-shut'}"/>`;
   }
   const hit = out ? '<path class="tb-snap" d="M15 1v6M15 23v6M1 15h6M23 15h6M5 5l4 4M21 21l4 4M25 5l-4 4M5 25l4-4"/>' : '';
-  return svg('trapbox' + (out ? ' out' : ''), out ? 'Đã trúng đạn' : `Khẩu súng còn ${left} ổ chưa bắn`,
+  return svg('trapbox' + (out ? ' out' : '') + (spin ? ' spin' : ''), out ? 'Đã trúng đạn' : `Khẩu súng còn ${left} ổ chưa bắn`,
     `<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" class="tb-wood"/><circle cx="15" cy="15" r="2.4" class="tb-open"/>${ch}${hit}</svg>`);
 }
 
@@ -60,28 +60,16 @@ const RANK = { K: 10, Q: 9, A: 11 };
 const face = (c) => (faceOf(c) === 'J' ? JOKER : RANK[faceOf(c)] * 4 + (c % 4));
 const tableCard = (t) => RANK[t] * 4 + 3;
 
-export function barScreens({ you, name, send, render, uid }) {
-  let sel = [], seen, bt = 1, br = 2, br2 = 3; // bt/br/br2: the Poker nói dối bid being built
+export function barScreens({ you, name, send, render, uid, done, die }) {
+  let sel = [], bt = 1, br = 2, br2 = 3; // bt/br/br2: the Poker nói dối bid being built
   let aim = null, keep = []; // Mạo danh: the action waiting for a target, the cards chosen while swapping
-  let drop = [], raiseTo = 2; // Poker đạn: cards picked to swap, the raise level being chosen // seen: the last reveal announced, undefined before the first paint
-
-  // Everyone sees each opened box: a callout and a sound once per reveal.
-  function announce(r) {
-    const key = r ? JSON.stringify(r) : null;
-    if (key === seen) return;
-    const first = seen === undefined;
-    seen = key;
-    if (first || !r) return; // nothing to announce on the first paint
-    play([r.caught ? 'boom' : 'save']);
-    callout('', `${you(r.loser)} bóp cò: ${r.caught ? 'trúng đạn, bị loại!' : `thoát, còn ${r.left} ổ`}`, r.caught ? 'bad' : 'good');
-  }
+  let drop = [], raiseTo = 2; // Poker đạn: cards picked to swap, the raise level being chosen
 
   const seatsRow = (v) => h('div', { class: 'bar-seats' }, Object.keys(v.traps).map((u) =>
     h('div', { class: 'bar-seat' + (u === v.turn ? ' turn' : '') + (v.out.includes(u) ? ' gone' : '') },
       h('strong', {}, you(u)), h('small', {}, v.out.includes(u) ? 'bị loại' : `${v.counts[u]} lá`), trapBox(v.traps[u], v.out.includes(u)))));
 
   function bluffdeck(v, me) {
-    announce(v.reveal);
     const my = me?.waiting && v.hand;
     sel = my ? sel.filter((c) => v.hand.includes(c)) : [];
     const toggle = (c) => { sel = sel.includes(c) ? sel.filter((x) => x !== c) : sel.length < 3 ? [...sel, c] : sel; render(); };
@@ -111,7 +99,6 @@ export function barScreens({ you, name, send, render, uid }) {
     Array.from({ length: 13 }, (_, i) => i + 2).map((r) => h('option', { value: r, selected: r === value }, RN(r)))));
 
   function bluffpoker(v, me) {
-    announce(v.reveal);
     const my = me?.waiting && v.hand;
     const b = { type: bt, r: br, ...(bt === 2 || bt === 6 ? { r2: br2 } : {}) };
     const ok = bpValid(b) && bpBeats(b, v.bid);
@@ -192,19 +179,19 @@ export function barScreens({ you, name, send, render, uid }) {
     const status = !p ? `${you(v.turn)} đang chọn việc` : v.phase === 'blockReact' ? `${you(v.block.by)} chặn bằng ${nameOf(court, v.block.role)}. Chờ xem có ai bắt không.` : v.phase === 'lose' ? `${you(v.losing)} đang chọn lá để mất` : v.phase === 'swap' ? `${you(p.actor)} đang đổi bài` : `${actLine(p)}. Chờ xem có ai bắt hay chặn không.`;
     return [
       h('div', { class: 'box bar-table' }, h('div', { class: 'bar-pile' }, h('small', {}, `Chồng giữa: ${v.deck} lá`), h('p', {}, status))),
+      myCards && h('div', { class: 'box' }, h('p', { class: 'muted' }, 'Lá của bạn'), h('div', { class: 'rolecards' }, myCards.map((c, i) =>
+        roleCard(c.role, { up: c.up, onclick: my && v.phase === 'lose' && !c.up ? () => send({ kind: 'lose', i }) : null })))),
+      // below the player's own cards, so nothing above moves when a turn begins
       panel && h('div', { class: 'box va-panel' }, panel),
       v.peek && h('p', { class: 'box' }, `Bạn đã xem trộm: ${you(v.peek.u)} có lá ${nameOf(court, v.peek.role)} (lúc đó).`),
       h('div', { class: 'bar-seats' }, Object.keys(v.cards).map((u) => h('div', { class: 'bar-seat' + (u === v.turn ? ' turn' : '') + (v.out.includes(u) ? ' gone' : '') },
         h('strong', {}, you(u)), h('small', {}, v.out.includes(u) ? 'bị loại' : `${v.coins[u]} xu`),
         h('div', { class: 'rolecards small' }, v.cards[u].map((c) => (c.up ? roleCard(c.role, { up: true, small: true }) : u === uid && c.role ? roleCard(c.role, { small: true }) : roleBack()))),
         v.traps && trapBox(v.traps[u], v.out.includes(u))))),
-      myCards && h('div', { class: 'box' }, h('p', { class: 'muted' }, 'Lá của bạn'), h('div', { class: 'rolecards' }, myCards.map((c, i) =>
-        roleCard(c.role, { up: c.up, onclick: my && v.phase === 'lose' && !c.up ? () => send({ kind: 'lose', i }) : null })))),
     ];
   }
 
   function gunpoker(v, me) {
-    announcePoker(v.reveal);
     const my = me?.waiting && v.hand;
     if (v.phase !== 'draw' || !my) drop = [];
     raiseTo = Math.min(MAX_STAKE, Math.max(raiseTo, v.stake + 1));
@@ -237,18 +224,46 @@ export function barScreens({ you, name, send, render, uid }) {
         Object.entries(r.opened).map(([u, o]) => h('p', {}, `${you(u)} bóp cò ${o.opens} lần: ${o.caught ? 'trúng đạn, bị loại.' : `thoát, còn ${o.left} ổ.`}`))),
     ];
   }
-  // One callout per showdown: who opened the box and how it went.
-  let seenPoker;
-  function announcePoker(r) {
-    const key = r ? JSON.stringify(r) : null;
-    if (key === seenPoker) return;
-    const first = seenPoker === undefined;
-    seenPoker = key;
-    if (first || !r) return;
-    const hit = Object.entries(r.opened).filter(([, o]) => o.caught).map(([u]) => you(u));
-    play([hit.length ? 'boom' : 'save']);
-    callout('', hit.length ? `${hit.join(', ')} trúng đạn, bị loại!` : 'Không ai trúng đạn vòng này', hit.length ? 'bad' : 'good');
-  }
+  // ---------- a catch, step by step ----------
+  const row = (u, ...kids) => h('div', { class: 'row stage-row' }, h('strong', {}, you(u)), ...kids);
+  const handRow = (u, cs, note) => row(u, note && h('small', {}, note), h('div', { class: 'hand static dhand small' }, cs.map((c) => cardEl(c))));
+  const draw = {
+    bluffdeck(s, v) {
+      const r = v.reveal, n = s.k === 'catch' ? 0 : s.k === 'card' ? s.n : r.cards.length;
+      const cards = h('div', { class: 'stage-cards' }, r.cards.map((c, i) => (i < n ? h('span', { class: `stage-card ${isTrue(c, r.table) ? 'true' : 'false'}${s.k === 'card' && i === n - 1 ? ' turn-up' : ''}` }, cardEl(face(c))) : h('span', { class: 'dcard back', 'aria-hidden': 'true' }))));
+      if (s.k === 'round') return { title: 'Vòng mới', body: [h('div', { class: 'stage-cards' }, cardEl(tableCard(v.table))), h('p', {}, `Lá bàn là ${v.table}. ${you(v.turn)} đi trước.`)] };
+      if (s.k === 'verdict') return { tone: r.liar ? ' lie' : ' truth', title: r.liar ? `${you(r.by)} nói dối!` : `${you(r.by)} nói thật!`, body: [cards, h('p', {}, r.liar ? `Bắt đúng. ${you(r.loser)} phải bóp cò.` : `Bắt sai. ${you(r.loser)} phải bóp cò.`)] };
+      return { title: `${you(r.caller)} bắt ${you(r.by)}!`, body: [cards, h('p', {}, `${you(r.by)} úp ${r.cards.length} lá và nói là ${r.table}`)] };
+    },
+    bluffpoker(s, v) {
+      const r = v.reveal;
+      if (s.k === 'round') return { title: 'Vòng mới', body: h('p', {}, `Chia bài mới. ${you(v.turn)} hô trước.`) };
+      if (s.k === 'catch') return { title: `${you(r.caller)} bắt ${you(r.bid.u)}!`, body: h('p', {}, `${you(r.bid.u)} đã hô: ${bidText(r.bid)}`) };
+      const hands = Object.entries(r.hands).map(([u, cs]) => handRow(u, cs));
+      return s.k === 'hands' ? { title: `Có ${bidText(r.bid)} không?`, body: hands } : { tone: r.exists ? ' truth' : ' lie', title: r.exists ? 'Có thật!' : 'Không có!', body: [hands, h('p', {}, `${r.exists ? 'Bắt sai' : 'Bắt đúng'}. ${you(r.loser)} phải bóp cò.`)] };
+    },
+    gunpoker(s, v) {
+      const r = v.reveal;
+      if (s.k === 'round') return { title: 'Vòng mới', body: h('p', {}, `${r.winners.map(you).join(', ')} an toàn. Chia bài mới.`) };
+      return { title: 'Ngửa bài!', body: [r.board?.length > 0 && h('div', { class: 'row stage-row' }, h('strong', {}, 'Trên bàn'), h('div', { class: 'hand static dhand small' }, r.board.map((c) => cardEl(c)))),
+        Object.entries(r.hands).map(([u, cs]) => handRow(u, cs, PK_NAME[r.type[u]])), h('p', {}, `${r.winners.map(you).join(', ')} cao nhất, an toàn. Mức đạn ${r.stake}.`)] };
+    },
+    liardice(s, v) {
+      const r = v.reveal, f = die[r.bid.face];
+      if (s.k === 'round') return { title: 'Vòng mới', body: h('p', {}, `Đổ lại xúc xắc. ${you(v.turn)} cược trước.`) };
+      if (s.k === 'catch') return { title: `${you(r.caller)} bắt ${you(r.bid.u)}!`, body: h('p', {}, `${you(r.bid.u)} đã cược: ít nhất ${r.bid.count} con ${f}`) };
+      const rows = Object.entries(r.dice).map(([u, ds]) => row(u, h('span', { class: 'dice stage-dice' }, ds.map((d) => h('span', { class: d === r.bid.face ? 'on' : '' }, die[d])))));
+      if (s.k === 'hands') return { title: `Đếm con ${f}`, body: rows };
+      const ok = r.have >= r.bid.count;
+      return { tone: ok ? ' truth' : ' lie', title: `Có ${r.have} con ${f}, cược ${r.bid.count}`, body: [rows, h('p', {}, `${ok ? 'Bắt sai' : 'Bắt đúng'}. ${you(r.loser)} ${v.traps ? 'phải bóp cò.' : 'mất 1 xúc xắc.'}`)] };
+    },
+  };
+  const gun = (left, out, spin) => h('div', { class: 'stage-gun' }, trapBox(left, out, spin));
+  const sd = showdown({ you, uid, draw, gun, render, done });
+  const stageView = () => {
+    const g = sd.guns();
+    return [sd.stage(), Object.keys(g.traps).length > 0 && h('div', { class: 'bar-seats' }, Object.keys(g.traps).map((u) => h('div', { class: 'bar-seat' + (g.out.includes(u) ? ' gone' : '') }, h('strong', {}, you(u)), h('small', {}, g.out.includes(u) ? 'bị loại' : `còn ${g.traps[u]} ổ`), trapBox(g.traps[u], g.out.includes(u)))))];
+  };
 
-  return { bluffdeck, bluffpoker, roles, gunpoker };
+  return { screens: { bluffdeck, bluffpoker, roles, gunpoker }, show: { take: sd.take, busy: sd.busy, stop: sd.stop, view: stageView } };
 }

@@ -28,6 +28,7 @@ import { RANKS, rank } from '../deck/cards.js';
 import { cardEl } from '../deck/ui.js';
 import { think } from './bot.js';
 import { barScreens, trapBox } from '../bar/screens.js';
+import { timeline, lasts } from '../bar/timeline.js';
 import { greedScreen } from './greed-ui.js';
 import { toyScreens } from './toys-ui.js';
 import { wordScreens } from './wordrace-ui.js';
@@ -136,6 +137,9 @@ const parse = (v) => { try { return typeof v === 'string' ? JSON.parse(v) : null
 const solved = () => { try { return JSON.parse(localStorage.getItem('xc-witness')) ?? []; } catch { return []; } };
 const lines = (s) => String(s ?? '').split('\n').map((x) => x.trim()).filter(Boolean);
 
+// CM1-CM3: a second player at the host's own keyboard. The seat has no device, so the host's page reports for it.
+const DUO = 'duo', DUO_KINDS = ['wall', 'stack', 'dash', 'hop'], roomy = () => matchMedia('(min-width: 800px)').matches;
+
 // One screen module for all these games; the room says which one through ctx.initial.
 export function mount(root, ctx) {
   const base = `rooms/${ctx.code}`;
@@ -143,23 +147,31 @@ export function mount(root, ctx) {
   let askTo = null, askRank = null; // Câu cá: what the player is about to ask
   const setup = { kind: GAMES[ctx.initial] ? ctx.initial : 'ice', questions: '', mode: null, turnSec: 60, max: 100, rounds: 8, turns: 10, truths: '', dares: '' };
   Object.assign(setup, loadSetup(ctx.code, setup.kind));
-  const tell = feed((...n) => (pub?.kind === 'oanquan' ? oaqNews.push(() => callout(...n)) : callout(...n)));
-  const oaqNews = []; // Ô ăn quan announces after the stones have been sown, not before
-  const oaqTell = () => { if (!oaqNow) for (const f of oaqNews.splice(0)) f(); };
-  const name = (u) => ctx.players()[u]?.name ?? '???';
+  const tell = feed((...n) => (pub?.kind === 'oanquan' || bar.busy() ? oaqNews.push(() => callout(...n)) : callout(...n)));
+  const oaqNews = []; // Ô ăn quan and Quán Nói Dối announce after the move has been played back, not before
+  const oaqTell = () => { if (!oaqNow && !bar.busy()) for (const f of oaqNews.splice(0)) f(); };
+  const name = (u) => (u === DUO ? 'Người thứ hai' : ctx.players()[u]?.name ?? '???');
   const you = (u) => (u === ctx.uid ? 'Bạn' : name(u));
-  const timer = h('span', { class: 'muted' });
+  const timer = h('span', { class: 'muted' }), timer2 = h('span', { class: 'muted' });
   const updateTimer = () => {
     const left = pub?.endsAt ? Math.max(0, Math.ceil((pub.endsAt - roomNow()) / 1000)) : null;
-    timer.textContent = left == null ? '' : `Còn ${left} giây`;
+    timer.textContent = timer2.textContent = left == null ? '' : `Còn ${left} giây`;
   };
 
   // ---------- host ----------
+  const SLOW = ['bluffdeck', 'bluffpoker', 'gunpoker', 'roles', 'liardice'];
+  let shownView = null, shownRound = null; // the last state sent out, to see what the table has to watch
   async function publish() {
     const v = GAMES[game.kind], hidden = v.hidden;
     if (v.roundClock && game.clockFor !== String(v.clockKey(game.g))) { game.clockFor = String(v.clockKey(game.g)); game.roundEnds = roomNow() + (v.clockSec?.(game.g) ?? game.turnSec) * 1000; }
     // the bomb keeps its own fuse; word games time a whole question or drawing, not each message
     game.endsAt = game.phase !== 'play' ? null : hidden ? game.g.boomAt : v.roundClock ? game.roundEnds : roomNow() + game.turnSec * 1000;
+    if (SLOW.includes(game.kind)) { // the table watches a catch to its end before anyone plays on
+      const view = publicFor(game).view, wait = game.round === shownRound ? lasts(timeline(game.kind, shownView, view)) : 0;
+      shownView = view; shownRound = game.round;
+      game.holdUntil = roomNow() + 1000 + wait;
+      if (game.endsAt) game.endsAt += wait;
+    }
     await net.set(`${base}/hostState`, JSON.stringify(game));
     await net.set(`${base}/private`, Object.fromEntries(game.seats.map((u) => [u, JSON.stringify({ ...privateFor(game, u), round: game.round })])));
     await net.set(`${base}/public`, JSON.stringify({ ...publicFor(game), round: game.round, endsAt: hidden ? null : game.endsAt }));
@@ -193,6 +205,8 @@ export function mount(root, ctx) {
 
   const bots = botRunner(() => {
     if (!ctx.isHost || !game || game.phase !== 'play' || GAMES[game.kind].pace) return;
+    const rest = (game.holdUntil ?? 0) - roomNow();
+    if (rest > 0) return void setTimeout(() => bots.now(), rest);
     if (game.kind === 'slap' && game.endsAt - roomNow() > game.turnSec * 1000 - 900) return void setTimeout(() => bots.now(), 900); // people need time to see the card
     const p = publicFor(game);
     for (const u of p.waiting) {
@@ -207,9 +221,10 @@ export function mount(root, ctx) {
     if (GAMES[game.kind].realtime && p.waiting.some(isBot)) bots.poke(); // reflex games: bots try again in a moment
   });
 
+  const duoOn = () => (setup.duo && DUO_KINDS.includes(setup.kind) && roomy() ? 1 : 0);
   async function start() {
     const v = GAMES[setup.kind];
-    const seats = seatsFor(`${ctx.code}:${setup.kind}`, seatOrder(ctx.players()).filter((u) => !(v.noBots && isBot(u))).slice(0, v.MAX), game?.kind === setup.kind ? game.seats : null);
+    const seats = seatsFor(`${ctx.code}:${setup.kind}`, [...seatOrder(ctx.players()).filter((u) => !(v.noBots && isBot(u))).slice(0, v.MAX - duoOn()), ...(duoOn() ? [DUO] : [])], game?.kind === setup.kind ? game.seats : null);
     const rules = Object.fromEntries((v.RULES ?? []).map(([k, , on]) => [k, setup.rules?.[k] ?? on]));
     const opts = { rules, host: ctx.uid, mode: setup.mode ?? v.MODES?.[0]?.[0], sec: setup.turnSec, max: setup.max, rounds: setup.rounds, turns: setup.turns, caseNo: setup.caseNo ?? 'auto', skip: setup.kind === 'witness' ? solved() : undefined, truths: lines(setup.truths), dares: lines(setup.dares), questions: lines(setup.questions) };
     try { game = createGame({ seats, kind: setup.kind, opts }); } catch (e) { return toast(e.message); }
@@ -259,7 +274,7 @@ export function mount(root, ctx) {
 
   function renderLobby() {
     const v = GAMES[setup.kind];
-    const n = Object.entries(ctx.players()).filter(([u, p]) => p.online && !(v.noBots && isBot(u))).length; // same rule as the seats in start()
+    const n = Object.entries(ctx.players()).filter(([u, p]) => p.online && !(v.noBots && isBot(u))).length + duoOn(); // same rule as the seats in start()
     const intro = h('ul', { class: 'muted intro' }, (INTRO[setup.kind] ?? []).map((t) => h('li', {}, t)));
     if (!ctx.isHost) return show(root, intro, h('p', {}, `Đang có ${n} người.`), h('p', { class: 'muted' }, 'Chờ chủ phòng bắt đầu...'));
     const opt = (k) => (e) => { setup[k] = e; };
@@ -270,6 +285,9 @@ export function mount(root, ctx) {
         v.RULES && h('fieldset', { class: 'rules' }, h('legend', {}, 'Luật thêm (tick để bật)'),
           v.RULES.map(([k, label, on]) => h('label', { class: 'check' },
             h('input', { type: 'checkbox', checked: setup.rules?.[k] ?? on, onchange: (e) => { (setup.rules ??= {})[k] = e.target.checked; } }), label))),
+        DUO_KINDS.includes(setup.kind) && pickRow('Cách chơi', [[false, 'Mỗi người một máy'], [true, 'Chơi chung máy này']], !!setup.duo, (x) => { setup.duo = x; renderLobby(); }),
+        DUO_KINDS.includes(setup.kind) && setup.duo && h('p', { class: roomy() ? 'muted' : 'warn' }, !roomy() ? 'Màn hình này hẹp quá. Chơi chung máy cần máy tính hoặc máy tính bảng xoay ngang.'
+          : setup.kind === 'wall' ? 'Bên trái: A, D đẩy, W xoay, S xuống, phím cách thả. Bên phải: phím mũi tên, Enter thả.' : 'Bên trái bấm phím A, bên phải bấm phím L. Chạm nút trên màn hình cũng được.'),
         setup.kind === 'guess' && select('Số lớn nhất', RANGES.map((x) => [x, `Từ 1 tới ${x}`]), setup.max, (x) => { setup.max = Number(x); }),
         setup.kind === 'whomost' && select('Số câu hỏi', ROUNDS.map((x) => [x, `${x} câu`]), setup.rounds, (x) => { setup.rounds = Number(x); }),
         setup.kind === 'truthdare' && select('Số lượt', TURNS.map((x) => [x, `${x} lượt`]), setup.turns, (x) => { setup.turns = Number(x); }),
@@ -284,7 +302,7 @@ export function mount(root, ctx) {
       intro,
       v.noBots && h('p', { class: 'muted' }, 'Trò này không có bot. Bot trong phòng sẽ ngồi xem.'),
       h('p', { class: n < v.MIN || n > v.MAX ? 'warn' : '' }, `Đang có ${n} người, ${v.name} cần ${v.MIN === v.MAX ? v.MIN : `${v.MIN}-${v.MAX}`}.${n > v.MAX ? ' Người vào sau sẽ xem.' : ''}`),
-      h('button', { class: 'primary', onclick: start, disabled: n < v.MIN }, 'Bắt đầu'));
+      h('button', { class: 'primary', onclick: start, disabled: n < v.MIN || (setup.duo && DUO_KINDS.includes(setup.kind) && !roomy()) }, 'Bắt đầu'));
   }
 
   function players(v) {
@@ -319,7 +337,7 @@ export function mount(root, ctx) {
 
   function oldmaid(v, me) {
     return [
-      v.from && h('div', { class: 'box' }, h('p', { class: 'muted' }, me?.waiting ? `Chạm một lá để rút của ${you(v.from)}:` : `${you(v.turn)} đang rút bài của ${you(v.from)}.`),
+      v.from && h('div', { class: 'box jk-from' }, h('p', { class: 'muted' }, me?.waiting ? `Chạm một lá để rút của ${you(v.from)}:` : `${you(v.turn)} đang rút bài của ${you(v.from)}.`),
         h('div', { class: 'hand dhand' }, Array.from({ length: v.counts[v.from] }, (_, i) => (me?.waiting
           ? h('button', { class: 'dcard back', 'aria-label': `Rút lá úp số ${i + 1}`, onclick: () => send({ kind: 'draw', i }) })
           : h('span', { class: 'dcard back', role: 'img', 'aria-label': 'Lá úp' }))))),
@@ -1064,7 +1082,7 @@ export function mount(root, ctx) {
     codes: 'Làm theo khung bên dưới.',
     draw: 'Làm theo khung bên dưới: vẽ từ được giao, hoặc gõ từ bạn đoán.',
   };
-  const BAR = barScreens({ you, name, send: (a) => send(a), render: () => render(), uid: ctx.uid });
+  const { screens: BAR, show: bar } = barScreens({ you, name, send: (a) => send(a), render: () => render(), uid: ctx.uid, die: DIEFACE, done: () => { oaqTell(); render(); } });
   const greed = greedScreen({ you, send: (a) => send(a), uid: ctx.uid });
   const tusac = tusacScreen({ you, send: (a) => send(a), render: () => render(), uid: ctx.uid });
   const tamcuc = tamcucScreen({ you, send: (a) => send(a), render: () => render(), uid: ctx.uid });
@@ -1079,8 +1097,21 @@ export function mount(root, ctx) {
   const island = islandScreen({ you, name, send: (a) => send(a), render: () => render(), uid: ctx.uid });
   const conquest = conquestScreen({ you, name, send: (a) => send(a), render: () => render(), uid: ctx.uid });
   const land = landScreen({ you, send: (a) => send(a), render: () => render(), uid: ctx.uid });
-  const wall = wallScreen({ you, name, uid: ctx.uid, timer, send: (a) => { if (mine?.round === pub.round) send(a); }, rerender: () => render() });
-  const arcadeUi = arcadeScreen({ you, name, uid: ctx.uid, send: (a) => { if (mine?.round === pub.round) send(a); }, rerender: () => render() });
+  const split = () => ctx.isHost && !!pub?.seats?.includes(DUO), near = (u) => u === DUO && split();
+  const wall = wallScreen({ you, name, uid: ctx.uid, timer, send: (a) => { if (mine?.round === pub.round) send(a); }, rerender: () => render(), side: () => (split() ? 'left' : null), near });
+  const arcadeUi = arcadeScreen({ you, name, uid: ctx.uid, send: (a) => { if (mine?.round === pub.round) send(a); }, rerender: () => render(), key: () => (split() ? ['KeyA', 'Phím A'] : null), near });
+  const second = { you: name, name, uid: DUO, send: (a) => net.set(`${base}/inbox/${DUO}`, JSON.stringify({ round: pub.round, n: Date.now(), act: a })), rerender: () => render(), near: () => true };
+  const wall2 = wallScreen({ ...second, timer: timer2, side: () => 'right' }), arcade2 = arcadeScreen({ ...second, key: () => ['KeyL', 'Phím L'] });
+  let table = null; // the two halves of a shared screen
+  function drawBoth(log) {
+    if (table?.parentNode !== root) {
+      const half = (who) => h('section', {}, h('h3', {}, who), h('div', {}));
+      show(root, table = h('div', { class: 'duo' }, half('Bên trái: Bạn'), half('Bên phải: Người thứ hai')));
+    }
+    const [a, b] = [...table.children].map((x) => x.lastChild);
+    LIVE[pub.kind].draw(a, pub, log);
+    (pub.kind === 'wall' ? wall2 : arcade2).draw(b, pub, null);
+  }
   const tenzi = tenziScreen({ you, uid: ctx.uid, send: (a) => { if (mine?.round === pub.round) send(a); } });
   const tayBox = { you, name, send: (a) => send(a), render: () => render(), uid: ctx.uid }, TAY = { ...tayScreens(tayBox), ...tay2Screens(tayBox) };
   const BONES = bonesScreens({ you, name, send: (a) => send(a), render: () => render(), uid: ctx.uid });
@@ -1106,10 +1137,13 @@ export function mount(root, ctx) {
   function render() {
     updateTimer();
     for (const s of new Set(Object.values(LIVE))) if (pub?.phase !== 'play' || LIVE[pub.kind] !== s) s.stop();
+    for (const s of [wall2, arcade2]) if (pub?.phase !== 'play' || !split() || s !== (pub.kind === 'wall' ? wall2 : arcade2)) s.stop();
     if (!pub || pub.phase === 'lobby') return renderLobby();
     const me = mine && pub.seats.includes(ctx.uid) ? mine : null;
     const v = GAMES[pub.kind].shared ? pub.view : me?.view ?? pub.view;
-    const log = logBox(pub.lines.slice(-20).map((l) => h('li', {}, `${l.uid ? `${name(l.uid)}: ` : ''}${l.text.replace(/\{([^{}]+)\}/g, (m, u) => (pub.seats.includes(u) ? you(u) : m))}`)));
+    const logItems = (ls) => ls.map((l) => h('li', {}, `${l.uid ? `${name(l.uid)}: ` : ''}${l.text.replace(/\{([^{}]+)\}/g, (m, u) => (pub.seats.includes(u) ? you(u) : m))}`));
+    const log = logBox(logItems(pub.lines.slice(-20)));
+    if (SLOW.includes(pub.kind) && bar.take(pub.kind, v)) return show(root, h('p', { class: 'game-title' }, GAMES[pub.kind].name), ...bar.view(), logBox(logItems(pub.lines.slice(-20, -1))));
     if (pub.phase === 'over' && !(pub.kind === 'oanquan' && oaqBusy(v)) && !(pub.kind === 'ludo' && ldBusy(v))) { // let the last sowing or walk finish first
       const r = pub.result, won = r.winners.includes(ctx.uid), lost = r.losers.includes(ctx.uid);
       const title = v.boom ? `Bom nổ trong tay ${you(r.losers[0])}!` : !r.winners.length || GAMES[pub.kind].coop ? r.text
@@ -1120,6 +1154,7 @@ export function mount(root, ctx) {
         log,
         ctx.isHost && h('div', { class: 'row' }, h('button', { class: 'primary', onclick: start }, 'Chơi ván mới'), h('button', { onclick: backToLobby }, icon('home'), 'Về sảnh')));
     }
+    if (LIVE[pub.kind] && split()) return drawBoth(log);
     if (LIVE[pub.kind]) return LIVE[pub.kind].draw(root, pub, log);
     const hidden = GAMES[pub.kind].hidden;
     return show(root, h('p', { class: 'game-title' }, GAMES[pub.kind].name), !DICE[pub.kind] && !TAY[pub.kind] && !['land', 'island', 'conquest', 'tamcuc', 'xqmahjong', 'train', 'forty', 'witness'].includes(pub.kind) && players(v),
@@ -1132,7 +1167,7 @@ export function mount(root, ctx) {
   }
 
   const unsubs = [
-    net.watch(`${base}/public`, (v) => { const old = pub; pub = parse(v); const cues = funCues(old, pub, ctx.uid); if (pub?.kind === 'oanquan' && pub.phase === 'over') oaqNews.push(() => play(cues)); else play(cues); tell(old, pub, (a, b) => tableNews(a, b, ctx.uid, you, { title: GAMES[b.kind]?.name })); render(); oaqTell(); }),
+    net.watch(`${base}/public`, (v) => { const old = pub; pub = parse(v); if (SLOW.includes(pub?.kind) && pub.view) bar.take(pub.kind, pub.view); const cues = funCues(old, pub, ctx.uid); if ((pub?.kind === 'oanquan' && pub.phase === 'over') || bar.busy()) oaqNews.push(() => play(cues)); else play(cues); tell(old, pub, (a, b) => tableNews(a, b, ctx.uid, you, { title: GAMES[b.kind]?.name })); render(); oaqTell(); }),
     net.watch(`${base}/private/${ctx.uid}`, (v) => { mine = parse(v); render(); }),
   ];
   if (ctx.isHost) {
@@ -1140,6 +1175,6 @@ export function mount(root, ctx) {
     unsubs.push(net.watch(`${base}/inbox`, onInbox));
   }
   render();
-  return { rerender: render, again: start, busy: () => !!oaqNow || oaqQueue.length > 0 || (pub?.kind === 'ludo' && ldBusy(pub.view)), // still playing the last move back
-    kind: () => (pub?.kind && pub.phase !== 'lobby' ? pub.kind : setup.kind), unmount: () => { wall.stop(); arcadeUi.stop(); tenzi.stop(); clearInterval(tick); bots.stop(); unsubs.forEach((f) => f()); } };
+  return { rerender: render, again: start, busy: () => !!oaqNow || oaqQueue.length > 0 || (pub?.kind === 'ludo' && ldBusy(pub.view)) || bar.busy(), // still playing the last move back
+    kind: () => (pub?.kind && pub.phase !== 'lobby' ? pub.kind : setup.kind), unmount: () => { bar.stop(); for (const s of [wall, arcadeUi, wall2, arcade2]) s.stop(); tenzi.stop(); clearInterval(tick); bots.stop(); unsubs.forEach((f) => f()); } };
 }

@@ -1,6 +1,6 @@
 // Lobby: create or join a room, list players, mount the chosen game.
 import * as net from './net.js';
-import { aboutBox, reportBox, h, show, toast, tiles, icon, confirmBox, helpBox } from './ui.js';
+import { setOpening, cupArt, clearCallouts, aboutBox, reportBox, h, show, toast, tiles, icon, confirmBox, helpBox } from './ui.js';
 import { guide, familyOf, MOVES } from './help.js';
 import { moveCards } from './games/board/howto-ui.js';
 import { supportUrl } from './config.js';
@@ -264,9 +264,13 @@ async function enter(code) {
   const seriesBox = h('div', { class: 'series', hidden: true });
   const saveSeries = (s) => { series = s; paintSeries(); if (host === uid) net.set(`${base}/meta/series`, JSON.stringify(s)); };
   const nextGame = () => { saveSeries({ ...series, nextAt: null }); game.again(); };
-  const secs = h('span', {});
+  const secs = h('b', {});
+  const between = h('section', { class: 'between', hidden: true, 'aria-label': 'Kết quả ván' }); // NV2: one panel tells who won, the score and what comes next
+  let looking = null; // the game whose panel was put away to look at the table
+  setOpening(() => [art(current.id), series.n === 1 ? null : `Ván ${series.played + 1}${series.n ? `/${series.n}` : ''}`]);
   const paintSeries = () => {
     const phase = pubNow?.phase === 'over' && game?.busy?.() ? 'play' : pubNow?.phase ?? 'lobby', mineRoom = host === uid;
+    between.hidden = true;
     seriesBox.hidden = !game?.again || (series.n === 1 && (phase !== 'lobby' || !mineRoom));
     if (seriesBox.hidden) return;
     const of = series.n ? `/${series.n}` : '', count = (n) => (n ? `${n} ván` : 'Không giới hạn');
@@ -275,17 +279,25 @@ async function enter(code) {
         ? [h('div', { class: 'pick' }, COUNTS.map((n) => h('button', { type: 'button', class: 'chip-btn' + (n === series.n ? ' on' : ''), 'aria-pressed': String(n === series.n), onclick: () => saveSeries(fresh(n)) }, count(n))))]
         : [h('span', {}, count(series.n))]));
     }
-    const row = Object.entries(series.wins).sort((a, b) => b[1] - a[1]), top = leaders(series), nameOf = (u) => (u === uid ? 'Bạn' : players[u]?.name ?? 'Người đã rời');
-    if (phase !== 'over') return seriesBox.replaceChildren(h('strong', {}, `Ván ${series.played + 1}${of}`), h('span', { class: 'muted' }, row.slice(0, 6).map(([u, w]) => `${nameOf(u)} ${w}`).join(' · ')));
-    seriesBox.replaceChildren(...[
+    const row = Object.entries(series.wins).sort((a, b) => b[1] - a[1]), top = leaders(series), nameOf = (u) => (u === uid ? 'Bạn' : u === 'duo' ? 'Người thứ hai' : players[u]?.name ?? 'Người đã rời');
+    if (phase !== 'over' || !series.round) return seriesBox.replaceChildren(h('strong', {}, `Ván ${series.played + 1}${of}`), h('span', { class: 'muted' }, row.slice(0, 6).map(([u, w]) => `${nameOf(u)} ${w}`).join(' · ')));
+    const won = series.last ?? [];
+    seriesBox.replaceChildren(h('strong', {}, `Xong ván ${series.played}${of}`), h('button', { class: 'link', onclick: () => { looking = null; paintSeries(); } }, 'Xem tỉ số'));
+    if (looking === series.round) return;
+    clearCallouts();
+    between.hidden = false;
+    between.replaceChildren(h('div', { class: 'between-in' }, ...[
+      won.length > 0 && cupArt(),
+      h('p', { class: 'between-who' }, won.length ? `${won.map(nameOf).join(', ')} thắng ván ${series.played}` : `Ván ${series.played} hòa`),
       h('h2', {}, !series.done ? `Tỉ số sau ${series.played}${of} ván` : !top.length ? 'Hết trận, không ai thắng ván nào' : top.length > 1 ? `Hòa chung cuộc: ${top.map(nameOf).join(', ')}` : `${nameOf(top[0])} thắng cả trận!`),
-      h('ol', { class: 'series-table' }, row.map(([u, w]) => h('li', { class: top.includes(u) ? 'top' : '' }, h('span', {}, nameOf(u)), series.last?.includes(u) && h('small', {}, 'thắng ván này'), h('b', {}, w)))),
-      series.nextAt && h('p', { class: 'muted', role: 'status' }, 'Tự sang ván mới sau ', secs, ' giây.'),
+      h('ol', { class: 'series-table' }, row.map(([u, w]) => h('li', { class: top.includes(u) ? 'top' : '' }, h('span', {}, nameOf(u)), series.last?.includes(u) && h('small', {}, '+1'), h('b', {}, w)))),
+      series.nextAt && h('p', { class: 'between-next' }, 'Ván mới sau ', secs, ' giây'),
       mineRoom && !series.done && h('div', { class: 'row' },
         h('button', { class: 'primary', onclick: nextGame }, 'Sang ván mới luôn'),
         series.nextAt && h('button', { onclick: () => saveSeries({ ...series, nextAt: null }) }, 'Khoan đã'),
         h('button', { onclick: () => saveSeries({ ...series, nextAt: null, done: true }) }, 'Kết thúc trận')),
-    ].filter(Boolean));
+      h('button', { class: 'link', onclick: () => { looking = series.round; paintSeries(); } }, 'Ẩn bảng, xem lại bàn'),
+    ].filter(Boolean)));
     tickSeries();
   };
   const onPublic = (p) => {
@@ -340,7 +352,7 @@ async function enter(code) {
     playersBox,
     pauseBox,
     gameBar,
-    seriesBox,
+    seriesBox, between,
     gameRoot,
     chat.el);
 

@@ -1251,3 +1251,24 @@ body:has(.ar:not(.done)) .callout { top: 64px; }
 .eat-ring { margin: 8px auto 4px; max-width: 320px; } .eat-ring > svg { display: block; width: 100%; height: auto; } .eat-ring > svg > path { fill: none; stroke: #c9c4d6; stroke-width: 3; } .eat-ring > svg > path.tip { fill: #c9c4d6; stroke: none; } .eat-ring > svg > path.back { stroke: var(--accent); stroke-width: 4; } .eat-ring > svg > path.tip.back { fill: var(--accent); stroke: none; } .eat-ring > svg > text { fill: var(--accent); font-weight: 700; font-size: 17px; text-anchor: middle; } .eat-ring figcaption { font-size: .85rem; text-align: center; }
 .eat-pic { overflow: visible; }
 .hstar::before, .hstar::after { left: max(-5%, -16px); right: max(-5%, -16px); }
+
+/* two players on one keyboard */
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; } .duo > section { min-width: 0; } .duo h3 { margin: 0 0 8px; text-align: center; }
+.duo .wl { grid-template-columns: minmax(0, 1fr); } .duo .wl > .wl-foes { grid-column: 1; grid-row: auto; }
+.speak-order li q { margin-left: auto; text-align: right; overflow-wrap: anywhere; } .speak-order li small + q { margin-left: 8px; }
+.callout.start { border-color: var(--accent); font-size: 1.5rem; padding: 18px 28px; }
+
+/* keep the hand in place: what sits above it holds its height from turn to turn */
+.deck-table > .opp-ring + .box:has(~ .dhand) { min-height: 190px; } .coach { align-content: center; }
+@media (max-width: 600px) { .coach { min-height: 64px; } }
+
+/* opening banner and the panel between two games of a series */
+.callout.start { flex-direction: column; gap: 4px; text-align: center; min-width: 230px; box-shadow: 0 0 0 100vmax #0007, 0 12px 30px #000a; }
+.callout.start .art svg { width: 84px; height: 84px; color: var(--accent); } .callout.start small { font-size: 1rem; color: var(--muted); }
+.between { position: fixed; inset: 0; z-index: 45; display: grid; place-items: center; padding: 16px; background: #000a; overflow: auto; } .between[hidden] { display: none; }
+.between-in { display: grid; gap: 12px; justify-items: center; width: min(420px, 100%); padding: 22px 20px; background: var(--bg); border: 2px solid var(--accent); text-align: center; }
+.between-in > * { margin: 0; } .between-in .callout-art svg { width: 96px; height: 96px; } .between-who { font-size: 1.45rem; font-weight: 800; overflow-wrap: anywhere; } .between-in h2 { font-size: 1rem; color: var(--muted); }
+.between-in .series-table { width: 100%; text-align: left; } .between-in .series-table li { font-size: 1.1rem; } .between-in .row { width: 100%; flex-wrap: wrap; justify-content: center; } .between-in .row button { width: auto; flex: 1 1 auto; margin: 0; }
+.between-next b { font-size: 1.5rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: no-preference) { .between-in { animation: between-in .28s ease-out; } @keyframes between-in { from { transform: translateY(24px); opacity: 0; } } }
+@media (max-width: 600px) { .jk-from .hand { min-height: 170px; align-content: start; } }

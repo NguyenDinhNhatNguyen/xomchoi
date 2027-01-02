@@ -16,3 +16,9 @@ Luật gốc giữ nguyên (đã có test trong `tests/liar.test.js`): 4-12 ngư
 
 ## Bộ từ người lớn
 - **GD10:** Chủ phòng bật "Bộ từ người lớn" ở sảnh thì máy chọn cặp từ trong bộ người lớn (đi làm, nhậu, hẹn hò, tiền nong, gia đình) thay cho bộ mặc định. Bộ từ riêng tự gõ (GD4) vẫn được ưu tiên. Mặc định tắt. Bộ này không có nội dung khiêu dâm hay từ xúc phạm.
+
+## Bot (tự quyết)
+- **GD11:** Mỗi cặp từ có sẵn câu gợi ý do mình tự viết: câu hợp cả hai từ, câu chỉ hợp từ thứ nhất, câu chỉ hợp từ thứ hai. Tới phần tả, bot lần lượt đưa ra một câu hiện cho mọi người.
+- **GD12:** Người chơi gõ câu tả được, tối đa 80 ký tự, mỗi vòng một câu, không bắt buộc. Bot chỉ biết câu đã gõ.
+- **GD13:** Bot bầu người có câu lệch với từ của nó nhất. Bot không được biết ai là gián điệp. Bot dễ bầu đại một nửa số lần. Từ tự gõ và từ người lớn không có câu gợi ý nên bot tả chung chung và bầu đại.
+- **GD14:** Bot không có từ thì đoán từ qua câu của người khác. Tỉ lệ biết chắc: dễ 20%, vừa 40%, khó 65%.

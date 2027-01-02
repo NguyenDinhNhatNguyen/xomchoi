@@ -133,7 +133,7 @@ Cập nhật: 23/12/2026. Mỗi game sẽ được chốt luật và lập kế 
 
 ### 6b. Ý tưởng ngày 24/12 (chưa chốt luật)
 - [x] Xếp gạch nhiều máy (Xây tường), 1-6 người.
-- [ ] Chung một máy: 2 người, hai bên bàn phím.
+- [x] Chung một máy: 2 người, hai bên bàn phím (CM1-CM3), cho Xây tường, Xây tháp, Đua bấm, Nhảy né.
 - [x] Xây tháp (canh nhịp thả khối), Đua bấm, Nhảy né: trò một nút, mỗi người một máy.
 - [x] Đoán bài hát, ca sĩ, điền từ vào chỗ trống: chủ phòng tự mở nhạc và tự gõ đáp án. Web không chứa nhạc hay lời bài hát.
 - [x] Nhìn hình đoán ca dao, tục ngữ, thành ngữ. Hình tự vẽ.
@@ -148,7 +148,7 @@ Cập nhật: 23/12/2026. Mỗi game sẽ được chốt luật và lập kế 
 ### 8. Bộ cờ vua và giấy bút (yêu cầu ngày 26/12)
 - [x] Cờ vua: ngược, nổ, vua lên đồi, chiếu ba lần, đua vua. Thêm Đột phá, Nối đội hình, Đại chiến muông thú.
 - [x] Nhóm Giấy bút: 12 trò, luật ở docs/paper-rules.md.
-- [ ] Cân bằng Trật tự và hỗn loạn: bot đấu bot thì Trật tự thắng gần như mọi ván.
+- [x] Cân bằng Trật tự và hỗn loạn: thêm kiểu một góc bị chặn, Hỗn loạn đi trước (TT4).
 - [x] Caro giấy không giới hạn, caro 3x3 dời quân, hai bên nhìn cùng hướng. Trò mới Thả quân và Đoán người.
 
 ### 9. Bộ cờ tướng (yêu cầu ngày 26/12)
