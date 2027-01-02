@@ -1776,14 +1776,14 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Lạc: Đi ngang hoặc dọc bao xa cũng được, không nhảy qua quân.
 - Bộ: Tiến 1 ô, ăn chéo lên 1 ô.
 - Đinh: Tiến 1 ô, ăn cũng thẳng lên 1 ô.
-- Voi chín ngà: Đi chéo 1 hoặc 2 ô, nhảy qua được quân khác.
-- Ngựa chín hồng mao: Đi chữ L như Mã cờ vua, nhảy qua được quân khác.
-- Gà chín cựa: Đi đúng 2 ô ngang hoặc dọc, nhảy qua được quân khác.
-- Sính lễ trong Cung: Voi, Ngựa, Gà đã vào 9 ô trống đồng thì không ra nữa, và chỉ ăn được quân trong đó. Ngựa hoặc Gà vào ô giữa là đứng yên luôn.
+- Voi chín ngà, bên Thủy là Cá Voi: Đi chéo 1 hoặc 2 ô, nhảy qua được quân khác.
+- Ngựa chín hồng mao, bên Thủy là Cá Ngựa: Đi chữ L như Mã cờ vua, nhảy qua được quân khác.
+- Gà chín cựa, bên Thủy là Cá Gà: Đi đúng 2 ô ngang hoặc dọc, nhảy qua được quân khác.
+- Sính lễ trong Cung: Voi, Ngựa, Gà (bên Thủy là ba loài cá) đã vào 9 ô trống đồng thì không ra nữa, và chỉ ăn được quân trong đó. Ngựa hoặc Gà vào ô giữa là đứng yên luôn.
 - Hoán quân: Thần đổi chỗ với Voi. Cần: cả hai chưa đi lần nào, giữa hai quân trống, 4 ô đó không bị địch kiểm soát.
 
 **Sính lễ và phong cấp**
-- Voi chín ngà, Ngựa chín hồng mao, Gà chín cựa gọi là Sính lễ. Vào Cung rồi thì không ra được nữa.
+- Voi chín ngà, Ngựa chín hồng mao, Gà chín cựa gọi là Sính lễ. Bên Thủy thì là Cá Voi, Cá Ngựa, Cá Gà, cách đi y hệt. Vào Cung rồi thì không ra được nữa.
 - Bộ hoặc Đinh tới hàng cuối thì đổi thành Voi, Ngựa hoặc Gà.
 
 **Mẹo**
@@ -1793,7 +1793,7 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Một bên chỉ còn Thần thì hòa. Mặc định bật, đúng như luật gốc.
 
 **Cần biết**
-- Luật theo trang codongson.vn. Hình quân trên web là hình mình tự vẽ.
+- Luật theo trang codongson.vn. Hình quân trên web và tên ba loài cá bên Thủy là của Xóm Chơi.
 - Mỗi bên có quỹ giờ cho cả ván, hết giờ là thua.
 - Lúc nào cũng được đầu hàng. Tới lượt mình thì được xin hòa.
 

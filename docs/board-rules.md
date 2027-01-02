@@ -341,6 +341,7 @@ Nguồn: codongson.vn/luat-choi-co-ban và codongson.vn/luat-choi-co-dong-son. B
 - **DS2:** Thần đi như Hậu, không vào ô bị kiểm soát. **DS3:** Hai Thần không nhìn thấy nhau. **DS4:** Lạc đi như Xe. **DS5:** Bộ tiến 1 ăn chéo, Đinh tiến 1 ăn thẳng.
 - **DS6:** Voi chín ngà chéo 1-2 ô, Gà chín cựa thẳng 2 ô, Ngựa chín hồng mao chữ L, đều nhảy qua quân. Vào Cung thì không ra. **DS7:** Trong Cung không ăn, không chiếu ra ngoài.
 - **DS8:** Bộ, Đinh tới hàng cuối thành Voi, Ngựa hoặc Gà. **DS9:** Hoán quân: cả hai chưa đi, giữa trống, 4 ô không bị kiểm soát.
+- **DS15 (theo ý chủ trang, không có trong luật gốc mình đọc):** Bên Thủy gọi Sính lễ là Cá Voi, Cá Ngựa, Cá Gà, có hình riêng. Cách đi không đổi.
 - **DS10:** Tiến Cung: Thần ở e5, có ít nhất một Sính lễ trong Cung mà bên kia không ăn được ngay.
 - **DS11:** Chiếu hết thì thắng. Hết nước đi mà không bị chiếu thì hòa (mình tự quyết, theo cờ vua).
 - **DS12:** Một bên chỉ còn Thần thì hòa, theo đúng chữ của luật. Là ô tick. **DS13:** Lặp thế 3 lần thì hòa. **DS14:** Mỗi bên 50 nước không ăn, không đi Bộ, Đinh thì hòa.

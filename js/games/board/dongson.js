@@ -2,6 +2,7 @@
 export const id = 'dongson', name = 'Cờ Đông Sơn', SIDES = ['Thủy', 'Sơn'];
 export const RULES = [['bare', 'Một bên chỉ còn Thần thì hòa', true]];
 export const NAME = { T: 'Thần', L: 'Lạc', B: 'Bộ', D: 'Đinh', V: 'Voi chín ngà', N: 'Ngựa chín hồng mao', G: 'Gà chín cựa' };
+const FISH = { V: 'Cá Voi', N: 'Cá Ngựa', G: 'Cá Gà' }, nameOf = (p, s) => (s === 0 && FISH[p]) || NAME[p]; // DS15: gifts of the water side
 const W = 9, FILES = 'abcdefghk', CENTRE = 40, HOME = [76, 4];
 const X = (i) => i % W, Y = (i) => Math.floor(i / W), on = (x, y) => x >= 0 && y >= 0 && x < W && y < W;
 export const at = (i) => FILES[X(i)] + (W - Y(i));
@@ -69,7 +70,7 @@ function make(cells0, m) {
 export { legal as list };
 const legal = (g, s) => pseudo(g, s).filter((m) => !inCheck(make(g.cells, m), s));
 export const toMove = (g) => [g.turn];
-export const moves = (g, side) => (side !== g.turn ? [] : legal(g, side).map((m) => ({ ...m, key: `${m.from}-${m.to}${m.promo ?? ''}`, label: m.promo ? `Đổi thành ${NAME[m.promo]}` : m.swap ? 'Hoán quân' : undefined })));
+export const moves = (g, side) => (side !== g.turn ? [] : legal(g, side).map((m) => ({ ...m, key: `${m.from}-${m.to}${m.promo ?? ''}`, label: m.promo ? `Đổi thành ${nameOf(m.promo, side)}` : m.swap ? 'Hoán quân' : undefined })));
 
 export function apply(g, side, key) {
   const [, f, to, p] = /^(\d+)-(\d+)([VNG]?)$/.exec(key) ?? [], m = side === g.turn && pseudo(g, side).find((x) => x.from === +f && x.to === +to && (x.promo ?? '') === p);
@@ -80,7 +81,7 @@ export function apply(g, side, key) {
     fresh: g.fresh.map((pair, q) => pair.map((ok, w) => (ok && !used.includes(HOME[q]) && !used.includes(HOME[q] + (w ? 3 : -3)) ? 1 : 0))) };
   s.hist = [...(s.quiet ? g.hist : []), posKey(s)]; // a capture or a foot soldier's step cannot be undone
   return { g: s, cap: !!t, check: inCheck(cells, 1 - side), done: kingAt(cells, side) === CENTRE,
-    text: `${NAME[c.p]} ${at(m.from)} → ${at(m.to)}${m.swap ? ', hoán quân với Voi' : ''}${t ? `, ăn ${NAME[t.p]}` : ''}${m.promo ? `, đổi thành ${NAME[m.promo]}` : ''}` };
+    text: `${nameOf(c.p, side)} ${at(m.from)} → ${at(m.to)}${m.swap ? `, hoán quân với ${side ? 'Voi' : 'Cá Voi'}` : ''}${t ? `, ăn ${nameOf(t.p, t.s)}` : ''}${m.promo ? `, đổi thành ${nameOf(m.promo, side)}` : ''}` };
 }
 
 const gifts = (cells, s) => cells.flatMap((c, i) => (c?.s === s && JUMP[c.p] && palace(i) ? [i] : []));
@@ -105,5 +106,5 @@ export function material(g, side) {
 export const view = (g) => ({
   w: W, h: W, grid: 'dongson', cells: g.cells.map((c) => (c ? { t: c.p, s: c.s } : null)), last: g.last, check: inCheck(g.cells, g.turn) ? kingAt(g.cells, g.turn) : null,
   terrain: g.cells.map((_, i) => (palace(i) ? 'palace' : null)),
-  note: 'Thắng bằng cách chiếu hết Thần, hoặc Tiến Cung: Thần đứng ô giữa trống đồng, có Voi, Ngựa hoặc Gà của mình trong Cung mà bên kia không ăn được.',
+  note: 'Thắng bằng cách chiếu hết Thần, hoặc Tiến Cung: Thần đứng ô giữa trống đồng, có Sính lễ của mình (Voi, Ngựa, Gà hoặc ba loài cá) trong Cung mà bên kia không ăn được.',
 });
