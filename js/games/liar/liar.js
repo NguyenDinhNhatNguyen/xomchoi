@@ -7,6 +7,9 @@ export const MAX_PLAYERS = 12;
 export const MODES = [['odd', 'Gián điệp nhận từ hơi khác'], ['blank', 'Gián điệp không có từ'], ['white', 'Có Mũ trắng, loại dần nhiều vòng']];
 export const WHITE_MIN = 5;
 
+// GD15: seconds for a phase. Describing is counted per player still in the game; 0 means no limit.
+export const phaseSeconds = (times, phase, n) => (phase === 'describe' ? (times?.say ?? 0) * n : phase === 'vote' || phase === 'guess' ? times?.vote ?? 0 : 0);
+
 // GD3: compare guesses without case, Vietnamese marks or extra spaces.
 export const norm = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/\s+/g, ' ').trim();
 

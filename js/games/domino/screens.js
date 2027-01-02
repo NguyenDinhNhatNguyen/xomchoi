@@ -97,7 +97,7 @@ export function bonesScreens({ you, name, send, render, uid }) {
       v.last && h('p', { class: 'xd-note' }, `Ván trước: ${v.last}.`),
       board,
       ...say(hint, v.flip && !my ? `${name(v.turn)} lật được ${v.flip.join('-')}.` : null),
-      v.flip && h('div', { class: 'dl-hand' }, tile(v.flip, { cls: 'sel' })),
+      v.flip && h('div', { class: 'dl-hand turned' }, tile(v.flip, { cls: 'sel' })),
       opts.length > 1 && h('div', { class: 'dl-acts' }, opts.map((o) => btn(`Đầu ${LETTER[o[1]]} (${v.slots.find(([s]) => s === o[1])[1]})${o[2] != null ? `, quay số ${o[2]} ra` : ''}`, () => play(o)))),
       blind && my && !v.flip && btn('Lật quân', () => send({ kind: 'flip' }), 'primary'),
       my && !blind && !can.length && btn(v.pile ? 'Bốc một quân' : 'Bỏ lượt', () => send({ kind: v.pile ? 'draw' : 'pass' }), 'primary'),

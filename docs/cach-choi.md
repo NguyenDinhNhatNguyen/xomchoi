@@ -209,6 +209,7 @@ Bản đọc của nút Cách chơi trong game, sinh từ js/help.js.
 - Mọi người nhận cùng một từ, riêng gián điệp nhận từ hơi khác hoặc không có từ.
 - Lần lượt theo thứ tự trên màn hình, mỗi người tả từ của mình bằng một câu.
 - Tả xong thì mọi người bỏ phiếu chọn gián điệp.
+- Chủ phòng chọn thời gian tả và thời gian bầu. Hết giờ tả thì máy mở bỏ phiếu, hết giờ bầu thì chốt số phiếu đang có.
 
 **Thắng thua**
 - Người bị bầu nhiều nhất là gián điệp thì cả nhóm thắng.

@@ -36,7 +36,7 @@ const GUIDES = {
     ['Lá sự kiện', Object.values(EVENTS).map((e) => `${e.name}: ${e.desc}`)]),
   liar: G('Ai là gián điệp',
     ['Cả nhóm tìm ra gián điệp. Gián điệp thì cố không bị lộ.'],
-    ['Mọi người nhận cùng một từ, riêng gián điệp nhận từ hơi khác hoặc không có từ.', 'Lần lượt theo thứ tự trên màn hình, mỗi người tả từ của mình bằng một câu.', 'Tả xong thì mọi người bỏ phiếu chọn gián điệp.'],
+    ['Mọi người nhận cùng một từ, riêng gián điệp nhận từ hơi khác hoặc không có từ.', 'Lần lượt theo thứ tự trên màn hình, mỗi người tả từ của mình bằng một câu.', 'Tả xong thì mọi người bỏ phiếu chọn gián điệp.', 'Chủ phòng chọn thời gian tả và thời gian bầu. Hết giờ tả thì máy mở bỏ phiếu, hết giờ bầu thì chốt số phiếu đang có.'],
     ['Người bị bầu nhiều nhất là gián điệp thì cả nhóm thắng.', 'Bầu nhầm, hoặc hòa phiếu, thì gián điệp thắng.', 'Kiểu không có từ: gián điệp bị bắt được đoán từ chung một lần, đoán đúng thì vẫn thắng.'],
     ['Cần biết', ['Kiểu từ hơi khác: chính gián điệp cũng không biết mình là gián điệp.', 'Chủ phòng tự gõ được bộ từ riêng, ví dụ tên bài hát.', 'Không được tự bầu mình.', 'Đừng để ai nhìn màn hình của bạn.', 'Tả bằng một câu, đừng nói thẳng từ.']]),
   card: G('Một Lá',

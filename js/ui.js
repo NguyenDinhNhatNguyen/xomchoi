@@ -58,7 +58,7 @@ export function reveal(el) {
 
 // Card rows: a card that was not in the same row last render flies in (dealing, drawing, a card played to the table).
 // Rows are matched by class and order, cards by their label, so only new cards move.
-const ROWS = '.hand:not(.static), .gp-board, .lhand, .dishes, .mjhand, .tshand, .whand, .dm-hand, .dm-line, .ghand, .greed-cards';
+const ROWS = '.hand:not(.static), .gp-board, .lhand, .dishes, .mjhand, .tshand, .whand, .dm-hand, .dm-line, .ghand, .greed-cards, .dl-hand, .vt-hand, .vb-hand, .mxhand, .tchand, .rt-hand, .sk-hand, .tri-hand, .nc-hand, .hand2';
 function dealIn(root) {
   const prev = root.dealt, next = new Map(), ord = {};
   for (const row of root.querySelectorAll(ROWS)) {

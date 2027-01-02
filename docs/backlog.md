@@ -142,7 +142,7 @@ Cập nhật: 23/12/2026. Mỗi game sẽ được chốt luật và lập kế 
 
 ### 7. Rà soát toàn bộ (yêu cầu ngày 24/12)
 - [ ] Giao diện, hiệu ứng và cơ chế của mọi game, không để sơ sài.
-- [ ] Hiệu ứng chia bài, rút bài, lật bài cho mọi game bài.
+- [x] Hiệu ứng chia bài, rút bài cho mọi game bài có bài trên tay.
 - [ ] Đợt 2-4 của kế hoạch làm lại giao diện.
 
 ### 8. Bộ cờ vua và giấy bút (yêu cầu ngày 26/12)

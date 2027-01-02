@@ -22,3 +22,6 @@ Luật gốc giữ nguyên (đã có test trong `tests/liar.test.js`): 4-12 ngư
 - **GD12:** Người chơi gõ câu tả được, tối đa 80 ký tự, mỗi vòng một câu, không bắt buộc. Bot chỉ biết câu đã gõ.
 - **GD13:** Bot bầu người có câu lệch với từ của nó nhất. Bot không được biết ai là gián điệp. Bot dễ bầu đại một nửa số lần. Từ tự gõ và từ người lớn không có câu gợi ý nên bot tả chung chung và bầu đại.
 - **GD14:** Bot không có từ thì đoán từ qua câu của người khác. Tỉ lệ biết chắc: dễ 20%, vừa 40%, khó 65%.
+
+## Đồng hồ (tự quyết)
+- **GD15:** Chủ phòng chọn thời gian tả cho mỗi người (mặc định 30 giây, cả bàn dùng chung tổng số giờ) và thời gian bầu (mặc định 60 giây, dùng cho cả lúc đoán từ). Có lựa chọn không giới hạn. Hết giờ tả thì mở bỏ phiếu. Hết giờ bầu thì chốt số phiếu đang có. Hết giờ đoán thì coi như đoán sai. Phòng tạm dừng thì đồng hồ dừng.

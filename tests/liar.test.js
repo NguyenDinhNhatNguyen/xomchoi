@@ -198,3 +198,19 @@ test('GD10, VD7, ML9: bộ từ người lớn chỉ dùng khi chủ phòng bậ
   assert.ok(codesGame.create(seats, {}, seeded(1)).words.every((w) => CODEWORDS.includes(w)));
   assert.ok(codesGame.create(seats, { rules: { adult: true } }, seeded(1)).words.every((w) => ADULT_CODEWORDS.includes(w)));
 });
+
+// ---- GD15: clocks ----
+import { phaseSeconds } from '../js/games/liar/liar.js';
+test('GD15: giờ tả tính theo số người còn chơi, giờ bầu cố định, 0 là không giới hạn', () => {
+  const t = { say: 30, vote: 60 };
+  assert.equal(phaseSeconds(t, 'describe', 5), 150);
+  assert.equal(phaseSeconds(t, 'vote', 5), 60);
+  assert.equal(phaseSeconds(t, 'guess', 5), 60);
+  assert.equal(phaseSeconds({ say: 0, vote: 0 }, 'describe', 5), 0);
+  assert.equal(phaseSeconds(t, 'result', 5), 0);
+  assert.equal(phaseSeconds(undefined, 'vote', 5), 0, 'ván cũ chưa có giờ thì không giới hạn');
+});
+test('GD15: hết giờ đoán thì coi như đoán sai', () => {
+  const g = createGame({ players: ['a', 'b', 'c', 'd'], mode: 'blank', rng: () => 0.3 });
+  assert.equal(guessWord(g, '').winner, 'villagers');
+});
